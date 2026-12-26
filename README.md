@@ -3,6 +3,16 @@
 Lets an AI coding agent (Claude Code) work in the CODESYS Development System V3.5 without hand clicking: it makes a project from text files, builds it, loads
 a soft PLC, reads and writes values, and makes and photographs a WebVisu operator page. It uses the Python script interface of CODESYS, which runs without a window.
 
+## Pictures
+
+A district heating substation in Structured Text, function block diagram and ladder, all three running on the soft PLC at the same time; page and diagrams were made by script: [examples/dh-ex2](examples/dh-ex2/README.md)
+
+![WebVisu operator page with three panels, one for each language, with live values](examples/dh-ex2/shot-normal.png)
+
+The function block diagram of the same controller in the CODESYS editor, made from a text description: [examples/dh-ex2](examples/dh-ex2/README.md)
+
+![Networks 1 to 6 in the CODESYS editor](examples/dh-ex2/shot-fbd.png)
+
 ## Install
 
 Clone it into your skills folder as `codesys-v3`:

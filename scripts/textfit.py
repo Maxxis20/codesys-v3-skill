@@ -120,7 +120,7 @@ def main(a):
         FUNCS[m[1]] = [x for x in re.findall(rf"\b{m[1]} := (.*?);", m[2], re.S)]
     if len(a) > 2:
         SAMPLES.update(json.loads(Path(a[2]).read_text(encoding="utf-8")))
-    g = dict(Page=Page, one=lambda n: None, app=lambda: Any(), InputActionEventType=Any(), KEEP=False)
+    g = dict(Page=Page, one=lambda n: None, app=lambda: Any(), InputActionEventType=Any(), KEEP=False, INK="#1f2933", rgb=lambda s: Any())
     exec(compile(Path(a[0]).read_text(encoding="utf-8"), a[0], "exec"), g)
     bad = {}
     for name, x, y, w, h, text, var, size, bold, wide in seen:

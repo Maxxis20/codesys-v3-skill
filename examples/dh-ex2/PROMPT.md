@@ -1,7 +1,7 @@
 # Prompt to reproduce: dh-ex2
 
-The prompt a user with the CODESYS skill installed would give their agent to get this example, or one like it. Not replayed by a fresh
-agent yet. Written for the skill as of 2026-12-25.
+The prompt a user with the CODESYS skill installed would give their agent to get this example, or one like it. Replayed by a fresh
+agent on 2026-12-26 (README.md). Written for the skill as of 2026-12-25.
 
 ## Short
 

@@ -66,7 +66,8 @@ Measured over a restart of the service of Control Win:
   and test records belong outside such a block. "Out of retain memory" though it should fit: many incremental builds have split that memory;
   `app.clean()` before the build cures it, `load()` does so.
 - **OPC UA serves the inner variables of a block too**, those of a compiled library included, once the list with the instance has the attribute
-  `symbol`. A NaN, an infinity or 3E38 written there can stay for good, e.g. in an integral. Check each number that a block remembers by its bits at every call, and pass fixed
+  `symbol`. A NaN, an infinity or 3E38 written there can stay for good, e.g. in an integral or a filter. Every comparison with a NaN is FALSE: `X < lo OR X > hi` does not see it as a
+  fault, `NOT (X >= lo AND X <= hi)` does; write each range check of a sensor that way and test it with a NaN. Check each number that a block remembers by its bits at every call, and pass fixed
   numbers to an inner block at every call, not once in its declaration. Test: browse all REAL and LREAL below an instance and write each of them
   (as `confroom` (example, not published yet) does).
 

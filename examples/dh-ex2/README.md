@@ -8,6 +8,11 @@ the mouse by script (`page.steps`, `results-page.txt`). No I/O modules, no real 
 
 Prompt to reproduce: [PROMPT.md](PROMPT.md)
 
+The prompt was replayed on 2026-12-26 by a fresh AI agent (Claude Opus 5.6) that had the task, a description of operation and this skill as first published with this example, without the examples, and
+nothing else. It took 15 min 38 s from the start to its final report, with CODESYS closed at the start: the three controllers, the page and its own tests, 13 of 13 passed. Checked again afterwards with other
+tests: build without errors, pump trips, a tapping step and an outdoor step right, the three agree. Its version, unlike the one in this folder, does not see an outdoor value that is no number (NaN) as a
+fault. The files here are not from that run.
+
 ![normal](shot-normal.png)
 
 Part of the function block diagram and of the ladder in the CODESYS editor (not online):

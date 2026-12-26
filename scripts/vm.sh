@@ -157,7 +157,7 @@ get() { # get <win path> <local>: base64 in 240 kB pieces
   [ "$(wc -c < "$dst" | tr -d ' ')" = "$len" ] || { echo "vm.sh get: $dst has $(wc -c < "$dst" | tr -d ' ') bytes, expected ${len:-unknown}" >&2; return 1; }
 }
 once() { # once <local> <win path>: put, unless this exact file went up in the last hour
-  local h m; h=$(shasum "$1" | cut -c1-16); m="/tmp/cdsvm-$VMID-$(basename "$1")-$h"
+  local h m; h=$( (cat "$1"; printf '%s' "$2|${CDS_SSH:-}") | shasum | cut -c1-16); m="/tmp/cdsvm-$VMID-$(basename "$1")-$h"   # the target path counts too: another work folder has nothing yet
   [ -n "$(find "$m" -mmin -60 2>/dev/null)" ] && return 0
   put "$1" "$2" && touch "$m"
 }
@@ -207,8 +207,10 @@ try {
 Set-Content "$w\ui.vbs" ('CreateObject("WScript.Shell").Run "cmd /c " & WScript.Arguments(0), 0, True') -Encoding ASCII -ErrorAction Stop
 Set-Content "$w\ui.cmd" ('powershell -NoProfile -ExecutionPolicy Bypass -File "' + $ps + '" > "' + $out + '" 2>&1 & echo done > "' + $done + '"') -Encoding ASCII -ErrorAction Stop
 } catch { 'the script files could not be written, nothing was run: ' + $_.Exception.Message; exit 125 }
-if(-not (Get-ScheduledTask -TaskName '@TASK@' -ErrorAction SilentlyContinue)){
-  $a = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument ('//B //Nologo "' + $w + '\ui.vbs" "' + $w + '\ui.cmd"')
+$g = '//B //Nologo "' + $w + '\ui.vbs" "' + $w + '\ui.cmd"'     # a task made for another work folder would start the old script there
+$have = Get-ScheduledTask -TaskName '@TASK@' -ErrorAction SilentlyContinue
+if(-not $have -or $have.Actions[0].Arguments -ne $g){
+  $a = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument $g
   $p = New-ScheduledTaskPrincipal -UserId '@USER@' -LogonType Interactive -RunLevel @LEVEL@
   Register-ScheduledTask -TaskName '@TASK@' -Action $a -Principal $p -Force | Out-Null
 }
