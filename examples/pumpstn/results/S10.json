@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "seven days of the daily curve",
+ "checks": [
+  {
+   "check": "the main is flushed",
+   "ok": true,
+   "times": 6
+  },
+  {
+   "check": "0.08 to 0.14 kWh/m3",
+   "ok": true,
+   "kwh_per_m3": 0.096
+  },
+  {
+   "check": "counted volume within 1 % of the model",
+   "ok": true,
+   "m3": 6152.132
+  },
+  {
+   "check": "no alarm in seven days",
+   "ok": true,
+   "seen": []
+  }
+ ],
+ "log": [],
+ "verdict": "pass"
+}

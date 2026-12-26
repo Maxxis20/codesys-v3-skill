@@ -1,0 +1,33 @@
+{
+  "comment": "Which supply feeds the pumps. After every loss or change: pumps off, then 60 s of stable voltage before the first start. The outputs are set in every call: one written from outside is right again in the next.",
+  "pou": "SEQ_Supply",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    Mains : BOOL;\n    Gen : BOOL; // generator ready\n    Volt : BOOL; // voltage at the pumps\n    TS : LREAL;\nEND_VAR\nVAR_OUTPUT\n    Ok : BOOL; // pumps may run\n    OnGen : BOOL;\nEND_VAR\nVAR\n    ET : LREAL;\nEND_VAR",
+  "steps": [
+    {"name": "Lost", "initial": true, "entry": "Ok := FALSE;\nOnGen := FALSE;", "main": "Ok := FALSE;\nOnGen := FALSE;"},
+    {"name": "WaitMains", "entry": "ET := 0.0;", "main": "Ok := FALSE;\nOnGen := FALSE;\nET := F_Fix(ET, 0.0, 1.0E6, 0.0) + TS;"},
+    {"name": "WaitGen", "entry": "ET := 0.0;", "main": "Ok := FALSE;\nOnGen := FALSE;\nET := F_Fix(ET, 0.0, 1.0E6, 0.0) + TS;"},
+    {"name": "MainsRun", "entry": "Ok := TRUE;", "main": "Ok := TRUE;\nOnGen := FALSE;"},
+    {"name": "GenRun", "entry": "Ok := TRUE;\nOnGen := TRUE;", "main": "Ok := TRUE;\nOnGen := TRUE;"}
+  ],
+  "body": [
+    {"step": "Lost"},
+    {"alternative": [
+      [{"transition": "Mains AND Volt"}, {"step": "WaitMains"},
+       {"alternative": [
+         [{"transition": "NOT Mains OR NOT Volt"}, {"jump": "Lost"}],
+         [{"transition": "ET >= C.power_stable"}]
+       ]},
+       {"step": "MainsRun"},
+       {"transition": "NOT Mains OR NOT Volt"}],
+      [{"transition": "NOT Mains AND Gen AND Volt"}, {"step": "WaitGen"},
+       {"alternative": [
+         [{"transition": "Mains OR NOT Gen OR NOT Volt"}, {"jump": "Lost"}],
+         [{"transition": "ET >= C.gen_ready_delay"}]
+       ]},
+       {"step": "GenRun"},
+       {"transition": "Mains OR NOT Gen OR NOT Volt"}]
+    ]},
+    {"jump": "Lost"}
+  ]
+}

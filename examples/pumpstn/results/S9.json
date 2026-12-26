@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "03:00, from a run and from a standing well",
+ "checks": [
+  {
+   "check": "from 1.15 m: down to 0.35 +- 0.03 m",
+   "ok": true,
+   "level": 0.351,
+   "run_s": 251.5
+  },
+  {
+   "check": "from 1.15 m: not before 03:00",
+   "ok": true,
+   "at_s": 360.0
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  },
+  {
+   "check": "from 0.9 m: down to 0.35 +- 0.03 m",
+   "ok": true,
+   "level": 0.351,
+   "run_s": 159.0
+  },
+  {
+   "check": "from 0.9 m: not before 03:00",
+   "ok": true,
+   "at_s": 339.0
+  },
+  {
+   "check": "within 180 s",
+   "ok": true,
+   "run_s": 159.0
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  }
+ ],
+ "log": [
+  "   180.0 s  0.984 m  start Pump01",
+  "   339.0 s  0.351 m  stop Pump01",
+  "  2462.5 s  1.200 m  start Pump02",
+  "  2654.0 s  0.598 m  stop Pump02",
+  "  4159.5 s  1.200 m  start Pump03",
+  "  4310.5 s  0.596 m  stop Pump03"
+ ],
+ "verdict": "pass"
+}

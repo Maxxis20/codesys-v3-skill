@@ -7,9 +7,10 @@ KEEP = {"TM1.OpMode": 1, "TM1.FbTime": 7.0, "TM1.Starts": 503, "TM1.rSec": 43200
 
 def test_before(p):
     for d in "TM1", "TM2":
-        for n, v in (("OpMode", 1), ("RunFb", False), ("OvlOk", True), ("MaxStarts", 0), ("SafIlk1", True), ("Sim", d == "TM2")):
+        for n, v in (("OpMode", 1), ("RunFb", False), ("OvlOk", True), ("MaxStarts", 0), ("SafIlk1", True), ("Sim", False)):
             p.set(f"G.{d}.{n}", v)
         time.sleep(0.3); p.set(f"G.{d}.OpReset", True); time.sleep(0.3); p.set(f"G.{d}.OpStart", True); time.sleep(0.3)   # taken before KEEP sets a start limit
+        p.set(f"G.{d}.RunFb", d == "TM2")                      # a real start: one in Sim is not in the start history
     for n, v in KEEP.items():
         p.set("G." + n, v)
     p.set("G.TV1.ZSC", False); time.sleep(2.6)            # an end position lost: fault 4

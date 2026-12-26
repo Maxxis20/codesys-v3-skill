@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "a running hand pump is switched to Auto while the level wants a pump",
+ "checks": [
+  {
+   "check": "it runs on",
+   "ok": true,
+   "stops": []
+  }
+ ],
+ "log": [
+  "     6.0 s  0.916 m  alarm no pump",
+  "   150.5 s  1.301 m  start Pump01",
+  "   151.0 s  1.303 m  gone  no pump"
+ ],
+ "verdict": "pass"
+}

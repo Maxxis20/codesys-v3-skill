@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "high float hangs and the transmitter is dead, 20 l/s; the transmitter dies later; a storm with a flickering low float",
+ "checks": [
+  {
+   "check": "both at once, 4 h: no overflow, start limit kept",
+   "ok": true,
+   "high": 0.92,
+   "starts": 6
+  },
+  {
+   "check": "the transmitter dies 3 h later: no overflow",
+   "ok": true,
+   "high": 0.966
+  },
+  {
+   "check": "the low float flickers twice in the storm: a pump runs again within 360 s",
+   "ok": true,
+   "after_s": 80.0
+  }
+ ],
+ "log": [
+  "     0.5 s  2.350 m  start Pump02",
+  "     0.5 s  2.350 m  alarm high float",
+  "     2.5 s  2.366 m  alarm transmitter",
+  "   110.5 s  2.727 m  alarm overflow",
+  "   120.5 s  2.742 m  stop Pump02",
+  "   402.0 s  2.802 m  start Pump03"
+ ],
+ "verdict": "pass"
+}

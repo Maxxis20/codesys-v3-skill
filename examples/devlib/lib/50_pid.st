@@ -65,6 +65,8 @@ VAR
     rLast : REAL; // the output of the last call. The pins are written at the end and never read back: a client may have written them
     rSimX : LREAL;
     rI : LREAL;
+    rI2 : LREAL; // its second and third copy
+    rI3 : LREAL;
     rD : LREAL;
     rSp : LREAL; // the ramp, finer than the pin
     xPid : BOOL;
@@ -76,6 +78,7 @@ VAR RETAIN
     aGood : ARRAY[1..16] OF REAL := [0.0, 0.0, 0.0, 2.0, 120.0, 0.0, 0.0, 100.0, 10.0, 90.0, 10.0, 0.0, 100.0, 0.0, 10.0, 60.0]; // the last good number of each REAL parameter
 END_VAR
 VAR_TEMP // copies for one call: every pin that is a number is read once, checked, and only the copy is used. No client reaches them
+    tBtn : BOOL;
     tTS : REAL;
     tOpSp : REAL;
     tOpOut : REAL;
@@ -116,9 +119,15 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     tXOld : REAL;
     tSimX : LREAL;
     tInt : LREAL;
+    tInt2 : LREAL;
+    tInt3 : LREAL;
+    xN1 : BOOL; // the copies are numbers
+    xN2 : BOOL;
+    xN3 : BOOL;
     tDer : LREAL;
     tU : LREAL;
     tRamp : LREAL;
+    rBig : LREAL;
     tTrkOn : BOOL;
     tSim : BOOL;
     tDir : BOOL;
@@ -163,10 +172,16 @@ xRepl := NOT LibTake(ADR(DevLim), ADR(aGood[15]), ADR(tDevLim), 10.0, TRUE) OR x
 xRepl := NOT LibTake(ADR(DevDly), ADR(aGood[16]), ADR(tDevDly), 60.0, TRUE) OR xRepl;
 fbTs(OVR := tTS);
 tCyc := LibSecs(fbTs.TS);
-fbRst(X := OpReset);
-fbAck(X := OpAck);
-OpReset := FALSE;
-OpAck := FALSE;
+tBtn := OpReset; // cleared only when it was seen: a press that comes just after this look is still there in the next call
+IF tBtn THEN
+    OpReset := FALSE;
+END_IF
+fbRst(X := tBtn);
+tBtn := OpAck;
+IF tBtn THEN
+    OpAck := FALSE;
+END_IF
+fbAck(X := tBtn);
 IF fbRst.Q OR fbAck.Q THEN
     tUnack := FALSE;
     xRepl := FALSE;
@@ -177,24 +192,36 @@ IF nMode < 1 OR nMode > 3 THEN
     OpMode := 1;
 END_IF
 
-// memory that a client has spoiled: the controller starts again from what is still a number
+// memory that a client has spoiled, no number or outside of what it can ever be: the controller starts again from what is still right
 tOut := rLast;
 tInt := rI;
 tDer := rD;
 tSimX := rSimX;
 tXOld := rXOld;
 tRamp := rSp;
-IF NOT LibNum(ADR(tOut)) THEN
+IF NOT LibNum(ADR(tOut)) OR_ELSE tOut < 0.0 OR_ELSE tOut > 100.0 THEN
     tOut := LIMIT(0.0, tOpOut, 100.0); // OpOut follows the output in every mode but Man: the last good one
 END_IF
-IF NOT LibNumL(ADR(tInt)) THEN
+tInt2 := rI2;
+tInt3 := rI3;
+xN1 := LibNumL(ADR(tInt));
+xN2 := LibNumL(ADR(tInt2));
+xN3 := LibNumL(ADR(tInt3));
+// the block writes all three alike. When they differ, one was written from outside: the two that agree are right. No limit here: after Man to Auto with a large error the integral is rightly far outside of 0 to 100
+IF (xN1 AND xN2) AND_THEN tInt = tInt2 THEN
+    ;
+ELSIF (xN1 AND xN3) AND_THEN tInt = tInt3 THEN
+    ;
+ELSIF (xN2 AND xN3) AND_THEN tInt2 = tInt3 THEN
+    tInt := tInt2;
+ELSE
     tInt := 0.0;
-    xPidOld := FALSE; // I is set from the present output, as at a start
+    xPidOld := FALSE; // no two agree: I is set from the present output, as at a start
 END_IF
 IF NOT LibNumL(ADR(tDer)) THEN
     tDer := 0.0;
 END_IF
-IF NOT LibNumL(ADR(tSimX)) THEN
+IF NOT LibNumL(ADR(tSimX)) OR_ELSE tSimX < 0.0 OR_ELSE tSimX > 100.0 THEN
     tSimX := tOut;
 END_IF
 IF NOT LibNum(ADR(tXOld)) THEN
@@ -222,6 +249,10 @@ rSpLo := SEL(tSpLo > tSpHi, tSpLo, tPvLo);
 rSpHi := SEL(tSpLo > tSpHi, tSpHi, tPvLo + rSpan);
 rOutLo := SEL(tOutLo > tOutHi, LIMIT(0.0, tOutLo, 100.0), 0.0);
 rOutHi := SEL(tOutLo > tOutHi, LIMIT(0.0, tOutHi, 100.0), 100.0);
+IF ABS(tXOld - tPvLo) > 100.0 * rSpan THEN // far away from the span: no PV of the last call
+    tXOld := SEL(xNum, tPvLo, tPv);
+    tPvUsed := tXOld;
+END_IF
 
 IF nMode <> nModeOld THEN
     IF nModeOld = 3 THEN
@@ -261,6 +292,9 @@ ELSE
     rTgt := tSp;
 END_IF
 rTgt := LIMIT(rSpLo, rTgt, rSpHi);
+IF tRamp < tPvLo - rSpan OR tRamp > tPvLo + 2.0 * rSpan THEN // far outside of the span, whatever the limits are (one may be parked at 1E12): written from outside. From 1E11 the ramp would come back in years
+    tRamp := rTgt;
+END_IF // inside the span, after the limits were tightened: it goes to the new limit on the ramp, without a step
 rStep := tSpRate / 60.0 * LREAL_TO_REAL(tCyc);
 IF NOT xInit THEN
     tRamp := rTgt;
@@ -274,6 +308,11 @@ END_IF
 tSp := LREAL_TO_REAL(tRamp);
 
 tErr := (tPvUsed - tSp) / rSpan * SEL(tDir, -100.0, 100.0);
+// what the derivative can be at this gain. Outside of it somebody has written it, or the gain was much larger before
+rBig := REAL_TO_LREAL(rKp) * MAX(ABS(tErr), REAL#100.0);
+IF ABS(tDer) > 20.0 * rBig THEN
+    tDer := 0.0;
+END_IF
 IF tTd > 0.0 AND NOT xBad THEN
     IF tCyc > 0.0 THEN
         tDer := tDer + (REAL_TO_LREAL(rKp) * tTd * (tPvUsed - tXOld) / rSpan * SEL(tDir, -100.0, 100.0) / tCyc - tDer) * tCyc / (tTd / 10.0 + tCyc);
@@ -302,7 +341,8 @@ ELSIF NOT xPid THEN
     tU := tOpOut;
 ELSE
     IF NOT xPidOld THEN
-        tInt := LIMIT(rOutLo, tOut, rOutHi) - REAL_TO_LREAL(rKp) * tErr - tDer; // from inside the limits: else the output waits at the limit until the integral has made up the gap
+        tDer := 0.0; // the derivative starts here: a jump of the measurement just before would else go into the integral with the wrong sign and stay there for the time of Ti
+        tInt := LIMIT(rOutLo, tOut, rOutHi) - REAL_TO_LREAL(rKp) * tErr; // from inside the limits: else the output waits at the limit until the integral has made up the gap
     ELSIF rTi > 0.0 AND NOT (tOut >= rOutHi - 0.0001 AND tErr > 0.0) AND NOT (tOut <= rOutLo + 0.0001 AND tErr < 0.0) THEN
         tInt := tInt + rKp * tCyc / rTi * tErr;
     END_IF
@@ -321,6 +361,8 @@ PvUsed := tPvUsed;
 rXOld := tXOld;
 rSimX := tSimX;
 rI := tInt;
+rI2 := tInt;
+rI3 := tInt;
 rD := tDer;
 rSp := tRamp;
 IF nMode <> 1 OR tTrkOn THEN

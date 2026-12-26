@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "a flood of 2000 l/s over the weir, level 3.76 m",
+ "checks": [
+  {
+   "check": "the level is far over the crest",
+   "ok": true,
+   "level": 3.741
+  },
+  {
+   "check": "the inflow is known",
+   "ok": true,
+   "known": true,
+   "inflow": 1999.919
+  },
+  {
+   "check": "spoiled: the last inflow is kept",
+   "ok": true,
+   "inflow": 1999.919
+  },
+  {
+   "check": "and it is known again",
+   "ok": true,
+   "inflow": 2000.104
+  }
+ ],
+ "log": [
+  "     2.0 s  1.433 m  start Pump01",
+  "     5.5 s  2.367 m  alarm high float",
+  "    12.0 s  3.579 m  start Pump02",
+  "    17.0 s  3.722 m  alarm overflow",
+  "    22.0 s  3.740 m  start Pump03",
+  "    35.5 s  3.740 m  alarm high level"
+ ],
+ "verdict": "pass"
+}

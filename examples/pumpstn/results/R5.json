@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "hold while the fixed pump runs by hand",
+ "checks": [
+  {
+   "check": "the converter pump beside it runs at 100 %, not without flow",
+   "ok": true,
+   "speed": 100.0,
+   "running": 2
+  }
+ ],
+ "log": [
+  "     5.5 s  0.933 m  alarm hold",
+  "    17.5 s  1.005 m  start Pump03",
+  "   604.5 s  1.801 m  start Pump01"
+ ],
+ "verdict": "pass"
+}

@@ -111,6 +111,7 @@ ELSE
 END_IF
 // free test devices, one call in a cycle; TS = 0: they measure
 {nl.join(call(d, "") for d in test)}
+Bench.Side(); // idle until a test starts it
 TrendPv := LIC01.PvUsed;
 TrendSp := LIC01.Sp;
 TrendOut := LIC01.Out;

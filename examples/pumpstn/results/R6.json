@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "transmitter frozen at 2.2 m, overflow",
+ "checks": [
+  {
+   "check": "transmitter fault",
+   "ok": true
+  },
+  {
+   "check": "overflow recorded, its volume marked as incomplete",
+   "ok": true
+  }
+ ],
+ "log": [
+  "    38.5 s  1.208 m  start Pump03",
+  "   117.5 s  1.504 m  start Pump01",
+  "   246.0 s  1.803 m  start Pump02",
+  "   429.5 s  2.159 m  alarm high level",
+  "   504.5 s  2.300 m  alarm high float",
+  "   546.0 s  2.378 m  alarm storm",
+  "   724.0 s  2.704 m  stop Pump03",
+  "   724.0 s  2.704 m  gone  high level",
+  "   724.0 s  2.704 m  alarm transmitter",
+  "   724.0 s  2.704 m  gone  storm",
+  "   732.0 s  2.718 m  alarm overflow"
+ ],
+ "verdict": "pass"
+}

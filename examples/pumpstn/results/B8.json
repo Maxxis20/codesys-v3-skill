@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "no number, infinity, 1E9, -1E9 and -5 written into 46 values that the station remembers, all at once, twice in each run of 3 h at 20 l/s; places in lists outside of them",
+ "checks": [
+  {
+   "check": "nan: the station pumps on, no overflow",
+   "ok": true,
+   "starts": 11,
+   "high": 1.222
+  },
+  {
+   "check": "nan: no pump locked, no value stays no number",
+   "ok": true,
+   "left": [],
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "inf: the station pumps on, no overflow",
+   "ok": true,
+   "starts": 12,
+   "high": 1.221
+  },
+  {
+   "check": "inf: no pump locked, no value stays no number",
+   "ok": true,
+   "left": [],
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "1000000000.0: the station pumps on, no overflow",
+   "ok": true,
+   "starts": 12,
+   "high": 1.222
+  },
+  {
+   "check": "1000000000.0: no pump locked, no value stays no number",
+   "ok": true,
+   "left": [],
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "-1000000000.0: the station pumps on, no overflow",
+   "ok": true,
+   "starts": 12,
+   "high": 1.222
+  },
+  {
+   "check": "-1000000000.0: no pump locked, no value stays no number",
+   "ok": true,
+   "left": [],
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "-5.0: the station pumps on, no overflow",
+   "ok": true,
+   "starts": 12,
+   "high": 1.221
+  },
+  {
+   "check": "-5.0: no pump locked, no value stays no number",
+   "ok": true,
+   "left": [],
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "places outside of their lists: the PLC runs on, the station pumps",
+   "ok": true,
+   "high": 1.222,
+   "starts": 10
+  }
+ ],
+ "log": [
+  "   113.5 s  1.203 m  start Pump02",
+  "  1071.5 s  0.600 m  stop Pump02",
+  "  1298.0 s  1.204 m  start Pump01",
+  "  2258.5 s  0.600 m  stop Pump01",
+  "  2484.5 s  1.202 m  start Pump02",
+  "  3443.0 s  0.599 m  stop Pump02",
+  "  3669.5 s  1.203 m  start Pump03",
+  "  3995.0 s  0.598 m  stop Pump03",
+  "  4221.5 s  1.202 m  start Pump01",
+  "  5178.0 s  0.600 m  stop Pump01",
+  "  5404.0 s  1.203 m  start Pump02",
+  "  6362.0 s  0.600 m  stop Pump02",
+  "  6588.5 s  1.204 m  start Pump03",
+  "  6914.0 s  0.598 m  stop Pump03",
+  "  7140.5 s  1.202 m  start Pump01",
+  "  8098.0 s  0.600 m  stop Pump01",
+  "  8324.0 s  1.202 m  start Pump02",
+  "  9282.0 s  0.599 m  stop Pump02",
+  "  9508.0 s  1.202 m  start Pump03"
+ ],
+ "verdict": "pass"
+}

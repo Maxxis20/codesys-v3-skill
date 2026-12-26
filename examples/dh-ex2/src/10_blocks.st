@@ -101,7 +101,7 @@ Q := xNow AND tT >= tDelay;
 END_FUNCTION_BLOCK
 
 // PI controller, heating direction: the output rises when PV is below SP. Gain = 100 / proportional band.
-// The integral is held inside the output range (anti wind-up).
+// At 0 and 100 % the integral does not move further towards the limit (anti wind-up).
 FUNCTION_BLOCK FB_PI
 VAR_INPUT
     PV : REAL;
@@ -117,6 +117,8 @@ VAR_OUTPUT
 END_VAR
 VAR
     rI : LREAL; // in REAL a small error with a long integral time adds nothing
+    rI2 : LREAL; // the same twice more: when they differ, a client wrote one of them, and the two that agree are right
+    rI3 : LREAL;
 END_VAR
 VAR_TEMP
     tPv : REAL;
@@ -126,6 +128,12 @@ VAR_TEMP
     tDz : REAL;
     tTs : REAL;
     tInt : LREAL;
+    tInt2 : LREAL;
+    tInt3 : LREAL;
+    xN1 : BOOL; // the copies are numbers
+    xN2 : BOOL;
+    xN3 : BOOL;
+    tOld : REAL;
     rErr : REAL;
     rKp : REAL;
     rU : LREAL;
@@ -141,8 +149,16 @@ IF F_NUM(tTs) THEN
     tTs := LIMIT(0.0, tTs, 1.0); // as FB_CYCLE gives it: a wrong one ends no delay
 END_IF
 tInt := rI;
+tInt2 := rI2;
+tInt3 := rI3;
+xN1 := F_FINITE(ADR(tInt));
+xN2 := F_FINITE(ADR(tInt2));
+xN3 := F_FINITE(ADR(tInt3));
+tOld := Y;
 IF NOT EN_CTRL THEN
     rI := 0.0;
+    rI2 := 0.0;
+    rI3 := 0.0;
     Y := 0.0;
     RETURN;
 END_IF
@@ -151,26 +167,52 @@ IF NOT F_NUM(tPv) OR NOT F_NUM(tSp) OR NOT F_NUM(tBand) OR NOT F_NUM(tTi) OR NOT
 END_IF
 IF tBand <= 0.000001 THEN
     rI := 0.0;
+    rI2 := 0.0;
+    rI3 := 0.0;
     Y := 0.0;
     RETURN;
-END_IF
-IF NOT F_FINITE(ADR(tInt)) THEN
-    tInt := 0.0; // spoiled from outside: the loop starts again
 END_IF
 rErr := tSp - tPv;
 IF ABS(rErr) < tDz THEN
     rErr := 0.0;
 END_IF
 rKp := 100.0 / tBand;
-IF tTi > 0.000001 THEN
-    tInt := tInt + REAL_TO_LREAL(rKp * rErr) * tTs / tTi;
-ELSE
-    tInt := 0.0;
+IF (xN1 AND xN2) AND_THEN tInt = tInt2 THEN
+    ;
+ELSIF (xN1 AND xN3) AND_THEN tInt = tInt3 THEN
+    ;
+ELSIF (xN2 AND xN3) AND_THEN tInt2 = tInt3 THEN
+    tInt := tInt2;
+ELSE // no two agree: on from the present output
+    IF NOT F_NUM(tOld) THEN
+        tOld := 0.0;
+    END_IF
+    tInt := LIMIT(0.0, tOld, 100.0) - rKp * rErr;
 END_IF
+// At a limit the integral stands still as long as the error pushes further. It is not set from the limit and P: one bad sample of PV would then leave Y at 0 or 100 % for the time of TI
 rU := rKp * rErr + tInt;
-rOut := LIMIT(0.0, rU, 100.0);
-rI := tInt + rOut - rU;
+IF tTi <= 0.000001 THEN
+    tInt := 0.0;
+ELSIF NOT (rU >= 100.0 AND rErr > 0.0) AND NOT (rU <= 0.0 AND rErr < 0.0) THEN
+    tInt := tInt + REAL_TO_LREAL(rKp * rErr) * tTs / tTi;
+END_IF
+rOut := LIMIT(0.0, rKp * rErr + tInt, 100.0);
+rI := tInt;
+rI2 := tInt;
+rI3 := tInt;
 Y := LREAL_TO_REAL(rOut);
+
+// For a selector or a tuner behind the controller: the integral that keeps Y where it is. Called before the controller in the same pass
+METHOD Preset
+VAR_INPUT
+    I : LREAL;
+END_VAR
+IF F_FINITE(ADR(I)) THEN
+    rI := I;
+    rI2 := I;
+    rI3 := I;
+END_IF
+END_METHOD
 END_FUNCTION_BLOCK
 
 // Three-point heating curve at -20 / 0 / +20 degC outdoor, end values held outside, then cut to TSMIN ... TSMAX

@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "indexes of the test bench itself, written all the time while it runs, 8 s: a stopped program judges nothing",
+ "checks": [
+  {
+   "check": "the PLC runs on",
+   "ok": true,
+   "writes": 1812,
+   "cycles": 83
+  },
+  {
+   "check": "and the station works on it",
+   "ok": true
+  }
+ ],
+ "log": [
+  "   113.5 s  1.203 m  start Pump01",
+  "  1071.5 s  0.600 m  stop Pump01",
+  "  1297.5 s  1.202 m  start Pump02",
+  "  2255.5 s  0.600 m  stop Pump02",
+  "  2481.5 s  1.202 m  start Pump03",
+  "  2806.5 s  0.598 m  stop Pump03",
+  "  3033.0 s  1.202 m  start Pump01",
+  "  3991.0 s  0.599 m  stop Pump01",
+  "  4217.5 s  1.203 m  start Pump02",
+  "  5176.5 s  0.600 m  stop Pump02",
+  "  5402.5 s  1.202 m  start Pump03",
+  "  5727.5 s  0.598 m  stop Pump03",
+  "  5954.0 s  1.202 m  start Pump01",
+  "  6911.0 s  0.600 m  stop Pump01",
+  "  7137.0 s  1.202 m  start Pump02",
+  "  8095.0 s  0.600 m  stop Pump02",
+  "  8321.5 s  1.204 m  start Pump03",
+  "  8647.0 s  0.598 m  stop Pump03",
+  "  8873.5 s  1.202 m  start Pump01",
+  "  9832.0 s  0.599 m  stop Pump01",
+  " 10058.0 s  1.202 m  start Pump02"
+ ],
+ "verdict": "pass"
+}

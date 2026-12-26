@@ -14,6 +14,9 @@ __pycache__/
 # except the pictures of the examples
 !examples/devlib/img/style1-trip-interlocks.png
 !examples/devlib/img/style2-trip-interlocks.png
+!examples/pumpstn/img/network-dark.png
+!examples/pumpstn/img/dark-station2-pump02.png
+!examples/pumpstn/img/styles.png
 !examples/dh-ex2/shot-normal.png
 !examples/dh-ex2/shot-fbd.png
 !examples/dh-ex2/shot-ld.png

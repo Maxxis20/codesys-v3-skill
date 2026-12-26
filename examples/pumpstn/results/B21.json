@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "'the chart cleans' written once into a pump that runs in Manual, and into the others",
+ "checks": [
+  {
+   "check": "pump 1 runs in Manual",
+   "ok": true
+  },
+  {
+   "check": "fbClean.Busy: it runs on, forwards",
+   "ok": true
+  },
+  {
+   "check": "fbClean.Run: it runs on, forwards",
+   "ok": true
+  },
+  {
+   "check": "fbClean.Rev: it runs on, forwards",
+   "ok": true
+  },
+  {
+   "check": "xBusy1: it runs on, forwards",
+   "ok": true
+  },
+  {
+   "check": "xBusy2: it runs on, forwards",
+   "ok": true
+  },
+  {
+   "check": "the operator stops it",
+   "ok": true
+  }
+ ],
+ "log": [
+  "     1.5 s  0.610 m  start Pump01",
+  "    46.5 s  0.849 m  stop Pump01"
+ ],
+ "verdict": "pass"
+}

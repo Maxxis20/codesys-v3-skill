@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "converters that lose their feedback with the voltage, too early or for longer; then a real fault of a drive",
+ "checks": [
+  {
+   "check": "outage of 5 min, drives ready with the mains: a pump runs again, no drive in fault",
+   "ok": true,
+   "after_s": 62.5,
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "the same, ready 20 s later: a pump runs again, no drive in fault",
+   "ok": true,
+   "after_s": 42.5,
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "dip of 1 s, ready 5 s later: a pump runs again, no drive in fault",
+   "ok": true,
+   "after_s": 56.0,
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "dip of 2 s, ready 30 s later: a pump runs again, no drive in fault",
+   "ok": true,
+   "after_s": 31.0,
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "feedback gone 0.5 s before the voltage signal: a pump runs again, no drive in fault",
+   "ok": true,
+   "after_s": 41.0,
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "three pumps run, a dip of 3 s that the voltage signal does not show: no drive in fault, all run again",
+   "ok": true,
+   "before": 3,
+   "after": 3,
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "a real fault of one drive: its alarm, another pump runs",
+   "ok": true,
+   "seen": [
+    "Pump03 drive"
+   ]
+  }
+ ],
+ "log": [
+  "     4.5 s  1.210 m  stop Pump03",
+  "     4.5 s  1.210 m  locked Pump03",
+  "     5.0 s  1.211 m  start Pump01",
+  "     6.5 s  1.215 m  alarm Pump03 drive"
+ ],
+ "verdict": "pass"
+}

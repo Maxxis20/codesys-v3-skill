@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "a client changes the scaling of the transmitter to 40 mA and the times of a motor block",
+ "checks": [
+  {
+   "check": "the level is read right, the pumps work",
+   "ok": true,
+   "off_by": 0.001,
+   "high": 1.222,
+   "starts": 12,
+   "faults": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "log": [
+  "   113.5 s  1.203 m  start Pump02",
+  "  1072.5 s  0.599 m  stop Pump02",
+  "  1299.0 s  1.203 m  start Pump03",
+  "  1625.0 s  0.597 m  stop Pump03",
+  "  1852.0 s  1.203 m  start Pump01",
+  "  2810.0 s  0.599 m  stop Pump01",
+  "  3036.5 s  1.203 m  start Pump02",
+  "  3997.0 s  0.599 m  stop Pump02",
+  "  4223.5 s  1.203 m  start Pump03",
+  "  4549.0 s  0.598 m  stop Pump03",
+  "  4776.0 s  1.203 m  start Pump01",
+  "  5733.0 s  0.600 m  stop Pump01",
+  "  5959.0 s  1.203 m  start Pump02",
+  "  6917.5 s  0.600 m  stop Pump02",
+  "  7143.5 s  1.203 m  start Pump03",
+  "  7468.5 s  0.598 m  stop Pump03",
+  "  7695.0 s  1.202 m  start Pump01",
+  "  8653.5 s  0.599 m  stop Pump01",
+  "  8880.0 s  1.203 m  start Pump02",
+  "  9840.5 s  0.599 m  stop Pump02",
+  " 10066.5 s  1.202 m  start Pump03",
+  " 10391.0 s  0.598 m  stop Pump03",
+  " 10617.5 s  1.202 m  start Pump01"
+ ],
+ "verdict": "pass"
+}

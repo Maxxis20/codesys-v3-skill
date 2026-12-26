@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "current of Pump01 at 2 A: it runs dry",
+ "checks": [
+  {
+   "check": "three tries, 10 min apart, then locked",
+   "ok": true,
+   "starts": [
+    91.0,
+    710.0,
+    1329.0
+   ],
+   "stops": [
+    109.5,
+    728.5,
+    1347.5
+   ]
+  }
+ ],
+ "log": [
+  "    91.0 s  1.203 m  start Pump01",
+  "   109.5 s  1.214 m  stop Pump01",
+  "   109.5 s  1.214 m  alarm Pump01 dry run",
+  "   115.0 s  1.232 m  alarm no pump",
+  "   406.5 s  2.204 m  alarm high level",
+  "   435.5 s  2.301 m  alarm high float",
+  "   565.5 s  2.729 m  alarm overflow",
+  "   709.5 s  2.757 m  gone  Pump01 dry run",
+  "   710.0 s  2.757 m  start Pump01",
+  "   710.0 s  2.757 m  gone  no pump",
+  "   728.5 s  2.720 m  stop Pump01",
+  "   728.5 s  2.720 m  alarm Pump01 dry run",
+  "   734.0 s  2.732 m  alarm no pump",
+  "  1328.5 s  2.757 m  gone  Pump01 dry run",
+  "  1329.0 s  2.757 m  start Pump01",
+  "  1329.0 s  2.757 m  gone  no pump",
+  "  1347.5 s  2.720 m  stop Pump01",
+  "  1347.5 s  2.720 m  locked Pump01",
+  "  1347.5 s  2.720 m  alarm Pump01 dry run"
+ ],
+ "verdict": "pass"
+}

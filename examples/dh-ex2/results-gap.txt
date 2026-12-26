@@ -1,16 +1,16 @@
 gap.sh on the blocks here
-   DhSt: 7776 writes of NaN, the passes fill 11.6 of 20 ms; passes gone wrong (all three controllers): none
-test_1_structured_text                  45.5 s  PASS
-   DhFbd: 7776 writes of NaN, the passes fill 12.3 of 20 ms; passes gone wrong (all three controllers): none
-test_2_function_blocks                  45.1 s  PASS
-   DhLd: 7680 writes of NaN, the passes fill 11.6 of 20 ms; passes gone wrong (all three controllers): none
-test_3_ladder                           45.2 s  PASS
-   DhSt: 6320 writes of 1E11 and -1E11 into TS; summer stop still waits
-test_4_step_st                          40.4 s  PASS
-   DhFbd: 6240 writes of 1E11 and -1E11 into TS; summer stop still waits
+   DhSt: 8544 writes of NaN, the passes fill 12.4 of 20 ms; passes gone wrong (all three controllers): none
+test_1_structured_text                  45.1 s  PASS
+   DhFbd: 8640 writes of NaN, the passes fill 14.0 of 20 ms; passes gone wrong (all three controllers): none
+test_2_function_blocks                  45.2 s  PASS
+   DhLd: 8640 writes of NaN, the passes fill 11.9 of 20 ms; passes gone wrong (all three controllers): none
+test_3_ladder                           45.3 s  PASS
+   DhSt: 6860 writes of 1E11 and -1E11 into TS; summer stop still waits
+test_4_step_st                          40.3 s  PASS
+   DhFbd: 6880 writes of 1E11 and -1E11 into TS; summer stop still waits
 test_5_step_fbd                         40.3 s  PASS
-   DhLd: 6280 writes of 1E11 and -1E11 into TS; summer stop still waits
-test_6_step_ld                          40.3 s  PASS
+   DhLd: 6920 writes of 1E11 and -1E11 into TS; summer stop still waits
+test_6_step_ld                          40.2 s  PASS
 6 of 6 passed
 
 The same rig on the blocks before (they checked a pin in place, the block read it again)

@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "transmitter 3.0 mA; frozen at 1.0 m while the well fills; frozen while a pump runs. 2 h each",
+ "checks": [
+  {
+   "check": "3.0 mA: fault found",
+   "ok": true,
+   "after_s": 10.5
+  },
+  {
+   "check": "3.0 mA: level within 0.30 to 2.40 m",
+   "ok": true,
+   "low": 0.3,
+   "high": 2.308
+  },
+  {
+   "check": "3.0 mA: no call-out for the low float at a normal stop",
+   "ok": true
+  },
+  {
+   "check": "3.0 mA: healed, reset, good again",
+   "ok": true
+  },
+  {
+   "check": "frozen, filling: fault found",
+   "ok": true,
+   "after_s": 976.5
+  },
+  {
+   "check": "frozen, filling: level within 0.30 to 2.40 m",
+   "ok": true,
+   "low": 0.3,
+   "high": 2.308
+  },
+  {
+   "check": "frozen, filling: no call-out for the low float at a normal stop",
+   "ok": true
+  },
+  {
+   "check": "frozen, filling: healed, reset, good again",
+   "ok": true
+  },
+  {
+   "check": "frozen, pump runs: fault found",
+   "ok": true,
+   "after_s": 245.0
+  },
+  {
+   "check": "frozen, pump runs: level within 0.30 to 2.40 m",
+   "ok": true,
+   "low": 0.299,
+   "high": 2.309
+  },
+  {
+   "check": "frozen, pump runs: no call-out for the low float at a normal stop",
+   "ok": true
+  },
+  {
+   "check": "frozen, pump runs: healed, reset, good again",
+   "ok": true
+  }
+ ],
+ "log": [
+  "   242.0 s  0.299 m  stop Pump01",
+  "   245.0 s  0.303 m  alarm transmitter",
+  "  1743.0 s  2.301 m  start Pump02",
+  "  1743.0 s  2.301 m  alarm high float",
+  "  1768.0 s  2.249 m  gone  high float",
+  "  2355.5 s  0.300 m  stop Pump02",
+  "  3856.0 s  2.301 m  start Pump03",
+  "  3856.0 s  2.301 m  alarm high float",
+  "  3881.0 s  2.249 m  gone  high float",
+  "  4468.5 s  0.300 m  stop Pump03",
+  "  5969.0 s  2.300 m  start Pump01",
+  "  5969.0 s  2.300 m  alarm high float",
+  "  5994.0 s  2.249 m  gone  high float",
+  "  6581.5 s  0.300 m  stop Pump01",
+  "  7260.5 s  1.205 m  start Pump02",
+  "  7260.5 s  1.205 m  gone  transmitter"
+ ],
+ "verdict": "pass"
+}

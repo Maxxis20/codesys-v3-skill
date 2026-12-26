@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "on the generator: the converter pump that runs stands still while its feedback stays on; the same with a current that is no number",
+ "checks": [
+  {
+   "check": "Pump01 runs on the generator",
+   "ok": true,
+   "pump": 1
+  },
+  {
+   "check": "current 0: another pump takes over, no overflow, the pump has its alarm",
+   "ok": true,
+   "high": 1.265,
+   "alarms": [
+    "mains",
+    "Pump01 drive"
+   ]
+  },
+  {
+   "check": "Pump01 runs on the generator",
+   "ok": true,
+   "pump": 1
+  },
+  {
+   "check": "current no number: another pump takes over, no overflow, the pump has its alarm",
+   "ok": true,
+   "high": 1.265,
+   "alarms": [
+    "mains",
+    "no number",
+    "Pump01 drive"
+   ]
+  }
+ ],
+ "log": [
+  "    10.5 s  0.928 m  alarm mains",
+  "   122.0 s  1.225 m  start Pump01",
+  "   144.5 s  1.227 m  alarm no number",
+  "   151.5 s  1.246 m  stop Pump01",
+  "   151.5 s  1.246 m  locked Pump01",
+  "   152.0 s  1.247 m  start Pump02",
+  "   153.5 s  1.251 m  alarm Pump01 drive",
+  "  1183.0 s  0.599 m  stop Pump02",
+  "  1409.0 s  1.202 m  start Pump03",
+  "  1733.5 s  0.599 m  stop Pump03",
+  "  1960.0 s  1.203 m  start Pump02",
+  "  2918.5 s  0.599 m  stop Pump02",
+  "  3145.0 s  1.203 m  start Pump03",
+  "  3470.5 s  0.598 m  stop Pump03",
+  "  3697.0 s  1.202 m  start Pump02",
+  "  4654.0 s  0.599 m  stop Pump02",
+  "  4880.5 s  1.203 m  start Pump03",
+  "  5206.0 s  0.598 m  stop Pump03",
+  "  5432.5 s  1.202 m  start Pump02",
+  "  6390.0 s  0.600 m  stop Pump02",
+  "  6616.0 s  1.202 m  start Pump03",
+  "  6941.0 s  0.598 m  stop Pump03",
+  "  7168.0 s  1.203 m  start Pump02",
+  "  8126.0 s  0.600 m  stop Pump02",
+  "  8352.0 s  1.202 m  start Pump03",
+  "  8677.0 s  0.598 m  stop Pump03",
+  "  8903.5 s  1.202 m  start Pump02",
+  "  9861.5 s  0.599 m  stop Pump02",
+  " 10087.5 s  1.202 m  start Pump03",
+  " 10412.5 s  0.598 m  stop Pump03",
+  " 10639.5 s  1.203 m  start Pump02"
+ ],
+ "verdict": "pass"
+}

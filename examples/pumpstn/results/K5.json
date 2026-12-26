@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "pump limit of the generator: a request that comes back in the minimum run, and a second start by hand",
+ "checks": [
+  {
+   "check": "transmitter gone for 3 s: one pump at most",
+   "ok": true,
+   "most": 1
+  },
+  {
+   "check": "level down and up: one pump at most",
+   "ok": true,
+   "most": 1
+  },
+  {
+   "check": "Station 2, two allowed, second hand start 0.0 s after the level: two",
+   "ok": true,
+   "most": 2
+  },
+  {
+   "check": "Station 2, two allowed, second hand start 0.5 s after the level: two",
+   "ok": true,
+   "most": 2
+  },
+  {
+   "check": "Station 2, two allowed, second hand start 1.0 s after the level: two",
+   "ok": true,
+   "most": 2
+  },
+  {
+   "check": "Station 2, two allowed, second hand start 1.5 s after the level: two",
+   "ok": true,
+   "most": 2
+  }
+ ],
+ "log": [
+  "    10.5 s  1.000 m  alarm mains",
+  "   200.5 s  1.000 m  start Pump01",
+  "   231.0 s  1.398 m  start Pump03"
+ ],
+ "verdict": "pass"
+}

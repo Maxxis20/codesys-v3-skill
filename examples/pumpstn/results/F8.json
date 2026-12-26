@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "on the generator (one pump allowed) the others are started by hand; then a hand pump first",
+ "checks": [
+  {
+   "check": "still one",
+   "ok": true,
+   "most": 1
+  },
+  {
+   "check": "a hand pump counts",
+   "ok": true,
+   "most": 1
+  }
+ ],
+ "log": [
+  "    10.5 s  0.900 m  alarm mains",
+  "   200.5 s  0.900 m  start Pump01"
+ ],
+ "verdict": "pass"
+}

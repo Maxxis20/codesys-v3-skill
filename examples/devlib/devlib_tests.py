@@ -408,6 +408,99 @@ def test_TP1_A4e(d):
     d.ok("an I part of 80 million (Kp 1E6, error 80 %) is a rightful value: it stays", abs(i) > 7.0e7 and d.get("rI") == i, "rI", "Out")
 
 
+@case("TP1", "1E11 and -1E11, numbers but far outside of what they can be, into each number that the controller remembers; in Auto, with a ramp, held, and in Sim")
+def test_TP1_A4h(d):
+    for v in 1e11, -1e11:
+        for n in "rI", "rD", "rXOld", "rLast":
+            pid(d); d.set(OpMode=2, SpRate=10.0, Td=5.0); time.sleep(0.3); d.p.write(f"G.TP1.{n}", v); time.sleep(0.6)
+            d.ok(f"{v:.0e} into {n}: the output is where it was", abs(d.get("Out") - 40.0) < 1.0 and abs(d.get(n)) < 1e4, "Out", n)
+            d.set(Td=0.0); time.sleep(0.2); d.set(Pv=60.0); time.sleep(0.8); a = d.get("Out"); time.sleep(1.0); d.ok("and the controller works, direct action", a > 50.0 and d.get("Out") > a, "Out"); d.set(Pv=50.0)
+        pid(d); d.set(OpMode=2, SpRate=600.0); time.sleep(0.3); d.p.write("G.TP1.rSp", v); time.sleep(0.25); x = d.get("Sp")
+        d.ok(f"{v:.0e} into the ramp: the set value stays inside its limits", 10.0 <= x <= 90.0, "Sp"); d.until("and ramps back", lambda: d.get("Sp") == 50.0, 5.0)
+        pid(d); d.set(SpRate=10.0); d.p.write("G.TP1.rSp", v); d.set(OpMode=3, SpExt=50.0); time.sleep(0.3); d.set(OpMode=2); time.sleep(0.3)
+        d.ok("the set value that is taken over from the cascade stays inside its limits", 10.0 <= d.get("OpSp") <= 90.0, "OpSp")
+        pid(d, BadAct=0); d.set(OpMode=2); time.sleep(0.3); d.set(PvBad=True); time.sleep(0.3); d.p.write("G.TP1.rLast", v); time.sleep(0.3)
+        d.ok(f"{v:.0e} into a held output: goes back to the last one", abs(d.get("Out") - 40.0) < 0.5, "Out")
+        pid(d); d.set(Sim=True, OpMode=2); time.sleep(0.3); d.p.write("G.TP1.rSimX", v); time.sleep(0.3)
+        d.ok(f"{v:.0e} into the simulated process: stays inside its span", 0.0 <= d.get("PvUsed") <= 100.0, "PvUsed")
+    pid(d)
+
+
+@case("TP1", "numbers inside and just outside of what the output range allows, written into the integral")
+def test_TP1_A4i(d):
+    for v, pv in (4000.0, 45.0), (2000.0, 45.0), (130.0, 45.0), (90.0, 45.0), (-4000.0, 55.0), (-2000.0, 55.0), (-30.0, 55.0):
+        pid(d); d.set(OpMode=2); time.sleep(0.3); d.p.write("G.TP1.rI", v); time.sleep(0.3)
+        d.ok(f"{v:.0f} into rI: the output is where it was", abs(d.get("Out") - 40.0) < 0.5, "rI", "Out")
+        d.set(Pv=pv); time.sleep(0.4); d.ok("and answers the next error at once", abs(d.get("Out") - (30.0 if pv < 50 else 50.0)) < 1.0, "Out"); d.set(Pv=50.0)
+    pid(d)
+
+
+@case("TP1", "limits of the set value tightened while it stands outside of the new ones, SpRate 600 per minute: it goes there on the ramp, without a step")
+def test_TP1_A4j(d):
+    pid(d); d.set(OpMode=2, SpRate=0.0, OpSp=80.0); time.sleep(0.3); d.set(SpRate=600.0); time.sleep(0.3); d.set(SpHi=50.0); time.sleep(0.3)
+    d.ok("no step", 65.0 < d.get("Sp") < 80.0, "Sp"); d.ok("the set value of the operator is limited at once", d.get("OpSp") == 50.0, "OpSp"); d.until("on the ramp to the new limit", lambda: d.get("Sp") == 50.0, 4.0, 1.5)
+    for v in 1e11, -1e11, 1e4:                               # a limit parked out of reach is no range for the ramp
+        d.set(SpLo=-1e30, SpHi=1e30, OpSp=50.0); time.sleep(0.3); d.p.write("G.TP1.rSp", v); time.sleep(0.4); d.ok(f"limits parked at 1E30, {v:.0e} into the ramp: the set value is back", d.get("Sp") == 50.0, "Sp")
+    d.set(SpLo=10.0, SpHi=90.0, SpRate=0.0); pid(d); d.pulse("OpAck")
+
+
+@case("TP1", "the controller beside the plain law of a PID, on the same loop in the PLC: Man 40 % to Auto with an error of +45 and -45 %, then one sample 60 % off, a set value that crosses the measurement for 10 s, or noise")
+def test_TP1_A4k(d):
+    for kase, what in (1, "one sample 60 % off"), (2, "set value on the other side for 10 s"), (3, "noise of 2 %"):
+        for err in 45.0, -45.0:
+            for ti, td in (120.0, 0.0), (120.0, 10.0), (0.0, 0.0):
+                side(d, f"{what}, error {err:+.0f} %, Ti {ti:.0f}, Td {td:.0f}: the same output", kase == 1, Err=err, Kase=kase, Kp=2.0, Ti=ti, Td=td, Jump=0.0)
+
+
+def side(d, what, hits, most=0.05, **k):
+    """one run of FB_SIDE: 300 s of the loop in the PLC"""
+    p, x = d.p, "Bench.Side."
+    for n, v in {**k, "Go": True}.items():
+        p.write(x + n, v)
+    end = time.time() + 20
+    while (p.get(x + "Go") or p.get(x + "Busy")) and time.time() < end:
+        time.sleep(0.02)
+    r = {n: round(p.get(x + n), 3) for n in ("Diff", "DiffLate", "OutLib", "OutPlain", "IntPlain", "nHit")}
+    d.rec["checks"].append({"check": what, "ok": not p.get(x + "Go") and not p.get(x + "Busy") and r["Diff"] < most and r["nHit"] == hits, "seen": r})
+
+
+@case("TP1", "the measurement jumps by 40 % 0.3 s before the controller takes over, from Man or from tracking, Td 10 and 0: the derivative of the jump must not stay in the integral")
+def test_TP1_A4l(d):
+    for kase, what in (4, "Man to Auto"), (5, "end of tracking"):
+        for jump in 40.0, -40.0:
+            for err in 5.0, -5.0:
+                for ti, td in (120.0, 10.0), (0.0, 10.0), (120.0, 0.0):
+                    side(d, f"{what}, jump {jump:+.0f} %, error {err:+.0f} %, Ti {ti:.0f}, Td {td:.0f}: as with a derivative that starts at 0", 1, Err=err, Kase=kase, Kp=2.0, Ti=ti, Td=td, Jump=jump)
+
+
+@case("TP1", "4000 written into the three copies of the integral in Auto, one in each call, 0.2 s after a jump of the measurement of 1 %, or of 10 % (output at its limit), Td 10 and 0: the integral comes back without the derivative in it")
+def test_TP1_A4m(d):
+    for jump in 1.0, -1.0, 10.0, -10.0:
+        for err in 5.0, -5.0:
+            for ti, td in (120.0, 10.0), (0.0, 10.0), (120.0, 0.0):
+                side(d, f"jump {jump:+.0f} %, error {err:+.0f} %, Ti {ti:.0f}, Td {td:.0f}: as if nobody had written", 3, Err=err, Kase=6, Kp=2.0, Ti=ti, Td=td, Jump=jump)
+
+
+@case("TP1", "three different numbers in the three copies of the integral, 0.2 s after a jump of the measurement of 1 or 10 %, Td 10 and 0: no two agree, the integral starts again from the output; what that costs")
+def test_TP1_A4n(d):
+    for jump in 1.0, -1.0, 10.0, -10.0:
+        for err in 5.0, -5.0:
+            for ti, td in (120.0, 10.0), (0.0, 10.0), (120.0, 0.0):
+                side(d, f"jump {jump:+.0f} %, error {err:+.0f} %, Ti {ti:.0f}, Td {td:.0f}: off by {45 if td else 0.2} % at most", 1, 45.0 if td else 0.2, Err=err, Kase=7, Kp=2.0, Ti=ti, Td=td, Jump=jump)
+
+
+@case("TA1", "1E11 and -1E11 into the filter, FiltT 60 s, with a good and with a bad signal")
+def test_TA1_A4h(d):
+    for v in 1e11, -1e11:
+        analog(d); d.set(FiltT=60.0, DlyHL=1.0, DlyHHLL=1.0)
+        for n in "rF", "rPv", "rMeas":
+            d.p.write(f"G.TA1.{n}", v); time.sleep(0.3); d.ok(f"{v:.0e} into {n}: the measurement goes on", abs(d.get("Pv") - 50.0) < 0.5, "Pv", n)
+        time.sleep(1.2); d.eq("no limit came", H=False, HH=False, L=False, LL=False)
+        d.set(Raw=3.0); time.sleep(1.0); d.p.write("G.TA1.rF", v); time.sleep(0.3)
+        d.ok("while the signal is bad: inside what the transmitter can show", -110.0 <= d.get("Pv") <= 210.0, "Pv"); d.set(Raw=ma(50)); time.sleep(0.9); d.ok("healed", abs(d.get("Pv") - 50.0) < 0.5, "Pv")
+    analog(d)
+
+
 @case("TV1", "Auto open, ZSO stuck at 0")
 def test_TV1_V1(d):
     valve(d)

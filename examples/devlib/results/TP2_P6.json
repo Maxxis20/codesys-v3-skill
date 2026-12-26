@@ -1,7 +1,8 @@
 {
- "library": "DevLib 1.0.4.0",
- "lib_sources_sha256": "24dab47cd2808ec7",
- "date": "2026-12-26",
+ "date": "2026-12-26 23:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "5dbb0bde19",
+ "lib_sources_sha256": "89c2cb5692c55364",
  "stimulus": "to Auto from Man 0 % with OutLo 20 and 30 % error; from 100 % with OutHi 80; real time",
  "samples": [],
  "checks": [
@@ -17,7 +18,7 @@
   {
    "check": "the output leaves OutLo at once",
    "ok": true,
-   "after_s": 0.1,
+   "after_s": 0.2,
    "allowed_s": [
     0.0,
     1.5

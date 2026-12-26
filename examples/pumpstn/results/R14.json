@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "cleaning on the generator",
+ "checks": [
+  {
+   "check": "backwards 15 s after the stop, then full speed 15 s later",
+   "ok": true,
+   "starts": [
+    1419.0,
+    1434.0
+   ],
+   "cleaning": 1403.0
+  }
+ ],
+ "log": [
+  "    10.5 s  0.928 m  alarm mains",
+  "   122.0 s  1.225 m  start Pump01",
+  "  1116.0 s  0.600 m  stop Pump01",
+  "  1342.0 s  1.202 m  start Pump02",
+  "  1403.0 s  1.277 m  stop Pump02",
+  "  1403.0 s  1.277 m  cleaning Pump02",
+  "  1419.0 s  1.320 m  start Pump02",
+  "  1429.0 s  1.347 m  stop Pump02",
+  "  1434.0 s  1.360 m  start Pump02"
+ ],
+ "verdict": "pass"
+}

@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "no number in set values of the library blocks inside; one pump only",
+ "checks": [
+  {
+   "check": "P[1].M.FbTime = nan: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.221,
+   "bad": []
+  },
+  {
+   "check": "P[1].M.FbTime = inf: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.222,
+   "bad": []
+  },
+  {
+   "check": "P[1].M.FbTime = 3e+38: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.221,
+   "bad": []
+  },
+  {
+   "check": "P[1].M.StartWin = nan: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.221,
+   "bad": []
+  },
+  {
+   "check": "P[1].M.StartWin = inf: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.222,
+   "bad": []
+  },
+  {
+   "check": "P[1].M.StartWin = 3e+38: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.221,
+   "bad": []
+  },
+  {
+   "check": "Pid.Td = nan: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.222,
+   "bad": []
+  },
+  {
+   "check": "Pid.Td = inf: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.222,
+   "bad": []
+  },
+  {
+   "check": "Pid.Td = 3e+38: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.221,
+   "bad": []
+  },
+  {
+   "check": "Pid.SpRate = nan: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.221,
+   "bad": []
+  },
+  {
+   "check": "Pid.SpRate = inf: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.221,
+   "bad": []
+  },
+  {
+   "check": "Pid.SpRate = 3e+38: the pump keeps the level, all numbers",
+   "ok": true,
+   "high": 1.221,
+   "bad": []
+  }
+ ],
+ "log": [
+  "   113.5 s  1.203 m  start Pump01",
+  "  1072.5 s  0.599 m  stop Pump01",
+  "  1298.5 s  1.202 m  start Pump01",
+  "  2257.0 s  0.599 m  stop Pump01",
+  "  2483.5 s  1.203 m  start Pump01",
+  "  3442.5 s  0.599 m  stop Pump01",
+  "  3668.5 s  1.202 m  start Pump01",
+  "  4625.0 s  0.600 m  stop Pump01",
+  "  4851.0 s  1.203 m  start Pump01",
+  "  5808.5 s  0.600 m  stop Pump01",
+  "  6034.5 s  1.202 m  start Pump01",
+  "  6993.0 s  0.599 m  stop Pump01"
+ ],
+ "verdict": "pass"
+}

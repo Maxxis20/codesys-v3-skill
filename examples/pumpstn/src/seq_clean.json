@@ -1,0 +1,42 @@
+{
+  "comment": "Cleaning of a blocked pump: stop, rest, backwards (converter pumps only), stand, 60 s at full speed. Every step has an end by time and sets all three outputs in every call: one written from outside is right again in the next.",
+  "pou": "SEQ_Clean",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    Go : BOOL; // a blocked pump was found\n    Abort : BOOL; // back to Idle from every step\n    Vsd : BOOL;\n    Still : BOOL; // no running feedback\n    TS : LREAL; // plant seconds since the last call\nEND_VAR\nVAR_OUTPUT\n    Run : BOOL;\n    Rev : BOOL;\n    Busy : BOOL;\nEND_VAR\nVAR\n    ET : LREAL; // time in the step\nEND_VAR",
+  "steps": [
+    {"name": "Idle", "initial": true, "entry": "Run := FALSE;\nRev := FALSE;\nBusy := FALSE;", "main": "Run := FALSE;\nRev := FALSE;\nBusy := FALSE;"},
+    {"name": "StopIt", "entry": "ET := 0.0;\nRun := FALSE;\nBusy := TRUE;", "main": "Run := FALSE;\nRev := FALSE;\nBusy := TRUE;\nET := F_Fix(ET, 0.0, 1.0E6, 0.0) + TS;"},
+    {"name": "Rest", "entry": "ET := 0.0;", "main": "Run := FALSE;\nRev := FALSE;\nBusy := TRUE;\nET := F_Fix(ET, 0.0, 1.0E6, 0.0) + TS;"},
+    {"name": "Backwards", "entry": "ET := 0.0;\nRev := TRUE;\nRun := TRUE;", "main": "Run := TRUE;\nRev := TRUE;\nBusy := TRUE;\nET := F_Fix(ET, 0.0, 1.0E6, 0.0) + TS;"},
+    {"name": "Stand", "entry": "ET := 0.0;\nRun := FALSE;", "main": "Run := FALSE;\nRev := TRUE;\nBusy := TRUE;\nET := F_Fix(ET, 0.0, 1.0E6, 0.0) + TS;"},
+    {"name": "FlushIt", "entry": "ET := 0.0;\nRev := FALSE;\nRun := TRUE;", "main": "Run := TRUE;\nRev := FALSE;\nBusy := TRUE;\nET := F_Fix(ET, 0.0, 1.0E6, 0.0) + TS;"}
+  ],
+  "body": [
+    {"step": "Idle"},
+    {"transition": "Go AND NOT Abort"},
+    {"step": "StopIt"},
+    {"alternative": [
+      [{"transition": "Abort"}, {"jump": "Idle"}],
+      [{"transition": "Still OR ET >= C.rag_stop_max"}]
+    ]},
+    {"step": "Rest"},
+    {"alternative": [
+      [{"transition": "Abort"}, {"jump": "Idle"}],
+      [{"transition": "ET >= C.rag_rest AND NOT Vsd"}, {"jump": "FlushIt"}],
+      [{"transition": "ET >= C.rag_rest AND Vsd"}]
+    ]},
+    {"step": "Backwards"},
+    {"alternative": [
+      [{"transition": "Abort"}, {"jump": "Idle"}],
+      [{"transition": "ET >= C.rag_rev_time"}]
+    ]},
+    {"step": "Stand"},
+    {"alternative": [
+      [{"transition": "Abort"}, {"jump": "Idle"}],
+      [{"transition": "ET >= 5.0"}]
+    ]},
+    {"step": "FlushIt"},
+    {"transition": "Abort OR ET >= C.rag_flush_time"},
+    {"jump": "Idle"}
+  ]
+}

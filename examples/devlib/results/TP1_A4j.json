@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-26 23:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "5dbb0bde19",
+ "lib_sources_sha256": "89c2cb5692c55364",
+ "stimulus": "limits of the set value tightened while it stands outside of the new ones, SpRate 600 per minute: it goes there on the ramp, without a step",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "no step",
+   "ok": true,
+   "seen": {
+    "Sp": 77.0
+   }
+  },
+  {
+   "check": "the set value of the operator is limited at once",
+   "ok": true,
+   "seen": {
+    "OpSp": 50.0
+   }
+  },
+  {
+   "check": "on the ramp to the new limit",
+   "ok": true,
+   "after_s": 2.7,
+   "allowed_s": [
+    1.5,
+    4.0
+   ]
+  },
+  {
+   "check": "limits parked at 1E30, 1e+11 into the ramp: the set value is back",
+   "ok": true,
+   "seen": {
+    "Sp": 50.0
+   }
+  },
+  {
+   "check": "limits parked at 1E30, -1e+11 into the ramp: the set value is back",
+   "ok": true,
+   "seen": {
+    "Sp": 50.0
+   }
+  },
+  {
+   "check": "limits parked at 1E30, 1e+04 into the ramp: the set value is back",
+   "ok": true,
+   "seen": {
+    "Sp": 50.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  }
+ ],
+ "verdict": "pass"
+}

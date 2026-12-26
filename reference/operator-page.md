@@ -64,7 +64,7 @@ makes the page, imports the login and loads. `scripts/webvisu.py` operates it in
 - What has nothing variable is drawn behind everything that has. A symbol on top of a changing one needs something variable too.
 - Do not stack elements that become visible over or under others: which one lies on top changed from run to run. Use one element with a
   colour expression: `Color variables.Normal state.Fill color`, a DWORD.
-- A page with 340 elements (`examples/dh-ex2`) takes about 75 s for `cds.sh up`, download included; another with 267 took 95 s. The 18 pages of `pumpstn` (example, not published yet) take 3 to 4
+- A page with 340 elements (`examples/dh-ex2`) takes about 75 s for `cds.sh up`, download included; another with 267 took 95 s. The 18 pages of `examples/pumpstn` take 3 to 4
   min, without them 45 s: draw again only what changed.
 - A new polygon has five points. Put the ones you do not need on the last one.
 - Without a licence for the web visualisation the PLC draws "Demo mode" at the top right of a browser page: 160 x 40 pixels, 10 from the edges of the

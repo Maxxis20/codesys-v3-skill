@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "the time an alarm has waited, spoiled while its cause stands: no number, -1E9",
+ "checks": [
+  {
+   "check": "the cause is there, the alarm still waits",
+   "ok": true,
+   "waited": 100.0
+  },
+  {
+   "check": "nan: the alarm 'no supply for 5 min' comes",
+   "ok": true
+  },
+  {
+   "check": "the cause is there, the alarm still waits",
+   "ok": true,
+   "waited": 100.0
+  },
+  {
+   "check": "-1000000000.0: the alarm 'no supply for 5 min' comes",
+   "ok": true
+  }
+ ],
+ "log": [
+  "    10.5 s  0.900 m  alarm mains",
+  "   400.5 s  0.900 m  alarm no supply 5 min"
+ ],
+ "verdict": "pass"
+}

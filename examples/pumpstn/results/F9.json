@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "wire of the low float broken, at 1.0 m and while a pump runs",
+ "checks": [
+  {
+   "check": "alarm of priority 1 as soon as the reading has moved 0.1 m, here within 100 s",
+   "ok": true,
+   "after_s": [
+    87.0
+   ]
+  },
+  {
+   "check": "the transmitter is not blamed for good",
+   "ok": true
+  },
+  {
+   "check": "mended: the pumps run again",
+   "ok": true
+  },
+  {
+   "check": "alarm of priority 1 as soon as the reading has moved 0.1 m, here within 100 s",
+   "ok": true,
+   "after_s": [
+    86.5
+   ]
+  },
+  {
+   "check": "the transmitter is not blamed for good",
+   "ok": true
+  },
+  {
+   "check": "mended: the pumps run again",
+   "ok": true
+  }
+ ],
+ "log": [
+  "     0.5 s  1.168 m  stop Pump03",
+  "     3.5 s  1.172 m  alarm transmitter",
+  "    78.5 s  1.272 m  gone  transmitter",
+  "    86.5 s  1.283 m  alarm low float",
+  "   730.5 s  2.142 m  alarm high level",
+  "   849.5 s  2.300 m  alarm high float",
+  "  1159.5 s  2.712 m  alarm overflow",
+  "  1800.5 s  2.731 m  start Pump01",
+  "  1800.5 s  2.731 m  gone  low float",
+  "  1810.5 s  2.719 m  start Pump02",
+  "  1820.5 s  2.681 m  start Pump03",
+  "  1875.5 s  2.418 m  gone  overflow",
+  "  1910.5 s  2.250 m  gone  high float",
+  "  1953.5 s  2.045 m  gone  high level"
+ ],
+ "verdict": "pass"
+}

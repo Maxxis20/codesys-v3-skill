@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-26 23:35",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "restart of the controller during an overflow",
+ "checks": [
+  {
+   "check": "the controller was restarted: its counters that are not kept began again",
+   "ok": true,
+   "cycles": [
+    2891,
+    50
+   ],
+   "telegrams": [
+    57739,
+    1
+   ]
+  },
+  {
+   "check": "K1: the start limit still counts the starts before the restart",
+   "ok": true,
+   "before": [
+    true,
+    true,
+    true
+   ],
+   "after": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "check": "the clock goes on",
+   "ok": true,
+   "before": 1084921.0,
+   "after": 1084925.911
+  },
+  {
+   "check": "the same overflow, not a second one",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "check": "aOvf[1].M3 kept",
+   "ok": true,
+   "before": 11.809,
+   "after": 11.967
+  },
+  {
+   "check": "aOvf[1].Dur kept",
+   "ok": true,
+   "before": 478.5,
+   "after": 483.411
+  },
+  {
+   "check": "Today.M3 kept",
+   "ok": true,
+   "before": 464.096,
+   "after": 464.096
+  },
+  {
+   "check": "Today.OvfM3 kept",
+   "ok": true,
+   "before": 11.809,
+   "after": 11.967
+  },
+  {
+   "check": "P[1].Hours kept",
+   "ok": true,
+   "before": 28.183,
+   "after": 28.183
+  },
+  {
+   "check": "P[1].Starts kept",
+   "ok": true,
+   "before": 276,
+   "after": 276
+  },
+  {
+   "check": "P[1].CapBase kept",
+   "ok": true,
+   "before": 34.984,
+   "after": 34.984
+  },
+  {
+   "check": "P[2].Hours kept",
+   "ok": true,
+   "before": 27.638,
+   "after": 27.638
+  },
+  {
+   "check": "diagnosed faults known: flow meter, high float",
+   "ok": true
+  },
+  {
+   "check": "the overflow alarm still waits for its acknowledgement, with its time",
+   "ok": true
+  },
+  {
+   "check": "acknowledged alarms are still there, with their time, and do not call again",
+   "ok": true,
+   "seen": {
+    "aAlm[2]": true,
+    "aUn[2]": false,
+    "aAlm[10]": true,
+    "aUn[10]": false,
+    "aAlm[17]": true,
+    "aUn[17]": false,
+    "aUn[1]": true
+   }
+  },
+  {
+   "check": "the dead link too",
+   "ok": true
+  },
+  {
+   "check": "the thermal switch is still open",
+   "ok": true
+  },
+  {
+   "check": "the one thermal trip before the restart is not counted again",
+   "ok": true
+  },
+  {
+   "check": "K1: the blocked pump is still blocked and was not started",
+   "ok": true,
+   "starts": 0
+  },
+  {
+   "check": "K1: a reset frees it",
+   "ok": true
+  },
+  {
+   "check": "the overflow ended once, still one record",
+   "ok": true,
+   "minutes": 10.334
+  },
+  {
+   "check": "pumps ran after the restart",
+   "ok": true,
+   "level": 0.956
+  }
+ ],
+ "log": [],
+ "before": {
+  "aAlm[2]": true,
+  "aUn[2]": false,
+  "aT0[2]": 1084332.5,
+  "aAlm[10]": true,
+  "aUn[10]": false,
+  "aT0[10]": 1084279.5,
+  "aAlm[17]": true,
+  "aUn[17]": false,
+  "aT0[17]": 1084100.5,
+  "OvfCount": 2,
+  "aOvf[1].T0": 1084442.5,
+  "aOvf[1].M3": 11.809377553465257,
+  "aOvf[1].Dur": 478.5,
+  "Today.M3": 464.09552556038045,
+  "Today.OvfM3": 11.809377553465257,
+  "MeterBad": true,
+  "HfBad": true,
+  "aUn[1]": true,
+  "aT0[1]": 1084452.5,
+  "P[1].Hours": 28.183195114135742,
+  "P[1].Starts": 276,
+  "P[1].CapBase": 34.98406219482422,
+  "P[2].Hours": 27.637500762939453,
+  "TStale": 1084279.0,
+  "T": 1084921.0,
+  "truth": 12.303256129159196,
+  "cycle": 2891,
+  "sent": 57739,
+  "limit": [
+   true,
+   true,
+   true
+  ],
+  "blocked": true,
+  "starts2": 283
+ },
+ "after": {
+  "aAlm[2]": true,
+  "aUn[2]": false,
+  "aT0[2]": 1084332.5,
+  "aAlm[10]": true,
+  "aUn[10]": false,
+  "aT0[10]": 1084279.5,
+  "aAlm[17]": true,
+  "aUn[17]": false,
+  "aT0[17]": 1084100.5,
+  "OvfCount": 2,
+  "aOvf[1].T0": 1084442.5,
+  "aOvf[1].M3": 11.966778742164257,
+  "aOvf[1].Dur": 483.41100000264123,
+  "Today.M3": 464.09552556038045,
+  "Today.OvfM3": 11.966778742164257,
+  "MeterBad": true,
+  "HfBad": true,
+  "aUn[1]": true,
+  "aT0[1]": 1084452.5,
+  "P[1].Hours": 28.183195114135742,
+  "P[1].Starts": 276,
+  "P[1].CapBase": 34.98406219482422,
+  "P[2].Hours": 27.637500762939453
+ },
+ "verdict": "pass"
+}

@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "converter pump beside the fixed one",
+ "checks": [
+  {
+   "check": "they ran together",
+   "ok": true,
+   "times": 1
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  }
+ ],
+ "log": [
+  "    60.0 s  1.204 m  start Pump02",
+  "   765.5 s  1.500 m  start Pump03",
+  "  2337.0 s  0.599 m  stop Pump02",
+  "  2342.0 s  0.602 m  stop Pump03",
+  "  2461.0 s  1.204 m  start Pump01",
+  "  3166.0 s  1.501 m  start Pump02"
+ ],
+ "verdict": "pass"
+}

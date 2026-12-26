@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "the kept good set of values spoiled, then a set value that is refused",
+ "checks": [
+  {
+   "check": "the set values are those of the project again",
+   "ok": true,
+   "seen": "1.2000000476837158"
+  },
+  {
+   "check": "alarm 'set value'",
+   "ok": true
+  },
+  {
+   "check": "the pumps work",
+   "ok": true,
+   "starts": 12,
+   "high": 1.222
+  }
+ ],
+ "log": [
+  "     0.5 s  0.901 m  alarm set value",
+  "   113.5 s  1.203 m  start Pump02",
+  "  1072.0 s  0.599 m  stop Pump02",
+  "  1298.0 s  1.202 m  start Pump03",
+  "  1623.0 s  0.598 m  stop Pump03",
+  "  1850.0 s  1.203 m  start Pump01",
+  "  2808.5 s  0.600 m  stop Pump01",
+  "  3034.5 s  1.202 m  start Pump02",
+  "  3993.0 s  0.599 m  stop Pump02",
+  "  4219.5 s  1.203 m  start Pump03",
+  "  4545.0 s  0.598 m  stop Pump03",
+  "  4771.5 s  1.202 m  start Pump01",
+  "  5729.0 s  0.599 m  stop Pump01",
+  "  5955.0 s  1.202 m  start Pump02",
+  "  6911.5 s  0.600 m  stop Pump02",
+  "  7137.5 s  1.203 m  start Pump03",
+  "  7462.5 s  0.598 m  stop Pump03",
+  "  7689.0 s  1.202 m  start Pump01",
+  "  8647.5 s  0.599 m  stop Pump01",
+  "  8874.0 s  1.203 m  start Pump02",
+  "  9832.0 s  0.600 m  stop Pump02",
+  " 10058.0 s  1.202 m  start Pump03",
+  " 10383.0 s  0.598 m  stop Pump03",
+  " 10610.0 s  1.204 m  start Pump01"
+ ],
+ "verdict": "pass"
+}

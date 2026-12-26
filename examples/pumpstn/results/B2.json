@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "three pumps run and all thermal switches open together, closed again after 30 s",
+ "checks": [
+  {
+   "check": "three pumps run",
+   "ok": true,
+   "run": 3
+  },
+  {
+   "check": "a thermal trip of each pump is counted and shown",
+   "ok": true,
+   "alarms": [
+    "overflow",
+    "high level",
+    "high float",
+    "no pump",
+    "Pump01 thermal trip",
+    "Pump02 thermal trip",
+    "Pump03 thermal trip"
+   ]
+  },
+  {
+   "check": "no hot motor starts within 15 min after its switch closed",
+   "ok": true,
+   "starts": [
+    931.0,
+    941.0,
+    951.0
+   ]
+  },
+  {
+   "check": "then they run again",
+   "ok": true,
+   "starts": [
+    931.0,
+    941.0,
+    951.0
+   ]
+  }
+ ],
+ "log": [
+  "     0.5 s  2.000 m  start Pump01",
+  "    10.5 s  2.087 m  start Pump02",
+  "    20.5 s  2.138 m  start Pump03",
+  "    44.0 s  2.233 m  alarm high level",
+  "    51.0 s  2.266 m  stop Pump01",
+  "    51.0 s  2.266 m  locked Pump01",
+  "    51.0 s  2.266 m  stop Pump02",
+  "    51.0 s  2.266 m  locked Pump02",
+  "    51.0 s  2.266 m  stop Pump03",
+  "    51.0 s  2.266 m  locked Pump03",
+  "    53.0 s  2.286 m  alarm Pump01 thermal trip",
+  "    53.0 s  2.286 m  alarm Pump02 thermal trip",
+  "    53.0 s  2.286 m  alarm Pump03 thermal trip",
+  "    54.5 s  2.301 m  alarm high float",
+  "    56.5 s  2.321 m  alarm no pump",
+  "   104.5 s  2.777 m  alarm overflow",
+  "   980.5 s  2.818 m  gone  Pump01 thermal trip",
+  "   980.5 s  2.818 m  gone  Pump02 thermal trip",
+  "   980.5 s  2.818 m  gone  Pump03 thermal trip",
+  "   981.0 s  2.818 m  start Pump01",
+  "   981.0 s  2.818 m  gone  no pump",
+  "   991.0 s  2.807 m  start Pump02",
+  "  1001.0 s  2.785 m  start Pump03"
+ ],
+ "verdict": "pass"
+}

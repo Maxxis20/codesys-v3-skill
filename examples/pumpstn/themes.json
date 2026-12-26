@@ -1,0 +1,28 @@
+{
+  "comment": "Colours of the pages: name, then style 1 high performance (grey, colour only for what is not normal), 2 light cards, 3 dark",
+  "colours": [
+    ["page",   "#d9dcde", "#eef2f5", "#12181f"],
+    ["card",   "#e7e9ea", "#ffffff", "#1c252f"],
+    ["line",   "#a9b0b6", "#c9d3dc", "#34424f"],
+    ["ink",    "#22272d", "#1f2933", "#e6edf3"],
+    ["dim",    "#5d666f", "#5f6f7d", "#8fa1b1"],
+    ["water",  "#8b98a5", "#4f9ede", "#1f6fb2"],
+    ["pipe",   "#a0a7ae", "#8aa0b4", "#465666"],
+    ["flow",   "#4a5661", "#1f74bd", "#58b4f7"],
+    ["off",    "#f4f5f6", "#b9c1c8", "#3a4754"],
+    ["run",    "#4a5058", "#2e9e4f", "#35c46a"],
+    ["clean",  "#a3aab1", "#8fd0a3", "#7fd6a0"],
+    ["wait",   "#cfd4d8", "#d8dee3", "#5c6b79"],
+    ["fault",  "#c4121f", "#c4121f", "#ff5a5c"],
+    ["warn",   "#e8820c", "#e8820c", "#ff9f1c"],
+    ["low",    "#f2d024", "#f2d024", "#f2d024"],
+    ["button", "#f4f5f6", "#e2e8ee", "#2a3642"],
+    ["accent", "#2f6fd0", "#2f6fd0", "#4f9dff"],
+    ["air",    "#f1f2f3", "#f4f8fb", "#0d1218"],
+    ["wall",   "#b5babf", "#b3bec8", "#4a5661"],
+    ["line1",  "#2f6fd0", "#2f6fd0", "#4f9dff"],
+    ["line2",  "#a8328f", "#a8328f", "#f07ad0"],
+    ["line3",  "#0c7f7c", "#0c7f7c", "#3fd0c4"]
+  ],
+  "dark_letters_on": {"1": ["off", "clean", "wait", "low", "warn"], "2": ["off", "clean", "wait", "low", "warn"], "3": ["run", "clean", "fault", "warn", "low"]}
+}

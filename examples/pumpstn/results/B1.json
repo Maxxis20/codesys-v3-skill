@@ -1,0 +1,153 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "a low float that never goes down and a dead transmitter: 12 h at 5 l/s, 8 h at 10 l/s; the same with a frozen one",
+ "checks": [
+  {
+   "check": "5 l/s, transmitter dead: no pump locked for running dry",
+   "ok": true,
+   "locked": [],
+   "dry": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "5 l/s, transmitter dead: no overflow",
+   "ok": true,
+   "alarms": [
+    "high float",
+    "transmitter",
+    "Pump01 dry run",
+    "Pump02 dry run",
+    "Pump03 dry run"
+   ]
+  },
+  {
+   "check": "10 l/s, transmitter dead: no pump locked for running dry",
+   "ok": true,
+   "locked": [],
+   "dry": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "10 l/s, transmitter dead: no overflow",
+   "ok": true,
+   "alarms": [
+    "high float",
+    "transmitter",
+    "Pump01 dry run",
+    "Pump02 dry run",
+    "Pump03 dry run"
+   ]
+  },
+  {
+   "check": "10 l/s, transmitter frozen: no pump locked for running dry",
+   "ok": true,
+   "locked": [],
+   "dry": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "10 l/s, transmitter frozen: no overflow",
+   "ok": true,
+   "alarms": [
+    "high float",
+    "transmitter",
+    "Pump01 dry run",
+    "Pump02 dry run",
+    "Pump03 dry run"
+   ]
+  }
+ ],
+ "log": [
+  "   975.0 s  2.300 m  start Pump03",
+  "   975.0 s  2.300 m  alarm high float",
+  "   977.0 s  2.303 m  alarm transmitter",
+  "  1000.0 s  2.248 m  gone  high float",
+  "  1624.0 s  0.262 m  stop Pump03",
+  "  1624.0 s  0.262 m  alarm Pump03 dry run",
+  "  2224.0 s  1.062 m  gone  Pump03 dry run",
+  "  3152.5 s  2.300 m  start Pump01",
+  "  3152.5 s  2.300 m  alarm high float",
+  "  3177.5 s  2.249 m  gone  high float",
+  "  3801.5 s  0.262 m  stop Pump01",
+  "  3801.5 s  0.262 m  alarm Pump01 dry run",
+  "  4401.5 s  1.062 m  gone  Pump01 dry run",
+  "  5330.0 s  2.300 m  start Pump02",
+  "  5330.0 s  2.300 m  alarm high float",
+  "  5355.0 s  2.249 m  gone  high float",
+  "  5979.0 s  0.262 m  stop Pump02",
+  "  5979.0 s  0.262 m  alarm Pump02 dry run",
+  "  6579.0 s  1.062 m  gone  Pump02 dry run",
+  "  7507.5 s  2.300 m  start Pump03",
+  "  7507.5 s  2.300 m  alarm high float",
+  "  7532.5 s  2.249 m  gone  high float",
+  "  8156.5 s  0.262 m  stop Pump03",
+  "  8156.5 s  0.262 m  alarm Pump03 dry run",
+  "  8756.5 s  1.062 m  gone  Pump03 dry run",
+  "  9685.0 s  2.300 m  start Pump01",
+  "  9685.0 s  2.300 m  alarm high float",
+  "  9710.0 s  2.249 m  gone  high float",
+  " 10334.0 s  0.262 m  stop Pump01",
+  " 10334.0 s  0.262 m  alarm Pump01 dry run",
+  " 10934.0 s  1.062 m  gone  Pump01 dry run",
+  " 11862.5 s  2.300 m  start Pump02",
+  " 11862.5 s  2.300 m  alarm high float",
+  " 11887.5 s  2.249 m  gone  high float",
+  " 12511.5 s  0.262 m  stop Pump02",
+  " 12511.5 s  0.262 m  alarm Pump02 dry run",
+  " 13111.5 s  1.062 m  gone  Pump02 dry run",
+  " 14040.0 s  2.300 m  start Pump03",
+  " 14040.0 s  2.300 m  alarm high float",
+  " 14065.0 s  2.249 m  gone  high float",
+  " 14689.0 s  0.262 m  stop Pump03",
+  " 14689.0 s  0.262 m  alarm Pump03 dry run",
+  " 15289.0 s  1.062 m  gone  Pump03 dry run",
+  " 16217.5 s  2.300 m  start Pump01",
+  " 16217.5 s  2.300 m  alarm high float",
+  " 16242.5 s  2.249 m  gone  high float",
+  " 16866.5 s  0.262 m  stop Pump01",
+  " 16866.5 s  0.262 m  alarm Pump01 dry run",
+  " 17466.5 s  1.062 m  gone  Pump01 dry run",
+  " 18395.0 s  2.300 m  start Pump02",
+  " 18395.0 s  2.300 m  alarm high float",
+  " 18420.0 s  2.249 m  gone  high float",
+  " 19044.0 s  0.262 m  stop Pump02",
+  " 19044.0 s  0.262 m  alarm Pump02 dry run",
+  " 19644.0 s  1.062 m  gone  Pump02 dry run",
+  " 20572.5 s  2.300 m  start Pump03",
+  " 20572.5 s  2.300 m  alarm high float",
+  " 20597.5 s  2.249 m  gone  high float",
+  " 21221.5 s  0.262 m  stop Pump03",
+  " 21221.5 s  0.262 m  alarm Pump03 dry run",
+  " 21821.5 s  1.062 m  gone  Pump03 dry run",
+  " 22750.0 s  2.300 m  start Pump01",
+  " 22750.0 s  2.300 m  alarm high float",
+  " 22775.0 s  2.249 m  gone  high float",
+  " 23399.0 s  0.262 m  stop Pump01",
+  " 23399.0 s  0.262 m  alarm Pump01 dry run",
+  " 23999.0 s  1.062 m  gone  Pump01 dry run",
+  " 24927.5 s  2.300 m  start Pump02",
+  " 24927.5 s  2.300 m  alarm high float",
+  " 24952.5 s  2.249 m  gone  high float",
+  " 25576.5 s  0.262 m  stop Pump02",
+  " 25576.5 s  0.262 m  alarm Pump02 dry run",
+  " 26176.5 s  1.062 m  gone  Pump02 dry run",
+  " 27105.0 s  2.300 m  start Pump03",
+  " 27105.0 s  2.300 m  alarm high float",
+  " 27130.0 s  2.249 m  gone  high float",
+  " 27754.0 s  0.262 m  stop Pump03",
+  " 27754.0 s  0.262 m  alarm Pump03 dry run",
+  " 28354.0 s  1.062 m  gone  Pump03 dry run"
+ ],
+ "verdict": "pass"
+}

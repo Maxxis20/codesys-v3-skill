@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "totals of a pump after years: 3000 h, 400 000 m3, 60 000 kWh, then one hour more",
+ "checks": [
+  {
+   "check": "1 h, more than 60 m3, more than 8 kWh",
+   "ok": true,
+   "more": [
+    1.0,
+    82.5,
+    8.39
+   ]
+  }
+ ],
+ "log": [
+  "     0.5 s  1.500 m  start Pump01",
+  "    10.5 s  1.500 m  start Pump02",
+  "   564.0 s  0.598 m  stop Pump02",
+  "  1320.5 s  1.201 m  start Pump03",
+  "  1698.0 s  0.598 m  stop Pump03",
+  "  2455.0 s  1.201 m  start Pump02",
+  "  2832.5 s  0.598 m  stop Pump02",
+  "  3589.0 s  1.201 m  start Pump03"
+ ],
+ "verdict": "pass"
+}

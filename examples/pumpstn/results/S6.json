@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "4 h of the daily curve; then over midnight",
+ "checks": [
+  {
+   "check": "inflow within 10 % or 0.5 l/s",
+   "ok": true,
+   "worst_beyond_10_percent": 0.0
+  },
+  {
+   "check": "totals of the day frozen at midnight",
+   "ok": true,
+   "yesterday": {
+    "M3": 60.23,
+    "Kwh": 5.85,
+    "InM3": 63.73,
+    "RunH": 0.6,
+    "Starts": 9
+   }
+  },
+  {
+   "check": "the new day starts at 0",
+   "ok": true
+  }
+ ],
+ "log": [
+  "   251.0 s  1.201 m  start Pump03",
+  "   437.0 s  0.598 m  stop Pump03",
+  "   939.5 s  1.201 m  start Pump01",
+  "  1205.5 s  0.598 m  stop Pump01",
+  "  1708.5 s  1.202 m  start Pump02",
+  "  1975.0 s  0.598 m  stop Pump02",
+  "  2477.5 s  1.201 m  start Pump03",
+  "  2664.0 s  0.596 m  stop Pump03",
+  "  3168.5 s  1.201 m  start Pump01",
+  "  3435.0 s  0.598 m  stop Pump01",
+  "  4005.5 s  1.201 m  start Pump02",
+  "  4248.0 s  0.599 m  stop Pump02",
+  "  4851.0 s  1.202 m  start Pump03",
+  "  5027.5 s  0.596 m  stop Pump03",
+  "  5633.0 s  1.201 m  start Pump01",
+  "  5876.0 s  0.598 m  stop Pump01",
+  "  6480.0 s  1.202 m  start Pump02",
+  "  6723.0 s  0.598 m  stop Pump02"
+ ],
+ "verdict": "pass"
+}

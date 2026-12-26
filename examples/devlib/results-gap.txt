@@ -1,31 +1,15 @@
-gap.sh on DevLib 1.0.4, NaN into the inputs, wrong numbers and states into the outputs of B
-   P: 5928 writes, the calls fill 8.5 of 10 ms; calls gone wrong: none; by pin {}
+2026-12-26 22:03, DevLib, 1.0.7.0 (Examples), soft PLC Control Win V3 x64: NaN into the inputs, wrong numbers and states into the outputs of B
+   P: 5408 writes, the calls fill 9.1 of 10 ms; calls gone wrong: none; by pin {}
    the output stood at 40, no error; now 40.0
-test_1_controller                       46.6 s  PASS
-   A: 6144 writes, the calls fill 8.5 of 10 ms; calls gone wrong: none; by pin {}
-test_2_measurement                      46.9 s  PASS
-   B: 2728 writes, the calls fill 8.1 of 10 ms; calls gone wrong: none; by pin {}
-test_3_high_high                        47.2 s  PASS
-   M: 7008 writes, the calls fill 8.5 of 10 ms; calls gone wrong: none; by pin {}
-test_4_motor                            46.7 s  PASS
-   V: 7136 writes, the calls fill 8.8 of 10 ms; calls gone wrong: none; by pin {}
-test_5_valve                            46.0 s  PASS
-5 of 5 passed
-
-The same rig on DevLib 1.0.3
-   P: 6344 writes of NaN, the calls fill 7.7 of 10 ms; calls gone wrong: {'output that is no number': 1, 'jump of the output': 137}; by pin {'Kp': 33, 'PvLo': 23, 'PvHi': 9, 'OutLo': 10, 'Pv': 2, 'rI': 61}
-   the output stood at 40, no error; now 40.0
-test_1_controller                       46.7 s  ERROR AssertionError: {'output that is no number': 1, 'jump of the output': 137}
-   A: 6208 writes of NaN, the calls fill 6.6 of 10 ms; calls gone wrong: {'measured value that is no number': 393}; by pin {'RawLo': 77, 'RawHi': 85, 'EuLo': 82, 'EuHi': 80, 'FiltT': 62, 'rF': 7}
-test_2_measurement                      46.9 s  ERROR AssertionError: {'measured value that is no number': 393}
-   B: 7480 writes of NaN, the calls fill 6.9 of 10 ms; calls gone wrong: {'high-high gone': 118517}; by pin {'LimHH': 28542, 'Raw': 62036, 'EuHi': 27939}
-test_3_high_high                        46.7 s  ERROR AssertionError: {'high-high gone': 118517}
-   M: 7368 writes of NaN, the calls fill 7.9 of 10 ms; calls gone wrong: {'start limit open, or a fault': 38623}; by pin {'StartWin': 38622, 'FbTime': 1}
-test_4_motor                            46.9 s  ERROR AssertionError: {'start limit open, or a fault': 38623}
-   V: 7432 writes of NaN, the calls fill 6.9 of 10 ms; calls gone wrong: {'fault': 188}; by pin {'TravTime': 188}
-test_5_valve                            46.0 s  ERROR AssertionError: {'fault': 188}
-0 of 5 passed
-
-DevLib 1.0.3, only the outputs of B written (Pv, PvMeas, HH, Bad)
-   B: 8976 writes, the calls fill 7.4 of 10 ms; calls gone wrong: {'high-high gone': 3}; by pin {'HH': 3}
-test_3_high_high                        46.6 s  ERROR AssertionError: {'high-high gone': 3}
+test_1_controller                       46.3 s  PASS
+   A: 5184 writes, the calls fill 10.9 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      46.6 s  PASS
+   B: 6600 writes, the calls fill 9.5 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        47.0 s  PASS
+   M: 6552 writes, the calls fill 11.4 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.8 s  PASS
+   V: 6256 writes, the calls fill 9.7 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            45.9 s  PASS
+   K, W: 3436 presses of a button, lost: 0 ; the calls fill 6.8 of 10 ms
+test_6_buttons                          46.7 s  PASS
+6 of 6 passed

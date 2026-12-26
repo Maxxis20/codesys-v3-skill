@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "the reading freezes while a pump runs, then all pumps are switched off",
+ "checks": [
+  {
+   "check": "frozen is found by the balance, before any float",
+   "ok": true,
+   "code": 2
+  },
+  {
+   "check": "a dry sewer after a stop is no frozen reading",
+   "ok": true
+  }
+ ],
+ "log": [
+  "   226.0 s  1.201 m  start Pump01",
+  "   434.0 s  0.596 m  stop Pump01"
+ ],
+ "verdict": "pass"
+}

@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "start limit 1 in an hour",
+ "checks": [
+  {
+   "check": "three starts, no fourth below 2.0 m",
+   "ok": true,
+   "starts": [
+    142.0,
+    916.0,
+    1455.0
+   ],
+   "highest": 2.001
+  },
+  {
+   "check": "the fourth at 2.10 m, or an hour after the first",
+   "ok": true,
+   "level": 2.103,
+   "after_s": 2509.5
+  },
+  {
+   "check": "alarm start limit",
+   "ok": true
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  }
+ ],
+ "log": [
+  "   142.0 s  1.203 m  start Pump02",
+  "   633.5 s  0.599 m  stop Pump02",
+  "   916.0 s  1.201 m  start Pump03",
+  "  1171.5 s  0.598 m  stop Pump03",
+  "  1455.0 s  1.202 m  start Pump01",
+  "  1946.0 s  0.598 m  stop Pump01",
+  "  2289.5 s  1.331 m  alarm start limit",
+  "  2651.0 s  2.102 m  gone  start limit",
+  "  2651.5 s  2.103 m  start Pump02"
+ ],
+ "verdict": "pass"
+}

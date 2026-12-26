@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "README, 'What a client can still do': each row that says a value comes back",
+ "checks": [
+  {
+   "check": "L, a wrong but possible number: right again",
+   "ok": true,
+   "was": 1.179,
+   "now": 1.177
+  },
+  {
+   "check": "Flow, a wrong but possible number: right again",
+   "ok": true,
+   "was": 34.994,
+   "now": 35.335
+  },
+  {
+   "check": "Press, a wrong but possible number: right again",
+   "ok": true,
+   "was": 199.282,
+   "now": 199.271
+  },
+  {
+   "check": "Speed, a wrong but possible number: right again",
+   "ok": true,
+   "was": 100.0,
+   "now": 100.0
+  },
+  {
+   "check": "Inflow, a wrong but possible number: right again",
+   "ok": true,
+   "was": 20.236,
+   "now": 20.236
+  },
+  {
+   "check": "P[1].Cur, a wrong but possible number: right again",
+   "ok": true,
+   "was": 0.0,
+   "now": 0.0
+  },
+  {
+   "check": "P[1].SpdNow, a wrong but possible number: right again",
+   "ok": true,
+   "was": 0.0,
+   "now": 0.0
+  },
+  {
+   "check": "P[2].Kw, a wrong but possible number: right again",
+   "ok": true,
+   "was": 13.545,
+   "now": 13.545
+  },
+  {
+   "check": "a total that is no number starts at 0",
+   "ok": true,
+   "now": 0.035
+  },
+  {
+   "check": "the command is right again",
+   "ok": true
+  },
+  {
+   "check": "a standing alarm that was cleared is back at once, not acknowledged",
+   "ok": true
+  },
+  {
+   "check": "an alarm without a cause goes",
+   "ok": true
+  },
+  {
+   "check": "three trips: locked",
+   "ok": true
+  },
+  {
+   "check": "the thermal lock is back",
+   "ok": true
+  }
+ ],
+ "log": [
+  "   113.5 s  1.203 m  start Pump02",
+  "   156.0 s  1.153 m  alarm Pump01 seal",
+  "   167.0 s  1.133 m  gone  Pump01 seal",
+  "   167.5 s  1.134 m  stop Pump02",
+  "   167.5 s  1.134 m  locked Pump02",
+  "   168.0 s  1.136 m  start Pump03",
+  "   169.5 s  1.140 m  alarm Pump02 thermal trip",
+  "   217.5 s  1.072 m  gone  Pump02 thermal trip",
+  "   219.5 s  1.068 m  alarm Pump02 thermal lockout"
+ ],
+ "verdict": "pass"
+}

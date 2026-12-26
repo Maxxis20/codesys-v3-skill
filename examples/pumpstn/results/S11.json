@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "high float lifted with the transmitter at 1.0 m",
+ "checks": [
+  {
+   "check": "a pump starts",
+   "ok": true,
+   "after_s": [
+    0.5
+   ]
+  },
+  {
+   "check": "alarm contradiction",
+   "ok": true
+  },
+  {
+   "check": "the well empties, transmitter is believed again, the float is reported",
+   "ok": true
+  }
+ ],
+ "log": [
+  "     0.5 s  1.001 m  start Pump01",
+  "     0.5 s  1.001 m  alarm high float",
+  "     2.5 s  1.004 m  alarm transmitter",
+  "   120.5 s  0.642 m  start Pump02",
+  "   207.5 s  0.299 m  stop Pump01",
+  "   207.5 s  0.299 m  stop Pump02",
+  "   207.5 s  0.299 m  gone  high float",
+  "   207.5 s  0.299 m  gone  transmitter",
+  "   207.5 s  0.299 m  alarm high float hangs",
+  "   884.0 s  1.201 m  start Pump03",
+  "  1078.0 s  0.596 m  stop Pump03",
+  "  1531.5 s  1.201 m  start Pump01",
+  "  1816.5 s  0.598 m  stop Pump01",
+  "  2269.5 s  1.202 m  start Pump02",
+  "  2554.0 s  0.599 m  stop Pump02",
+  "  3006.0 s  1.202 m  start Pump03",
+  "  3200.0 s  0.597 m  stop Pump03"
+ ],
+ "verdict": "pass"
+}

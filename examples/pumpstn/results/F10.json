@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "hand pump at its lowest speed beside an automatic one; then a hold",
+ "checks": [
+  {
+   "check": "hand speed not below the lowest",
+   "ok": true,
+   "speed": 83.997
+  },
+  {
+   "check": "another pump ran beside it",
+   "ok": true
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  },
+  {
+   "check": "hold: start at 1.80 m",
+   "ok": true,
+   "level": 1.803
+  },
+  {
+   "check": "held at the lowest speed",
+   "ok": true
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  }
+ ],
+ "log": [
+  "     5.5 s  0.915 m  alarm hold",
+  "   338.5 s  1.803 m  start Pump02",
+  "  2429.0 s  0.600 m  stop Pump02",
+  "  2880.0 s  1.802 m  start Pump01"
+ ],
+ "verdict": "pass"
+}

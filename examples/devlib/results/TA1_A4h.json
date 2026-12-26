@@ -1,0 +1,143 @@
+{
+ "date": "2026-12-26 23:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "5dbb0bde19",
+ "lib_sources_sha256": "89c2cb5692c55364",
+ "stimulus": "1E11 and -1E11 into the filter, FiltT 60 s, with a good and with a bad signal",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "1e+11 into rF: the measurement goes on",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "rF": 50.0
+   }
+  },
+  {
+   "check": "1e+11 into rPv: the measurement goes on",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "rPv": 50.0
+   }
+  },
+  {
+   "check": "1e+11 into rMeas: the measurement goes on",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "rMeas": 50.0
+   }
+  },
+  {
+   "check": "no limit came",
+   "ok": true,
+   "seen": {
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false
+   }
+  },
+  {
+   "check": "while the signal is bad: inside what the transmitter can show",
+   "ok": true,
+   "seen": {
+    "Pv": 106.25
+   }
+  },
+  {
+   "check": "healed",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0
+   }
+  },
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "-1e+11 into rF: the measurement goes on",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "rF": 50.0
+   }
+  },
+  {
+   "check": "-1e+11 into rPv: the measurement goes on",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "rPv": 50.0
+   }
+  },
+  {
+   "check": "-1e+11 into rMeas: the measurement goes on",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "rMeas": 50.0
+   }
+  },
+  {
+   "check": "no limit came",
+   "ok": true,
+   "seen": {
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false
+   }
+  },
+  {
+   "check": "while the signal is bad: inside what the transmitter can show",
+   "ok": true,
+   "seen": {
+    "Pv": -2.500000476837158
+   }
+  },
+  {
+   "check": "healed",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0
+   }
+  },
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

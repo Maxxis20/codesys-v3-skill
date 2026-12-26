@@ -70,6 +70,7 @@ VAR RETAIN
     aGood : ARRAY[1..17] OF REAL := [0.0, 4.0, 20.0, 0.0, 100.0, 3.6, 21.0, 0.5, 2.0, 90.0, 80.0, 20.0, 10.0, 1.0, 5.0, 2.0, 0.0]; // the last good number of each REAL parameter
 END_VAR
 VAR_TEMP // copies for one call: every pin that is a number is read once, checked, and only the copy is used. No client reaches them
+    tBtn : BOOL;
     tTS : REAL;
     tRawLo : REAL;
     tRawHi : REAL;
@@ -113,6 +114,9 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     tParLim : BOOL;
     tUnack : BOOL;
     tStatus : WORD;
+    rSpan : LREAL; // what the transmitter can show, in EU
+    rTop : LREAL;
+    rBot : LREAL;
 END_VAR
 // every pin is read once, here or above its check; the block works on the copies and writes its outputs at the end
 tSim := Sim;
@@ -153,10 +157,16 @@ xRepl := NOT LibTake(ADR(DlyHHLL), ADR(aGood[16]), ADR(tDlyHHLL), 2.0, TRUE) OR 
 xRepl := NOT LibTake(ADR(SubstVal), ADR(aGood[17]), ADR(tSubstVal), 0.0, FALSE) OR xRepl;
 fbTs(OVR := tTS);
 tCyc := LibSecs(fbTs.TS);
-fbRst(X := OpReset);
-fbAck(X := OpAck);
-OpReset := FALSE;
-OpAck := FALSE;
+tBtn := OpReset; // cleared only when it was seen: a press that comes just after this look is still there in the next call
+IF tBtn THEN
+    OpReset := FALSE;
+END_IF
+fbRst(X := tBtn);
+tBtn := OpAck;
+IF tBtn THEN
+    OpAck := FALSE;
+END_IF
+fbAck(X := tBtn);
 IF fbRst.Q OR fbAck.Q THEN
     tUnack := FALSE;
     xRepl := FALSE;
@@ -192,6 +202,17 @@ IF NOT LibNumL(ADR(tF)) THEN
 END_IF
 IF NOT LibNum(ADR(tMeas)) THEN
     tMeas := LREAL_TO_REAL(tF);
+END_IF
+
+// a number, but further away than the transmitter can show: limited while the signal is bad, and the filter starts again from the first good measurement
+IF ABS(tRawHi - tRawLo) >= 1.0E-6 THEN
+    rSpan := ABS(REAL_TO_LREAL(tEuHi) - tEuLo);
+    rTop := tEuLo + (REAL_TO_LREAL(tBadHi) - tRawLo) * (REAL_TO_LREAL(tEuHi) - tEuLo) / (REAL_TO_LREAL(tRawHi) - tRawLo);
+    rBot := tEuLo + (REAL_TO_LREAL(tBadLo) - tRawLo) * (REAL_TO_LREAL(tEuHi) - tEuLo) / (REAL_TO_LREAL(tRawHi) - tRawLo);
+    IF tF < MIN(rTop, rBot) - rSpan OR tF > MAX(rTop, rBot) + rSpan THEN
+        xInit := FALSE;
+        tF := LIMIT(MIN(rTop, rBot), tF, MAX(rTop, rBot));
+    END_IF
 END_IF
 
 // scaling; the filter takes good values only

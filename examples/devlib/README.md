@@ -1,10 +1,10 @@
 # devlib: device library DevLib 1.0 for CODESYS, with faceplates and a demo plant
 
-Motor, valve, measurement and PID controller as a **real CODESYS library** (`DevLib, 1.0.4.0`), with one symbol and one faceplate per type inside
+Motor, valve, measurement and PID controller as a **real CODESYS library** (`DevLib, 1.0.7.0`), with one symbol and one faceplate per type inside
 the library. A small tank plant uses them. Pin names and behaviour follow a written specification that sister versions for PLCnext, TIA Portal and TwinCAT share; the specification
 is not published, and nothing here needs it.
 
-**Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 44 of 44 tests (`results.txt`, one record a test in
+**Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 54 of 54 tests (`results.txt`, one record a test in
 `results/`), a rig that writes NaN while the blocks work (`results-gap.txt`), a restart test (`results-restart.txt`), and both page styles operated with the mouse by script (`results-page.txt`).
 **Not a safety function**: a real overfill or emergency stop is hardwired or in a safety controller. `SafIlk` is only its image here.
 
@@ -107,14 +107,23 @@ The pins are declared at the head of each file in `lib/`. More than the common s
   bit 11 of `Status`, a line on the faceplate; from 1.0.2 on), `ParLim` of the measurement. The controller treats such a `Pv` as bad.
 - **The memory of a block repairs itself** (from 1.0.1 on). OPC UA serves the inner variables of a library block too, and a client can write them. In 1.0.0 a NaN
   in the integral of `LibPid` stayed there and the output stood at 100 % for good. A value that is thrown away is not set to 0 but starts again from what is still known; the table below says what each one costs. A wrong but possible number
-  cannot be recognised. The limit for a number that a block remembers is 1.1E12; the largest rightful one is far below (run hours in seconds: 3E9 in 100 years; the
+  cannot be recognised, except in the integral of the controller. The general limit for a number that a block remembers is 1.1E12; from 1.0.7 on the controller's output, derivative and ramp and the filter of the measurement have the
+  range of their own function (test A4h). **The integral has no range, it is kept three times**: the block writes all three copies at the end of a call, and when they differ at the start of the next one, a client wrote one of them; the
+  two that agree are right, and the controller goes on as if nobody had written (tests A4i, A4m). Working the integral out again from the output is worse: with the output at a limit it cannot be done. A range would be wrong: after Man to Auto with a large error the integral is rightly far outside of 0 to 100, and a limit that pulls it back
+  gives a wrong output when the error turns (test A4k: the library beside the plain law of a PID). 1.0.5 and 1.0.6 had such limits and were never published. **The derivative starts at 0 when the controller takes over**, from Man, tracking or a held output (test A4l): up to 1.0.6 a jump of the measurement
+  just before went into the integral with the wrong sign and stayed for the time of `Ti`. What remains, as with any controller of this kind: a wrong sample in the very call that takes over. The largest rightful integral is far below (run hours in seconds: 3E9 in 100 years; the
   integral at a gain of a million: 8E7, tested).
+- **`LibPid` with `BadAct` 0 (hold the output)**: if the measurement jumps just before it is reported bad, the held output contains the jump times `Kp`, and with `Td` above 0 the kick of the derivative as well; it can stand
+  at 0 or 100 % (measured once on the soft PLC, this and the next number; no shipped test records them: with `Td` 10 and a jump of 10 %, 100 % held instead of 40 %, and still there 15 s after healing). After healing the controller goes on from there without a step, and only the integral brings it back, in the time of `Ti`; with `Ti` 0 nothing does. Not repaired. The default, `BadAct` 1 (`SafeOut`), holds nothing;
+  after healing it goes on from `SafeOut`. `Td` 0 makes it smaller and does not cure it: measured with `Kp` 2, 60 % held instead of 40 %; in a model
+  with `Kp` 10, 100 %. Where the output must be held, report the bad signal before the measurement moves (short delay in the block of the measurement).
 - A signal that is out of range or no number in the **first call** after a start is bad at once, without `BadDly`: a motor interlocked on `Bad`
   gets no `Out` and counts no start. Every later change takes `BadDly`.
 - **Starts in `Sim` are not in the start history** and do not use up the start limit; `Sim` off while the motor runs is one start, because the contactor pulls in then
   (from 1.0.4 on). **It passes the same gate as every start**: past the start limit or without a permissive the motor stops instead. A valve has neither; its interlocks act in `Sim` too.
 - A negative `Kp` acts as 0 and sets `ParLim`: the direction is `Dir`. The integral stands meanwhile, also at a limit of the output (test SIM; in 1.0.3 it wound from 60 to 474 there in 80 s of block time).
 - **After a restart the output of a controller in Auto starts from 0, or from `OutLo`** and moves from there with `Kp` and `Ti`; the mode, the set value and the parameters are kept.
+- **`SpLo` or `SpHi` tightened while the set value in force lies outside of the new limit**: with `SpRate` above 0 it goes to the new limit on the ramp, without a step; with `SpRate` 0 at once (test A4j).
 - The age of a start does not count the time the PLC stood still: the start limit errs to the safe side.
 - **After a restart a motor in Auto whose `AutoCmd` is on starts in the first cycle.** Hold the request back if a person must release it.
 
@@ -131,6 +140,11 @@ A client that can write the outputs and the memory of a block can do this (found
 | Motor: `StartsSvc`, `rSecSvc` | maintenance is due later |
 | Measurement: `HH`, `H`, `L`, `LL` FALSE while the value is inside the hysteresis | the limit stays off until the value passes it again and the delay has run; in the demo P01 starts at 89.5 % with `LimHH` 90. `gap.sh` tests it far above the limit only, where it comes back in the next call |
 | Measurement: `fbGood.ET` large | `Bad` clears without `BadDly` |
+| Controller: the same number into two of `rI`, `rI2`, `rI3`, both within one gap between two calls | taken as the integral: a step of the output, up to its whole range (60 % from 40 %), then the loop settles with `Ti`. A huge one, or any with `Ti` 0, stays until the mode is switched to Man and back |
+| Controller: the inner flag `xPidOld` (Auto was on in the last call) | it goes around the three copies of the integral. FALSE in Auto: the integral starts again from the output; in a model, 0.2 s after a jump of the measurement, up to 35 % off, 7 min with `Ti` 120, for good with `Ti` 0. TRUE just before Man changes to Auto: no bumpless start, the output steps |
+| Controller: a number near the span into the ramp `rSp` | the set value in force jumps there and ramps back with `SpRate`: at most the time for 2 x span, and for the distance of the set value below `PvLo` if it lies there; with `SpRate` 0 it is back in the same call. The other side of this check: with `SpLo` and `SpHi` parked far outside, the ramp works only from one span below to one span above the span of the measurement; to a set value further out it goes by a step |
+| a button (`OpStart`, `OpStop`, `OpReset` and the others) | as if the operator had pressed it. No press is lost: a block clears a button only when it has seen it (from 1.0.7 on; before, a press between the reading and the clearing was lost: about 2 % of the presses, 29 of 1456, measured with 1.0.6 in the rig of `gap.sh`, whose blocks fill most of the cycle; that record is not shipped. None now, `results-gap.txt`) |
+| any inner delay: `ET` large | what it delays comes at once: an alarm, a limit, a fault of the motor or the valve |
 | Valve: `OpenCmd` changed again and again | the travel time starts again each time: a stuck valve is not found |
 
 ## What a thrown-away value costs
@@ -138,11 +152,11 @@ A client that can write the outputs and the memory of a block can do this (found
 | Value | Starts again from | Lost |
 |---|---|---|
 | `LibPid`: output | the last output that `OpOut` followed (in 1.0.1 from `SafeOut`, and with `BadAct` 0 it stayed there) | nothing in Auto; in Man it is the operator's value |
-| `LibPid`: integral | the present output, as when Auto is switched on | no step; the controller settles once more |
+| `LibPid`: integral, any number written into one of its three copies, also a possible one | the two that agree | nothing. No two agree (three different numbers, or two that are none): the present output, as when Auto is switched on. At rest that costs nothing; 0.2 s after a jump of the measurement with `Td` 10 the output was up to 42 % off, for the time of `Ti`, with `Ti` 0 until the mode is switched to Man and back (test A4n). The same number in two copies is not recognised, see above |
 | `LibPid`: derivative | 0 | one derivative kick is missing |
-| `LibPid`: set value in force, ramp | `OpSp`, or the external one in the same call | the rest of a set value ramp |
+| `LibPid`: set value in force, ramp | no number: `OpSp`, or the external one in the same call; more than one span outside of the span: the same, also with `SpLo` and `SpHi` parked at 1E30 | the rest of a set value ramp. A number nearer than that is not recognised: from there it ramps back with `SpRate` |
 | `LibPid`: simulated process | the present output | the simulated value jumps |
-| `LibAnalog`: filter | the measurement, or the value last shown when that is bad | the filter time once |
+| `LibAnalog`: filter, also a number that the transmitter cannot show | the measurement, or the value last shown when that is bad; a wrong number while the signal is bad: the end of the range | the filter time once |
 | `LibMotor`: run hours | the hours last shown | less than the last digit shown |
 | `LibMotor`: a start in the history | a start just now | the start limit can block earlier than it must, up to `StartWin` |
 | any delay or timer | 0 | the delay runs once more in full |
@@ -160,16 +174,23 @@ A client that can write the outputs and the memory of a block can do this (found
 | A4b (`cold.py`, `restart_2.py`) | no good signal in the first call, cold and warm: motor in Auto behind it, start counter | pass |
 | A4c (one a type; `cold.py`, `restart_2.py`) | NaN and both infinities into every REAL parameter; a NaN in every call from the first on, also over a restart | pass |
 | A4d (one a type) | NaN, both infinities and 3E38 written by a client into every REAL and LREAL that a block remembers, its delays included | pass |
+| A4h (`LibPid`, `LibAnalog`) | 1E11 and -1E11, numbers that the general check lets pass, into each number that the block remembers. On 1.0.4 the integral held the output at 100 %, a held output stood at 1E11, the ramp and a filter of 60 s were gone for good | pass |
+| A4i (`LibPid`) | numbers from -4000 to 4000 into the integral, also possible ones: the output stays and answers the next error at once | pass |
+| A4j (`LibPid`) | limits of the set value tightened: no step with a ramp; `SpLo` and `SpHi` parked at 1E30: a number of 1E11 in the ramp is gone in the next call | pass |
+| A4k (`LibPid`) | beside the plain law of a PID on the same loop, in the PLC: Man to Auto with an error of +45 and -45 %, then one sample 60 % off, a set value that crosses the measurement for 10 s, or noise of 2 %; `Ti` 120 and 0, `Td` 0 and 10: 18 runs of 300 s, the outputs differ by less than 0.05 %. On 1.0.6, with its limit on the integral, up to 50 % apart | pass |
+| A4l (`LibPid`) | the measurement jumps by 40 % 0.3 s before the controller takes over, from Man and from tracking: 24 runs beside the plain law; the derivative starts at 0 there. Before the repair up to 98 % apart | pass |
+| A4m (`LibPid`) | 4000 written in the PLC into each of the three copies of the integral, one per call, 0.2 s after a jump of the measurement of 1 % and of 10 % (output at its limit): 24 runs beside the plain law, as if nobody had written. With two copies and a start from the output instead: 16 % apart after 1 %, 42 % after 10 %, where the output stands at its limit | pass |
+| A4n (`LibPid`) | three different numbers in the three copies, in the same call: 24 runs; the integral starts again from the output. The record says what it costs: up to 42 % with `Td` 10, at most 0.2 % with `Td` 0 and jumps of up to 10 % | pass |
 | A4e (`LibPid`, `LibAnalog`) | what the guards themselves may break: a held output spoiled, external values that are no number, an integral of 8E7; on 1.0.1 these and the new check in A4c failed | pass |
 | A4f (`LibMotor`, `LibAnalog`) | 100 years of run hours stay; limits parked at 1E30 stay out of reach; a parameter spoiled together with its copy gets its start value; on 1.0.2 both failed; a parked `StartWin` lets the motor start: failed on 1.0.3 | pass |
 | A4g (`FB_ALARMS`) | the length of the demo's alarm list written by a client: it stays inside its 64 lines | pass |
 | M9, M10 | starts in `Sim` and the start limit; `Sim` off passes the start limit and the permissives; `TS` 1E-30 does not stop the supervision, 0.001 shows | pass |
-| gap (`gap.sh`) | 3000 to 8000 writes into each block while it works, NaN into the inputs, wrong numbers and states into the outputs: nothing moves. 0 of 5 on 1.0.3, 5 of 5 on 1.0.4 (`results-gap.txt`) | pass |
+| gap (`gap.sh`) | 1600 to 8000 writes into each block while it works, NaN into the inputs, wrong numbers and states into the outputs: nothing moves; every press of a button is taken. 6 of 6 (`results-gap.txt`); 0 of the first 5 on 1.0.3 | pass |
 | D1 to D5, P02 | the plant. D4: a wire break (within the loop: `SafeOut` within 1 s, back without a jump). D5: an alarm that goes before it is acknowledged keeps its line in the list | pass |
 | restart | latches, start history, counters, mode, parameters kept; run commands, timers, integrator fresh | pass |
 
 M4, M5, P3, P4 and SIM of the controller give the block its time (`TS`) and run 5 to 10 times faster than real time. The plant tests run 30 times faster, D4 and D5 at real speed.
-Each file in `results/` names the library version, a hash of its sources and the date.
+Each file in `results/` names the version of the library that the project used (not only the newest installed), a hash of its sources and the date; the other result files have them in the first lines.
 The first restart test failed: see point 3 above.
 
 ## Pages

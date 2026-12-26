@@ -38,3 +38,30 @@ def test_1_after_summer(p):
 
 def test_2_up(p):
     check(p, 0.0, 18.5)
+
+
+def side(p, what, band, ti, off, spoil):
+    for n, v in ("OFF", off), ("SPOIL", spoil), ("PBAND", band), ("TI", ti), ("GO", True):
+        p.write("G.Side." + n, v)
+    end = time.time() + 60
+    while p.get("G.Side.GO") or p.get("G.Side.BUSY"):
+        assert time.time() < end, "not done in 60 s"
+        time.sleep(0.05)
+    r = {n: round(p.get("G.Side." + n), 2) for n in ("Y0", "YA", "YB", "DIFF")}
+    print(f"   band {band:.0f} K, TI {ti:.0f} s, {what}: output {r['Y0']} % before; 1 s after it {r['YA']} %, plain law {r['YB']} %; largest difference in 40 min {r['DIFF']} %")
+    return [(band, what, r)] * (r["DIFF"] > 0.05)
+
+
+def test_3_bad_sample(p):
+    """one sample of the measurement 60 K off: the controller beside the plain law of a PI, the integral of which only stands still at a limit"""
+    bad = []
+    for band, ti in (60.0, 15.0), (40.0, 60.0):
+        for off in 60.0, -60.0:
+            bad += side(p, f"one sample {off:+.0f} K off", band, ti, off, False)
+    assert not bad, bad
+
+
+def test_4_spoiled(p):
+    """4000 written into one copy of the integral between two calls: as if nobody had written"""
+    bad = side(p, "4000 into the integral", 60.0, 15.0, 0.0, True) + side(p, "4000 into the integral", 40.0, 60.0, 0.0, True)
+    assert not bad, bad

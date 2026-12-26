@@ -54,13 +54,19 @@ def close():
 def library(name):
     """A library by its title, newest version. add_library('<text>') takes the text but does not resolve."""
     lm = (app() or prj()).get_library_manager()              # in a library project the manager belongs to the project
-    if name in [str(r.name).lstrip('#') for r in lm.references]:
-        return
+    old = [r for r in lm.references if str(r.name).lstrip('#') == name]
     a = [l for l in librarymanager.get_all_libraries(False) if l.displayname.split(',')[0] == name]
     if not a:
         raise SystemExit('library not installed: ' + name)
     a.sort(key=lambda l: [int(x) for x in re.findall(r'\d+', l.displayname.split(',')[1])])
+    if old:                                                 # a project keeps the version it was made with, also when a newer one is installed
+        now = str(getattr(old[0], 'effective_resolution', '') or old[0].name)
+        print('library in use: ' + now)
+        if now != a[-1].displayname:                        # a line of its own: scripts/stamp.py takes the one above
+            print('NEWEST INSTALLED: ' + a[-1].displayname + ': this project keeps the older one, a new project takes the newest')
+        return
     lm.add_placeholder(name, a[-1])
+    print('library in use: ' + a[-1].displayname)
 
 
 def new(name, device=DEVICE):

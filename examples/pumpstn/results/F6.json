@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "flow meter reads 0 with a good status, 4 h each at 10, 25 and 33 l/s",
+ "checks": [
+  {
+   "check": "10.0 l/s: alarm of the meter",
+   "ok": true
+  },
+  {
+   "check": "10.0 l/s: no cleaning, no lockout, pumps go on",
+   "ok": true,
+   "starts": 20
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  },
+  {
+   "check": "25.0 l/s: alarm of the meter",
+   "ok": true
+  },
+  {
+   "check": "25.0 l/s: no cleaning, no lockout, pumps go on",
+   "ok": true,
+   "starts": 1
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  },
+  {
+   "check": "33.0 l/s: alarm of the meter",
+   "ok": true
+  },
+  {
+   "check": "33.0 l/s: no cleaning, no lockout, pumps go on",
+   "ok": true,
+   "starts": 0
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  }
+ ],
+ "log": [
+  "    13.5 s  0.901 m  alarm flow meter"
+ ],
+ "verdict": "pass"
+}

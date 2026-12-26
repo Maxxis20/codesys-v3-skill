@@ -1,0 +1,25 @@
+# the station picture in its three styles, one pump runs and one is tripped; before it: G.Warp=20
+until G.nCycle>800 80
+wait 3
+# Model: thermal trip of Pump02
+click 1543 76
+wait 1
+click 1470 534
+until G.Hk[1].Therm[2]=TRUE 3
+# a click on the pump symbol opens its faceplate
+click 350 690
+until G.Sta[1].nRun>0 90
+wait 2
+shot img/style3-dark.png
+click 1355 25
+wait 4
+click 350 690
+until G.Sta[1].nRun>0 90
+wait 2
+shot img/style2-light.png
+click 765 25
+wait 4
+click 350 690
+until G.Sta[1].nRun>0 90
+wait 2
+shot img/style1-grey.png

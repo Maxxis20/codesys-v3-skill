@@ -29,6 +29,12 @@ VAR_GLOBAL
     {attribute 'symbol' := 'readwrite'}
     V : DevLib.LibValve; // on its way for a long time
     {attribute 'symbol' := 'readwrite'}
+    K : DevLib.LibMotor; // their buttons are pressed and counted
+    {attribute 'symbol' := 'readwrite'}
+    W : DevLib.LibValve;
+    {attribute 'symbol' := 'readwrite'}
+    xPress : BOOL; // test 6: only these two, so that many presses fall into a call
+    {attribute 'symbol' := 'readwrite'}
     xCountB : BOOL; // the block is where it should be: count
     {attribute 'symbol' := 'readwrite'}
     xCountM : BOOL;
@@ -58,7 +64,7 @@ VAR
     t0 : LTIME;
 END_VAR
 t0 := LTIME();
-FOR i := 1 TO G.N DO
+FOR i := 1 TO SEL(G.xPress, G.N, DINT#0) DO
     G.P(TS := 0.01);
     IF NOT F_IsNum(ADR(G.P.Out)) OR NOT F_IsNum(ADR(G.P.Sp)) OR NOT F_IsNum(ADR(G.P.PvUsed)) THEN
         G.nPid := G.nPid + 1;
@@ -93,6 +99,12 @@ FOR i := 1 TO G.N DO
         G.V.OpReset := TRUE;
     END_IF
 END_FOR
+IF G.xPress THEN
+    FOR i := 1 TO 2 * G.N DO
+        G.K(TS := 0.01);
+        G.W(TS := 0.01);
+    END_FOR
+END_IF
 G.tUsed := LTIME_TO_LREAL(LTIME() - t0) / 1.0E6;
 IF G.P.ParLim OR G.A.ParLim THEN
     G.nRepl := G.nRepl + 1;

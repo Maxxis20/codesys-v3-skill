@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "transmitter reads 0.5 m too much; then 1.0 m too little",
+ "checks": [
+  {
+   "check": "0.5 m: believed again once at most, then the floats run the station",
+   "ok": true,
+   "faults": 2
+  },
+  {
+   "check": "0.5 m: no overflow",
+   "ok": true,
+   "highest": 2.309
+  },
+  {
+   "check": "0.5 m: stays doubted until the operator resets",
+   "ok": true,
+   "hours_believed": 0
+  },
+  {
+   "check": "0.5 m: also when it reads right again",
+   "ok": true
+  },
+  {
+   "check": "0.5 m: the reset frees it",
+   "ok": true
+  },
+  {
+   "check": "-1.0 m: believed again once at most, then the floats run the station",
+   "ok": true,
+   "faults": 2
+  },
+  {
+   "check": "-1.0 m: no overflow",
+   "ok": true,
+   "highest": 2.366
+  },
+  {
+   "check": "-1.0 m: stays doubted until the operator resets",
+   "ok": true,
+   "hours_believed": 0
+  },
+  {
+   "check": "-1.0 m: also when it reads right again",
+   "ok": true
+  },
+  {
+   "check": "-1.0 m: the reset frees it",
+   "ok": true
+  }
+ ],
+ "log": [
+  "  3900.5 s  0.345 m  stop Pump03",
+  "  3900.5 s  0.345 m  gone  transmitter"
+ ],
+ "verdict": "pass"
+}

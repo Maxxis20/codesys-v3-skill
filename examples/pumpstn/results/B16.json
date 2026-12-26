@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "outputs of the step charts written once: supply, generator, cleaning",
+ "checks": [
+  {
+   "check": "on the mains: supply there, not on the generator",
+   "ok": true,
+   "gen": false
+  },
+  {
+   "check": "no pump is cleaned that is not blocked",
+   "ok": true
+  },
+  {
+   "check": "the pumps work",
+   "ok": true,
+   "starts": 7,
+   "high": 1.222
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  },
+  {
+   "check": "on the generator: it stays known",
+   "ok": true
+  },
+  {
+   "check": "and its supply too",
+   "ok": true
+  }
+ ],
+ "log": [
+  "   113.5 s  1.203 m  start Pump01",
+  "  1072.5 s  0.600 m  stop Pump01",
+  "  1298.5 s  1.202 m  start Pump02",
+  "  2256.0 s  0.600 m  stop Pump02",
+  "  2482.0 s  1.202 m  start Pump03",
+  "  2807.0 s  0.598 m  stop Pump03",
+  "  3033.5 s  1.202 m  start Pump01",
+  "  3990.5 s  0.600 m  stop Pump01",
+  "  4216.5 s  1.202 m  start Pump02",
+  "  4880.5 s  0.599 m  stop Pump02",
+  "  5107.0 s  1.203 m  start Pump03",
+  "  5432.5 s  0.598 m  stop Pump03",
+  "  5659.5 s  1.203 m  start Pump01",
+  "  6618.5 s  0.600 m  stop Pump01",
+  "  6844.5 s  1.203 m  start Pump02",
+  "  7438.0 s  0.780 m  stop Pump02",
+  "  7448.0 s  0.807 m  alarm mains",
+  "  7559.5 s  1.104 m  start Pump03"
+ ],
+ "verdict": "pass"
+}

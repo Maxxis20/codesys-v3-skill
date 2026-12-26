@@ -24,13 +24,13 @@ left for the few things that have no call, and those are named below.
 | Soft PLC: first user, login, load, start, boot application | proven | `reference/project-and-plc.md` |
 | Values over OPC UA, encrypted, the server's certificate pinned | proven; **certificates by hand** | `reference/project-and-plc.md` |
 | Operator page in WebVisu: shapes, texts, buttons, lamps, value entry, reusable symbols | proven, by script | `reference/operator-page.md` |
-| Curves whose points the PLC computes, movement, dark and light by a button | proven, by script | `reference/operator-page.md`, `pumpstn` (example, not published yet) |
+| Curves whose points the PLC computes, movement, dark and light by a button | proven, by script | `reference/operator-page.md`, `examples/pumpstn` |
 | Pop-ups as native dialogs, one for many devices; PID auto-tuner beside any loop | proven, by script | `reference/operator-page.md`, `pidtune` (example, not published yet) |
 | Trend | proven, but the page with the trend is **made once by hand** at your installation (five clicks, `cds.sh trend-template`); after that script imports and places it and sets variables, scales and time | `reference/operator-page.md` |
 | Table, alarm table | seen working when made by hand in the editor; **no script here places them and no template ships** | `reference/operator-page.md` |
 | WebVisu login page and HTTPS | proven; the login page is a **template made by hand**, certificate and HTTPS are **set by hand** once per PLC | `reference/operator-page.md` |
 | Add-ons with the CODESYS Installer: list them, install them, without an account | proven with two packages | `reference/project-and-plc.md` |
-| Modbus TCP server, MQTT client on the PLC, by script | proven on the soft PLC; without a licence MQTT ends after 2 h, Modbus with the runtime (measured once) | `reference/project-and-plc.md` |
+| Modbus TCP server, MQTT client on the PLC, by script | proven on the soft PLC; without a licence MQTT and BACnet end after 2 h, Modbus with the runtime (each measured once) | `reference/project-and-plc.md` |
 
 Never tell the user that a part marked "by hand" was made without a click.
 

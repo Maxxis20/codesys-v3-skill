@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "a run feedback hangs on the generator, then the mains is back",
+ "checks": [
+  {
+   "check": "back on the mains within 2 min",
+   "ok": true
+  },
+  {
+   "check": "no overflow, the other pumps run",
+   "ok": true,
+   "high": 1.395
+  }
+ ],
+ "log": [
+  "    10.5 s  0.928 m  alarm mains",
+  "   122.0 s  1.225 m  start Pump01",
+  "   147.5 s  1.212 m  stop Pump01",
+  "   147.5 s  1.212 m  gone  mains",
+  "   153.0 s  1.226 m  locked Pump01",
+  "   155.0 s  1.232 m  alarm Pump01 drive",
+  "   209.5 s  1.377 m  start Pump02",
+  "  1439.0 s  0.599 m  stop Pump02",
+  "  1665.0 s  1.202 m  start Pump03",
+  "  1990.0 s  0.598 m  stop Pump03",
+  "  2217.0 s  1.203 m  start Pump02",
+  "  3177.5 s  0.599 m  stop Pump02",
+  "  3404.0 s  1.203 m  start Pump03",
+  "  3729.5 s  0.598 m  stop Pump03",
+  "  3956.5 s  1.203 m  start Pump02",
+  "  4916.5 s  0.599 m  stop Pump02",
+  "  5143.0 s  1.203 m  start Pump03",
+  "  5468.5 s  0.598 m  stop Pump03",
+  "  5695.5 s  1.203 m  start Pump02",
+  "  6654.0 s  0.600 m  stop Pump02",
+  "  6880.0 s  1.203 m  start Pump03",
+  "  7205.0 s  0.598 m  stop Pump03",
+  "  7431.5 s  1.202 m  start Pump02",
+  "  8388.5 s  0.599 m  stop Pump02",
+  "  8615.0 s  1.203 m  start Pump03",
+  "  8940.5 s  0.598 m  stop Pump03",
+  "  9167.0 s  1.202 m  start Pump02",
+  " 10125.0 s  0.599 m  stop Pump02",
+  " 10351.5 s  1.203 m  start Pump03",
+  " 10677.0 s  0.598 m  stop Pump03",
+  " 10904.0 s  1.203 m  start Pump02"
+ ],
+ "verdict": "pass"
+}

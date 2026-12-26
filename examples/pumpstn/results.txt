@@ -1,0 +1,92 @@
+2026-12-26, one build, DevLib, 1.0.7.0 (Examples), sources 190a28dab6, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values and the events).
+
+One station (tests.sh): 79 of 79
+  P1   pass  4 checks  dry-weather inflow of the daily curve, 4 h
+  P2   pass  6 checks  impeller of the next pump blocked for good; then one that turning backwards frees
+  P3   pass  9 checks  thermal switch of the running pump opens three times; then seal leak
+  S1   pass  5 checks  38 l/s, more than one pump delivers, 4 h
+  S2   pass  4 checks  12 runs in turn; then by hours; then one pump off
+  S3   pass  4 checks  start limit 1 in an hour
+  S4   pass  12 checks  transmitter 3.0 mA; frozen at 1.0 m while the well fills; frozen while a pump runs. 2 h each
+  S5   pass  7 checks  storm, 45 l/s more
+  S6   pass  3 checks  4 h of the daily curve; then over midnight
+  S7   pass  3 checks  Pump02 loses a fifth of its flow after its baseline
+  S8   pass  5 checks  mains failure at 1.0 m with a pump running, back after 20 min; inflow 38 l/s
+  S9   pass  7 checks  03:00, from a run and from a standing well
+  S10  pass  4 checks  seven days of the daily curve
+  S11  pass  3 checks  high float lifted with the transmitter at 1.0 m
+  F2   pass  2 checks  inflow equal to the pumped flow, all pumps running, 2 h
+  F3   pass  2 checks  converter pump beside the fixed one
+  F4   pass  4 checks  Auto to Manual while the pump turns backwards
+  F5   pass  4 checks  high float hangs, 3 h; with a good and with a dead transmitter
+  F6   pass  9 checks  flow meter reads 0 with a good status, 4 h each at 10, 25 and 33 l/s
+  F7   pass  3 checks  no voltage at the pumps for 5 min, the mains signal stays; two pumps ran
+  F8   pass  2 checks  on the generator (one pump allowed) the others are started by hand; then a hand pump first
+  F9   pass  6 checks  wire of the low float broken, at 1.0 m and while a pump runs
+  F10  pass  6 checks  hand pump at its lowest speed beside an automatic one; then a hold
+  F11  pass  2 checks  fixed pump blocked for good: it cannot turn backwards
+  F12  pass  77 checks  NaN and infinity in signals and set values
+  F13  pass  1 checks  the pump whose turn it is rests
+  E1   pass  6 checks  one dry day without and one with the tariff; hours above 1.5 x the median of the day are dear; then a storm in a dear hour
+  X1   pass  1 checks  current of Pump01 at 2 A: it runs dry
+  R1   pass  4 checks  all thermal switches read open for one pass; then open while there is no voltage
+  R2   pass  3 checks  Station 2: meter reads 0 at 49 l/s, the well falls slowly; then a pump that is really blocked
+  R3   pass  1 checks  transmitter dead and then the wire of the low float broken
+  R4   pass  3 checks  low float open for 4 s at 1.0 m, then good again
+  R5   pass  1 checks  hold while the fixed pump runs by hand
+  R6   pass  2 checks  transmitter frozen at 2.2 m, overflow
+  R7   pass  1 checks  a running hand pump is switched to Auto while the level wants a pump
+  R8   pass  1 checks  a flow of 1E10 for one pass
+  R9   pass  1 checks  two pumps wanted, 20 min after the change to the generator (Station 2, two allowed)
+  R10  pass  6 checks  the main is partly shut: much pressure, little flow, the meter is right
+  R11  pass  2 checks  the reading freezes while a pump runs, then all pumps are switched off
+  R12  pass  10 checks  transmitter reads 0.5 m too much; then 1.0 m too little
+  R13  pass  2 checks  a hold comes while a converter pump and the young fixed pump run
+  R14  pass  1 checks  cleaning on the generator
+  R15  pass  1 checks  steady overflow with three pumps, one trips; at eight times after the level has settled
+  K2   pass  3 checks  high float hangs and the transmitter is dead, 20 l/s; the transmitter dies later; a storm with a flickering low float
+  K4   pass  6 checks  the meter fails while the level stands still with three pumps: no number, then 0
+  K5   pass  6 checks  pump limit of the generator: a request that comes back in the minimum run, and a second start by hand
+  K6   pass  2 checks  a run feedback hangs on the generator, then the mains is back
+  K7   pass  12 checks  no number in set values of the library blocks inside; one pump only
+  K8   pass  7 checks  converters that lose their feedback with the voltage, too early or for longer; then a real fault of a drive
+  K9   pass  1 checks  totals of a pump after years: 3000 h, 400 000 m3, 60 000 kWh, then one hour more
+  K10  pass  3 checks  a low float that never goes down; healthy floats with a dead transmitter
+  K11  pass  1 checks  Manual while it turns backwards, then Start: the speed
+  K12  pass  4 checks  on the generator (one pump allowed) a run feedback hangs, 3 h; that pump Off; its thermal switch open; then a contactor that is really welded
+  K13  pass  4 checks  3 h after a storm, and with a high float found hanging: the transmitter is gone for 1 s
+  K14  pass  1 checks  dead transmitter and a hanging high float: the well is emptied to the low float, then a wave lifts that float again after 1 to 10 s
+  K15  pass  1 checks  the transmitter is dead for 1 to 2 h while the pumps run by the floats, then good again at the reading at which it died
+  B1   pass  6 checks  a low float that never goes down and a dead transmitter: 12 h at 5 l/s, 8 h at 10 l/s; the same with a frozen one
+  B2   pass  4 checks  three pumps run and all thermal switches open together, closed again after 30 s
+  B3   pass  14 checks  the start of one pump pulls the voltage of all down for 2 s, 1 s or 8 s after it, seen by the voltage relay or not; 38 and 60 l/s, 3 h each
+  B4   pass  4 checks  the main is shut for 25 min at 10 l/s, then open again; with a good and with a dead transmitter
+  B5   pass  4 checks  all pumps lose their feedback: 1 s apart; with one feedback that hangs; again and again
+  B6   pass  4 checks  on the generator: the converter pump that runs stands still while its feedback stays on; the same with a current that is no number
+  B7   pass  2 checks  transmitter dead, high float hangs: waves of 0.5 s at the low float, for two minutes
+  B8   pass  11 checks  no number, infinity, 1E9, -1E9 and -5 written into 46 values that the station remembers, all at once, twice in each run of 3 h at 20 l/s; places in lists outside of them
+  B9   pass  1 checks  a client changes the scaling of the transmitter to 40 mA and the times of a motor block
+  B10  pass  6 checks  no number, 1E9 and -1E9 written into the timers of the two sequences while they count: the wait for the supply, each step of the cleaning
+  B11  pass  7 checks  no number, 1E9 and -1E9 written into the inputs and outputs of a station and its pumps, all the time while it works
+  B12  pass  2 checks  inputs of the library blocks that the station does not use, written once and left so: simulation, local mode, interlocks, a set value from outside
+  B13  pass  3 checks  the kept good set of values spoiled, then a set value that is refused
+  B14  pass  14 checks  README, 'What a client can still do': each row that says a value comes back
+  B15  pass  12 checks  1E11 and -1E11, numbers but impossible, into the memory of the level controller and the level measurement while a pump holds the level
+  B16  pass  6 checks  outputs of the step charts written once: supply, generator, cleaning
+  B17  pass  4 checks  the time an alarm has waited, spoiled while its cause stands: no number, -1E9
+  B18  pass  5 checks  the pumped volume of the flow meter check after 1E9 litres (470 days at Station 3); 'has emptied the well' written into a pump
+  B19  pass  2 checks  nominal flow and current of the pumps, possible but wrong numbers, written all the time while the station works, 12 s
+  B20  pass  2 checks  indexes of the test bench itself, written all the time while it runs, 8 s: a stopped program judges nothing
+  B21  pass  7 checks  'the chart cleans' written once into a pump that runs in Manual, and into the others
+  B22  pass  4 checks  a flood of 2000 l/s over the weir, level 3.76 m
+  B23  pass  28 checks  the step flags of the two charts, which OPC UA serves: no step active, two active, on the mains and on the generator
+
+The chain (chain.sh): 5 of 5
+  F1   pass  7 checks  five dry days of the chain, all pumps healthy
+  K7b  pass  7 checks  no number, infinity and 1E300 written into the clock of the plant
+  N1   pass  6 checks  link of Station 1 cut for 30 min
+  N2   pass  7 checks  Station 2 put to 2.20 m with its pumps off; then the link of Station 2 cut
+  N3   pass  9 checks  storm at 02:00 on Station 1, one day of the chain
+
+Restart of the soft PLC during an overflow (restart.sh): 1 of 1
+  F15  pass  22 checks  restart of the controller during an overflow

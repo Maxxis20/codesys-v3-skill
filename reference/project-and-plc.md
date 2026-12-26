@@ -36,6 +36,8 @@ CODESYS.exe --profile="CODESYS V3.5 SP22 Patch 1" --noUI --runscript="C:\work\jo
    messages ("Unexpected token '}'", "iotaskmap").
 3. Library: take the object from `librarymanager.get_all_libraries(False)` and call `lm.add_placeholder('Standard', lib)`.
    `add_library('<text>')` accepts the text and does not resolve it.
+   **A project keeps the version it was made with**, also when a newer one is installed: `r.effective_resolution` of the reference tells it, and `library('<name>')` in a job prints it. A test that
+   shall prove a new library needs a new project, or the version checked first. `scripts/stamp.py` writes the version in use, the date and a checksum of the loaded sources at the top of a result file.
    Names that ST refuses for a variable, upper or lower case: `S`, `R`, `ST` (so also `sT`), `Add`, `By`. The messages do not say so.
 4. `app.create_pou(name, PouType.Program)`, `app.create_gvl(name)`, then `textual_declaration.replace(...)`, `textual_implementation.replace(...)`.
 
@@ -97,10 +99,23 @@ Measured over a restart of the service of Control Win:
 
 ## Tests in plant time
 
-Example `pumpstn` (example, not published yet). Give every block its time step as an input (`TS`) and use no `TON`: the program then runs its passes of 0.5 s in a loop, up to 40 ms
+Example `examples/pumpstn`. Give every block its time step as an input (`TS`) and use no `TON`: the program then runs its passes of 0.5 s in a loop, up to 40 ms
 in a cycle, until a time that the test sets. Measured: 7200 s of one station in 0.4 s, five days of a chain of three in 22 s. Several copies of the
 block under test let eight test clients run side by side. Let the PLC itself record events with their time; OPC UA is too slow to see them.
-A client can write inputs of an instance, not its outputs. Eight clients that connect in the same moment: one was lost; start them 0.5 s apart.
+With `'readwrite'` on an instance a client can write everything in it: inputs, outputs, inner variables, also of blocks from a compiled library (measured). An output that the program writes
+is right again after the next call; an input that the program never passes keeps what the client wrote, for good: `Sim` of a library block, a mode, an interlock. Set such inputs in every call. Read each pin
+once per call, calculate in `VAR_TEMP`, write the outputs at the end; no loop counter or pointer in `VAR`. An `ACTION` of a function block has **its own** `VAR_TEMP`: what it writes there does not come back to the body; use a function with a `VAR_IN_OUT`.
+Give each number that a block remembers the range of its function, not a general limit, and test with values just outside of it: 1E11 is found by almost any check, 130 % is not.
+Not the integral of a controller: after Man to Auto with a large error it is rightly far outside of 0 to 100, and any limit worked out from P and D of one call spoils a later one (seen: 80 % instead of 22 %). Keep it
+three times, write all copies at the end of the call and compare them at the start of the next: the two that agree are right. Do not work it out again from the output: at a limit the output does not tell it
+(seen in a model: 40 % off), and a derivative kick in the last output goes into the integral. On the way from Man to Auto start the derivative at 0 and set I = Out - P. Test such guards beside the plain law without any guard, on the same loop.
+An output of a chart or an inner block that is read **before** that block is called carries what a client wrote into it: read it after the call. A button is cleared only when it was seen
+(`t := OpStop; IF t THEN OpStop := FALSE; END_IF`): cleared in any case, a press between the reading and the clearing is lost, about 2 % in a full cycle.
+OPC UA serves the flags of the steps of a chart too (`Step.x`, `Step._x`), and one write stops the chart for good or makes two steps active. Do not serve chart instances that no client needs; where
+one is served, count the active steps (`_x`) before each call, and when it is not one, copy an instance that never ran over it, from a list without the attribute `symbol`.
+That finds one write; two between the same two calls (the active step FALSE, another TRUE) move the chart and are not found. The flag that starts the integral of a controller again (Auto was on in the last call) needs the same
+three copies as the integral.
+Eight clients that connect in the same moment: one was lost; start them 0.5 s apart.
 A connection can still be lost: exit code 3, repeat.
 Lanes of different length: let each lane go through all test files by itself instead of waiting for the slowest after each file.
 On a Mac a Time Machine backup can cut every connection at once ("No route to host"): `tmutil status` before a long run.
@@ -118,6 +133,7 @@ The faults of a plant model belong in retained memory, or a restart test mends t
 | CFC | none | not tried |
 
 An action with qualifier `P` runs twice. What must happen once belongs in the step's `entry`.
+An output that is set in `entry` alone keeps, until the next step, whatever a client writes over it. Set the outputs of a step in its `main` action too (tests: `examples/pumpstn`, B16).
 
 ## Build and messages
 
@@ -176,6 +192,8 @@ port (11740) closed to the network.
 
 Measured on Control Win. Without a licence, one run with everything in one PLC: the MQTT client ends 2 h 0 min after the start of the service (its log line at the start says 30 minutes, which was not so), the Modbus TCP
 server has no end of its own and runs until the runtime stops after 2 h 5 min. The program goes on without the MQTT client. A start of the service gives all of it back.
+BACnet (the add-on CODESYS BACnet 2.0.0.0) answered for 2 h 1 min in that run: measured once. It has no login, so it was reachable from one test client only and was switched off again in the
+configuration of the runtime after the test. There is no script for BACnet in this skill.
 
 - **Modbus TCP server**: `device.add('Ethernet', id)`, below it "ModbusTCP Server Device", both ids from the device repository. It runs on plain sockets, without Npcap.
   Registers: `parameter.io_mapping.variable = 'Application.G.wCount'`. Holding registers go from the client to the PLC, input registers from the PLC to the client; a PLC

@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "all thermal switches read open for one pass; then open while there is no voltage",
+ "checks": [
+  {
+   "check": "four drop-outs are no trip",
+   "ok": true
+  },
+  {
+   "check": "nor is a switch without voltage",
+   "ok": true
+  },
+  {
+   "check": "one trip, three mains failures: tripped, not locked",
+   "ok": true
+  },
+  {
+   "check": "a contact that closes for one pass is no new trip",
+   "ok": true
+  }
+ ],
+ "log": [
+  "    76.0 s  1.204 m  start Pump02",
+  "   188.5 s  1.316 m  stop Pump02",
+  "   198.5 s  1.356 m  alarm no voltage",
+  "   308.5 s  1.796 m  gone  no voltage",
+  "   369.0 s  2.038 m  start Pump03",
+  "   399.0 s  2.050 m  start Pump01",
+  "   429.0 s  2.004 m  start Pump02",
+  "   509.0 s  1.842 m  stop Pump01",
+  "   509.0 s  1.842 m  locked Pump01",
+  "   511.0 s  1.839 m  alarm Pump01 thermal trip",
+  "   568.5 s  1.740 m  stop Pump02",
+  "   568.5 s  1.740 m  stop Pump03",
+  "   578.5 s  1.780 m  alarm mains",
+  "   689.5 s  2.224 m  alarm high level",
+  "   690.0 s  2.226 m  start Pump03",
+  "   768.5 s  2.200 m  stop Pump03",
+  "   768.5 s  2.200 m  gone  mains",
+  "   794.0 s  2.302 m  alarm high float",
+  "   830.5 s  2.448 m  start Pump02",
+  "   860.5 s  2.458 m  start Pump03",
+  "   968.5 s  2.269 m  stop Pump02",
+  "   968.5 s  2.269 m  stop Pump03",
+  "   978.5 s  2.309 m  alarm mains",
+  "  1086.5 s  2.734 m  alarm overflow",
+  "  1090.0 s  2.742 m  start Pump02",
+  "  1168.5 s  2.667 m  stop Pump02",
+  "  1168.5 s  2.667 m  gone  mains",
+  "  1230.5 s  2.764 m  start Pump03",
+  "  1260.5 s  2.711 m  start Pump02",
+  "  1330.5 s  2.585 m  gone  overflow",
+  "  1368.5 s  2.516 m  stop Pump02",
+  "  1368.5 s  2.516 m  stop Pump03",
+  "  1378.5 s  2.556 m  alarm mains",
+  "  1424.5 s  2.734 m  alarm overflow",
+  "  1490.0 s  2.764 m  start Pump03",
+  "  1568.5 s  2.670 m  stop Pump03",
+  "  1568.5 s  2.670 m  gone  mains",
+  "  1630.5 s  2.764 m  start Pump02",
+  "  1660.5 s  2.711 m  start Pump03",
+  "  1730.5 s  2.585 m  gone  overflow"
+ ],
+ "verdict": "pass"
+}

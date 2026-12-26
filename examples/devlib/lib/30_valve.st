@@ -72,6 +72,7 @@ VAR RETAIN
     aGood : ARRAY[1..2] OF REAL := [0.0, 15.0]; // the last good number of each REAL parameter
 END_VAR
 VAR_TEMP // copies for one call: every pin that is a number is read once, checked, and only the copy is used. No client reaches them
+    tBtn : BOOL;
     tTS : REAL;
     tTravTime : REAL;
     tCyc : LREAL; // seconds of this call
@@ -117,15 +118,27 @@ xRepl := NOT LibTake(ADR(TS), ADR(aGood[1]), ADR(tTS), 0.0, FALSE) OR xRepl;
 xRepl := NOT LibTake(ADR(TravTime), ADR(aGood[2]), ADR(tTravTime), 15.0, TRUE) OR xRepl;
 fbTs(OVR := tTS);
 tCyc := LibSecs(fbTs.TS);
-fbOpen(X := OpOpen);
-fbClose(X := OpClose);
-fbRst(X := OpReset);
+tBtn := OpOpen; // cleared only when it was seen: a press that comes just after this look is still there in the next call
+IF tBtn THEN
+    OpOpen := FALSE;
+END_IF
+fbOpen(X := tBtn);
+tBtn := OpClose;
+IF tBtn THEN
+    OpClose := FALSE;
+END_IF
+fbClose(X := tBtn);
+tBtn := OpReset;
+IF tBtn THEN
+    OpReset := FALSE;
+END_IF
+fbRst(X := tBtn);
 fbRstIn(X := ResetIn);
-fbAck(X := OpAck);
-OpOpen := FALSE;
-OpClose := FALSE;
-OpReset := FALSE;
-OpAck := FALSE;
+tBtn := OpAck;
+IF tBtn THEN
+    OpAck := FALSE;
+END_IF
+fbAck(X := tBtn);
 xRst := fbRst.Q OR fbRstIn.Q;
 IF xRst OR fbAck.Q THEN
     tUnack := FALSE;

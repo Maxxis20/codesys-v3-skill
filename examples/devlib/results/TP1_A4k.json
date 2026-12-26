@@ -1,0 +1,227 @@
+{
+ "date": "2026-12-26 23:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "5dbb0bde19",
+ "lib_sources_sha256": "89c2cb5692c55364",
+ "stimulus": "the controller beside the plain law of a PID, on the same loop in the PLC: Man 40 % to Auto with an error of +45 and -45 %, then one sample 60 % off, a set value that crosses the measurement for 10 s, or noise",
+ "samples": [],
+ "checks": [
+  {
+   "check": "one sample 60 % off, error +45 %, Ti 120, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 27.282,
+    "OutPlain": 27.282,
+    "IntPlain": 130.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "one sample 60 % off, error +45 %, Ti 120, Td 10: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 29.814,
+    "OutPlain": 29.814,
+    "IntPlain": 130.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "one sample 60 % off, error +45 %, Ti 0, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 39.911,
+    "OutPlain": 39.911,
+    "IntPlain": 130.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "one sample 60 % off, error -45 %, Ti 120, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 52.683,
+    "OutPlain": 52.683,
+    "IntPlain": -50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "one sample 60 % off, error -45 %, Ti 120, Td 10: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 50.165,
+    "OutPlain": 50.165,
+    "IntPlain": -50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "one sample 60 % off, error -45 %, Ti 0, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 40.06,
+    "OutPlain": 40.06,
+    "IntPlain": -50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "set value on the other side for 10 s, error +45 %, Ti 120, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 7.736,
+    "OutPlain": 7.736,
+    "IntPlain": 130.0,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "set value on the other side for 10 s, error +45 %, Ti 120, Td 10: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 23.649,
+    "OutPlain": 23.649,
+    "IntPlain": 130.0,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "set value on the other side for 10 s, error +45 %, Ti 0, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 19.391,
+    "OutPlain": 19.391,
+    "IntPlain": 130.0,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "set value on the other side for 10 s, error -45 %, Ti 120, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 65.841,
+    "OutPlain": 65.841,
+    "IntPlain": -50.0,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "set value on the other side for 10 s, error -45 %, Ti 120, Td 10: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 55.376,
+    "OutPlain": 55.376,
+    "IntPlain": -50.0,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "set value on the other side for 10 s, error -45 %, Ti 0, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 53.739,
+    "OutPlain": 53.739,
+    "IntPlain": -50.0,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "noise of 2 %, error +45 %, Ti 120, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 24.157,
+    "OutPlain": 24.157,
+    "IntPlain": 129.175,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "noise of 2 %, error +45 %, Ti 120, Td 10: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 0.395,
+    "OutPlain": 0.395,
+    "IntPlain": 129.175,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "noise of 2 %, error +45 %, Ti 0, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 36.72,
+    "OutPlain": 36.72,
+    "IntPlain": 129.175,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "noise of 2 %, error -45 %, Ti 120, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 49.442,
+    "OutPlain": 49.442,
+    "IntPlain": -50.825,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "noise of 2 %, error -45 %, Ti 120, Td 10: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 22.222,
+    "OutPlain": 22.222,
+    "IntPlain": -50.825,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "noise of 2 %, error -45 %, Ti 0, Td 0: the same output",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffLate": 0.0,
+    "OutLib": 36.72,
+    "OutPlain": 36.72,
+    "IntPlain": -50.825,
+    "nHit": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "low float open for 4 s at 1.0 m, then good again",
+ "checks": [
+  {
+   "check": "the transmitter is doubted",
+   "ok": true
+  },
+  {
+   "check": "and believed again without a reset",
+   "ok": true
+  },
+  {
+   "check": "normal running",
+   "ok": true,
+   "start": [
+    1.2015467882156372
+   ],
+   "stop": [
+    0.5988801121711731
+   ]
+  }
+ ],
+ "log": [
+  "    79.0 s  1.005 m  alarm transmitter",
+  "   214.5 s  1.186 m  gone  transmitter",
+  "   226.0 s  1.201 m  start Pump01",
+  "   510.5 s  0.599 m  stop Pump01",
+  "   962.5 s  1.201 m  start Pump02",
+  "  1247.5 s  0.598 m  stop Pump02",
+  "  1700.0 s  1.201 m  start Pump03",
+  "  1894.0 s  0.596 m  stop Pump03",
+  "  2347.5 s  1.201 m  start Pump01",
+  "  2632.5 s  0.598 m  stop Pump01",
+  "  3085.5 s  1.202 m  start Pump02",
+  "  3370.0 s  0.599 m  stop Pump02",
+  "  3822.0 s  1.202 m  start Pump03"
+ ],
+ "verdict": "pass"
+}

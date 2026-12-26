@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "fixed pump blocked for good: it cannot turn backwards",
+ "checks": [
+  {
+   "check": "3 cleanings, then locked, cleaning over",
+   "ok": true,
+   "cleanings": [
+    287.0,
+    394.0,
+    501.0
+   ]
+  },
+  {
+   "check": "no pump left: alarm of priority 1",
+   "ok": true
+  }
+ ],
+ "log": [
+  "   226.0 s  1.201 m  start Pump03",
+  "   287.0 s  1.196 m  stop Pump03",
+  "   287.0 s  1.196 m  cleaning Pump03",
+  "   303.0 s  1.217 m  start Pump03",
+  "   394.0 s  1.201 m  stop Pump03",
+  "   394.0 s  1.201 m  cleaning Pump03",
+  "   410.0 s  1.223 m  start Pump03",
+  "   501.0 s  1.207 m  stop Pump03",
+  "   501.0 s  1.207 m  cleaning Pump03",
+  "   517.0 s  1.228 m  start Pump03",
+  "   607.5 s  1.212 m  stop Pump03",
+  "   607.5 s  1.212 m  locked Pump03",
+  "   609.5 s  1.215 m  alarm Pump03 blocked",
+  "   613.0 s  1.219 m  alarm no pump"
+ ],
+ "verdict": "pass"
+}

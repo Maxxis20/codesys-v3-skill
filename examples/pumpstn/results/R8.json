@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "a flow of 1E10 for one pass",
+ "checks": [
+  {
+   "check": "refused",
+   "ok": true,
+   "added_m3": 0.052
+  }
+ ],
+ "log": [
+  "   113.5 s  1.203 m  start Pump02"
+ ],
+ "verdict": "pass"
+}

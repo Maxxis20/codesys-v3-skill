@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "the main is partly shut: much pressure, little flow, the meter is right",
+ "checks": [
+  {
+   "check": "the meter is not blamed, no pump cleaned or locked",
+   "ok": true,
+   "flow": 13.65,
+   "seen": []
+  },
+  {
+   "check": "a dead meter is found here too",
+   "ok": true
+  },
+  {
+   "check": "and the volume follows the pump curve, within 10 %",
+   "ok": true,
+   "counted_m3": 72.452,
+   "true_m3": 72.426
+  },
+  {
+   "check": "nor blamed while the transmitter is dead",
+   "ok": true
+  },
+  {
+   "check": "no alarm of the meter then",
+   "ok": true,
+   "starts": 4
+  },
+  {
+   "check": "a dead meter is found with a dead transmitter too, in the first run",
+   "ok": true,
+   "after_s": 20.0
+  }
+ ],
+ "log": [
+  "    10.5 s  0.914 m  alarm transmitter",
+  "  1050.0 s  2.300 m  start Pump03",
+  "  1050.0 s  2.300 m  alarm high float",
+  "  1070.0 s  2.266 m  alarm flow meter",
+  "  1075.0 s  2.248 m  gone  high float",
+  "  1662.5 s  0.300 m  stop Pump03",
+  "  3163.0 s  2.300 m  start Pump01",
+  "  3163.0 s  2.300 m  alarm high float",
+  "  3188.0 s  2.249 m  gone  high float",
+  "  3775.5 s  0.300 m  stop Pump01",
+  "  5276.0 s  2.300 m  start Pump02",
+  "  5276.0 s  2.300 m  alarm high float",
+  "  5301.0 s  2.249 m  gone  high float",
+  "  5888.5 s  0.300 m  stop Pump02"
+ ],
+ "verdict": "pass"
+}

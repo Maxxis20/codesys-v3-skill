@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "Manual while it turns backwards, then Start: the speed",
+ "checks": [
+  {
+   "check": "runs forwards at 100 %",
+   "ok": true,
+   "speed": 100.0
+  }
+ ],
+ "log": [
+  "   226.0 s  1.201 m  start Pump01",
+  "   287.0 s  1.196 m  stop Pump01",
+  "   287.0 s  1.196 m  cleaning Pump01",
+  "   303.0 s  1.217 m  start Pump01",
+  "   306.5 s  1.222 m  stop Pump01",
+  "   312.0 s  1.229 m  alarm no pump",
+  "   506.5 s  1.489 m  start Pump01",
+  "   507.0 s  1.489 m  gone  no pump"
+ ],
+ "verdict": "pass"
+}

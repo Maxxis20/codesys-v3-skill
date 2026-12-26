@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "a low float that never goes down; healthy floats with a dead transmitter",
+ "checks": [
+  {
+   "check": "good transmitter, 3 h: no dry run",
+   "ok": true,
+   "low": 0.552
+  },
+  {
+   "check": "dead transmitter, healthy floats, 6 h: no alarm of the low float",
+   "ok": true,
+   "seen": [
+    "high float",
+    "transmitter"
+   ]
+  },
+  {
+   "check": "dead transmitter too: one dry stop ends the emptying, the other pumps are kept for the next filling",
+   "ok": true,
+   "starts": [
+    2100.0,
+    5702.5,
+    9304.5
+   ],
+   "high": 2.304,
+   "locked": 0
+  }
+ ],
+ "log": [
+  "    10.5 s  0.907 m  alarm transmitter",
+  "  2100.0 s  2.300 m  start Pump02",
+  "  2100.0 s  2.300 m  alarm high float",
+  "  2121.0 s  2.248 m  gone  high float",
+  "  2636.5 s  0.256 m  stop Pump02",
+  "  2636.5 s  0.256 m  alarm Pump02 dry run",
+  "  3236.5 s  0.656 m  gone  Pump02 dry run",
+  "  5702.5 s  2.300 m  start Pump03",
+  "  5702.5 s  2.300 m  alarm high float",
+  "  5723.5 s  2.249 m  gone  high float",
+  "  6239.0 s  0.256 m  stop Pump03",
+  "  6239.0 s  0.256 m  alarm Pump03 dry run",
+  "  6839.0 s  0.656 m  gone  Pump03 dry run",
+  "  9304.5 s  2.300 m  start Pump01",
+  "  9304.5 s  2.300 m  alarm high float",
+  "  9325.5 s  2.248 m  gone  high float",
+  "  9841.0 s  0.256 m  stop Pump01",
+  "  9841.0 s  0.256 m  alarm Pump01 dry run",
+  " 10441.0 s  0.656 m  gone  Pump01 dry run"
+ ],
+ "verdict": "pass"
+}

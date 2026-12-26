@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "mains failure at 1.0 m with a pump running, back after 20 min; inflow 38 l/s",
+ "checks": [
+  {
+   "check": "pumps stop at once",
+   "ok": true,
+   "after_s": [
+    0.5
+   ]
+  },
+  {
+   "check": "first on the generator 60 s after it is ready",
+   "ok": true,
+   "after_s": 122.0
+  },
+  {
+   "check": "one pump at most",
+   "ok": true,
+   "starts": [
+    122.0
+   ]
+  },
+  {
+   "check": "back on the mains: 60 s, then 30 s apart",
+   "ok": true,
+   "after_s": [
+    62.5,
+    92.5,
+    122.5
+   ]
+  },
+  {
+   "check": "no dry run, no lockout",
+   "ok": true,
+   "seen": [
+    "overflow",
+    "high level",
+    "high float",
+    "mains"
+   ]
+  }
+ ],
+ "log": [
+  "     0.5 s  1.453 m  stop Pump03",
+  "    10.5 s  1.503 m  alarm mains",
+  "   122.0 s  2.068 m  start Pump01",
+  "   159.5 s  2.114 m  alarm high level",
+  "   880.5 s  2.300 m  alarm high float",
+  "  1200.5 s  2.380 m  stop Pump01",
+  "  1200.5 s  2.380 m  gone  mains",
+  "  1262.5 s  2.694 m  start Pump02",
+  "  1274.0 s  2.725 m  alarm overflow",
+  "  1292.5 s  2.716 m  start Pump03",
+  "  1322.5 s  2.694 m  start Pump01",
+  "  1375.0 s  2.637 m  gone  overflow"
+ ],
+ "verdict": "pass"
+}

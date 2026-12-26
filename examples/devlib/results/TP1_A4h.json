@@ -1,0 +1,358 @@
+{
+ "date": "2026-12-26 23:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "5dbb0bde19",
+ "lib_sources_sha256": "89c2cb5692c55364",
+ "stimulus": "1E11 and -1E11, numbers but far outside of what they can be, into each number that the controller remembers; in Auto, with a ramp, held, and in Sim",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "1e+11 into rI: the output is where it was",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rI": 40.0
+   }
+  },
+  {
+   "check": "and the controller works, direct action",
+   "ok": true,
+   "seen": {
+    "Out": 60.29999923706055
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "1e+11 into rD: the output is where it was",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rD": 0.0
+   }
+  },
+  {
+   "check": "and the controller works, direct action",
+   "ok": true,
+   "seen": {
+    "Out": 60.29999923706055
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "1e+11 into rXOld: the output is where it was",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rXOld": 50.0
+   }
+  },
+  {
+   "check": "and the controller works, direct action",
+   "ok": true,
+   "seen": {
+    "Out": 60.29999923706055
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "1e+11 into rLast: the output is where it was",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rLast": 40.0
+   }
+  },
+  {
+   "check": "and the controller works, direct action",
+   "ok": true,
+   "seen": {
+    "Out": 60.29999923706055
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "1e+11 into the ramp: the set value stays inside its limits",
+   "ok": true,
+   "seen": {
+    "Sp": 50.0
+   }
+  },
+  {
+   "check": "and ramps back",
+   "ok": true,
+   "after_s": 0.0,
+   "allowed_s": [
+    0.0,
+    5.0
+   ]
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "the set value that is taken over from the cascade stays inside its limits",
+   "ok": true,
+   "seen": {
+    "OpSp": 50.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "1e+11 into a held output: goes back to the last one",
+   "ok": true,
+   "seen": {
+    "Out": 40.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "1e+11 into the simulated process: stays inside its span",
+   "ok": true,
+   "seen": {
+    "PvUsed": 59.96710968017578
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "-1e+11 into rI: the output is where it was",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rI": 40.0
+   }
+  },
+  {
+   "check": "and the controller works, direct action",
+   "ok": true,
+   "seen": {
+    "Out": 60.29999923706055
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "-1e+11 into rD: the output is where it was",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rD": 0.0
+   }
+  },
+  {
+   "check": "and the controller works, direct action",
+   "ok": true,
+   "seen": {
+    "Out": 60.29999923706055
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "-1e+11 into rXOld: the output is where it was",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rXOld": 50.0
+   }
+  },
+  {
+   "check": "and the controller works, direct action",
+   "ok": true,
+   "seen": {
+    "Out": 60.300167083740234
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "-1e+11 into rLast: the output is where it was",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rLast": 40.0
+   }
+  },
+  {
+   "check": "and the controller works, direct action",
+   "ok": true,
+   "seen": {
+    "Out": 60.29999923706055
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "-1e+11 into the ramp: the set value stays inside its limits",
+   "ok": true,
+   "seen": {
+    "Sp": 50.0
+   }
+  },
+  {
+   "check": "and ramps back",
+   "ok": true,
+   "after_s": 0.0,
+   "allowed_s": [
+    0.0,
+    5.0
+   ]
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "the set value that is taken over from the cascade stays inside its limits",
+   "ok": true,
+   "seen": {
+    "OpSp": 50.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "-1e+11 into a held output: goes back to the last one",
+   "ok": true,
+   "seen": {
+    "Out": 40.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "-1e+11 into the simulated process: stays inside its span",
+   "ok": true,
+   "seen": {
+    "PvUsed": 59.96705627441406
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  }
+ ],
+ "verdict": "pass"
+}

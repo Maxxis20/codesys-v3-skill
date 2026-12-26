@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "Auto to Manual while the pump turns backwards",
+ "checks": [
+  {
+   "check": "it turned backwards",
+   "ok": true
+  },
+  {
+   "check": "stops",
+   "ok": true
+  },
+  {
+   "check": "stays off",
+   "ok": true
+  },
+  {
+   "check": "the next start is forwards",
+   "ok": true
+  }
+ ],
+ "log": [
+  "   226.5 s  1.202 m  start Pump01",
+  "   287.5 s  1.197 m  stop Pump01",
+  "   287.5 s  1.197 m  cleaning Pump01",
+  "   303.5 s  1.218 m  start Pump01",
+  "   304.0 s  1.219 m  stop Pump01",
+  "   313.5 s  1.231 m  start Pump02",
+  "   605.0 s  0.614 m  start Pump01"
+ ],
+ "verdict": "pass"
+}

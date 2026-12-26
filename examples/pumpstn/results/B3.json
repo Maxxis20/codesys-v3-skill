@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "the start of one pump pulls the voltage of all down for 2 s, 1 s or 8 s after it, seen by the voltage relay or not; 38 and 60 l/s, 3 h each",
+ "checks": [
+  {
+   "check": "38 l/s, 1 s: Pump03 started at least twice",
+   "ok": true,
+   "starts": 2
+  },
+  {
+   "check": "38 l/s, 1 s after the start of Pump03, not seen by the relay: Pump03 is kept out, with its alarm, and only that one",
+   "ok": true,
+   "out": 3,
+   "alarms": [
+    "high level",
+    "supply dip",
+    "Pump03 kept out"
+   ]
+  },
+  {
+   "check": "38 l/s, 1 s after the start of Pump03, not seen by the relay: the other two work on, no fault",
+   "ok": true,
+   "faults": [
+    0,
+    0,
+    0
+   ],
+   "run": 2
+  },
+  {
+   "check": "38 l/s, 1 s after the start of Pump03, not seen by the relay: no overflow",
+   "ok": true,
+   "high": 2.232
+  },
+  {
+   "check": "38 l/s, 8 s: Pump03 started at least twice",
+   "ok": true,
+   "starts": 2
+  },
+  {
+   "check": "38 l/s, 8 s after the start of Pump03, not seen by the relay: Pump03 is kept out, with its alarm, and only that one",
+   "ok": true,
+   "out": 3,
+   "alarms": [
+    "high level",
+    "supply dip",
+    "Pump03 kept out"
+   ]
+  },
+  {
+   "check": "38 l/s, 8 s after the start of Pump03, not seen by the relay: the other two work on, no fault",
+   "ok": true,
+   "faults": [
+    0,
+    0,
+    0
+   ],
+   "run": 2
+  },
+  {
+   "check": "38 l/s, 8 s after the start of Pump03, not seen by the relay: no overflow",
+   "ok": true,
+   "high": 2.23
+  },
+  {
+   "check": "60 l/s, 1 s: Pump03 started at least twice",
+   "ok": true,
+   "starts": 2
+  },
+  {
+   "check": "60 l/s, 1 s after the start of Pump03, not seen by the relay: Pump03 is kept out, with its alarm, and only that one",
+   "ok": true,
+   "out": 3,
+   "alarms": [
+    "overflow",
+    "high level",
+    "high float",
+    "supply dip",
+    "Pump03 kept out"
+   ]
+  },
+  {
+   "check": "60 l/s, 1 s after the start of Pump03, not seen by the relay: the other two work on, no fault",
+   "ok": true,
+   "faults": [
+    0,
+    0,
+    0
+   ],
+   "run": 2
+  },
+  {
+   "check": "60 l/s, 8 s: Pump03 started at least twice",
+   "ok": true,
+   "starts": 2
+  },
+  {
+   "check": "60 l/s, 8 s after the start of Pump03, seen by the relay: Pump03 is kept out, with its alarm, and only that one",
+   "ok": true,
+   "out": 3,
+   "alarms": [
+    "overflow",
+    "high level",
+    "high float",
+    "Pump03 kept out"
+   ]
+  },
+  {
+   "check": "60 l/s, 8 s after the start of Pump03, seen by the relay: the other two work on, no fault",
+   "ok": true,
+   "faults": [
+    0,
+    0,
+    0
+   ],
+   "run": 2
+  }
+ ],
+ "log": [
+  "    38.5 s  1.208 m  start Pump02",
+  "   117.0 s  1.503 m  start Pump03",
+  "   125.0 s  1.531 m  stop Pump02",
+  "   125.0 s  1.531 m  stop Pump03",
+  "   186.0 s  2.019 m  start Pump01",
+  "   216.0 s  2.151 m  start Pump02",
+  "   231.0 s  2.193 m  alarm high level",
+  "   246.0 s  2.225 m  start Pump03",
+  "   254.0 s  2.245 m  stop Pump01",
+  "   254.0 s  2.245 m  stop Pump02",
+  "   254.0 s  2.245 m  stop Pump03",
+  "   254.0 s  2.245 m  alarm Pump03 kept out",
+  "   261.0 s  2.301 m  alarm high float",
+  "   315.0 s  2.731 m  start Pump01",
+  "   321.0 s  2.764 m  alarm overflow",
+  "   345.0 s  2.756 m  start Pump02"
+ ],
+ "verdict": "pass"
+}

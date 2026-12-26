@@ -187,6 +187,7 @@ TA3(Raw := F_NAN(), LimH := F_NAN());
 TM5(AutoCmd := TRUE, RunFb := TM5.Out, PrcIlk1 := NOT TA3.Bad, FbTime := F_NAN());
 TP3(Kp := F_NAN(), Pv := 50.0);
 TV2(TravTime := F_NAN());
+Bench.Side(); // idle until a test starts it
 TrendPv := LIC01.PvUsed;
 TrendSp := LIC01.Sp;
 TrendOut := LIC01.Out;

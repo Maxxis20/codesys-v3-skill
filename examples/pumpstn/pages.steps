@@ -1,0 +1,24 @@
+# pictures of all pages; before it: a day of the chain has run
+wait 3
+shot img/network-dark.png
+click 1356 25
+wait 3
+shot img/network-light.png
+click 516 25
+wait 3
+shot img/figures-light.png
+click 628 25
+wait 3
+shot img/trends-light.png
+click 740 25
+wait 3
+shot img/alarms-light.png
+click 1356 25
+wait 3
+shot img/alarms-dark.png
+click 628 25
+wait 3
+shot img/trends-dark.png
+click 516 25
+wait 3
+shot img/figures-dark.png

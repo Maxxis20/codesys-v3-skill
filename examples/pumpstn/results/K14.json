@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "dead transmitter and a hanging high float: the well is emptied to the low float, then a wave lifts that float again after 1 to 10 s",
+ "checks": [
+  {
+   "check": "no pump within 150 s after the low float stopped them",
+   "ok": true,
+   "seen": []
+  }
+ ],
+ "log": [
+  "     0.5 s  0.360 m  gone  low float",
+  "   180.0 s  0.839 m  start Pump03",
+  "   300.0 s  0.640 m  start Pump01",
+  "   431.5 s  0.300 m  stop Pump01",
+  "   431.5 s  0.300 m  stop Pump03",
+  "   439.5 s  0.321 m  alarm low float",
+  "   447.0 s  0.341 m  gone  low float",
+  "   626.5 s  0.820 m  start Pump02",
+  "   746.5 s  0.622 m  start Pump03"
+ ],
+ "verdict": "pass"
+}

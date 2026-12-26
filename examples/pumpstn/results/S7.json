@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "Pump02 loses a fifth of its flow after its baseline",
+ "checks": [
+  {
+   "check": "warning within 10 of its starts",
+   "ok": true,
+   "starts": 7,
+   "percent": 84.377
+  },
+  {
+   "check": "no cleaning",
+   "ok": true
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  }
+ ],
+ "log": [
+  "   587.5 s  0.599 m  stop Pump02",
+  "  1039.0 s  1.201 m  start Pump03",
+  "  1232.5 s  0.598 m  stop Pump03",
+  "  1685.5 s  1.202 m  start Pump01",
+  "  1970.5 s  0.598 m  stop Pump01",
+  "  2423.0 s  1.202 m  start Pump02",
+  "  3009.5 s  0.599 m  stop Pump02",
+  "  3461.0 s  1.201 m  start Pump03",
+  "  3655.0 s  0.596 m  stop Pump03",
+  "  4108.5 s  1.201 m  start Pump01",
+  "  4393.0 s  0.598 m  stop Pump01",
+  "  4845.5 s  1.202 m  start Pump02",
+  "  5432.0 s  0.599 m  stop Pump02",
+  "  5883.5 s  1.201 m  start Pump03",
+  "  6077.5 s  0.596 m  stop Pump03",
+  "  6531.5 s  1.201 m  start Pump01",
+  "  6816.5 s  0.598 m  stop Pump01",
+  "  7269.0 s  1.201 m  start Pump02",
+  "  7856.0 s  0.599 m  stop Pump02",
+  "  8308.0 s  1.201 m  start Pump03",
+  "  8502.0 s  0.596 m  stop Pump03",
+  "  8956.0 s  1.202 m  start Pump01",
+  "  9241.0 s  0.598 m  stop Pump01",
+  "  9693.0 s  1.201 m  start Pump02",
+  " 10278.5 s  0.599 m  stop Pump02",
+  " 10730.0 s  1.201 m  start Pump03",
+  " 10924.0 s  0.596 m  stop Pump03",
+  " 11378.0 s  1.201 m  start Pump01",
+  " 11663.0 s  0.598 m  stop Pump01",
+  " 12115.5 s  1.201 m  start Pump02",
+  " 12702.0 s  0.599 m  stop Pump02",
+  " 13154.0 s  1.202 m  start Pump03",
+  " 13348.0 s  0.597 m  stop Pump03",
+  " 13801.5 s  1.201 m  start Pump01",
+  " 14086.0 s  0.599 m  stop Pump01",
+  " 14230.5 s  0.791 m  start Pump02",
+  " 14410.5 s  0.400 m  stop Pump02",
+  " 15011.0 s  1.201 m  start Pump03",
+  " 15205.0 s  0.596 m  stop Pump03",
+  " 15659.0 s  1.201 m  start Pump01",
+  " 15944.0 s  0.598 m  stop Pump01",
+  " 16396.5 s  1.201 m  start Pump02",
+  " 16456.5 s  1.085 m  alarm Pump02 capacity 15"
+ ],
+ "verdict": "pass"
+}

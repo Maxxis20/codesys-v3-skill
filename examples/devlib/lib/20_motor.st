@@ -111,6 +111,7 @@ VAR RETAIN
     aGood : ARRAY[1..5] OF REAL := [0.0, 5.0, 1.0, 3600.0, 4000.0]; // the last good number of each REAL parameter
 END_VAR
 VAR_TEMP // copies for one call: every pin that is a number is read once, checked, and only the copy is used. No client reaches them
+    tBtn : BOOL;
     tTS : REAL;
     tFbTime : REAL;
     tFbLoss : REAL;
@@ -178,18 +179,33 @@ xRepl := NOT LibTake(ADR(StartWin), ADR(aGood[4]), ADR(tStartWin), 3600.0, TRUE)
 xRepl := NOT LibTake(ADR(MaintHrs), ADR(aGood[5]), ADR(tMaintHrs), 4000.0, TRUE) OR xRepl;
 fbTs(OVR := tTS);
 tCyc := LibSecs(fbTs.TS);
-fbStart(X := OpStart);
-fbStop(X := OpStop);
-fbSvc(X := OpSvcDone);
-fbRst(X := OpReset);
+tBtn := OpStart; // cleared only when it was seen: a press that comes just after this look is still there in the next call
+IF tBtn THEN
+    OpStart := FALSE;
+END_IF
+fbStart(X := tBtn);
+tBtn := OpStop;
+IF tBtn THEN
+    OpStop := FALSE;
+END_IF
+fbStop(X := tBtn);
+tBtn := OpSvcDone;
+IF tBtn THEN
+    OpSvcDone := FALSE;
+END_IF
+fbSvc(X := tBtn);
+tBtn := OpReset;
+IF tBtn THEN
+    OpReset := FALSE;
+END_IF
+fbRst(X := tBtn);
 fbRstIn(X := ResetIn);
-fbAck(X := OpAck);
+tBtn := OpAck;
+IF tBtn THEN
+    OpAck := FALSE;
+END_IF
+fbAck(X := tBtn);
 fbLoc(X := LocStart);
-OpStart := FALSE;
-OpStop := FALSE;
-OpSvcDone := FALSE;
-OpReset := FALSE;
-OpAck := FALSE;
 xRst := fbRst.Q OR fbRstIn.Q;
 IF xRst OR fbAck.Q THEN
     tUnack := FALSE;

@@ -1,7 +1,8 @@
 {
- "library": "DevLib 1.0.4.0",
- "lib_sources_sha256": "24dab47cd2808ec7",
- "date": "2026-12-26",
+ "date": "2026-12-26 23:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "5dbb0bde19",
+ "lib_sources_sha256": "89c2cb5692c55364",
  "stimulus": "Raw 4 / 12 / 20 mA; step 4 -> 20 mA with FiltT 2 s",
  "samples": [],
  "checks": [

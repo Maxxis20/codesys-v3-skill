@@ -1,0 +1,412 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "NaN and infinity in signals and set values",
+ "checks": [
+  {
+   "check": "nan in flow and current: refused, alarm",
+   "ok": true,
+   "flow": 0.0,
+   "current": 0.0
+  },
+  {
+   "check": "pumps go on, none locked",
+   "ok": true
+  },
+  {
+   "check": "nan as level: transmitter fault",
+   "ok": true,
+   "level": 1.029
+  },
+  {
+   "check": "nan as Stop: refused",
+   "ok": true,
+   "seen": "0.6000000238418579"
+  },
+  {
+   "check": "nan as SetL: refused",
+   "ok": true,
+   "seen": "0.8999999761581421"
+  },
+  {
+   "check": "nan as StartD: refused",
+   "ok": true,
+   "seen": "1.2000000476837158"
+  },
+  {
+   "check": "nan as StartA: refused",
+   "ok": true,
+   "seen": "1.5"
+  },
+  {
+   "check": "nan as StartA2: refused",
+   "ok": true,
+   "seen": "1.7999999523162842"
+  },
+  {
+   "check": "nan as HighL: refused",
+   "ok": true,
+   "seen": "2.0999999046325684"
+  },
+  {
+   "check": "nan as Kp: refused",
+   "ok": true,
+   "seen": "200.0"
+  },
+  {
+   "check": "nan as Ti: refused",
+   "ok": true,
+   "seen": "600.0"
+  },
+  {
+   "check": "nan as MaxStarts: refused",
+   "ok": true,
+   "seen": "10.0"
+  },
+  {
+   "check": "nan as MinRun: refused",
+   "ok": true,
+   "seen": "120.0"
+  },
+  {
+   "check": "nan as MinRest: refused",
+   "ok": true,
+   "seen": "180.0"
+  },
+  {
+   "check": "nan as PdHour: refused",
+   "ok": true,
+   "seen": "3.0"
+  },
+  {
+   "check": "nan as FlushH: refused",
+   "ok": true,
+   "seen": "6.0"
+  },
+  {
+   "check": "each one counted",
+   "ok": true
+  },
+  {
+   "check": "nan as hand speed",
+   "ok": true
+  },
+  {
+   "check": "the totals are numbers",
+   "ok": true,
+   "M3": 42.865,
+   "Kwh": 4.244,
+   "InM3": 42.596
+  },
+  {
+   "check": "inf in flow and current: refused, alarm",
+   "ok": true,
+   "flow": 0.0,
+   "current": 0.0
+  },
+  {
+   "check": "pumps go on, none locked",
+   "ok": true
+  },
+  {
+   "check": "inf as level: transmitter fault",
+   "ok": true,
+   "level": 1.03
+  },
+  {
+   "check": "inf as Stop: refused",
+   "ok": true,
+   "seen": "0.6000000238418579"
+  },
+  {
+   "check": "inf as SetL: refused",
+   "ok": true,
+   "seen": "0.8999999761581421"
+  },
+  {
+   "check": "inf as StartD: refused",
+   "ok": true,
+   "seen": "1.2000000476837158"
+  },
+  {
+   "check": "inf as StartA: refused",
+   "ok": true,
+   "seen": "1.5"
+  },
+  {
+   "check": "inf as StartA2: refused",
+   "ok": true,
+   "seen": "1.7999999523162842"
+  },
+  {
+   "check": "inf as HighL: refused",
+   "ok": true,
+   "seen": "2.0999999046325684"
+  },
+  {
+   "check": "inf as Kp: refused",
+   "ok": true,
+   "seen": "200.0"
+  },
+  {
+   "check": "inf as Ti: refused",
+   "ok": true,
+   "seen": "600.0"
+  },
+  {
+   "check": "inf as MaxStarts: refused",
+   "ok": true,
+   "seen": "10.0"
+  },
+  {
+   "check": "inf as MinRun: refused",
+   "ok": true,
+   "seen": "120.0"
+  },
+  {
+   "check": "inf as MinRest: refused",
+   "ok": true,
+   "seen": "180.0"
+  },
+  {
+   "check": "inf as PdHour: refused",
+   "ok": true,
+   "seen": "3.0"
+  },
+  {
+   "check": "inf as FlushH: refused",
+   "ok": true,
+   "seen": "6.0"
+  },
+  {
+   "check": "each one counted",
+   "ok": true
+  },
+  {
+   "check": "inf as hand speed",
+   "ok": true
+  },
+  {
+   "check": "the totals are numbers",
+   "ok": true,
+   "M3": 39.671,
+   "Kwh": 3.83,
+   "InM3": 40.075
+  },
+  {
+   "check": "-inf in flow and current: refused, alarm",
+   "ok": true,
+   "flow": 0.0,
+   "current": 0.0
+  },
+  {
+   "check": "pumps go on, none locked",
+   "ok": true
+  },
+  {
+   "check": "-inf as level: transmitter fault",
+   "ok": true,
+   "level": 1.028
+  },
+  {
+   "check": "-inf as Stop: refused",
+   "ok": true,
+   "seen": "0.6000000238418579"
+  },
+  {
+   "check": "-inf as SetL: refused",
+   "ok": true,
+   "seen": "0.8999999761581421"
+  },
+  {
+   "check": "-inf as StartD: refused",
+   "ok": true,
+   "seen": "1.2000000476837158"
+  },
+  {
+   "check": "-inf as StartA: refused",
+   "ok": true,
+   "seen": "1.5"
+  },
+  {
+   "check": "-inf as StartA2: refused",
+   "ok": true,
+   "seen": "1.7999999523162842"
+  },
+  {
+   "check": "-inf as HighL: refused",
+   "ok": true,
+   "seen": "2.0999999046325684"
+  },
+  {
+   "check": "-inf as Kp: refused",
+   "ok": true,
+   "seen": "200.0"
+  },
+  {
+   "check": "-inf as Ti: refused",
+   "ok": true,
+   "seen": "600.0"
+  },
+  {
+   "check": "-inf as MaxStarts: refused",
+   "ok": true,
+   "seen": "10.0"
+  },
+  {
+   "check": "-inf as MinRun: refused",
+   "ok": true,
+   "seen": "120.0"
+  },
+  {
+   "check": "-inf as MinRest: refused",
+   "ok": true,
+   "seen": "180.0"
+  },
+  {
+   "check": "-inf as PdHour: refused",
+   "ok": true,
+   "seen": "3.0"
+  },
+  {
+   "check": "-inf as FlushH: refused",
+   "ok": true,
+   "seen": "6.0"
+  },
+  {
+   "check": "each one counted",
+   "ok": true
+  },
+  {
+   "check": "-inf as hand speed",
+   "ok": true
+  },
+  {
+   "check": "the totals are numbers",
+   "ok": true,
+   "M3": 39.66,
+   "Kwh": 3.829,
+   "InM3": 40.062
+  },
+  {
+   "check": "3e+38 in flow and current: refused, alarm",
+   "ok": true,
+   "flow": 0.0,
+   "current": 0.0
+  },
+  {
+   "check": "pumps go on, none locked",
+   "ok": true
+  },
+  {
+   "check": "3e+38 as level: transmitter fault",
+   "ok": true,
+   "level": 1.028
+  },
+  {
+   "check": "3e+38 as Stop: refused",
+   "ok": true,
+   "seen": "0.6000000238418579"
+  },
+  {
+   "check": "3e+38 as SetL: refused",
+   "ok": true,
+   "seen": "0.8999999761581421"
+  },
+  {
+   "check": "3e+38 as StartD: refused",
+   "ok": true,
+   "seen": "1.2000000476837158"
+  },
+  {
+   "check": "3e+38 as StartA: refused",
+   "ok": true,
+   "seen": "1.5"
+  },
+  {
+   "check": "3e+38 as StartA2: refused",
+   "ok": true,
+   "seen": "1.7999999523162842"
+  },
+  {
+   "check": "3e+38 as HighL: refused",
+   "ok": true,
+   "seen": "2.0999999046325684"
+  },
+  {
+   "check": "3e+38 as Kp: refused",
+   "ok": true,
+   "seen": "200.0"
+  },
+  {
+   "check": "3e+38 as Ti: refused",
+   "ok": true,
+   "seen": "600.0"
+  },
+  {
+   "check": "3e+38 as MaxStarts: refused",
+   "ok": true,
+   "seen": "10.0"
+  },
+  {
+   "check": "3e+38 as MinRun: refused",
+   "ok": true,
+   "seen": "120.0"
+  },
+  {
+   "check": "3e+38 as MinRest: refused",
+   "ok": true,
+   "seen": "180.0"
+  },
+  {
+   "check": "3e+38 as PdHour: refused",
+   "ok": true,
+   "seen": "3.0"
+  },
+  {
+   "check": "3e+38 as FlushH: refused",
+   "ok": true,
+   "seen": "6.0"
+  },
+  {
+   "check": "each one counted",
+   "ok": true
+  },
+  {
+   "check": "3e+38 as hand speed",
+   "ok": true
+  },
+  {
+   "check": "the totals are numbers",
+   "ok": true,
+   "M3": 39.667,
+   "Kwh": 3.83,
+   "InM3": 40.044
+  },
+  {
+   "check": "set values in a wrong order: refused",
+   "ok": true
+  }
+ ],
+ "log": [
+  "   226.0 s  1.201 m  start Pump01",
+  "   228.5 s  1.205 m  alarm no number",
+  "   511.5 s  0.597 m  stop Pump01",
+  "   964.5 s  1.201 m  start Pump02",
+  "  1249.0 s  0.599 m  stop Pump02",
+  "  1701.5 s  1.202 m  start Pump03",
+  "  1895.5 s  0.597 m  stop Pump03",
+  "  2348.5 s  1.201 m  start Pump01",
+  "  2633.0 s  0.598 m  stop Pump01",
+  "  3085.0 s  1.201 m  start Pump02",
+  "  3370.0 s  0.598 m  stop Pump02",
+  "  3822.5 s  1.201 m  start Pump03",
+  "  3886.5 s  1.023 m  gone  no number",
+  "  3896.5 s  0.990 m  alarm transmitter",
+  "  3926.5 s  0.891 m  gone  transmitter",
+  "  3943.0 s  0.837 m  stop Pump03",
+  "  3976.5 s  0.881 m  alarm set value"
+ ],
+ "verdict": "pass"
+}

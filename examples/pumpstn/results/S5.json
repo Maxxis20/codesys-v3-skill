@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "storm, 45 l/s more",
+ "checks": [
+  {
+   "check": "storm mode",
+   "ok": true
+  },
+  {
+   "check": "one overflow logged",
+   "ok": true
+  },
+  {
+   "check": "start within 60 s",
+   "ok": true,
+   "error_s": -0.5
+  },
+  {
+   "check": "end within 60 s",
+   "ok": true,
+   "error_s": -0.5
+  },
+  {
+   "check": "volume within 20 %",
+   "ok": true,
+   "logged_m3": 29.943,
+   "true_m3": 29.95
+  },
+  {
+   "check": "inflow counts what goes over the weir: within 10 % or 1 l/s",
+   "ok": true,
+   "worst_beyond_10_percent": 0.0
+  },
+  {
+   "check": "no transmitter fault, no pump locked",
+   "ok": true,
+   "seen": [
+    "high float",
+    "overflow",
+    "high level",
+    "storm"
+   ]
+  }
+ ],
+ "log": [
+  "   141.5 s  1.201 m  start Pump03",
+  "   446.5 s  0.599 m  stop Pump03",
+  "   610.0 s  1.205 m  start Pump01",
+  "  1066.0 s  1.502 m  start Pump02",
+  "  1320.0 s  1.802 m  start Pump03",
+  "  1620.0 s  2.103 m  alarm storm",
+  "  1647.5 s  2.130 m  alarm high level",
+  "  1826.0 s  2.300 m  alarm high float",
+  "  2277.0 s  2.708 m  alarm overflow",
+  "  5918.0 s  2.692 m  gone  overflow",
+  "  6556.0 s  2.250 m  gone  high float",
+  "  6712.0 s  2.048 m  gone  high level",
+  "  7047.0 s  1.499 m  gone  storm",
+  "  7538.0 s  0.598 m  stop Pump01",
+  "  7543.0 s  0.590 m  stop Pump02",
+  "  7548.0 s  0.586 m  stop Pump03",
+  "  7718.0 s  1.211 m  start Pump01",
+  "  8709.0 s  0.599 m  stop Pump01",
+  "  8960.5 s  1.203 m  start Pump02",
+  "  9608.0 s  0.600 m  stop Pump02",
+  "  9859.0 s  1.202 m  start Pump03",
+  " 10145.5 s  0.597 m  stop Pump03",
+  " 10397.5 s  1.202 m  start Pump01",
+  " 10981.5 s  0.598 m  stop Pump01",
+  " 11264.5 s  1.202 m  start Pump02",
+  " 11754.0 s  0.599 m  stop Pump02",
+  " 12036.5 s  1.202 m  start Pump03",
+  " 12292.5 s  0.597 m  stop Pump03",
+  " 12576.5 s  1.203 m  start Pump01",
+  " 13067.5 s  0.599 m  stop Pump01",
+  " 13350.0 s  1.202 m  start Pump02",
+  " 13839.0 s  0.599 m  stop Pump02",
+  " 14121.5 s  1.202 m  start Pump03",
+  " 14377.5 s  0.597 m  stop Pump03"
+ ],
+ "verdict": "pass"
+}

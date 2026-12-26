@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "steady overflow with three pumps, one trips; at eight times after the level has settled",
+ "checks": [
+  {
+   "check": "the transmitter is believed",
+   "ok": true,
+   "codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "log": [
+  "     0.5 s  2.720 m  start Pump01",
+  "     0.5 s  2.720 m  alarm high float",
+  "    10.5 s  2.764 m  start Pump02",
+  "    10.5 s  2.764 m  alarm overflow",
+  "    20.5 s  2.760 m  start Pump03",
+  "    31.5 s  2.751 m  alarm high level",
+  "  2091.0 s  2.743 m  stop Pump03",
+  "  2091.0 s  2.743 m  locked Pump03",
+  "  2093.0 s  2.744 m  alarm Pump03 thermal trip"
+ ],
+ "verdict": "pass"
+}

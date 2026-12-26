@@ -1,7 +1,8 @@
 {
- "library": "DevLib 1.0.4.0",
- "lib_sources_sha256": "24dab47cd2808ec7",
- "date": "2026-12-26",
+ "date": "2026-12-26 23:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "5dbb0bde19",
+ "lib_sources_sha256": "89c2cb5692c55364",
  "stimulus": "LIC01 in Man at 0 %, then Auto",
  "samples": [],
  "checks": [
@@ -23,7 +24,7 @@
    "check": "H before HH",
    "ok": true,
    "seen": {
-    "T01.LvlPct": 83.06401062011719
+    "T01.LvlPct": 83.05125427246094
    }
   },
   {
@@ -40,7 +41,7 @@
    "ok": true,
    "seen": {
     "P01.FirstOut": 5,
-    "T01.LvlPct": 91.94400787353516
+    "T01.LvlPct": 91.97125244140625
    }
   },
   {
@@ -61,7 +62,7 @@
    "check": "below 89 %",
    "ok": true,
    "seen": {
-    "T01.LvlPct": 88.74214935302734
+    "T01.LvlPct": 88.72044372558594
    }
   }
  ],

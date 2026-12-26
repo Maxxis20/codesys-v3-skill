@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "two pumps wanted, 20 min after the change to the generator (Station 2, two allowed)",
+ "checks": [
+  {
+   "check": "two, 30 s apart",
+   "ok": true,
+   "starts": [
+    1201.0,
+    1231.0
+   ]
+  }
+ ],
+ "log": [
+  "     6.0 s  0.920 m  alarm no pump",
+  "    10.5 s  0.935 m  alarm mains",
+  "   391.0 s  2.203 m  alarm high level",
+  "   420.0 s  2.300 m  alarm high float",
+  "   550.5 s  2.731 m  alarm overflow",
+  "  1200.5 s  1.900 m  gone  high float",
+  "  1201.0 s  1.902 m  start Pump02",
+  "  1201.0 s  1.902 m  gone  no pump",
+  "  1202.0 s  1.905 m  gone  high level",
+  "  1221.5 s  1.907 m  alarm flow meter",
+  "  1231.0 s  1.893 m  start Pump03",
+  "  1260.5 s  1.825 m  gone  overflow"
+ ],
+ "verdict": "pass"
+}

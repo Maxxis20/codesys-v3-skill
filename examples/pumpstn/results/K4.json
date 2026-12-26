@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "the meter fails while the level stands still with three pumps: no number, then 0",
+ "checks": [
+  {
+   "check": "no number: three pumps, the level stands",
+   "ok": true,
+   "level": 2.203,
+   "run": 3
+  },
+  {
+   "check": "no number: an alarm for the meter, none for the transmitter",
+   "ok": true,
+   "seen": [
+    "overflow",
+    "high level",
+    "high float",
+    "storm",
+    "flow meter",
+    "no number"
+   ]
+  },
+  {
+   "check": "no number: the flow from the pressure is right within 10 %",
+   "ok": true,
+   "true": 45.829,
+   "used": 45.825
+  },
+  {
+   "check": "0: three pumps, the level stands",
+   "ok": true,
+   "level": 2.203,
+   "run": 3
+  },
+  {
+   "check": "0: an alarm for the meter, none for the transmitter",
+   "ok": true,
+   "seen": [
+    "overflow",
+    "high level",
+    "high float",
+    "storm",
+    "flow meter"
+   ]
+  },
+  {
+   "check": "0: the flow from the pressure is right within 10 %",
+   "ok": true,
+   "true": 45.829,
+   "used": 45.829
+  }
+ ],
+ "log": [
+  "     0.5 s  1.900 m  start Pump01",
+  "    10.5 s  1.968 m  start Pump02",
+  "    20.5 s  1.999 m  start Pump03",
+  "   103.0 s  2.159 m  alarm high level",
+  "   178.0 s  2.300 m  alarm high float",
+  "   320.5 s  2.564 m  alarm storm",
+  "   405.5 s  2.716 m  alarm overflow",
+  "   900.5 s  2.200 m  gone  high float",
+  "   921.0 s  2.202 m  alarm flow meter",
+  "   960.5 s  2.203 m  gone  overflow"
+ ],
+ "verdict": "pass"
+}

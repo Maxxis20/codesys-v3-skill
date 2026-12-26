@@ -1,0 +1,299 @@
+{
+ "date": "2026-12-26 23:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "5dbb0bde19",
+ "lib_sources_sha256": "89c2cb5692c55364",
+ "stimulus": "three different numbers in the three copies of the integral, 0.2 s after a jump of the measurement of 1 or 10 %, Td 10 and 0: no two agree, the integral starts again from the output; what that costs",
+ "samples": [],
+ "checks": [
+  {
+   "check": "jump +1 %, error +5 %, Ti 120, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 15.045,
+    "DiffLate": 15.045,
+    "OutLib": 22.916,
+    "OutPlain": 37.961,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump +1 %, error +5 %, Ti 0, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 15.42,
+    "DiffLate": 15.42,
+    "OutLib": 23.837,
+    "OutPlain": 39.257,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump +1 %, error +5 %, Ti 120, Td 0: off by 0.2 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 0.008,
+    "DiffLate": 0.008,
+    "OutLib": 37.517,
+    "OutPlain": 37.525,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump +1 %, error -5 %, Ti 120, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 15.791,
+    "DiffLate": 15.791,
+    "OutLib": 24.633,
+    "OutPlain": 40.424,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump +1 %, error -5 %, Ti 0, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 15.42,
+    "DiffLate": 15.42,
+    "OutLib": 23.837,
+    "OutPlain": 39.257,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump +1 %, error -5 %, Ti 120, Td 0: off by 0.2 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 0.015,
+    "DiffLate": 0.015,
+    "OutLib": 40.32,
+    "OutPlain": 40.335,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -1 %, error +5 %, Ti 120, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 15.791,
+    "DiffLate": 15.791,
+    "OutLib": 55.367,
+    "OutPlain": 39.576,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -1 %, error +5 %, Ti 0, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 15.42,
+    "DiffLate": 15.42,
+    "OutLib": 56.163,
+    "OutPlain": 40.743,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -1 %, error +5 %, Ti 120, Td 0: off by 0.2 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 0.015,
+    "DiffLate": 0.015,
+    "OutLib": 39.68,
+    "OutPlain": 39.665,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -1 %, error -5 %, Ti 120, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 15.045,
+    "DiffLate": 15.045,
+    "OutLib": 57.084,
+    "OutPlain": 42.039,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -1 %, error -5 %, Ti 0, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 15.42,
+    "DiffLate": 15.42,
+    "OutLib": 56.163,
+    "OutPlain": 40.743,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -1 %, error -5 %, Ti 120, Td 0: off by 0.2 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 0.008,
+    "DiffLate": 0.008,
+    "OutLib": 42.483,
+    "OutPlain": 42.475,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump +10 %, error +5 %, Ti 120, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 21.344,
+    "DiffLate": 19.638,
+    "OutLib": 10.416,
+    "OutPlain": 30.054,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump +10 %, error +5 %, Ti 0, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 21.655,
+    "DiffLate": 20.532,
+    "OutLib": 11.419,
+    "OutPlain": 31.952,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump +10 %, error +5 %, Ti 120, Td 0: off by 0.2 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 0.113,
+    "DiffLate": 0.113,
+    "OutLib": 27.782,
+    "OutPlain": 27.894,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump +10 %, error -5 %, Ti 120, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 21.765,
+    "DiffLate": 21.765,
+    "OutLib": 10.667,
+    "OutPlain": 32.432,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump +10 %, error -5 %, Ti 0, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 21.655,
+    "DiffLate": 20.532,
+    "OutLib": 11.419,
+    "OutPlain": 31.952,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump +10 %, error -5 %, Ti 120, Td 0: off by 0.2 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 0.119,
+    "DiffLate": 0.119,
+    "OutLib": 30.585,
+    "OutPlain": 30.704,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -10 %, error +5 %, Ti 120, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 42.002,
+    "DiffLate": 42.002,
+    "OutLib": 89.326,
+    "OutPlain": 47.325,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -10 %, error +5 %, Ti 0, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 40.799,
+    "DiffLate": 40.799,
+    "OutLib": 88.64,
+    "OutPlain": 47.842,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -10 %, error +5 %, Ti 120, Td 0: off by 0.2 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 0.119,
+    "DiffLate": 0.119,
+    "OutLib": 49.415,
+    "OutPlain": 49.296,
+    "IntPlain": 50.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -10 %, error -5 %, Ti 120, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 39.789,
+    "DiffLate": 39.789,
+    "OutLib": 89.52,
+    "OutPlain": 49.731,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -10 %, error -5 %, Ti 0, Td 10: off by 45 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 40.799,
+    "DiffLate": 40.799,
+    "OutLib": 88.64,
+    "OutPlain": 47.842,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "jump -10 %, error -5 %, Ti 120, Td 0: off by 0.2 % at most",
+   "ok": true,
+   "seen": {
+    "Diff": 0.113,
+    "DiffLate": 0.113,
+    "OutLib": 52.218,
+    "OutPlain": 52.106,
+    "IntPlain": 30.0,
+    "nHit": 1
+   }
+  }
+ ],
+ "verdict": "pass"
+}

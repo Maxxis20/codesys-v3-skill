@@ -1,9 +1,28 @@
    cycle 20 ms: filter 25.0 to 15.5: +0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
    cycle 10 ms: filter 25.0 to 15.5: +0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
    cycle 1 ms: filter 25.0 to 15.5: +0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
-test_1_after_summer                     30.0 s  PASS
+test_1_after_summer                     29.9 s  PASS
    cycle 20 ms: filter 0.0 to 18.5: -0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
    cycle 10 ms: filter 0.0 to 18.5: -0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
    cycle 1 ms: filter 0.0 to 18.5: -0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
-test_2_up                               30.0 s  PASS
-2 of 2 passed
+test_2_up                               29.8 s  PASS
+   band 60 K, TI 15 s, one sample +60 K off: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %
+   band 60 K, TI 15 s, one sample -60 K off: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %
+   band 40 K, TI 60 s, one sample +60 K off: output 49.17 % before; 1 s after it 50.61 %, plain law 50.61 %; largest difference in 40 min 0.0 %
+   band 40 K, TI 60 s, one sample -60 K off: output 49.17 % before; 1 s after it 49.17 %, plain law 49.17 %; largest difference in 40 min 0.0 %
+test_3_bad_sample                        2.2 s  PASS
+   band 60 K, TI 15 s, 4000 into the integral: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %
+   band 40 K, TI 60 s, 4000 into the integral: output 49.17 % before; 1 s after it 49.17 %, plain law 49.17 %; largest difference in 40 min 0.0 %
+test_4_spoiled                           1.1 s  PASS
+4 of 4 passed
+
+Tests 3 and 4 with the PI controller before (integral set from the limit and P, one copy); tests 1 and 2 pass there too
+   band 60 K, TI 15 s, one sample +60 K off: output 50.15 % before; 1 s after it 100.0 %, plain law 50.15 %; largest difference in 40 min 49.85 %
+   band 60 K, TI 15 s, one sample -60 K off: output 50.15 % before; 1 s after it 0.15 %, plain law 50.15 %; largest difference in 40 min 50.0 %
+   band 40 K, TI 60 s, one sample +60 K off: output 49.17 % before; 1 s after it 99.95 %, plain law 50.61 %; largest difference in 40 min 49.34 %
+   band 40 K, TI 60 s, one sample -60 K off: output 49.17 % before; 1 s after it 0.0 %, plain law 49.17 %; largest difference in 40 min 49.17 %
+test_3_bad_sample                        2.2 s  ERROR AssertionError: see the lines above
+   band 60 K, TI 15 s, 4000 into the integral: output 50.15 % before; 1 s after it 100.0 %, plain law 50.15 %; largest difference in 40 min 49.85 %
+   band 40 K, TI 60 s, 4000 into the integral: output 49.17 % before; 1 s after it 100.0 %, plain law 49.17 %; largest difference in 40 min 50.83 %
+test_4_spoiled                           1.1 s  ERROR AssertionError: see the lines above
+2 of 4 passed

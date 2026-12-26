@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "all pumps lose their feedback: 1 s apart; with one feedback that hangs; again and again",
+ "checks": [
+  {
+   "check": "three pumps run",
+   "ok": true
+  },
+  {
+   "check": "1 s apart: no pump in fault, they run again, the dip has an alarm",
+   "ok": true,
+   "faults": [
+    0,
+    0,
+    0
+   ],
+   "run": 3
+  },
+  {
+   "check": "three pumps run",
+   "ok": true
+  },
+  {
+   "check": "one feedback hangs: that pump has its fault, a contactor that does not open, the other two have none and run again",
+   "ok": true,
+   "faults": [
+    0,
+    2,
+    0
+   ],
+   "run": 2
+  }
+ ],
+ "log": [
+  "     1.5 s  2.271 m  stop Pump01",
+  "     1.5 s  2.271 m  stop Pump02",
+  "     1.5 s  2.271 m  stop Pump03",
+  "     1.5 s  2.271 m  alarm supply dip",
+  "     4.5 s  2.301 m  alarm high float",
+  "     7.0 s  2.326 m  locked Pump02",
+  "     9.0 s  2.346 m  alarm Pump02 drive",
+  "    54.5 s  2.777 m  alarm overflow",
+  "    62.5 s  2.803 m  start Pump01",
+  "    92.5 s  2.779 m  start Pump03"
+ ],
+ "verdict": "pass"
+}

@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-26 23:32",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "no number, infinity and 1E300 written into the clock of the plant",
+ "checks": [
+  {
+   "check": "nan: the clock goes on where it was",
+   "ok": true,
+   "before": 892800.1,
+   "after": 892800.3
+  },
+  {
+   "check": "inf: the clock goes on where it was",
+   "ok": true,
+   "before": 892800.5,
+   "after": 892800.7
+  },
+  {
+   "check": "1e+300: the clock goes on where it was",
+   "ok": true,
+   "before": 892800.9,
+   "after": 892801.1
+  },
+  {
+   "check": "-5.0: the clock goes on where it was",
+   "ok": true,
+   "before": 892801.3,
+   "after": 892801.5
+  },
+  {
+   "check": "nan into the clock and its copy, 60 times: a number, and the plant's day begins at 06:00 at the worst",
+   "ok": true,
+   "before": 892801.5,
+   "after": 21600.2
+  },
+  {
+   "check": "1e+300 into the clock and its copy, 60 times: a number, and the plant's day begins at 06:00 at the worst",
+   "ok": true,
+   "before": 892801.6,
+   "after": 21600.1
+  },
+  {
+   "check": "the stations go on pumping",
+   "ok": true,
+   "levels": [
+    0.9588280668450165,
+    0.6103554267234201,
+    1.267474062127281
+   ]
+  }
+ ],
+ "log": [
+  "     125 s  Station 1  1.203 m  start Pump03",
+  "     168 s  Station 2  1.204 m  start Pump03",
+  "     202 s  Station 3  1.207 m  start Pump03",
+  "     412 s  Station 1  0.598 m  stop Pump03",
+  "     559 s  Station 2  0.596 m  stop Pump03",
+  "     664 s  Station 1  1.203 m  start Pump01",
+  "     776 s  Station 3  0.596 m  stop Pump03",
+  "     796 s  Station 2  1.204 m  start Pump01",
+  "     912 s  Station 3  1.204 m  start Pump01",
+  "    1311 s  Station 1  0.599 m  stop Pump01",
+  "    1507 s  Station 2  0.599 m  stop Pump01",
+  "    1562 s  Station 1  1.202 m  start Pump02",
+  "    1686 s  Station 3  0.598 m  stop Pump01",
+  "    1712 s  Station 2  1.204 m  start Pump02",
+  "    1826 s  Station 3  1.204 m  start Pump02",
+  "    2208 s  Station 1  0.599 m  stop Pump02",
+  "    2406 s  Station 2  0.598 m  stop Pump02",
+  "    2460 s  Station 1  1.203 m  start Pump03",
+  "    2586 s  Station 3  0.598 m  stop Pump02",
+  "    2597 s  Station 2  1.204 m  start Pump03",
+  "    2710 s  Station 3  1.205 m  start Pump03",
+  "    2747 s  Station 1  0.597 m  stop Pump03",
+  "    2909 s  Station 2  0.597 m  stop Pump03",
+  "    2999 s  Station 1  1.202 m  start Pump01",
+  "    3101 s  Station 3  0.596 m  stop Pump03",
+  "    3136 s  Station 2  1.203 m  start Pump01",
+  "    3249 s  Station 3  1.206 m  start Pump01",
+  "    3634 s  Station 1  0.599 m  stop Pump01",
+  "    3817 s  Station 2  0.598 m  stop Pump01",
+  "    3917 s  Station 1  1.203 m  start Pump02",
+  "    3990 s  Station 3  0.599 m  stop Pump01",
+  "    4061 s  Station 2  1.203 m  start Pump02",
+  "    4172 s  Station 3  1.205 m  start Pump02",
+  "    4408 s  Station 1  0.598 m  stop Pump02",
+  "    4600 s  Station 2  0.598 m  stop Pump02",
+  "    4691 s  Station 1  1.202 m  start Pump03",
+  "    4785 s  Station 3  0.598 m  stop Pump02",
+  "    4824 s  Station 2  1.204 m  start Pump03",
+  "    4936 s  Station 3  1.205 m  start Pump03",
+  "    4947 s  Station 1  0.597 m  stop Pump03",
+  "    5103 s  Station 2  0.597 m  stop Pump03",
+  "    5231 s  Station 1  1.203 m  start Pump01",
+  "    5281 s  Station 3  0.596 m  stop Pump03",
+  "    5366 s  Station 2  1.203 m  start Pump01",
+  "    5474 s  Station 3  1.204 m  start Pump01",
+  "    5721 s  Station 1  0.599 m  stop Pump01",
+  "    5913 s  Station 2  0.598 m  stop Pump01",
+  "    6004 s  Station 1  1.202 m  start Pump02",
+  "    6097 s  Station 3  0.597 m  stop Pump01",
+  "    6151 s  Station 2  1.203 m  start Pump02",
+  "    6265 s  Station 3  1.205 m  start Pump02",
+  "    6493 s  Station 1  0.599 m  stop Pump02",
+  "    6686 s  Station 2  0.598 m  stop Pump02",
+  "    6776 s  Station 1  1.203 m  start Pump03",
+  "    6871 s  Station 3  0.597 m  stop Pump02",
+  "    6910 s  Station 2  1.205 m  start Pump03",
+  "    7022 s  Station 3  1.204 m  start Pump03",
+  "    7032 s  Station 1  0.598 m  stop Pump03",
+  "    7189 s  Station 2  0.597 m  stop Pump03"
+ ],
+ "verdict": "pass"
+}

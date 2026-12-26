@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "the main is shut for 25 min at 10 l/s, then open again; with a good and with a dead transmitter",
+ "checks": [
+  {
+   "check": "transmitter good: no pump locked for running dry, the well was full",
+   "ok": true,
+   "dry": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "transmitter good: pumping again after the main is open",
+   "ok": true,
+   "level": 0.798
+  },
+  {
+   "check": "transmitter dead: no pump locked for running dry, the well was full",
+   "ok": true,
+   "dry": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "transmitter dead: pumping again after the main is open",
+   "ok": true,
+   "level": 0.667
+  }
+ ],
+ "log": [
+  "    10.5 s  1.114 m  alarm transmitter",
+  "   900.0 s  2.300 m  start Pump02",
+  "   900.0 s  2.300 m  alarm high float",
+  "   918.5 s  2.325 m  stop Pump02",
+  "   918.5 s  2.325 m  alarm main shut",
+  "   919.0 s  2.325 m  start Pump03",
+  "   923.5 s  2.331 m  alarm flow meter",
+  "   929.5 s  2.339 m  stop Pump03",
+  "   930.0 s  2.340 m  start Pump01",
+  "   948.5 s  2.365 m  stop Pump01",
+  "   954.0 s  2.372 m  alarm no pump",
+  "  1210.5 s  2.712 m  alarm overflow",
+  "  1519.0 s  2.731 m  start Pump02",
+  "  1519.0 s  2.731 m  gone  no pump",
+  "  1530.0 s  2.715 m  start Pump03",
+  "  1548.5 s  2.638 m  gone  main shut",
+  "  1594.0 s  2.431 m  gone  overflow",
+  "  1634.5 s  2.248 m  gone  high float",
+  "  2086.0 s  0.300 m  stop Pump02",
+  "  2086.0 s  0.300 m  stop Pump03",
+  "  3586.5 s  2.301 m  start Pump01",
+  "  3586.5 s  2.301 m  alarm high float",
+  "  3611.5 s  2.249 m  gone  high float",
+  "  3624.5 s  2.204 m  gone  flow meter",
+  "  4199.0 s  0.300 m  stop Pump01",
+  "  5699.5 s  2.301 m  start Pump02",
+  "  5699.5 s  2.301 m  alarm high float",
+  "  5724.5 s  2.249 m  gone  high float",
+  "  6312.0 s  0.300 m  stop Pump02",
+  "  7812.5 s  2.301 m  start Pump03",
+  "  7812.5 s  2.301 m  alarm high float",
+  "  7837.5 s  2.249 m  gone  high float",
+  "  8425.0 s  0.300 m  stop Pump03"
+ ],
+ "verdict": "pass"
+}

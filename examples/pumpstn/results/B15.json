@@ -1,0 +1,85 @@
+{
+ "date": "2026-12-26 23:34",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "190a28dab6",
+ "stimulus": "1E11 and -1E11, numbers but impossible, into the memory of the level controller and the level measurement while a pump holds the level",
+ "checks": [
+  {
+   "check": "the controller holds the level, the speed is between its limits",
+   "ok": true,
+   "speed": 89.62,
+   "level": 0.9
+  },
+  {
+   "check": "1e+11 into Pid.rI: speed as before",
+   "ok": true,
+   "speed": 89.691,
+   "level": 0.901
+  },
+  {
+   "check": "1e+11 into Pid.rSp: speed as before",
+   "ok": true,
+   "speed": 89.57,
+   "level": 0.9
+  },
+  {
+   "check": "1e+11 into Pid.rLast: speed as before",
+   "ok": true,
+   "speed": 89.503,
+   "level": 0.9
+  },
+  {
+   "check": "1e+11 into Pid.rXOld: speed as before",
+   "ok": true,
+   "speed": 89.653,
+   "level": 0.9
+  },
+  {
+   "check": "1e+11 into Ltx.rF: speed as before",
+   "ok": true,
+   "speed": 89.642,
+   "level": 0.9
+  },
+  {
+   "check": "-1e+11 into Pid.rI: speed as before",
+   "ok": true,
+   "speed": 89.671,
+   "level": 0.9
+  },
+  {
+   "check": "-1e+11 into Pid.rSp: speed as before",
+   "ok": true,
+   "speed": 89.523,
+   "level": 0.9
+  },
+  {
+   "check": "-1e+11 into Pid.rLast: speed as before",
+   "ok": true,
+   "speed": 89.603,
+   "level": 0.9
+  },
+  {
+   "check": "-1e+11 into Pid.rXOld: speed as before",
+   "ok": true,
+   "speed": 89.559,
+   "level": 0.9
+  },
+  {
+   "check": "-1e+11 into Ltx.rF: speed as before",
+   "ok": true,
+   "speed": 89.55,
+   "level": 0.9
+  },
+  {
+   "check": "no other alarm",
+   "ok": true,
+   "seen": []
+  }
+ ],
+ "log": [
+  "    81.5 s  1.204 m  start Pump03",
+  "   792.5 s  0.599 m  stop Pump03",
+  "   954.5 s  1.204 m  start Pump01"
+ ],
+ "verdict": "pass"
+}
