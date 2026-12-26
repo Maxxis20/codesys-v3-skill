@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+# projects, screenshots and archives: never commit
+*.project
+*.projectarchive
+*.library
+*.compiled-library*
+*.compileinfo
+*.bootinfo
+*.opt
+*.png
+*.zip
+# except the pictures of the examples

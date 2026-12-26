@@ -1,0 +1,230 @@
+<ExportFile>
+  <StructuredView Guid="{d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84}">
+<Single xml:space="preserve" Type="{3daac5e4-660e-42e4-9cea-3711b98bfb63}" Method="IArchivable">
+  <Null Name="Profile" />
+  <List2 Name="EntryList">
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">True</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">03222d55-9920-4f57-9ce7-39f981f3ed89</Single>
+        <Single Name="ParentGuid" Type="System.Guid">498838d4-1f32-4e44-8b9c-2638483db55b</Single>
+        <Single Name="Name" Type="string">Trend Recording Manager</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">49395b8d-29d2-40db-a655-eae6a5627611</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639337998179920227</Single>
+      </Single>
+      <Single Name="Object" Type="{49395b8d-29d2-40db-a655-eae6a5627611}" Method="IArchivable" />
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">498838d4-1f32-4e44-8b9c-2638483db55b</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Device</Single>
+        <Single Type="string">Plc Logic</Single>
+        <Single Type="string">Application</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">5ec57df4-9b36-4d7c-8d64-ee19b10719b6</Single>
+        <Single Name="ParentGuid" Type="System.Guid">03222d55-9920-4f57-9ce7-39f981f3ed89</Single>
+        <Single Name="Name" Type="string">Tmpl_Trend1</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">abf325da-edef-4010-9b49-0de4ec1bb653</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639337998532230240</Single>
+      </Single>
+      <Single Name="Object" Type="{abf325da-edef-4010-9b49-0de4ec1bb653}" Method="IArchivable">
+        <Single Name="Packet" Type="{fee3662d-4a4f-4476-a66f-bbab4723d827}" Method="IArchivable">
+          <Single Name="TriggerVariable" Type="string"></Single>
+          <Single Name="TriggerEdge" Type="{d3dd5030-58dd-48b3-9062-526cde2565b8}">None</Single>
+          <Single Name="TriggerLevel" Type="string"></Single>
+          <Single Name="PacketName" Type="string">Tmpl_Trend1</Single>
+          <Single Name="PacketFlags" Type="{8b883827-26da-454c-9d5d-a93f879c8f70}">NotInitialised</Single>
+          <Single Name="TaskName" Type="string">MainTask</Single>
+          <Single Name="BufferEntries" Type="uint">501</Single>
+          <Single Name="EveryNCycles" Type="uint">1</Single>
+          <Single Name="Comment" Type="string"></Single>
+          <Single Name="Condition" Type="string"></Single>
+          <Single Name="PostTriggerSamples" Type="uint">51</Single>
+          <Single Name="Appearance" Type="{4a4bf179-e738-4478-991d-e96eed876cf5}" Method="IArchivable">
+            <Single Name="tAxis" Type="{d04b0416-bb4a-4b04-ba29-a3eb4d359ff9}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">0</Single>
+              <Single Name="Max" Type="double">10000</Single>
+              <Single Name="Range" Type="double">10000</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="StyleAxisColor" Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
+                <Single Name="Color" Type="int">-16777216</Single>
+                <Single Name="CanonicalName" Type="string">Black</Single>
+              </Single>
+              <Single Name="Font" Type="{1ce6363d-1be6-4e8c-bcb6-d71be28db94d}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">12</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="StyleFont" Type="{9e842eb2-1463-4af2-b605-4fbb17044f94}" Method="IArchivable">
+                <Single Name="FontStyle" Type="int">0</Single>
+                <Single Name="AdditionalFontStyle" Type="ushort">0</Single>
+                <Single Name="ExplicitColor" Type="int">-16777216</Single>
+                <Single Name="CanonicalName" Type="string">Font-Standard</Single>
+                <Single Name="FontName" Type="string">Arial</Single>
+                <Single Name="DisplayName" Type="string"></Single>
+                <Single Name="FontSize" Type="int">12</Single>
+                <Single Name="ScriptIdentification" Type="int">0</Single>
+                <Single Name="DoubleFontSize" Type="double">0</Single>
+                <Null Name="NamedColor" />
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="StyleGridColor" Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
+                <Single Name="Color" Type="int">-8355712</Single>
+                <Single Name="CanonicalName" Type="string">Gray</Single>
+              </Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1000</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+              <Null Name="MinimumVariable" />
+              <Null Name="MaximumVariable" />
+            </Single>
+            <Single Name="yAxisCommon" Type="{d04b0416-bb4a-4b04-ba29-a3eb4d359ff9}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="StyleAxisColor" Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
+                <Single Name="Color" Type="int">-16777216</Single>
+                <Single Name="CanonicalName" Type="string">Black</Single>
+              </Single>
+              <Single Name="Font" Type="{1ce6363d-1be6-4e8c-bcb6-d71be28db94d}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">12</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="StyleFont" Type="{9e842eb2-1463-4af2-b605-4fbb17044f94}" Method="IArchivable">
+                <Single Name="FontStyle" Type="int">0</Single>
+                <Single Name="AdditionalFontStyle" Type="ushort">0</Single>
+                <Single Name="ExplicitColor" Type="int">-16777216</Single>
+                <Single Name="CanonicalName" Type="string">Font-Standard</Single>
+                <Single Name="FontName" Type="string">Arial</Single>
+                <Single Name="DisplayName" Type="string"></Single>
+                <Single Name="FontSize" Type="int">12</Single>
+                <Single Name="ScriptIdentification" Type="int">0</Single>
+                <Single Name="DoubleFontSize" Type="double">0</Single>
+                <Null Name="NamedColor" />
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="StyleGridColor" Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
+                <Single Name="Color" Type="int">-8355712</Single>
+                <Single Name="CanonicalName" Type="string">Gray</Single>
+              </Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+              <Null Name="MinimumVariable" />
+              <Null Name="MaximumVariable" />
+            </Single>
+            <Single Name="diagSettings" Type="{ad62e4a1-2e50-4264-800d-096cb544b9d0}" Method="IArchivable">
+              <Single Name="Color" Type="int">-1</Single>
+              <Single Name="UseBgColor" Type="bool">True</Single>
+              <Single Name="StyleColor" Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
+                <Single Name="Color" Type="int">-1</Single>
+                <Single Name="CanonicalName" Type="string">White</Single>
+              </Single>
+              <List Name="AdditionalYAxes" Type="System.Collections.ArrayList" />
+              <Single Name="DrawBackground" Type="{850772df-8869-4634-9069-d5440bb9a234}">FromStyle</Single>
+              <List2 Name="VariableSettings" />
+            </Single>
+          </Single>
+          <List Name="TraceMgrVariables" Type="System.Collections.ArrayList">
+            <Single Type="{0eb41098-5220-4127-8787-fe04d49c366b}" Method="IArchivable">
+              <Single Name="VariableName" Type="string">G.rValue</Single>
+              <Single Name="GraphColor" Type="int">-16776961</Single>
+              <Single Name="GraphType" Type="{0e8d58cb-4505-4601-a5ee-4e4820f6bc9a}">Lines</Single>
+              <Single Name="MaxWarningArea" Type="float">0</Single>
+              <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+              <Single Name="MaxColor" Type="int">-65536</Single>
+              <Single Name="MinWarningArea" Type="float">0</Single>
+              <Single Name="ActivateMinWarning" Type="bool">False</Single>
+              <Single Name="MinColor" Type="int">-16777216</Single>
+              <Single Name="GraphStyleColor" Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
+                <Single Name="Color" Type="int">-16776961</Single>
+                <Single Name="CanonicalName" Type="string">Blue</Single>
+              </Single>
+              <Null Name="MaxStyleColor" />
+              <Null Name="MinStyleColor" />
+              <Single Name="VisibilityVariableName" Type="string"></Single>
+              <Single Name="DisplayVariableName" Type="bool">True</Single>
+              <Single Name="DescriptionTextID" Type="string"></Single>
+              <Null Name="AttachedYAxis" />
+              <Single Name="LineWidth" Type="byte">1</Single>
+              <Single Name="LineStyle" Type="{fc90b693-4d2e-42bf-a170-f857424e47d7}">Solid</Single>
+              <Single Name="DescriptionText" Type="string"></Single>
+              <Single Name="CurveType" Type="{1b7e32d0-4091-4a15-b16c-c7d762d00e8d}">Line</Single>
+              <Single Name="CurveAreaFillingType" Type="{1158acaa-423d-40fe-8408-982445263105}">DrawBackground</Single>
+              <Single Name="CurveAreaFillStyleColor" Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
+                <Single Name="Color" Type="int">-16777216</Single>
+                <Single Name="CanonicalName" Type="string">Black</Single>
+              </Single>
+              <Single Name="CurveAreaFillAlphaColor" Type="int">255</Single>
+              <Single Name="CurveAreaUseFillColor" Type="bool">False</Single>
+              <Single Name="CurveAreaFillGradient" Type="{d0ce8b86-c7e0-4899-aab9-9c3594778c9d}" Method="IArchivable">
+                <Single Name="Color1" Type="int">-16777216</Single>
+                <Null Name="NamedColor1" />
+                <Single Name="Color2" Type="int">-1</Single>
+                <Null Name="NamedColor2" />
+                <Single Name="Angle" Type="int">0</Single>
+                <Single Name="CenterX" Type="int">0</Single>
+                <Single Name="CenterY" Type="int">0</Single>
+                <Single Name="GradientType" Type="int">1</Single>
+                <Single Name="UseTwoColors" Type="int">0</Single>
+                <Single Name="Brightness" Type="int">0</Single>
+                <Single Name="ColorBrightness" Type="int">-16777216</Single>
+                <Null Name="NamedColorBrightness" />
+                <Null Name="NamedColors" />
+              </Single>
+              <Single Name="RecordCondition" Type="string"></Single>
+            </Single>
+          </List>
+          <Single Name="RefreshDuration" Type="int">0</Single>
+          <Single Name="OverrideRTSBufferSize " Type="bool">True</Single>
+          <Single Name="BufferPerVariable " Type="uint">501</Single>
+          <Single Name="AdditionalRuntimeBufferForNMilliseconds" Type="uint">1000</Single>
+        </Single>
+        <Single Name="MaxNumberOfVariables" Type="byte">10</Single>
+        <Single Name="Limit" Type="{852d9f11-9705-4f18-a8b2-2505afbd9bf1}" Method="IArchivable">
+          <Single Name="Size" Type="ulong">16</Single>
+          <Single Name="Unit" Type="{36e2bf0a-e8a1-4414-8428-9c647a784fbe}">MB</Single>
+        </Single>
+        <Single Name="StoreEveryNMilliseconds" Type="uint">10000</Single>
+        <Single Name="LanguageModelData" Type="{9f9702cf-3f39-45d3-bb11-69c02cbe37d2}" Method="IArchivable">
+          <Single Name="FbInstanceGuid" Type="System.Guid">b4f3c9b0-07d3-4d16-be18-b6c5a9386a04</Single>
+          <Single Name="FB_InitGuid" Type="System.Guid">69b5c312-53d1-472d-9dd8-dce27ee99839</Single>
+          <Single Name="FbInhibitOnlineChangeInstanceGuid" Type="System.Guid">89f542f8-8c8c-4817-81e4-021e05433470</Single>
+          <Single Name="FbGetInitializeVersionInstanceGuid" Type="System.Guid">350dc752-e43c-4a66-87a6-0cbecee30d7b</Single>
+        </Single>
+        <Single Name="IntervalTaskPriority" Type="short">15</Single>
+        <Single Name="IntervalTimeUnit" Type="{20b1a2de-6b3e-4a84-881b-7b7a0941c6d9}">Seconds</Single>
+        <Single Name="IntervalTimeValue" Type="uint">1</Single>
+        <Single Name="RecordingMode" Type="{24e447c8-7d5e-443f-b504-851a394b2784}">SampleInterval</Single>
+        <Single Name="MeasureSlowdownFactor" Type="string"></Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">03222d55-9920-4f57-9ce7-39f981f3ed89</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Device</Single>
+        <Single Type="string">Plc Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">Trend Recording Manager</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+  </List2>
+  <Null Name="ProfileName" />
+</Single>  </StructuredView>
+</ExportFile>
