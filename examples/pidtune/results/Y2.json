@@ -1,0 +1,413 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "Y2",
+ "what": "no number or nonsense in the kept values, then Undo and Apply: nothing of it reaches the controller",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "rOldKp nan, Undo",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "rOldKp inf, Undo",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "rOldKp -5.0, Undo",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "rOldKp 1e-38, Undo",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "rOldTi nan, Undo",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "rOldTi inf, Undo",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "rOldTi -5.0, Undo",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "rOldTi 0.0, Undo",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "old span NaN, Undo",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "Apply without a valid result",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "result declared invalid while it waits: step, reason",
+   "expected": [
+    0,
+    22
+   ],
+   "got": [
+    0,
+    22
+   ],
+   "ok": true
+  },
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "span NaN, Apply",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    21
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    21
+   ],
+   "ok": true
+  },
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "rKu nan, Apply",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "rKu inf, Apply",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "rKu -5.0, Apply",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "rTu nan, Apply",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "rTu inf, Apply",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "rTu -5.0, Apply",
+   "expected": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "got": [
+    [
+     60.0,
+     15.0
+    ],
+    22,
+    false,
+    0
+   ],
+   "ok": true
+  }
+ ]
+}

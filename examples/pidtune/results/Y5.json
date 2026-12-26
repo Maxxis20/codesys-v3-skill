@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "Y5",
+ "what": "a lock that nobody holds in the main program is freed",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "group of the district heating",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  }
+ ]
+}

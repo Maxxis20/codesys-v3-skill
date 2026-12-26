@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "A4c",
+ "what": "NaN, both infinities and 3E38 into every parameter of the tuner, at rest and in the test",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "at rest, tuner: 10 values, four each: D0, H0, TSet, Band, TMax, Guard, KpMin, KpMax, TiMin, TiMax",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "output, %",
+   "expected": "49.9 to 50.1",
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "in the relay, tuner: 10 values, four each: D0, H0, TSet, Band, TMax, Guard, KpMin, KpMax, TiMin, TiMax",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the test goes on: step",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "Ku as ever",
+   "expected": "6.6 to 6.8",
+   "got": 6.6912,
+   "ok": true
+  },
+  {
+   "check": "no number from the first call on: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "Ku with the defaults",
+   "expected": "6.6 to 6.8",
+   "got": 6.6912,
+   "ok": true
+  }
+ ]
+}

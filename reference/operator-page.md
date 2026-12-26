@@ -43,7 +43,7 @@ makes the page, imports the login and loads. `scripts/webvisu.py` operates it in
   VisuElems.VisuElemBase.VisuStructPoint` (INT `iX`, `iY`, pixels of the page) and `Dynamic points.Number of points`. 720 points in one line and 45
   lines on a page were drawn. The PLC computes the points; no zoom, no cursor. `p.curve(...)`.
   **Several browsers**: give each array a line element of its own. One element whose array depends on a parameter of the page was drawn 50 pixels off, for good,
-  as soon as two browsers showed two arrays (`pidtune` (example, not published yet)).
+  as soon as two browsers showed two arrays (`examples/pidtune`).
 - **A pop-up as a native dialog**: `Page(name, w, h, bg, declare=..., dialog=True)`, `p.opens(element, page, {parameter: expression})`, `p.closes(element, page)`. It opens in the middle, only in
   this browser, and the page behind is dimmed. In the export this is `VisuUsageType` 1 (2 is a keypad: then the build says "Identifier 'flags' not defined"). **It works on a copy of its parameters**: a structure as VAR_IN_OUT shows values, but
   no click reaches the PLC. Give it a number and use a global array, `G.H[nLoop]`.

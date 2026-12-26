@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "T2",
+ "what": "model B: relay test",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "Ku",
+   "expected": "1.9 to 3.8",
+   "got": 2.6325,
+   "ok": true
+  },
+  {
+   "check": "Tu, s",
+   "expected": "17 to 27",
+   "got": 19.8,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "a": 4.8623,
+  "h": 0.5,
+  "d": 10.0,
+  "Kp": 0.82267,
+  "Ti": 43.56
+ }
+}

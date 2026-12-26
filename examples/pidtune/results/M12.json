@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "M12",
+ "what": "mode button and typed values, written while the block works all the time: each one must count",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "rounds",
+   "expected": "100 to 1000000000.0",
+   "got": 401,
+   "ok": true
+  },
+  {
+   "check": "lost",
+   "expected": {},
+   "got": {},
+   "ok": true
+  }
+ ],
+ "notes": {
+  "rounds": 401,
+  "lost": "none"
+ }
+}

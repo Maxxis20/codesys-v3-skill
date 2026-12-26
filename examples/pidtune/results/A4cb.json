@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "A4cb",
+ "what": "the same into the data of the loop and the plant model",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "data of the loop: 8 values, four each: K, Tau, Dead, Bias, Kp, Ti, Td, Sp",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "plant model: 3 values, four each: GF, Noise, Load",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the loop controls, PV, %",
+   "expected": "49.5 to 50.5",
+   "got": 50.0,
+   "ok": true
+  }
+ ]
+}

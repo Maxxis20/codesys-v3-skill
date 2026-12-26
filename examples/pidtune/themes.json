@@ -1,0 +1,22 @@
+{
+  "comment": "Colours of the pages: name, light, dark. Dark is in use, light is behind the button in the header.",
+  "colours": [
+    ["page",   "#eef2f5", "#12181f"],
+    ["card",   "#ffffff", "#1c252f"],
+    ["line",   "#c9d3dc", "#34424f"],
+    ["ink",    "#1f2933", "#e6edf3"],
+    ["dim",    "#5f6f7d", "#8fa1b1"],
+    ["pipe",   "#8aa0b4", "#465666"],
+    ["button", "#e2e8ee", "#2a3642"],
+    ["accent", "#2f6fd0", "#4f9dff"],
+    ["air",    "#f4f8fb", "#0d1218"],
+    ["run",    "#2e9e4f", "#35c46a"],
+    ["warn",   "#e8820c", "#ff9f1c"],
+    ["fault",  "#c4121f", "#ff5a5c"],
+    ["pv",     "#2f6fd0", "#4f9dff"],
+    ["sp",     "#2e9e4f", "#35c46a"],
+    ["out",    "#b8620a", "#ffb347"],
+    ["off",    "#d3dae0", "#3a4754"]
+  ],
+  "dark_letters_on": {"light": ["button", "off", "warn"], "dark": ["run", "warn", "fault", "accent"]}
+}

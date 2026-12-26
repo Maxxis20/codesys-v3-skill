@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "T11",
+ "what": "noise of +-0.3 % on the PV",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "noise measured, %",
+   "expected": "0.2 to 0.4",
+   "got": 0.3091,
+   "ok": true
+  },
+  {
+   "check": "hysteresis / noise",
+   "expected": "2.99 to 3.01",
+   "got": 3.0,
+   "ok": true
+  },
+  {
+   "check": "shortest half cycle, s (dead time 10 s)",
+   "expected": "10 to 100",
+   "got": 26.0,
+   "ok": true
+  },
+  {
+   "check": "Ku",
+   "expected": "4.125 to 13.75",
+   "got": 5.7873,
+   "ok": true
+  },
+  {
+   "check": "Tu, s",
+   "expected": "27.0 to 70.0",
+   "got": 53.233,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "a": 2.3875,
+  "h": 0.92731,
+  "d": 10.0,
+  "Kp": 1.8085,
+  "Ti": 117.11
+ }
+}

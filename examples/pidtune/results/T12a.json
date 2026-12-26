@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "T12a",
+ "what": "output at 95 %: d is cut to 5 %; at 99 %: refused",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "d, %",
+   "expected": "4.8 to 5.2",
+   "got": 5.0007,
+   "ok": true
+  },
+  {
+   "check": "step",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "refused with reason",
+   "expected": 14,
+   "got": 14,
+   "ok": true
+  },
+  {
+   "check": "group lock free",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  }
+ ]
+}

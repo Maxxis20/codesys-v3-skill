@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "M1",
+ "what": "NaN, 1E11 and -1E11 into the memory of the tuner while the relay works",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "8 values, 3 each: RunT, Val, rSpan0, rCtr, Settle.Out0, Settle.Dz, Settle.Hz, Settle.Sp0",
+   "expected": [],
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": {
+  "ends": {
+   "RunT nan": "reason 24",
+   "RunT 100000000000.0": "reason 24",
+   "RunT -100000000000.0": "reason 24",
+   "Val nan": "reason 24",
+   "Val 100000000000.0": "reason 24",
+   "Val -100000000000.0": "reason 24",
+   "rSpan0 nan": "reason 20",
+   "rSpan0 100000000000.0": "reason 20",
+   "rSpan0 -100000000000.0": "reason 20",
+   "rCtr nan": "reason 24",
+   "rCtr 100000000000.0": "reason 24",
+   "rCtr -100000000000.0": "reason 24",
+   "Settle.Out0 nan": "reason 24",
+   "Settle.Out0 100000000000.0": "reason 24",
+   "Settle.Out0 -100000000000.0": "reason 24",
+   "Settle.Dz nan": "reason 24",
+   "Settle.Dz 100000000000.0": "reason 24",
+   "Settle.Dz -100000000000.0": "reason 24",
+   "Settle.Hz nan": "reason 24",
+   "Settle.Hz 100000000000.0": "reason 24",
+   "Settle.Hz -100000000000.0": "reason 24",
+   "Settle.Sp0 nan": "reason 24",
+   "Settle.Sp0 100000000000.0": "reason 24",
+   "Settle.Sp0 -100000000000.0": "reason 24"
+  }
+ }
+}

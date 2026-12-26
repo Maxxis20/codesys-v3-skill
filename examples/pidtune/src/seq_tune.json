@@ -1,0 +1,48 @@
+{
+  "comment": "The steps of a tuning test. FB_Tune around it measures, decides about refusals and aborts and drives the output. The number of the step is set in every call: one written from outside is right again in the next.",
+  "pou": "SEQ_Tune",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    Go : BOOL; // a start was pressed\n    Refuse : INT; // why it may not start now, 0 = it may\n    Waiting : BOOL; // a result waits for Apply: a refused start goes back to it\n    Settled : BOOL;\n    Swung : BOOL; // the relay has a result\n    Stop : BOOL; // the test has ended without one\n    Shut : BOOL; // result or abort seen\n    TS : REAL; // s\nEND_VAR\nVAR_OUTPUT\n    nStep : INT; // 0 idle, 1 check, 2 settle, 3 relay, 4 result, 9 aborted\n    rTime : REAL; // s in the step\n    nNo : INT; // the refusal that the step CheckIt found\nEND_VAR",
+  "steps": [
+    {"name": "Idle", "initial": true, "entry": "nStep := 0;\nrTime := 0.0;", "main": "nStep := 0;\nrTime := 0.0;"},
+    {"name": "CheckIt", "entry": "nStep := 1;\nrTime := 0.0;\nnNo := Refuse;", "main": "nStep := 1;\nrTime := 0.0;"},
+    {"name": "Settling", "entry": "nStep := 2;\nrTime := 0.0;", "main": "nStep := 2;\nrTime := SEL(F_In(rTime, 0.0, 86400.0), 0.0, MIN(rTime + TS, 86400.0));"},
+    {"name": "Swinging", "entry": "nStep := 3;\nrTime := 0.0;", "main": "nStep := 3;\nrTime := SEL(F_In(rTime, 0.0, 86400.0), 0.0, MIN(rTime + TS, 86400.0));"},
+    {"name": "HasResult", "entry": "nStep := 4;\nrTime := 0.0;", "main": "nStep := 4;\nrTime := SEL(F_In(rTime, 0.0, 86400.0), 0.0, MIN(rTime + TS, 86400.0));"},
+    {"name": "Aborted", "entry": "nStep := 9;\nrTime := 0.0;", "main": "nStep := 9;\nrTime := SEL(F_In(rTime, 0.0, 86400.0), 0.0, MIN(rTime + TS, 86400.0));"}
+  ],
+  "body": [
+    {"step": "Idle"},
+    {"transition": "Go"},
+    {"step": "CheckIt"},
+    {"alternative": [
+      [{"transition": "nNo <> 0 AND NOT Waiting"}, {"jump": "Idle"}],
+      [{"transition": "nNo <> 0 AND Waiting"}, {"jump": "HasResult"}],
+      [{"transition": "nNo = 0"}]
+    ]},
+    {"step": "Settling"},
+    {"alternative": [
+      [{"transition": "Stop"}, {"jump": "Aborted"}],
+      [{"transition": "Settled AND NOT Stop"}]
+    ]},
+    {"step": "Swinging"},
+    {"alternative": [
+      [
+        {"transition": "Stop"},
+        {"step": "Aborted"},
+        {"alternative": [
+          [{"transition": "Go"}, {"jump": "CheckIt"}],
+          [{"transition": "Shut AND NOT Go"}, {"jump": "Idle"}]
+        ]}
+      ],
+      [
+        {"transition": "Swung AND NOT Stop"},
+        {"step": "HasResult"},
+        {"alternative": [
+          [{"transition": "Go"}, {"jump": "CheckIt"}],
+          [{"transition": "Shut AND NOT Go"}, {"jump": "Idle"}]
+        ]}
+      ]
+    ]}
+  ]
+}

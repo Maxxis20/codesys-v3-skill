@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "X5",
+ "what": "starts that are refused; Start and Abort together; typed while a test runs",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Man",
+   "expected": 11,
+   "got": 11,
+   "ok": true
+  },
+  {
+   "check": "PV bad",
+   "expected": 12,
+   "got": 12,
+   "ok": true
+  },
+  {
+   "check": "another tuner of the group",
+   "expected": 16,
+   "got": 16,
+   "ok": true
+  },
+  {
+   "check": "its lock stays",
+   "expected": 9,
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "Start and Abort in one pass: step",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "accepted, with the question still open",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "the question is gone",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "step",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "typed while the test runs",
+   "expected": [
+    2.0,
+    true
+   ],
+   "got": [
+    2.0,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "Abort while settling: reason",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "never driven",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

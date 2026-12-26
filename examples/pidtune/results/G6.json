@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "G6",
+ "what": "Abort in each of the passes round a refused start does not stop the next test",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Abort 0 passes after it: step of the next test",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "Abort 1 passes after it: step of the next test",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "Abort 2 passes after it: step of the next test",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "Abort 3 passes after it: step of the next test",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "Abort 4 passes after it: step of the next test",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  }
+ ]
+}

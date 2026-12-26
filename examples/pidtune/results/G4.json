@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "G4",
+ "what": "a second start while a test runs: its message goes at the end of the test",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "refused",
+   "expected": 17,
+   "got": 17,
+   "ok": true
+  },
+  {
+   "check": "shown",
+   "expected": "not started: a test is running",
+   "got": "not started: a test is running",
+   "ok": true
+  },
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "no old message at the result",
+   "expected": [
+    false,
+    ""
+   ],
+   "got": [
+    false,
+    ""
+   ],
+   "ok": true
+  }
+ ]
+}

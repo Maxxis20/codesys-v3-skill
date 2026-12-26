@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "M4",
+ "what": "the counters of the dead time and of the trend are indexes into arrays: -30000, -5, 601, 32767",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "dead time, -30000: counter",
+   "expected": "0 to 600",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "trend, -30000: counter",
+   "expected": "0 to 239",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "dead time, -5: counter",
+   "expected": "0 to 600",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "trend, -5: counter",
+   "expected": "0 to 239",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "dead time, 601: counter",
+   "expected": "0 to 600",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "trend, 601: counter",
+   "expected": "0 to 239",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "dead time, 32767: counter",
+   "expected": "0 to 600",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "trend, 32767: counter",
+   "expected": "0 to 239",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "PV, %",
+   "expected": "49.5 to 50.5",
+   "got": 50.0,
+   "ok": true
+  }
+ ]
+}

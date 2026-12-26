@@ -1,0 +1,219 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "G11",
+ "what": "typed values outside their limits are refused, the old ones stay",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Ti typed -5.0",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "shown as refused, the field is back",
+   "expected": [
+    true,
+    120.0
+   ],
+   "got": [
+    true,
+    120.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Ti typed 0.0",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "shown as refused, the field is back",
+   "expected": [
+    true,
+    120.0
+   ],
+   "got": [
+    true,
+    120.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Ti typed 4000.0",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "shown as refused, the field is back",
+   "expected": [
+    true,
+    120.0
+   ],
+   "got": [
+    true,
+    120.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Kp typed 0.0",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "shown as refused, the field is back",
+   "expected": [
+    true,
+    2.0
+   ],
+   "got": [
+    true,
+    2.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Kp typed -1.0",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "shown as refused, the field is back",
+   "expected": [
+    true,
+    2.0
+   ],
+   "got": [
+    true,
+    2.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Kp typed 99.0",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "shown as refused, the field is back",
+   "expected": [
+    true,
+    2.0
+   ],
+   "got": [
+    true,
+    2.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Td typed -1.0",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "shown as refused, the field is back",
+   "expected": [
+    true,
+    0.0
+   ],
+   "got": [
+    true,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Kp typed 3: only Kp changes",
+   "expected": [
+    3.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    3.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "no longer refused: Kp",
+   "expected": 3.0,
+   "got": 3.0,
+   "ok": true
+  },
+  {
+   "check": "a rule that does not exist: the old one",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  }
+ ]
+}

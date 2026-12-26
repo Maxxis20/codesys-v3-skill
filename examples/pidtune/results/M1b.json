@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "M1b",
+ "what": "the same into the memory of the relay",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "13 values, 3 each: Relay.rT, Relay.rTSw, Relay.rTUp, Relay.rHi, Relay.rLo, Relay.aP[1], Relay.aA[1], Relay.Amp, Relay.HalfMin, Relay.rExt, Relay.rLagH, Relay.rLagC, Relay.aL[1]",
+   "expected": [],
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": {
+  "ends": {
+   "Relay.rT nan": "reason 24",
+   "Relay.rT 100000000000.0": "reason 24",
+   "Relay.rT -100000000000.0": "reason 24",
+   "Relay.rTSw nan": "reason 24",
+   "Relay.rTSw 100000000000.0": "reason 24",
+   "Relay.rTSw -100000000000.0": "reason 24",
+   "Relay.rTUp nan": "reason 24",
+   "Relay.rTUp 100000000000.0": "reason 24",
+   "Relay.rTUp -100000000000.0": "reason 24",
+   "Relay.rHi nan": "reason 24",
+   "Relay.rHi 100000000000.0": "reason 24",
+   "Relay.rHi -100000000000.0": "reason 24",
+   "Relay.rLo nan": "reason 24",
+   "Relay.rLo 100000000000.0": "reason 24",
+   "Relay.rLo -100000000000.0": "reason 24",
+   "Relay.aP[1] nan": "reason 24",
+   "Relay.aP[1] 100000000000.0": "reason 24",
+   "Relay.aP[1] -100000000000.0": "reason 24",
+   "Relay.aA[1] nan": "reason 24",
+   "Relay.aA[1] 100000000000.0": "reason 24",
+   "Relay.aA[1] -100000000000.0": "reason 24",
+   "Relay.Amp nan": "reason 24",
+   "Relay.Amp 100000000000.0": "reason 24",
+   "Relay.Amp -100000000000.0": "reason 24",
+   "Relay.HalfMin nan": "reason 24",
+   "Relay.HalfMin 100000000000.0": "reason 24",
+   "Relay.HalfMin -100000000000.0": "reason 24",
+   "Relay.rExt nan": "reason 24",
+   "Relay.rExt 100000000000.0": "reason 24",
+   "Relay.rExt -100000000000.0": "reason 24",
+   "Relay.rLagH nan": "reason 24",
+   "Relay.rLagH 100000000000.0": "reason 24",
+   "Relay.rLagH -100000000000.0": "reason 24",
+   "Relay.rLagC nan": "reason 24",
+   "Relay.rLagC 100000000000.0": "reason 24",
+   "Relay.rLagC -100000000000.0": "reason 24",
+   "Relay.aL[1] nan": "reason 24",
+   "Relay.aL[1] 100000000000.0": "reason 24",
+   "Relay.aL[1] -100000000000.0": "reason 24"
+  }
+ }
+}

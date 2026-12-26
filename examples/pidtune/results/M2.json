@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "M2",
+ "what": "the same while the loop settles",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "11 values, 3 each: RunT, rSpan0, Settle.rSum, Settle.rT, Settle.rSlow, Settle.rHi, Settle.rLo, Settle.Out0, Settle.Hz, Settle.Dz, Settle.Sp0",
+   "expected": [],
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": {
+  "ends": {
+   "RunT nan": "reason 24",
+   "RunT 100000000000.0": "reason 24",
+   "RunT -100000000000.0": "reason 24",
+   "rSpan0 nan": "reason 20",
+   "rSpan0 100000000000.0": "reason 20",
+   "rSpan0 -100000000000.0": "reason 20",
+   "Settle.rSum nan": "Ku 6.69",
+   "Settle.rSum 100000000000.0": "Ku 6.69",
+   "Settle.rSum -100000000000.0": "Ku 6.69",
+   "Settle.rT nan": "Ku 6.69",
+   "Settle.rT 100000000000.0": "Ku 6.69",
+   "Settle.rT -100000000000.0": "Ku 6.69",
+   "Settle.rSlow nan": "Ku 6.69",
+   "Settle.rSlow 100000000000.0": "Ku 6.69",
+   "Settle.rSlow -100000000000.0": "Ku 6.69",
+   "Settle.rHi nan": "Ku 6.69",
+   "Settle.rHi 100000000000.0": "Ku 6.69",
+   "Settle.rHi -100000000000.0": "Ku 6.69",
+   "Settle.rLo nan": "Ku 6.69",
+   "Settle.rLo 100000000000.0": "Ku 6.69",
+   "Settle.rLo -100000000000.0": "Ku 6.69",
+   "Settle.Out0 nan": "Ku 6.69",
+   "Settle.Out0 100000000000.0": "Ku 6.69",
+   "Settle.Out0 -100000000000.0": "Ku 6.69",
+   "Settle.Hz nan": "Ku 6.69",
+   "Settle.Hz 100000000000.0": "Ku 6.69",
+   "Settle.Hz -100000000000.0": "Ku 6.69",
+   "Settle.Dz nan": "Ku 6.69",
+   "Settle.Dz 100000000000.0": "Ku 6.69",
+   "Settle.Dz -100000000000.0": "Ku 6.69",
+   "Settle.Sp0 nan": "Ku 6.69",
+   "Settle.Sp0 100000000000.0": "Ku 6.69",
+   "Settle.Sp0 -100000000000.0": "Ku 6.69"
+  }
+ }
+}

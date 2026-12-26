@@ -1,0 +1,127 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "M3",
+ "what": "what is kept: the good set of parameters spoiled together with the parameters; an old tuning and a result that no loop can have",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "parameters are numbers again",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "last step with them",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "Ku",
+   "expected": "6.5 to 6.9",
+   "got": 6.6912,
+   "ok": true
+  },
+  {
+   "check": "rOldKp 100000000000.0, Undo: tuning, reason",
+   "expected": [
+    [
+     2.091,
+     105.16,
+     0.0
+    ],
+    22
+   ],
+   "got": [
+    [
+     2.091,
+     105.16,
+     0.0
+    ],
+    22
+   ],
+   "ok": true
+  },
+  {
+   "check": "rOldTi 100000000000.0, Undo: tuning, reason",
+   "expected": [
+    [
+     2.091,
+     105.16,
+     0.0
+    ],
+    22
+   ],
+   "got": [
+    [
+     2.091,
+     105.16,
+     0.0
+    ],
+    22
+   ],
+   "ok": true
+  },
+  {
+   "check": "rOldTd 100000000000.0, Undo: tuning, reason",
+   "expected": [
+    [
+     2.091,
+     105.16,
+     0.0
+    ],
+    22
+   ],
+   "got": [
+    [
+     2.091,
+     105.16,
+     0.0
+    ],
+    22
+   ],
+   "ok": true
+  },
+  {
+   "check": "rOldKp 1e-09, Undo: tuning, reason",
+   "expected": [
+    [
+     2.091,
+     105.16,
+     0.0
+    ],
+    22
+   ],
+   "got": [
+    [
+     2.091,
+     105.16,
+     0.0
+    ],
+    22
+   ],
+   "ok": true
+  },
+  {
+   "check": "rKu 100000000000.0: a result",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "rTu 100000000000.0: a result",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "rKu -100000000000.0: a result",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

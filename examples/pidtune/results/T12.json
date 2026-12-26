@@ -1,0 +1,163 @@
+{
+ "date": "2026-12-27 01:04",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "T12",
+ "what": "restart of the controller; also G8",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, stopped and started",
+ "pass": true,
+ "checks": [
+  {
+   "check": "written past the pop-up after an Apply: Kp, Ti of TIC A",
+   "expected": [
+    1.23,
+    105.16000366210938
+   ],
+   "got": [
+    1.2300000190734863,
+    105.16000366210938
+   ],
+   "ok": true
+  },
+  {
+   "check": "the same: band, Ti of TC1",
+   "expected": [
+    51.0,
+    21.0
+   ],
+   "got": [
+    51.0,
+    21.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "time and user of the Apply",
+   "expected": [
+    "2026-12-27-01:04:06",
+    "somebody"
+   ],
+   "got": [
+    "2026-12-27-01:04:06",
+    "somebody"
+   ],
+   "ok": true
+  },
+  {
+   "check": "test of TIC B that was cut off: step, reason",
+   "expected": [
+    0,
+    23
+   ],
+   "got": [
+    0,
+    23
+   ],
+   "ok": true
+  },
+  {
+   "check": "its output is the one from before the test, not a level of the relay, within 0.5 %",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "its PV stays, within 0.3 %",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "its lock",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "its tuning",
+   "expected": [
+    2.0,
+    120.0
+   ],
+   "got": [
+    2.0,
+    120.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "its line in the log",
+   "expected": [
+    "TIC B",
+    "aborted"
+   ],
+   "got": [
+    "TIC B",
+    "aborted"
+   ],
+   "ok": true
+  },
+  {
+   "check": "result of TIC C that waited",
+   "expected": {
+    "Ku": 6.691160202026367,
+    "Tu": 47.79999923706055,
+    "PKp": 2.09098744392395,
+    "PTi": 105.16000366210938,
+    "sRes": "2026-12-27-01:04:06",
+    "Fresh": true
+   },
+   "got": {
+    "Ku": 6.691160202026367,
+    "Tu": 47.79999923706055,
+    "PKp": 2.09098744392395,
+    "PTi": 105.16000366210938,
+    "sRes": "2026-12-27-01:04:06",
+    "Fresh": true
+   },
+   "ok": true
+  },
+  {
+   "check": "Apply after the restart: TIC C",
+   "expected": [
+    2.09098744392395,
+    105.16000366210938
+   ],
+   "got": [
+    2.09098744392395,
+    105.16000366210938
+   ],
+   "ok": true
+  },
+  {
+   "check": "Undo after the restart: TIC A",
+   "expected": [
+    2.0,
+    120.0
+   ],
+   "got": [
+    2.0,
+    120.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Undo after the restart: TC1",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "TIC B can be started again: step",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  }
+ ]
+}

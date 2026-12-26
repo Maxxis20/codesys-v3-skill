@@ -1,0 +1,113 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "Y3",
+ "what": "band and Ti of the district heating PI changed at an error of 5 K: the valve does not jump",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "Apply at 4.8 K: move of the valve beyond that of the pass before, %",
+   "expected": "0 to 0.6",
+   "got": 0.01889,
+   "ok": true
+  },
+  {
+   "check": "the loop controls: hot water minus set value, K",
+   "expected": "-1 to 1",
+   "got": -0.48048,
+   "ok": true
+  },
+  {
+   "check": "Undo at -4.5 K: move of the valve beyond that of the pass before, %",
+   "expected": "0 to 0.6",
+   "got": 0.017876,
+   "ok": true
+  },
+  {
+   "check": "the loop controls: hot water minus set value, K",
+   "expected": "-1 to 1",
+   "got": 0.47317,
+   "ok": true
+  },
+  {
+   "check": "Kp typed 1.67 to 4 at 4.5 K: move of the valve beyond that of the pass before, %",
+   "expected": "0 to 0.6",
+   "got": 0.070419,
+   "ok": true
+  },
+  {
+   "check": "the loop controls: hot water minus set value, K",
+   "expected": "-1 to 1",
+   "got": -0.47974,
+   "ok": true
+  },
+  {
+   "check": "band written 25 to 60 at -4.5 K: move of the valve beyond that of the pass before, %",
+   "expected": "0 to 0.6",
+   "got": 0.070316,
+   "ok": true
+  },
+  {
+   "check": "the loop controls: hot water minus set value, K",
+   "expected": "-1 to 1",
+   "got": -0.47227,
+   "ok": true
+  },
+  {
+   "check": "Ti typed 15 to 60 at 5.5 K: move of the valve beyond that of the pass before, %",
+   "expected": "0 to 0.6",
+   "got": 0.045605,
+   "ok": true
+  },
+  {
+   "check": "the loop controls: hot water minus set value, K",
+   "expected": "-1 to 1",
+   "got": -0.49152,
+   "ok": true
+  },
+  {
+   "check": "band changed in every pass for 5 s at 5 K: passes in which the valve moves",
+   "expected": "6 to 49",
+   "got": 49,
+   "ok": true
+  },
+  {
+   "check": "Ti 15 to 60, band 25 to 60 in the next pass, at 5 K: largest move of the valve in a pass, %",
+   "expected": "0 to 0.6",
+   "got": 0.12011,
+   "ok": true
+  },
+  {
+   "check": "nan before the first call: band and Ti at their calm ends",
+   "expected": [
+    1000.0,
+    3600.0
+   ],
+   "got": [
+    1000.0,
+    3600.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "1e-38 before the first call: band and Ti at their calm ends",
+   "expected": [
+    1000.0,
+    3600.0
+   ],
+   "got": [
+    1000.0,
+    3600.0
+   ],
+   "ok": true
+  }
+ ]
+}

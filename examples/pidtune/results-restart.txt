@@ -1,0 +1,7 @@
+2026-12-27 01:03, DevLib, 1.0.7.0 (Examples), sources cb59913f5c, soft PLC Control Win V3 x64
+test_before                             16.3 s  PASS
+1 of 1 passed
+soft PLC Running
+    TIC B, 4.4 s after the start: output 25.00 %, before the test 25.00 %; PV 50.00 %
+test_after                               3.7 s  PASS
+1 of 1 passed

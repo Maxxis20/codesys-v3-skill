@@ -1,0 +1,71 @@
+2026-12-27, one build, DevLib, 1.0.7.0 (Examples), sources cb59913f5c, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).
+
+68 of 68 passed
+  A4c   pass   7 checks  NaN, both infinities and 3E38 into every parameter of the tuner, at rest and in the test
+  A4cb  pass   3 checks  the same into the data of the loop and the plant model
+  A4cd  pass  12 checks  no number into every input of the district heating and every parameter of its tuner
+  D1    pass  12 checks  dead time 1 times the lag (lag 5 s, gain 0.8): each rule applied, then a set value step of 5 %
+  D4    pass  12 checks  dead time 4 times the lag (lag 5 s, gain 0.8): each rule applied, then a set value step of 5 %
+  D6    pass  12 checks  dead time 6 times the lag (lag 5 s, gain 0.8): each rule applied, then a set value step of 5 %
+  D10   pass  12 checks  dead time 10 times the lag (lag 5 s, gain 0.8): each rule applied, then a set value step of 5 %
+  DN    pass  32 checks  the measured dead time against the known one of the model: 1, 2, 3 and 10 times the lag of 5 s, noise of 0, +-0.6 and +-1.2 % on the PV; Td of the PID rule
+  G1    pass   6 checks  output limit narrowed in the relay test: no result from a relay that was cut
+  G2    pass   3 checks  PV bad in the test, the PID set to hold its output: it holds the one from before the test
+  G3    pass   6 checks  start refused while a result waits for Apply: the result stays
+  G4    pass   4 checks  a second start while a test runs: its message goes at the end of the test
+  G5    pass   3 checks  Abort, Man and a manual output in the same pass; PV bad and Man in the same pass
+  G6    pass   5 checks  Abort in each of the passes round a refused start does not stop the next test
+  G7    pass   2 checks  heating switched off in its test: the valve closes at once
+  G9    pass   3 checks  noise of +-2.4 %, the band made wider: refused before the valve moves
+  G10   pass   3 checks  cycles that differ are not counted as alike, and end the test after ten
+  G11   pass  17 checks  typed values outside their limits are refused, the old ones stay
+  G11b  pass  12 checks  a PI without a D part: no PID rule, no Ti of 0, no Td; NaN and infinity to its band and Ti
+  G12   pass  12 checks  NaN as PV in the test, NaN and infinity typed and written straight to the pins of the controller, at rest and in the test
+  M1    pass   1 checks  NaN, 1E11 and -1E11 into the memory of the tuner while the relay works
+  M1b   pass   1 checks  the same into the memory of the relay
+  M2    pass   1 checks  the same while the loop settles
+  M2b   pass   1 checks  the flags 'settled' and 'has a result' and the test itself declared by a client
+  M3    pass  10 checks  what is kept: the good set of parameters spoiled together with the parameters; an old tuning and a result that no loop can have
+  M4    pass   9 checks  the counters of the dead time and of the trend are indexes into arrays: -30000, -5, 601, 32767
+  M5    pass  15 checks  no number and +-1E11 into the memory of the plant model: a bench that stays broken judges nothing
+  M6    pass   2 checks  the proportional band tuner: its memory and an input that nobody passes, at rest and in the relay; the valve gets a number inside 0 to 100 %
+  M7    pass   5 checks  a client that writes no numbers and +-1E9 into the pins of the tuner all the time, 12 s, through test after test
+  M8    pass   1 checks  the step number, the time in the step and the flag 'a test runs', written once by a client: the chart must not wait for ever, a step that is not there must not show, the next test works
+  M9    pass   1 checks  the flags of the chart's steps, which OPC UA serves, written by a client: no step active, two active, and the active step moved by two writes
+  M10   pass   3 checks  the second test of a loop, at another output: a client declares 'settled' or 'has a result'. Nothing of the first test may come back
+  M11   pass   1 checks  the Id of the loop changed in the test, then a step flag, or the flag 'a test runs', written: the group lock is free afterwards
+  M12   pass   2 checks  mode button and typed values, written while the block works all the time: each one must count
+  T1    pass   7 checks  model A: relay test
+  T2    pass   3 checks  model B: relay test
+  T3    pass   7 checks  no jump at the start and at the end, tuning untouched
+  T4    pass   5 checks  calm PI on model A, set value step of 10 %
+  T5    pass   5 checks  fast PI on model A, set value step of 10 %
+  T6    pass   4 checks  model B, set value step of 10 % with Kp 2.0 / Ti 120 s, and after tuning with calm PI
+  T7    pass   7 checks  plant gain x5: a result; x8: PV guard
+  T8    pass   6 checks  stuck valve (gain 0): time-out, TMax set to 240 s for the test
+  T9    pass  11 checks  Abort; then Man with a manual output of 40 % in the test
+  T10   pass   6 checks  PV bad in the test: the PID's own action, output to its safe value 0
+  T11   pass   6 checks  noise of +-0.3 % on the PV
+  T12   pass  14 checks  restart of the controller; also G8
+  T12a  pass   5 checks  output at 95 %: d is cut to 5 %; at 99 %: refused
+  T12b  pass   7 checks  model A as cooling: direct acting controller, plant gain -1
+  T13   pass  13 checks  district heating with 3 s and 10 s of dead time: both loops tuned, 5 K steps before and after
+  T13a  pass   4 checks  district heating as it is, without dead time: nothing to measure
+  T14   pass   8 checks  two loops of one plant: one tuner at a time, the other loop is left alone
+  X1    pass  12 checks  Apply only from a new result and only once, without a jump; Undo; who applied
+  X2    pass   6 checks  Man pressed in the test, no manual output given: not the last level of the relay
+  X3    pass   7 checks  interlock in the test; the output driven by something else
+  X4    pass  12 checks  set value, span, direction, group lock changed in the test
+  X5    pass  11 checks  starts that are refused; Start and Abort together; typed while a test runs
+  X6    pass   4 checks  a loop that never becomes steady; no room for the relay after settling
+  X7    pass   4 checks  d 2.5 %: swing below twice the hysteresis
+  X9    pass   6 checks  PID rule on model A, set value step of 10 %
+  X10   pass   3 checks  proposal outside its limits
+  X13   pass   2 checks  sensor of the hot water fails in the test: the valve closes
+  Y1    pass  10 checks  span or direction changed while a result waits, and before Undo: neither is taken
+  Y2    pass  26 checks  no number or nonsense in the kept values, then Undo and Apply: nothing of it reaches the controller
+  Y3    pass  15 checks  band and Ti of the district heating PI changed at an error of 5 K: the valve does not jump
+  Y4    pass   3 checks  the Id of the tuner changed in the test, an Id of 0: the lock is still given back
+  Y5    pass   1 checks  a lock that nobody holds in the main program is freed
+  Y6    pass   1 checks  Man with a manual output that is no number, in the pass after the relay switched: the output from before the test
+  Y7    pass   4 checks  span changed in the pass after Start while a result waits: the new result still stands

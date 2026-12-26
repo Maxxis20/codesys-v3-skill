@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "X4",
+ "what": "set value, span, direction, group lock changed in the test",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "set value + 3 %: reason",
+   "expected": 18,
+   "got": 18,
+   "ok": true
+  },
+  {
+   "check": "set value + 3 %: the lock of the other stays",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "set value + 3 %: output handed back, %",
+   "expected": "49.9 to 50.1",
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "span 0 to 101: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "span 0 to 101: the lock of the other stays",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "span 0 to 101: output handed back, %",
+   "expected": "49.9 to 50.1",
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "direction: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "direction: the lock of the other stays",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "direction: output handed back, %",
+   "expected": "49.9 to 50.1",
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "lock taken: reason",
+   "expected": 16,
+   "got": 16,
+   "ok": true
+  },
+  {
+   "check": "lock taken: the lock of the other stays",
+   "expected": 9,
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "lock taken: output handed back, %",
+   "expected": "49.9 to 50.1",
+   "got": 50.0,
+   "ok": true
+  }
+ ]
+}

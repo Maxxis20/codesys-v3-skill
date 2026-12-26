@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "G11b",
+ "what": "a PI without a D part: no PID rule, no Ti of 0, no Td; NaN and infinity to its band and Ti",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Ti typed 0.0: band and Ti",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Ti typed -5.0: band and Ti",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Td typed 4.0: band and Ti",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Kp typed nan: band and Ti",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Ti typed inf: band and Ti",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "rule 3 is not taken",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "nan written past the pop-up: the last good ones",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "inf written past the pop-up: the last good ones",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "-inf written past the pop-up: the last good ones",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.0 written past the pop-up: the last good ones",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "-5.0 written past the pop-up: the last good ones",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "1e-38 written past the pop-up: the last good ones",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "X6",
+ "what": "a loop that never becomes steady; no room for the relay after settling",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last step",
+   "expected": 9,
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "never steady: reason",
+   "expected": 8,
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "never driven",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "no room: reason",
+   "expected": 9,
+   "got": 9,
+   "ok": true
+  }
+ ]
+}

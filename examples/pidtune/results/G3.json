@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "G3",
+ "what": "start refused while a result waits for Apply: the result stays",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "refused: not in Auto",
+   "expected": 11,
+   "got": 11,
+   "ok": true
+  },
+  {
+   "check": "the result is still there: step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "refused: group",
+   "expected": 16,
+   "got": 16,
+   "ok": true
+  },
+  {
+   "check": "Apply and Start in one pass: Apply counts, Kp",
+   "expected": "2.05 to 2.13",
+   "got": 2.091,
+   "ok": true
+  },
+  {
+   "check": "and closes: step",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  }
+ ]
+}

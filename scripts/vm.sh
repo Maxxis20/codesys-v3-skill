@@ -74,14 +74,16 @@ else
   # guest exec with stdin, prints stdout, stderr to stderr, returns the guest exit code
   gx() { # gx <timeout> <command...>   (stdin is passed to the command)
     local t=$1 in out err try quiet=0; shift; in=$(cat); err=$(mktemp)
-    for try in 1 2 3 4 5 6; do          # "not running" can also come after the start: the token (guard) makes asking again safe
+    local t0=$SECONDS tries=$((t / 12 > 6 ? t / 12 : 6))      # at least a minute, and about as long as the command may take
+    for ((try = 1; try <= tries; try++)); do   # "not running" can also come after the start: the token (guard) makes asking again safe
       out=$(printf '%s' "$in" | "${SSH[@]}" "qm guest exec $VMID --pass-stdin 1 --timeout $t -- $*" 2>"$err") && break
       grep -q "guest agent is not running" "$err" || break
       quiet=1                             # from here on an earlier try may have started the command
-      [ $try = 6 ] || sleep 10
+      [ -z "${CDSVM_LOG:-}" ] || echo "$(date '+%F %T') the guest agent does not answer, try $try" >> "$CDSVM_LOG"
+      [ $try = $tries ] || sleep 10
     done
     if [ -z "$out" ] && grep -q "guest agent is not running" "$err"; then rm -f "$err"
-      echo "vm.sh: NO ANSWER for a minute: the guest agent is quiet (VM starting, hung or under load). The command MAY HAVE STARTED with the first try, or not at all: look at the state of the machine before you send it again" >&2; return 121; fi
+      echo "vm.sh: NO ANSWER for $((SECONDS - t0)) s: the guest agent is quiet (VM starting, hung or under load). The command MAY HAVE STARTED with the first try, or not at all: look at the state of the machine before you send it again" >&2; return 121; fi
     if [ -z "$out" ] && [ -s "$err" ] && ! grep -q "guest agent is not running" "$err"; then
       # refused before the guest was asked. Not in this list: "VM n is not running" and "PID n does not exist": qm says both also when the
       # machine or its agent went away while it waited for the end of the command
@@ -120,9 +122,13 @@ fi
 
 # The guest agent can go quiet under load after it has started a command, and gx then asks again. The token, one per call,
 # makes the second request a refusal instead of a second run (a setup once started three times without it).
+# guard <s>: the second request waits up to s seconds for the end of the first run and gives its answer (ps keeps it in tok-*.out and .rc).
 guard() { cat <<PS
 \$t='$(psname "$WORK")\\run\\tok-$(date +%s)-$$-$RANDOM'; New-Item -ItemType Directory -Force (Split-Path \$t) | Out-Null
-try { [IO.File]::Open(\$t,'CreateNew').Close() } catch { if(Test-Path \$t){ 'ALREADY STARTED: the guest agent lost contact after the start; this command was not run twice, its output is lost'; exit 126 }; 'the token file could not be written, nothing was run: ' + \$_.Exception.Message; exit 125 }
+try { [IO.File]::Open(\$t,'CreateNew').Close() } catch { if(Test-Path \$t){
+  \$end = (Get-Date).AddSeconds(${1:-0}); while(-not (Test-Path "\$t.rc") -and (Get-Date) -lt \$end){ Start-Sleep -Milliseconds 300 }
+  if(Test-Path "\$t.rc"){ [Console]::Out.Write([IO.File]::ReadAllText("\$t.out")); exit [int][IO.File]::ReadAllText("\$t.rc") }
+  'ALREADY STARTED: the guest agent lost contact after the start; this command was not run twice, its output is lost'; exit 126 }; 'the token file could not be written, nothing was run: ' + \$_.Exception.Message; exit 125 }
 Get-ChildItem (Split-Path \$t) -Filter 'tok-*' | ? { \$_.LastWriteTime -lt (Get-Date).AddDays(-1) } | Remove-Item -Force -ErrorAction SilentlyContinue
 PS
 }
@@ -177,9 +183,13 @@ script() { local s=${1:-}; [ "$s" = - ] && s=$(cat); printf '%s' "$s"; }
 
 case "${1:-}" in
   ps)  s=$(script "${2:-}")
-       printf '%s' "$s" | base64 | tr -d '\n' | gx "${3:-120}" "$(pse "$(guard)"$'\n''# a script file of its own per call, named after the token: with a shared one two calls at a time ran one script twice
+       printf '%s' "$s" | base64 | tr -d '\n' | gx "${3:-120}" "$(pse "$(guard $(( ${3:-120} > 15 ? ${3:-120} - 10 : 5 )))"$'\n''# a script file of its own per call, named after the token: with a shared one two calls at a time ran one script twice
 $f = "$t.ps1"; try { [IO.File]::WriteAllText($f, [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())), (New-Object Text.UTF8Encoding $true)) } catch { "the script file could not be written, nothing was run: " + $_.Exception.Message; exit 125 }
-try { & $f; $rc = $LASTEXITCODE } finally { Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue }; exit $rc')" ;;
+$rc = 1; $o = @(); try { $global:LASTEXITCODE = 0; $o = @(& $f); $rc = $LASTEXITCODE } finally {
+  Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue
+  # for a second request after the agent lost contact; the exit code last: it says that the answer is whole
+  [IO.File]::WriteAllText("$t.out", ($o | Out-String -Width 400)); [IO.File]::WriteAllText("$t.r", "$([int]$rc)"); Move-Item "$t.r" "$t.rc" }
+$o; exit $rc')" ;;
   ui)  s=$(script "${2:-}")                        # the script travels on stdin of the same guest call that runs it
        # as the user without elevation (the user's mapped drives and stored share logins are there); CDS_UI_ELEVATED=1: elevated
        if [ "${CDS_UI_ELEVATED:-0}" = 1 ]; then lvl=Highest task=cds-agent-ui-high; else lvl=Limited task=cds-agent-ui; fi

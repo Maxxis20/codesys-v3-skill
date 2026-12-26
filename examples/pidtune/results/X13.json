@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "X13",
+ "what": "sensor of the hot water fails in the test: the valve closes",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "reason",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "valve, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  }
+ ]
+}

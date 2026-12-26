@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "Y6",
+ "what": "Man with a manual output that is no number, in the pass after the relay switched: the output from before the test",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "output, %",
+   "expected": "49.9 to 50.1",
+   "got": 50.0,
+   "ok": true
+  }
+ ]
+}

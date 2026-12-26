@@ -1,0 +1,332 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "DN",
+ "what": "the measured dead time against the known one of the model: 1, 2, 3 and 10 times the lag of 5 s, noise of 0, +-0.6 and +-1.2 % on the PV; Td of the PID rule",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "dead time 5 s, noise 0.0: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.0: measured, s",
+   "expected": "4.95 to 6.5",
+   "got": 5.1,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.0: Td left out",
+   "expected": [
+    false,
+    false
+   ],
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.6: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.6: measured, s",
+   "expected": "4.95 to 6.5",
+   "got": 5.5,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.6: Td left out",
+   "expected": [
+    false,
+    false
+   ],
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.0: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.0: measured, s",
+   "expected": "9.95 to 11.5",
+   "got": 10.1,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.0: Td left out",
+   "expected": [
+    true,
+    true
+   ],
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.6: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.6: measured, s",
+   "expected": "9.95 to 11.5",
+   "got": 10.4,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.6: Td left out",
+   "expected": [
+    true,
+    true
+   ],
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 1.2: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 1.2: measured, s",
+   "expected": "9.95 to 11.5",
+   "got": 10.8,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.0: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.0: measured, s",
+   "expected": "14.95 to 16.5",
+   "got": 15.1,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.0: Td left out",
+   "expected": [
+    true,
+    true
+   ],
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.6: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.6: measured, s",
+   "expected": "14.95 to 16.5",
+   "got": 15.3,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.6: Td left out",
+   "expected": [
+    true,
+    true
+   ],
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 1.2: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 1.2: measured, s",
+   "expected": "14.95 to 16.5",
+   "got": 15.8,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 1.2: Td left out",
+   "expected": [
+    true,
+    true
+   ],
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.0: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.0: measured, s",
+   "expected": "49.95 to 51.5",
+   "got": 50.1,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.0: Td left out",
+   "expected": [
+    true,
+    true
+   ],
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.6: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.6: measured, s",
+   "expected": "49.95 to 51.5",
+   "got": 50.4,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.6: Td left out",
+   "expected": [
+    true,
+    true
+   ],
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 1.2: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 1.2: measured, s",
+   "expected": "49.95 to 51.5",
+   "got": 50.9,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 1.2: Td left out",
+   "expected": [
+    true,
+    true
+   ],
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  }
+ ],
+ "notes": {
+  "dead time 5 s, noise 0.0": {
+   "measured, s": 5.1,
+   "/ Tu": 0.32278,
+   "Td": 2.5079,
+   "h": 0.5
+  },
+  "dead time 5 s, noise 0.6": {
+   "measured, s": 5.5,
+   "/ Tu": 0.30784,
+   "Td": 2.836,
+   "h": 1.9484
+  },
+  "dead time 5 s, noise 1.2": "no result: swing no wider than the hysteresis",
+  "dead time 10 s, noise 0.0": {
+   "measured, s": 10.1,
+   "/ Tu": 0.37407,
+   "Td": 0.0,
+   "h": 0.5
+  },
+  "dead time 10 s, noise 0.6": {
+   "measured, s": 10.4,
+   "/ Tu": 0.35576,
+   "Td": 0.0,
+   "h": 1.9515
+  },
+  "dead time 10 s, noise 1.2": {
+   "measured, s": 10.8,
+   "/ Tu": 0.33785,
+   "Td": 5.0741,
+   "h": 3.903
+  },
+  "dead time 15 s, noise 0.0": {
+   "measured, s": 15.1,
+   "/ Tu": 0.40374,
+   "Td": 0.0,
+   "h": 0.5
+  },
+  "dead time 15 s, noise 0.6": {
+   "measured, s": 15.3,
+   "/ Tu": 0.39031,
+   "Td": 0.0,
+   "h": 1.9513
+  },
+  "dead time 15 s, noise 1.2": {
+   "measured, s": 15.8,
+   "/ Tu": 0.37352,
+   "Td": 0.0,
+   "h": 3.9027
+  },
+  "dead time 50 s, noise 0.0": {
+   "measured, s": 50.1,
+   "/ Tu": 0.46561,
+   "Td": 0.0,
+   "h": 0.5
+  },
+  "dead time 50 s, noise 0.6": {
+   "measured, s": 50.4,
+   "/ Tu": 0.45957,
+   "Td": 0.0,
+   "h": 1.9738
+  },
+  "dead time 50 s, noise 1.2": {
+   "measured, s": 50.9,
+   "/ Tu": 0.45285,
+   "Td": 0.0,
+   "h": 3.9476
+  }
+ }
+}

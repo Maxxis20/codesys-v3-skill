@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "A4cd",
+ "what": "no number into every input of the district heating and every parameter of its tuner",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "inputs of the substation: 22 values, four each: DEAD1, DEAD2, TOUT_FALLBACK, TOUT_FILT_T, DHW_SP, DHW_HI_LIM, DHW_LO_LIM, DHW_ALM_DLY, SUM_START, SUM_STOP, SUM_DLY, CRV_N20, CRV_0, CRV_P20, TS_MIN, TS_MAX, HEAT_HI_LIM, HEAT_LO_LIM, HEAT_ALM_DLY, SIM_TOUT, SIM_TAP, SIM_SPEED",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "TE1 as before, degC",
+   "expected": "56.526 to 58.526",
+   "got": 57.605,
+   "ok": true
+  },
+  {
+   "check": "TE2A as before, degC",
+   "expected": "43.825 to 45.825",
+   "got": 44.912,
+   "ok": true
+  },
+  {
+   "check": "TE2B_F as before, degC",
+   "expected": "-6.0 to -4.0",
+   "got": -4.9999,
+   "ok": true
+  },
+  {
+   "check": "HEAT_SP as before, degC",
+   "expected": "44.25 to 46.25",
+   "got": 45.25,
+   "ok": true
+  },
+  {
+   "check": "tuner of TC1: 10 values, four each: D0, H0, TSet, Band, TMax, Guard, KpMin, KpMax, TiMin, TiMax",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "hot water after it, degC",
+   "expected": "57.0 to 59.0",
+   "got": 57.605,
+   "ok": true
+  },
+  {
+   "check": "NaN written into the memory of filter, PI and plant model: numbers again",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "TE1 as before after that, degC",
+   "expected": "56.526 to 58.526",
+   "got": 57.605,
+   "ok": true
+  },
+  {
+   "check": "TE2A as before after that, degC",
+   "expected": "43.825 to 45.825",
+   "got": 44.912,
+   "ok": true
+  },
+  {
+   "check": "TE2B_F as before after that, degC",
+   "expected": "-6.0 to -4.0",
+   "got": -5.0,
+   "ok": true
+  },
+  {
+   "check": "HEAT_SP as before after that, degC",
+   "expected": "44.25 to 46.25",
+   "got": 45.25,
+   "ok": true
+  }
+ ]
+}

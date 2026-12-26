@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "M10",
+ "what": "the second test of a loop, at another output: a client declares 'settled' or 'has a result'. Nothing of the first test may come back",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "settled: first test, last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "result: first test, last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "output, end, result",
+   "expected": [],
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": {
+  "settled": "(70.0, 70.0, (9, 24, 0), False)",
+  "result": "(60.0, 80.0, (9, 24, 0), False)"
+ }
+}

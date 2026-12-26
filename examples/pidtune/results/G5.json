@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-27 01:03",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "cb59913f5c",
+ "test": "G5",
+ "what": "Abort, Man and a manual output in the same pass; PV bad and Man in the same pass",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "the manual output stands, %",
+   "expected": 40.0,
+   "got": 40.0,
+   "ok": true
+  },
+  {
+   "check": "typed in the pop-up: it stands, %",
+   "expected": 41.0,
+   "got": 41.0,
+   "ok": true
+  },
+  {
+   "check": "PV bad and Man: the output from before the test, %",
+   "expected": "49.9 to 50.1",
+   "got": 50.0,
+   "ok": true
+  }
+ ]
+}

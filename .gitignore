@@ -17,6 +17,11 @@ __pycache__/
 !examples/pumpstn/img/network-dark.png
 !examples/pumpstn/img/dark-station2-pump02.png
 !examples/pumpstn/img/styles.png
+!examples/pidtune/img/dark-result.png
+!examples/pidtune/img/light-plant-marker.png
+!examples/pidtune/img/light-relay.png
+!examples/pidtune/img/T6.png
+!examples/pidtune/img/T13.png
 !examples/dh-ex2/shot-normal.png
 !examples/dh-ex2/shot-fbd.png
 !examples/dh-ex2/shot-ld.png
