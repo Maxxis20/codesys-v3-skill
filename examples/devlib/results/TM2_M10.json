@@ -1,0 +1,50 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "TS 1E-30 written by a client: it must not stop the supervision",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "it shows",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "no feedback: fault 1 at 5 s",
+   "ok": true,
+   "after_s": 5.2,
+   "allowed_s": [
+    4.5,
+    5.6
+   ]
+  },
+  {
+   "check": "TS 0.001 in a task of 100 ms: taken, a hundred times too slow, and it shows",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "TS as the task: nothing to show",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

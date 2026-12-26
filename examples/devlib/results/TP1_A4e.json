@@ -1,0 +1,92 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "what the guards themselves may break: a held output spoiled, external values that are no number, large memory",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "held at 60.0: a spoiled output goes back to the last one, not to SafeOut",
+   "ok": true,
+   "seen": {
+    "Out": 60.0,
+    "Forced": true
+   }
+  },
+  {
+   "check": "Cas, healthy",
+   "ok": true,
+   "seen": {
+    "ExtBad": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "no number from the master: Sp stays, and it shows",
+   "ok": true,
+   "seen": {
+    "Sp": 50.0,
+    "ExtBad": true,
+    "Unack": true,
+    "Status": 2624
+   }
+  },
+  {
+   "check": "healed",
+   "ok": true,
+   "seen": {
+    "Sp": 52.0,
+    "ExtBad": false
+   }
+  },
+  {
+   "check": "not in use: not shown",
+   "ok": true,
+   "seen": {
+    "ExtBad": false
+   }
+  },
+  {
+   "check": "no number to track: the output stays, and it shows",
+   "ok": true,
+   "seen": {
+    "Out": 55.96666717529297,
+    "ExtBad": true,
+    "Trk": true
+   }
+  },
+  {
+   "check": "without a jump",
+   "ok": true,
+   "seen": {
+    "Out": 55.96666717529297
+   }
+  },
+  {
+   "check": "healed",
+   "ok": true,
+   "seen": {
+    "Out": 30.0,
+    "ExtBad": false
+   }
+  },
+  {
+   "check": "an I part of 80 million (Kp 1E6, error 80 %) is a rightful value: it stays",
+   "ok": true,
+   "seen": {
+    "rI": -79999970.0,
+    "Out": 30.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

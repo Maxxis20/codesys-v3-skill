@@ -43,7 +43,7 @@ CODESYS.exe --profile="CODESYS V3.5 SP22 Patch 1" --noUI --runscript="C:\work\jo
 
 ## A library by script
 
-`make_library(folder, name, version, visu=None)` in `cdslib.py`; example `devlib` (example, not published yet). Proven, faceplates inside the library included.
+`make_library(folder, name, version, visu=None)` in `cdslib.py`; example `examples/devlib`. Proven, faceplates inside the library included.
 
 - `projects.create('<name>.library', True)` makes a library project; `create_pou`, `create_dut`, `create_visualobject` and `get_library_manager` are
   then calls of the project itself. `get_project_info()` takes `title`, `company`, `version` (a tuple) and `default_namespace`.
@@ -70,6 +70,9 @@ Measured over a restart of the service of Control Win:
   fault, `NOT (X >= lo AND X <= hi)` does; write each range check of a sensor that way and test it with a NaN. Check each number that a block remembers by its bits at every call, and pass fixed
   numbers to an inner block at every call, not once in its declaration. Test: browse all REAL and LREAL below an instance and write each of them
   (as `confroom` (example, not published yet) does).
+- **What adds up small steps needs an LREAL memory**: slow filters, integrals, delays, totals. In REAL the step falls below the last digit and the value stands still. Measured: a filter of 900 s
+  stops 0.04 degC short of its input at a cycle of 10 ms and 0.86 at 1 ms; an integral with 3600 s added nothing for an error of 0.5. A test that runs faster than real time does not show
+  it, because its steps are larger: call the block alone many times in one task cycle, with the real cycle time as its input (`examples/dh-ex2/slow_tests.py`).
 
 ## Online change
 
@@ -133,7 +136,7 @@ things in the PLC program.
 ## Soft PLC: first login, load
 
 1. Start the service. **Without a licence it stops after 2 hours** (seen: 2 h 5 min after the start, `demo mode expired` in `PlcLog.csv`; the service ends, the
-   program with it). Start it again. The demo is for trials: the vendor's licence terms decide what else it may be used for.
+   program with it). Start it again; Windows may give up after 30 s (event 7009; seen twice, when the service had run for half an hour and for two hours; cause unknown): `cds.sh plc start` then starts it a second time. The demo is for trials: the vendor's licence terms decide what else it may be used for.
 2. Where only scripts ran there is no gateway: `online.gateways.add_new_gateway('Gateway-1', {0: 'localhost', 1: 1217})`, once.
 3. `device.set_gateway_and_ip_address(gateway, '127.0.0.1', 11740)`.
 4. Once per PLC: `online.create_online_device(device).set_credentials_for_initial_user(user, password, True, False)`. User management stays on.
@@ -171,7 +174,8 @@ port (11740) closed to the network.
 
 ## Modbus TCP and MQTT on the PLC
 
-Measured on Control Win without a licence for either; each ran for minutes. How long they run without one is not measured.
+Measured on Control Win. Without a licence, one run with everything in one PLC: the MQTT client ends 2 h 0 min after the start of the service (its log line at the start says 30 minutes, which was not so), the Modbus TCP
+server has no end of its own and runs until the runtime stops after 2 h 5 min. The program goes on without the MQTT client. A start of the service gives all of it back.
 
 - **Modbus TCP server**: `device.add('Ethernet', id)`, below it "ModbusTCP Server Device", both ids from the device repository. It runs on plain sockets, without Npcap.
   Registers: `parameter.io_mapping.variable = 'Application.G.wCount'`. Holding registers go from the client to the PLC, input registers from the PLC to the client; a PLC

@@ -1,0 +1,707 @@
+"""opcua.py <host> --bench test devlib_tests.py [lane] : the device library on the soft PLC. A lane is TM1, TM2, ... PLANT; lanes use
+different devices, so tests.sh runs them at the same time. Real time, except where a test says so: TM2, TM3 and TP2 get TS from the test
+(block seconds), the plant runs SPEED passes a cycle."""
+import json
+import re
+import time
+from pathlib import Path
+
+CYC = 0.1
+
+
+class Dev:
+    """one device of the list G, with the record of one test"""
+
+    def __init__(self, p, tag, what):
+        self.p, self.t, self.rec = p, f"G.{tag}".rstrip("."), {"stimulus": what, "samples": [], "checks": []}
+
+    def get(self, pin):
+        return self.p.get(f"{self.t}.{pin}")
+
+    def set(self, **k):
+        for pin, v in k.items():
+            self.p.set(f"{self.t}.{pin}", v)
+
+    def pulse(self, pin):
+        """an operator pulse; back when the block has taken it and has seen it gone"""
+        self.p.set(f"{self.t}.{pin}", True)
+        end = time.time() + 2
+        while self.get(pin) and time.time() < end:
+            time.sleep(0.01)
+        time.sleep(1.5 * CYC)
+
+    def ok(self, what, good, *pins):
+        seen = {x: self.get(x) for x in pins}
+        self.rec["checks"].append({"check": what, "ok": bool(good), "seen": seen})
+
+    def eq(self, what, **want):
+        time.sleep(1.5 * CYC)
+        self.ok(what, all(self.get(k) == v for k, v in want.items()), *want)
+
+    def clock(self, ts=CYC):
+        """a stopwatch on the clock of the PLC: cycles x ts. The clocks of a user-mode runtime follow its cycles, not the wall"""
+        c0 = self.p.get("G.nCycle")
+        return lambda: (self.p.get("G.nCycle") - c0) * ts
+
+    def until(self, what, cond, secs, lo=0.0, ts=CYC, clock=None):
+        """cond() true between lo and secs from now, or from the start of the given clock"""
+        clock = clock or self.clock(ts)
+        while True:
+            hit, t = cond(), clock()
+            if hit or t > secs:
+                break
+            time.sleep(0.005)
+        self.rec["checks"].append({"check": what, "ok": bool(hit) and t >= lo, "after_s": round(t, 2), "allowed_s": [round(lo, 2), round(secs, 2)]})
+        return t
+
+    def cycles(self, what, pin, want, most=2):
+        """the pin has the value within one cycle; most 2: the write itself falls into a running cycle"""
+        c0 = self.p.get("G.nCycle")
+        while self.get(pin) != want and self.p.get("G.nCycle") - c0 <= most:
+            pass
+        n = self.p.get("G.nCycle") - c0
+        self.rec["checks"].append({"check": what, "ok": self.get(pin) == want and n <= most, "cycles": n})
+
+    def watch(self, secs, *pins):
+        """samples of every PLC cycle; the largest step of the first pin between two samples"""
+        rows, t0, c = [], time.time(), None
+        while time.time() - t0 < secs:
+            n = self.p.get("G.nCycle")
+            if n != c:
+                c = n
+                rows.append([round(time.time() - t0, 2)] + [self.get(x) for x in pins])
+            time.sleep(0.01)
+        self.rec["samples"] += [dict(zip(("t",) + pins, r)) for r in rows]
+        return max([abs(b[1] - a[1]) for a, b in zip(rows, rows[1:])] or [9e9])
+
+
+def case(tag, what):
+    """a test function(d) becomes test(p); prints its record as one line for results.py; fails when a check failed"""
+    def wrap(f):
+        def test(p):
+            d = Dev(p, tag, what)
+            try:
+                f(d)
+            finally:
+                bad = [c for c in d.rec["checks"] if not c["ok"]]
+                d.rec["verdict"] = "pass" if d.rec["checks"] and not bad else "fail"
+                print("@" + f.__name__[5:] + " " + json.dumps(d.rec), flush=True)
+            assert not bad, "; ".join(json.dumps(c) for c in bad)
+        return test
+    return wrap
+
+
+def motor(d, mode=0, **k):
+    """healthy, stopped, no latch, no start in the history"""
+    d.set(OpMode=0, RunFb=False, OvlOk=True, LocRem=True, LocStart=False, LocStop=True, Sim=False, AutoCmd=False, MaxStarts=0, **k)
+    for i in range(1, 5):
+        d.set(**{f"SafIlk{i}": True, f"PrcIlk{i}": True, f"Perm{i}": True})
+    time.sleep(2 * CYC)
+    d.pulse("OpReset")
+    d.set(OpMode=mode)
+    d.eq("start of the test: healthy and off", Fault=False, Tripped=False, FirstOut=0, RunCmd=False)
+
+
+# ---------------------------------------------------------------------------------------------------------------- MOTOR, TM1
+@case("TM1", "Man start with the feedback blocked; later the feedback lost while running")
+def test_TM1_M1(d):
+    motor(d, 1)
+    d.set(OpStart=True)
+    d.until("fault 1 at 5 s", lambda: d.get("Fault"), 5.6, 4.5)
+    d.eq("code 1, off", FaultCode=1, Out=False)
+    d.pulse("OpReset"); d.eq("reset: healthy, stays off in Man", Fault=False, FaultCode=0, Out=False)
+    d.pulse("OpStart"); d.set(RunFb=True); d.eq("runs", Out=True, Running=True, Fault=False)
+    time.sleep(1)
+    d.set(RunFb=False)
+    d.until("fault 3 at 1 s", lambda: d.get("Fault"), 1.3, 0.8)
+    d.eq("code 3, off", FaultCode=3, Out=False)
+    d.pulse("OpReset"); d.eq("reset: stays off", Fault=False, Out=False)
+
+
+@case("TM1", "Auto; PrcIlk2 0, 0.5 s later SafIlk1 0; both healed; reset")
+def test_TM1_M2(d):
+    motor(d, 2)
+    d.set(AutoCmd=True, RunFb=True); d.eq("runs", Out=True)
+    d.set(PrcIlk2=False); d.cycles("off in one cycle", "Out", False)
+    d.set(RunFb=False); time.sleep(0.5)
+    d.set(SafIlk1=False); d.eq("first-out stays 6, tripped", FirstOut=6, Tripped=True)
+    d.set(SafIlk1=True, PrcIlk2=True); time.sleep(0.5)
+    d.eq("healed: still off", Out=False, Tripped=True, FirstOut=6)
+    d.pulse("OpReset"); d.eq("reset: Auto runs again, first-out cleared", Tripped=False, Out=True, FirstOut=0)
+
+
+@case("TM1", "Auto, Man stop, Local start, PrcIlk1 0, SafIlk1 0")
+def test_TM1_M3(d):
+    motor(d, 2)
+    d.set(AutoCmd=True, RunFb=True); d.eq("Auto runs", Out=True, Mode=2)
+    d.set(OpMode=1); d.eq("to Man: still runs", Out=True, Mode=1)
+    d.pulse("OpStop"); d.set(RunFb=False); d.eq("Man stop", Out=False)
+    d.set(LocStart=True); time.sleep(0.2); d.set(LocRem=False); d.eq("a button held on entering Local does not start", Mode=3, Out=False)
+    d.set(LocStart=False); d.set(LocStop=False); time.sleep(0.2); d.set(LocStop=True, RunFb=False); d.eq("local stop", Out=False)
+    d.set(LocStart=True); time.sleep(0.2); d.set(LocStart=False, RunFb=True); d.eq("local start", Out=True)
+    d.set(PrcIlk1=False, Perm1=False); time.sleep(0.5); d.eq("Local runs on PrcIlk1 0", Out=True, Tripped=False)
+    d.set(SafIlk1=False); d.cycles("SafIlk1 stops in one cycle", "Out", False); d.set(RunFb=False)
+    d.eq("tripped, first-out 1", Tripped=True, FirstOut=1)
+
+
+@case("TM1", "faults 2 and 4, a held start button, a missing permissive, a trip while stopped")
+def test_TM1_M6(d):
+    motor(d, 1)
+    d.set(RunFb=True); d.until("fault 2 at 5 s with feedback while off", lambda: d.get("FaultCode") == 2, 5.4, 4.8)
+    d.pulse("OpReset"); d.eq("reset refused, the cause is there", Fault=True)
+    d.set(RunFb=False); time.sleep(0.2); d.pulse("OpReset"); d.eq("reset", Fault=False)
+    d.set(OvlOk=False); d.cycles("overload: fault at once", "Fault", True); d.eq("code 4", FaultCode=4)
+    d.pulse("OpReset"); d.eq("reset refused", Fault=True)
+    d.set(OvlOk=True); time.sleep(0.2); d.pulse("OpReset"); d.eq("reset", Fault=False, Unack=False)
+    d.set(Perm1=False); d.pulse("OpStart"); d.eq("a permissive refuses the start", Out=False)
+    d.set(Perm1=True); time.sleep(0.3); d.eq("and it is not remembered", Out=False)
+    d.pulse("OpStart"); d.set(RunFb=True, Perm1=False); time.sleep(0.3); d.eq("a permissive does not stop", Out=True)
+    d.set(LocRem=False, LocStart=True); d.eq("Local keeps the run state", Out=True)
+    d.set(SafIlk2=False); time.sleep(0.2); d.set(RunFb=False, SafIlk2=True); d.pulse("OpReset"); time.sleep(0.5)
+    d.eq("a held start button does not start after a trip and reset", Out=False, Tripped=False)
+    d.set(SafIlk3=False); d.eq("first-out of a trip while stopped", FirstOut=3, Tripped=True, Unack=True)
+    d.pulse("OpAck"); d.eq("acknowledged, still tripped", Unack=False, Tripped=True)
+
+
+@case("TM1", "a restart while the feedback of the run before is still there; an overload that comes after another fault")
+def test_TM1_M7(d):
+    motor(d, 1, FbTime=3.0)
+    d.pulse("OpStart"); d.set(RunFb=True); time.sleep(0.5)
+    d.pulse("OpStop"); d.eq("off, feedback still there", RunCmd=False, Running=True)
+    d.pulse("OpStart"); d.set(RunFb=False); time.sleep(1.8)
+    d.eq("the old feedback drops: no fault 3 after 1 s", Fault=False, RunCmd=True)
+    d.set(RunFb=True); time.sleep(0.5); d.set(RunFb=False)
+    d.until("a real loss: fault 3 at 1 s", lambda: d.get("Fault"), 1.4, 0.8); d.eq("code 3", FaultCode=3)
+    d.set(OvlOk=False); d.pulse("OpReset"); d.eq("reset with the overload open: the fault stays and names it", Fault=True, FaultCode=4)
+    d.set(OvlOk=True); time.sleep(0.2); d.pulse("OpReset"); d.eq("reset", Fault=False, FaultCode=0)
+
+
+@case("TM1", "old feedback that drops and stays away; a short stop in between; a welded contactor behind an overload")
+def test_TM1_M8(d):
+    motor(d, 2, FbTime=3.0)
+    d.set(AutoCmd=True, RunFb=True); time.sleep(0.5); d.set(AutoCmd=False); time.sleep(0.3)
+    d.set(AutoCmd=True); t = d.clock(); time.sleep(1.0); d.set(RunFb=False)
+    d.until("fault at 3 s from the start, not from the drop", lambda: d.get("Fault"), 3.5, 2.7, clock=t); d.eq("code 1", FaultCode=1)
+    d.set(AutoCmd=False); d.pulse("OpReset"); d.eq("reset", Fault=False)
+    d.set(AutoCmd=True, RunFb=True); time.sleep(0.5); d.set(AutoCmd=False); time.sleep(0.3); d.set(AutoCmd=True); time.sleep(2.7)
+    d.set(AutoCmd=False); time.sleep(0.15); d.set(AutoCmd=True); time.sleep(0.3); d.set(RunFb=False); time.sleep(1.5); d.set(RunFb=True); time.sleep(1.8)
+    d.eq("a short stop starts the time again: no fault", Fault=False, RunCmd=True)
+    d.set(OvlOk=False); d.eq("overload", FaultCode=4, Out=False); time.sleep(3.6); d.set(OvlOk=True); d.pulse("OpReset")
+    d.eq("the feedback never went: the fault stays with code 2, Auto does not start", Fault=True, FaultCode=2, Out=False)
+    d.set(RunFb=False); time.sleep(0.2); d.pulse("OpReset"); d.eq("gone: reset works", Fault=False, Out=True)
+
+
+@case("TM1", "Sim on and off, also while running; status bits")
+def test_TM1_SIM(d):
+    motor(d, 1)
+    n = d.get("Starts")
+    d.set(Sim=True, OvlOk=False); d.set(OpStart=True)
+    d.until("simulated feedback after 1 s", lambda: d.get("Running"), 1.4, 0.9)
+    d.eq("contactor held off, no fault, counters frozen", Out=False, RunCmd=True, Fault=False, Starts=n)
+    d.eq("status: on, Man, Sim", Status=1 + 8 + 32)
+    d.set(OvlOk=True, RunFb=True); d.set(Sim=False); time.sleep(1.5); d.eq("Sim off while running: no fault", Fault=False, Out=True)
+    d.set(Sim=True, RunFb=False); time.sleep(2.5); d.eq("Sim on while running: no fault", Fault=False, RunCmd=True)
+    d.set(MaxStarts=33); d.eq("MaxStarts above the history: ParLim and bit 10", ParLim=True, Status=1 + 8 + 32 + 1024)
+    d.set(MaxStarts=-1); d.eq("below 0", ParLim=True, StartInh=False)
+    d.set(MaxStarts=32, FbTime=0.0); d.eq("FbTime below one cycle", ParLim=True)
+    d.set(FbTime=5.0, MaxStarts=0)
+    for k, bad, good in (("StartWin", -1.0, 3600.0), ("MaintHrs", -1.0, 4000.0), ("MaintStarts", -1, 1000)):
+        d.set(**{k: bad}); d.eq(f"{k} {bad:g}: shown", ParLim=True); d.set(**{k: good}); d.eq(f"{k} right again", ParLim=False)
+
+
+@case("TM2", "StartWin 120 s, 7 starts in 60 s; TS 0.5 from the test: about five times real time")
+def test_TM2_M4(d):
+    d.set(TS=0.5); motor(d, 1)
+    d.set(StartWin=120.0, FbTime=1e6)                        # no feedback here: its supervision is out of reach
+    for i in range(1, 33):
+        d.set(**{f"aAge[{i}]": 1e9})
+    d.set(MaxStarts=6)
+    for i in range(6):
+        t0 = time.time(); d.pulse("OpStart"); d.eq(f"start {i + 1}", RunCmd=True); d.pulse("OpStop"); time.sleep(max(0, 1.9 - (time.time() - t0)))
+    d.eq("start limit shown", StartInh=True)
+    d.pulse("OpStart"); d.eq("7th start refused", RunCmd=False, StartInh=True)
+    age = d.get("aAge[6]"); d.ok("inside the window", 50 < age < 120, "aAge[6]", "StartWait")
+    d.until("allowed again", lambda: not d.get("StartInh"), 120 - age + 2, 120 - age - 3, 0.5)
+    age = d.get("aAge[6]"); d.ok("when the first start is 120 s old", 119.9 < age < 122, "aAge[6]")
+    d.pulse("OpStart"); d.eq("7th start accepted", RunCmd=True)
+    d.set(MaxStarts=1); time.sleep(0.3); d.eq("the limit does not stop a running motor", RunCmd=True, StartInh=True)
+
+
+@case("TM2", "starts in Sim and the start limit; Sim off while running")
+def test_TM2_M9(d):
+    motor(d, 1); d.set(FbTime=1e6, StartWin=3600.0)
+    for i in range(1, 33):
+        d.p.write(f"G.TM2.aAge[{i}]", 1.0e9)
+    d.set(MaxStarts=2, Sim=True); time.sleep(0.3)
+    for i in range(3):
+        d.pulse("OpStart"); d.eq(f"start {i + 1} in Sim", RunCmd=True, StartInh=False, Out=False); d.pulse("OpStop"); time.sleep(1.5)
+    d.ok("none of them is in the history", d.get("aAge[1]") >= 1e9, "aAge[1]")
+    d.pulse("OpStart"); d.set(Sim=False); time.sleep(0.3)
+    d.ok("Sim off while running: the contactor pulls in, one start", d.get("Out") and d.get("aAge[1]") < 5 and d.get("aAge[2]") >= 1e9, "Out", "aAge[1]", "aAge[2]")
+    d.set(MaxStarts=1); d.eq("limit 1: reached, and the motor runs on", StartInh=True, Out=True)
+    d.set(Sim=True); time.sleep(0.3); d.eq("Sim on: the contactor drops", Out=False, RunCmd=True); d.set(Sim=False); time.sleep(0.3)
+    d.ok("Sim off past the start limit: refused, the motor stops", not d.get("Out") and not d.get("RunCmd") and d.get("aAge[2]") >= 1e9, "Out", "RunCmd", "aAge[2]")
+    d.set(MaxStarts=0, Sim=True, Perm1=False); time.sleep(0.3); d.pulse("OpStart"); d.eq("no permissive: no start in Sim", RunCmd=False)
+    d.set(Perm1=True); d.pulse("OpStart"); d.eq("in Sim it runs", RunCmd=True); d.set(Perm1=False); time.sleep(0.3); d.set(Sim=False); time.sleep(0.3)
+    d.eq("Sim off without the permissive: refused, the motor stops", Out=False, RunCmd=False)
+    d.set(Perm1=True, OpMode=2, Sim=True, AutoCmd=True); time.sleep(0.3); d.set(Perm1=False); time.sleep(0.3); d.set(Sim=False); time.sleep(0.3); d.eq("the same in Auto", Out=False, RunCmd=False)
+    d.set(Perm1=True); time.sleep(0.3); d.eq("in Auto it starts when the permissive comes", Out=True, RunCmd=True); d.set(AutoCmd=False)
+
+
+@case("TM2", "TS 1E-30 written by a client: it must not stop the supervision")
+def test_TM2_M10(d):
+    motor(d, 1); d.set(MaxStarts=0, TS=1e-30); d.eq("it shows", ParLim=True)
+    d.set(OpStart=True); d.until("no feedback: fault 1 at 5 s", lambda: d.get("Fault"), 5.6, 4.5)
+    d.set(TS=0.001); time.sleep(0.3); d.eq("TS 0.001 in a task of 100 ms: taken, a hundred times too slow, and it shows", ParLim=True)
+    d.set(TS=0.1); time.sleep(0.3); d.eq("TS as the task: nothing to show", ParLim=False); d.set(TS=0.0)
+
+
+@case("TM3", "hours since service 3999.95, run 4 min; TS 1.0 from the test: about ten times real time")
+def test_TM3_M5(d):
+    d.set(TS=1.0); motor(d, 1)
+    d.set(rSecSvc=3999.95 * 3600, rSec=5000.0 * 3600, StartsSvc=7, Starts=70); d.eq("not due", MaintDue=False)
+    t = d.clock(1.0); d.set(OpStart=True, RunFb=True)
+    d.until("due after 180 s of running", lambda: d.get("MaintDue"), 184, 176, clock=t)
+    while t() < 240:
+        time.sleep(0.02)
+    d.ok("240 s counted", abs(d.get("rSec") - 5000 * 3600 - 240) < 6, "rSec", "RunHrsSvc")
+    d.eq("counted the start, low alarm", Starts=71, StartsSvc=8, Unack=True)
+    d.ok("status bit 7", d.get("Status") & 128, "Status")
+    d.pulse("OpSvcDone"); d.eq("service done", MaintDue=False, StartsSvc=0, Starts=71)
+    d.ok("total hours stay", d.get("RunHrs") > 5000 and d.get("RunHrsSvc") < 0.01, "RunHrs", "RunHrsSvc")
+    d.set(StartsSvc=10000); d.eq("due by starts", MaintDue=True)
+
+
+# ---------------------------------------------------------------------------------------------------------------- VALVE, TV1
+def valve(d, **k):
+    d.set(Sim=False, AutoCmd=False, OpMode=2, ZSO=False, ZSC=True, Ilk1=True, Ilk2=True, Ilk3=True, Ilk4=True, FailPos=False, TravTime=15.0, **k)
+    time.sleep(0.3); d.pulse("OpReset"); d.eq("start of the test: healthy and closed", Fault=False, FirstOut=0, Closed=True, Out=False)
+
+
+def no_numbers(d, kind, out):
+    """A4c: NaN and infinity into every REAL parameter in turn, read from the source; each goes back to its last good number, the PLC keeps running"""
+    text = "\n".join(f.read_text() for f in sorted((Path(__file__).parent / "lib").glob("*.st")))
+    body = re.search(rf"^FUNCTION_BLOCK {kind}$.*?^VAR_INPUT RETAIN$(.*?)^END_VAR$", text, re.S | re.M).group(1)
+    pins = ["TS"] + re.findall(r"^    (\w+) : REAL\b", body, re.M)
+    was, bad, silent, c = {n: d.get(n) for n in pins}, [], [], d.p.get("G.nCycle")
+    for n in pins:
+        d.pulse("OpAck"); time.sleep(2 * CYC); quiet = not d.get("ParLim")
+        for v in float("nan"), float("inf"), float("-inf"):
+            d.set(**{n: v}); time.sleep(2 * CYC)
+            if d.get(n) != was[n] or not abs(d.get(out)) < 1e6:
+                bad.append(n)
+        if not quiet or not d.get("ParLim"):
+            silent.append(n)
+    d.rec["checks"].append({"check": "each replaced parameter is shown by ParLim until somebody acknowledges", "ok": not silent, "wrong": silent})
+    d.pulse("OpAck"); time.sleep(2 * CYC)
+    d.rec["checks"].append({"check": f"{len(pins)} pins, three values each: {', '.join(pins)}", "ok": not bad, "wrong": bad})
+    d.ok("the PLC kept running", d.p.get("G.nCycle") - c > len(pins) * 3, out)
+
+
+def memory(d, kind, out, lo, hi, skip=()):
+    """A4d: NaN, infinity and 3E38 written past the pins into every REAL and LREAL that the block remembers, its delays included"""
+    text = "\n".join(f.read_text() for f in sorted((Path(__file__).parent / "lib").glob("*.st")))
+    body = re.search(rf"^FUNCTION_BLOCK {kind}$(.*?)^END_FUNCTION_BLOCK$", text, re.S | re.M).group(1)
+    names = []
+    for part in re.findall(r"^VAR(?:_OUTPUT)?(?: RETAIN)?$(.*?)^END_VAR$", body, re.S | re.M):
+        names += re.findall(r"^    (\w+) : L?REAL\b", part, re.M) + [n + ".ET" for n in re.findall(r"^    (\w+) : LibDelay;", part, re.M)]
+        names += [f"{n}[{i}]" for n, a, b in re.findall(r"^    (\w+) : ARRAY\[(\d+)\.\.(\d+)\] OF L?REAL\b", part, re.M) for i in (int(a), int(b))]
+    names, bad, c = [n for n in names if n not in skip], [], d.p.get("G.nCycle")
+    for n in names:
+        for v in float("nan"), float("inf"), float("-inf"), 3e38:
+            d.p.write(f"{d.t}.{n}", v); time.sleep(2 * CYC)
+            g, o = d.get(n), d.get(out)
+            if not abs(g) < 1.1e12 or not lo <= o <= hi:
+                bad.append([n, str(v), str(g), str(o)])
+    d.rec["checks"].append({"check": f"{len(names)} numbers in the memory, four values each: {', '.join(names)}", "ok": not bad, "wrong": bad})
+    d.ok("the PLC kept running", d.p.get("G.nCycle") - c > len(names) * 4, out)
+
+
+@case("TM1", "NaN, infinity and 3E38 into the memory of the block")
+def test_TM1_A4d(d):
+    motor(d, 2); h = d.get("RunHrs"); memory(d, "LibMotor", "RunHrs", h - 0.01, h + 0.5); d.eq("stayed off", RunCmd=False, Fault=False)
+    d.set(MaxStarts=1); d.p.write("G.TM1.aAge[1]", float("nan")); time.sleep(0.3); d.set(AutoCmd=True); d.eq("a spoiled start history gives no extra start", RunCmd=False, StartInh=True)
+    for i in range(1, 33):
+        d.p.write(f"G.TM1.aAge[{i}]", 1.0e9)
+
+
+@case("TV1", "NaN, infinity and 3E38 into the memory of the block; NaN into a delay that runs")
+def test_TV1_A4d(d):
+    valve(d); memory(d, "LibValve", "Travel", 0, 0); d.eq("healthy", Fault=False, Closed=True)
+    d.set(ZSC=False); time.sleep(0.5); d.p.write("G.TV1.fbLeft.ET", float("nan")); t = d.clock()
+    d.until("a spoiled delay starts again, and the fault still comes", lambda: d.get("Fault"), 3.0, 1.5, clock=t)
+
+
+@case("TA1", "NaN, infinity and 3E38 into the memory of the block")
+def test_TA1_A4d(d):
+    analog(d); memory(d, "LibAnalog", "Pv", 49.9, 50.1); d.eq("measures on", Pv=50.0, Bad=False, H=False, L=False)
+
+
+@case("TP1", "NaN, infinity and 3E38 into the memory of the block, in Auto with a ramp and a D part")
+def test_TP1_A4d(d):
+    pid(d); d.set(OpMode=1, OpOut=40.0); time.sleep(0.3); d.set(OpMode=2, SpRate=10.0, Td=5.0); time.sleep(0.3)
+    memory(d, "LibPid", "Out", 39.5, 40.5); d.eq("controls on", Mode=2, Forced=False)
+
+
+@case("TM1", "NaN and infinity into every parameter")
+def test_TM1_A4c(d):
+    motor(d, 2); d.set(AutoCmd=True, RunFb=True); no_numbers(d, "LibMotor", "RunHrs"); d.eq("still runs", RunCmd=True, Fault=False, ParLim=False)
+
+
+@case("TM1", "100 years of run hours; a maintenance limit parked at 1E30")
+def test_TM1_A4f(d):
+    motor(d, 2); a = d.get("rSec"); d.p.write("G.TM1.rSec", 3.2e9); time.sleep(0.3)
+    d.ok("a right total of a long life stays", abs(d.get("RunHrs") - 3.2e9 / 3600) < 1.0, "RunHrs"); d.p.write("G.TM1.rSec", a); time.sleep(0.3)
+    d.set(MaintHrs=1e30); time.sleep(0.3); d.ok("out of reach still, and it shows", d.get("MaintHrs") >= 9e11 and d.get("ParLim"), "MaintHrs", "ParLim")
+    d.eq("no maintenance due", MaintDue=False)
+    for i in range(1, 33):
+        d.p.write(f"G.TM1.aAge[{i}]", 1.0e9)
+    d.set(MaxStarts=6, StartWin=1e30, AutoCmd=True); d.eq("a start window parked at 1E30 and no start yet: the motor starts", RunCmd=True, StartInh=False)
+    d.set(MaxStarts=1, AutoCmd=False); time.sleep(0.3); d.set(AutoCmd=True); d.eq("and with one start in it, the next is refused", RunCmd=False, StartInh=True)
+
+
+@case("TV1", "NaN and infinity into every parameter")
+def test_TV1_A4c(d):
+    valve(d); no_numbers(d, "LibValve", "Travel"); d.eq("healthy", Fault=False, Closed=True, ParLim=False)
+
+
+@case("TA1", "NaN and infinity into every parameter")
+def test_TA1_A4c(d):
+    analog(d); no_numbers(d, "LibAnalog", "Pv"); d.eq("measures on", Pv=50.0, Bad=False, H=False, L=False, ParLim=False)
+
+
+@case("TA1", "limits parked at 1E30 and -1E30; NaN into a parameter and its copy at once")
+def test_TA1_A4f(d):
+    analog(d); d.set(LimHH=1e30, LimH=1e30, LimL=-1e30, LimLL=-1e30); time.sleep(0.3)
+    d.ok("out of reach still, and it shows", d.get("LimHH") >= 9e11 and d.get("LimH") >= 9e11 and d.get("LimL") <= -9e11 and d.get("LimLL") <= -9e11 and d.get("ParLim"), "LimHH", "LimH", "LimL", "LimLL", "ParLim")
+    d.set(DlyHL=0.0, DlyHHLL=0.0, Raw=20.0); d.eq("no alarm at 100", HH=False, H=False); d.set(Raw=4.0); time.sleep(0.3); d.eq("no alarm at 0", LL=False, L=False)
+    d.set(Raw=12.0, LimHH=90.0, LimL=20.0, LimLL=10.0)
+    a = d.get("Hyst"); d.set(Hyst=1e30); time.sleep(0.3); d.ok("no limit: its last good number", d.get("Hyst") == a, "Hyst")
+    for _ in range(20):                                      # both writes must fall between the same two passes; 70: they did not
+        d.set(LimH=70.0); time.sleep(0.3); d.p.write("G.TA1.aGood[11]", float("nan")); d.p.write("G.TA1.LimH", float("nan")); time.sleep(0.3)
+        if d.get("LimH") != 70.0:
+            break
+    d.ok("the copy spoiled as well: the start value", d.get("LimH") == 80.0, "LimH")
+    d.pulse("OpAck"); d.eq("measures on", Pv=50.0, Bad=False, H=False, L=False, ParLim=False)
+
+
+@case("TP1", "NaN and infinity into every parameter, in Auto; a Pv too large to calculate with")
+def test_TP1_A4c(d):
+    pid(d); d.set(OpMode=2); time.sleep(0.3); a = d.get("Out")
+    d.set(Pv=3e38); d.eq("3E38 is a bad PV", Forced=True); d.set(Pv=50.0, OpMode=1, OpOut=a); time.sleep(0.3); no_numbers(d, "LibPid", "Out")
+    d.set(OpMode=2); time.sleep(0.5); d.eq("controls on", Mode=2, Forced=False, ParLim=False, Out=a)
+
+
+@case("TP1", "what the guards themselves may break: a held output spoiled, external values that are no number, large memory")
+def test_TP1_A4e(d):
+    nan = float("nan")
+    pid(d, BadAct=0, SafeOut=5.0); d.set(OpMode=1, OpOut=60.0); time.sleep(0.3); d.set(OpMode=2, Kp=0.0, Ti=0.0); time.sleep(0.3)
+    d.set(PvBad=True); time.sleep(0.3); a = d.get("Out"); d.p.write("G.TP1.Out", nan); time.sleep(0.3)
+    d.eq(f"held at {a:.1f}: a spoiled output goes back to the last one, not to SafeOut", Out=a, Forced=True)
+    d.set(PvBad=False, Kp=2.0, Ti=120.0, SafeOut=0.0, SpExt=50.0, SpRate=0.0, OpMode=3); d.pulse("OpAck"); time.sleep(0.3); d.eq("Cas, healthy", ExtBad=False, Unack=False)
+    d.set(SpExt=nan); time.sleep(0.3); d.eq("no number from the master: Sp stays, and it shows", Sp=50.0, ExtBad=True, Unack=True, Status=512 + 64 + 2048)
+    d.set(SpExt=52.0); time.sleep(0.3); d.eq("healed", Sp=52.0, ExtBad=False)
+    d.set(SpExt=nan, OpMode=2); time.sleep(0.3); d.eq("not in use: not shown", ExtBad=False)
+    a = d.get("Out"); d.set(TrkVal=nan, TrkOn=True); time.sleep(0.3); d.eq("no number to track: the output stays, and it shows", Out=d.get("OpOut"), ExtBad=True, Trk=True)
+    d.ok("without a jump", abs(d.get("Out") - a) < 0.5, "Out"); d.set(TrkVal=30.0); d.eq("healed", Out=30.0, ExtBad=False)
+    d.set(TrkOn=False, SpExt=50.0, OpMode=1, Kp=1.0e6, Ti=0.0, Pv=90.0, OpSp=10.0); time.sleep(0.3); d.set(OpMode=2); time.sleep(0.5); i = d.get("rI"); time.sleep(0.5)
+    d.ok("an I part of 80 million (Kp 1E6, error 80 %) is a rightful value: it stays", abs(i) > 7.0e7 and d.get("rI") == i, "rI", "Out")
+
+
+@case("TV1", "Auto open, ZSO stuck at 0")
+def test_TV1_V1(d):
+    valve(d)
+    d.set(AutoCmd=True, ZSC=False)
+    time.sleep(0.3); d.ok("travelling: bit 8", d.get("Status") == 256, "Status", "Out")
+    d.until("fault at 15 s", lambda: d.get("Fault"), 15.9, 13.7)
+    d.eq("code 1, fail position", FaultCode=1, Out=False)
+
+
+@case("TV1", "Man open, Ilk2 0, then 1")
+def test_TV1_V2(d):
+    valve(d); d.set(OpMode=1)
+    d.pulse("OpOpen"); d.set(ZSC=False, ZSO=True); d.eq("open", Out=True, Opened=True)
+    d.set(Ilk2=False); d.cycles("fail position in one cycle", "Out", False); d.set(ZSO=False, ZSC=True)
+    d.eq("first-out 2, no fault", FirstOut=2, Fault=False, IlkAct=True)
+    d.set(Ilk2=True); time.sleep(0.5); d.eq("healed: stays", Out=False)
+    d.pulse("OpOpen"); d.eq("opens on the operator", Out=True, FirstOut=0)
+
+
+@case("TV1", "both limits; an end position lost; not closed; fail open")
+def test_TV1_V3(d):
+    valve(d)
+    d.set(ZSO=True); d.until("both limits: fault at 1 s", lambda: d.get("Fault"), 1.4, 0.9); d.eq("code 3", FaultCode=3)
+    d.pulse("OpReset"); d.eq("reset refused, the cause is there", Fault=True)
+    d.set(ZSO=False); time.sleep(0.2); d.pulse("OpReset"); d.eq("reset", Fault=False)
+    d.set(ZSC=False); d.until("end position lost: fault at 2 s", lambda: d.get("Fault"), 2.4, 1.9); d.eq("code 4", FaultCode=4)
+    d.set(ZSC=True); d.pulse("OpReset"); d.eq("reset", Fault=False)
+    d.set(TravTime=2.0, AutoCmd=True, ZSC=False, ZSO=True); time.sleep(0.4)
+    d.set(AutoCmd=False); d.until("does not close: fault at 2 s", lambda: d.get("Fault"), 2.5, 1.9); d.eq("code 2", FaultCode=2)
+    d.set(TravTime=0.0); d.eq("travel time below one cycle: ParLim", ParLim=True)
+    d.set(TravTime=15.0, FailPos=True, ZSO=True, ZSC=False); d.pulse("OpReset"); d.set(Ilk1=False)
+    d.eq("fail open: open without the solenoid", OpenCmd=True, Out=False, Opened=True)
+
+
+@case("TV1", "Sim: open and close; Sim off")
+def test_TV1_SIM(d):
+    valve(d); d.set(Sim=True); time.sleep(5.5); d.eq("closed in Sim, no fault", Closed=True, Fault=False)
+    d.set(AutoCmd=True); d.until("limit follows after 5 s", lambda: d.get("Opened"), 5.5, 4.9)
+    d.eq("solenoid held off", Out=False, OpenCmd=True, Status=1 + 32)
+
+
+# --------------------------------------------------------------------------------------------------------------- ANALOG, TA1
+def analog(d, **k):
+    d.set(Sim=False, Supp=False, Raw=12.0, FiltT=0.0, DlyHL=5.0, DlyHHLL=2.0, SubstMode=0, **k)
+    time.sleep(0.8); d.pulse("OpAck"); d.eq("start of the test", Bad=False, H=False, HH=False, L=False, LL=False, Unack=False)
+
+
+def ma(pv):
+    return 4 + 0.16 * pv
+
+
+@case("TA1", "Raw 4 / 12 / 20 mA; step 4 -> 20 mA with FiltT 2 s")
+def test_TA1_A1(d):
+    analog(d)
+    for raw, pv in ((4.0, 0), (12.0, 50), (20.0, 100)):
+        d.set(Raw=raw); time.sleep(0.3); d.ok(f"{raw} mA = {pv}", abs(d.get("Pv") - pv) < 0.1, "Pv")
+    d.set(Raw=4.0); time.sleep(0.3); d.set(FiltT=2.0); time.sleep(0.2); d.set(Raw=20.0)
+    d.until("63.2 % after 2 s", lambda: d.get("Pv") >= 63.2, 2.3, 1.8)
+
+
+@case("TA1", "FiltT 0: 81 for 4 s, 79.5, 81 for 6 s, 79.5, 78.9")
+def test_TA1_A2(d):
+    analog(d)
+    d.set(Raw=ma(81)); time.sleep(4); d.ok("no H at 4 s", not d.get("H"), "H", "Pv")
+    d.set(Raw=ma(79.5)); time.sleep(0.4); d.set(Raw=ma(81))
+    d.until("H at 5 s, the dip restarted the delay", lambda: d.get("H"), 5.4, 4.8)
+    time.sleep(1); d.set(Raw=ma(79.5)); d.eq("held inside the hysteresis", H=True)
+    d.set(Raw=ma(78.9)); d.eq("clear at 78.9", H=False)
+
+
+@case("TA1", "91 for 1.5 s; then Supp 1 and 91 for 3 s")
+def test_TA1_A3(d):
+    analog(d)
+    d.set(Raw=ma(91)); time.sleep(1.5); d.ok("no HH", not d.get("HH"), "HH")
+    d.set(Raw=ma(50)); time.sleep(0.4); d.set(Supp=True, Raw=ma(91)); time.sleep(3)
+    d.eq("HH without its alarm", HH=True, AlmHH=False, Unack=False)
+    d.ok("status bit 8", d.get("Status") == 256, "Status")
+    d.set(Supp=False); d.eq("the alarm comes with the suppression gone", AlmHH=True, Unack=True)
+
+
+@case("TA1", "wire break 3.0 mA; substitute; low side; Sim; limits out of order")
+def test_TA1_A4(d):
+    analog(d)
+    d.set(Raw=3.0); d.until("bad after 0.5 s", lambda: d.get("Bad"), 0.8, 0.3)
+    time.sleep(2.5); d.eq("value held, no limit alarm", Pv=50.0, AlmBad=True, AlmLL=False, LL=False)
+    d.set(SubstMode=1, SubstVal=33.0); d.eq("substitute", Pv=33.0)
+    d.set(Raw=ma(5)); d.until("good again after 0.5 s", lambda: not d.get("Bad"), 0.8, 0.3)
+    d.until("LL after 2 s", lambda: d.get("LL"), 2.4, 1.6); d.eq("L not yet", L=False)
+    d.set(SimVal=60.0, Sim=True, Raw=0.0); d.eq("Sim before bad", Pv=60.0, Bad=False, LL=False)
+    d.set(LimH=95.0); d.eq("LimH above LimHH: ParLim", ParLim=True)
+
+
+@case("TA1", "limits out of order: safe values; negative times; a value that is no number")
+def test_TA1_A5(d):
+    analog(d); d.set(DlyHL=1.0, DlyHHLL=1.0, LimH=95.0); d.eq("LimH above LimHH: shown", ParLim=True)
+    d.set(Raw=ma(92)); time.sleep(1.5); d.eq("H acts at LimHH, HH as given", H=True, HH=True)
+    d.set(LimH=80.0, Raw=ma(50)); time.sleep(0.3); d.eq("in order again", ParLim=False, H=False, HH=False)
+    d.set(Hyst=-5.0); d.eq("negative hysteresis: shown", ParLim=True); d.set(Hyst=1.0, DlyHL=-1.0); d.eq("negative delay: shown", ParLim=True)
+    d.set(DlyHL=1.0, BadLo=22.0); d.eq("BadLo above BadHi: shown", ParLim=True); d.set(BadLo=3.6, EuLo=100.0); d.eq("a span of 0: shown", ParLim=True)
+    d.set(EuLo=0.0); time.sleep(1.0); d.eq("all in order", ParLim=False)
+    d.set(DlyHL=1.0, Raw=float("nan")); d.until("no number: bad after 0.5 s", lambda: d.get("Bad"), 0.8, 0.3)
+    d.eq("the last good value is held", Pv=50.0); d.set(Raw=ma(50)); time.sleep(0.9); d.eq("and it heals", Bad=False, Pv=50.0)
+
+
+# --------------------------------------------------------------------------------------------------------------- PID, TP1, TP2
+def pid(d, **k):
+    d.set(OpMode=1, Sim=False, PvBad=False, TrkOn=False, Kp=2.0, Ti=120.0, Td=0.0, Dir=True, SpRate=0.0, OpSp=50.0, OpOut=40.0, Pv=50.0, OutLo=0.0, OutHi=100.0, **k)
+    time.sleep(0.3); d.pulse("OpAck"); d.eq("start of the test: Man 40 %", Out=40.0, Sp=50.0, Mode=1)
+
+
+@case("TP1", "Man 40 % with Pv 10 off Sp, to Auto, to Man")
+def test_TP1_P2(d):
+    pid(d); d.set(Pv=60.0); time.sleep(0.2)
+    d.set(OpMode=2); s = d.watch(1.5, "Out", "OpMode"); d.ok(f"to Auto: largest step {s:.3f} %", s < 0.5, "Out")
+    a = d.get("Out"); d.ok("and it does control", a > 40.0, "Out")
+    d.set(OpMode=1); s = d.watch(1.0, "Out", "OpMode"); d.ok(f"to Man: largest step {s:.3f} %", s < 0.5, "Out", "OpOut")
+
+
+@case("TP1", "cascade in and out, tracking in and out, bad PV with hold, all in Auto range")
+def test_TP1_PC(d):
+    pid(d, SpExt=52.0); d.set(OpMode=2); time.sleep(0.3); d.set(SpRate=60.0)
+    d.set(OpMode=3); s = d.watch(3.0, "Out", "Sp"); d.ok(f"to Cas, set value ramped: largest step {s:.3f} %", s < 0.5, "Sp", "Out")
+    d.ok("Sp follows the master, bit 9", d.get("Sp") == 52.0 and d.get("Status") == 512, "Sp", "Status")
+    d.set(OpMode=2); d.eq("leaving Cas: OpSp takes Sp", OpSp=52.0, Sp=52.0)
+    d.set(TrkVal=25.0, TrkOn=True); d.eq("tracking", Out=25.0, Trk=True, Status=256)
+    d.set(TrkOn=False); s = d.watch(1.0, "Out"); d.ok(f"back without a jump: {s:.3f} %", s < 0.5 and abs(d.get("Out") - 25) < 1, "Out")
+    d.set(BadAct=0, PvBad=True); time.sleep(0.2); a = d.get("Out"); time.sleep(0.5); d.eq("bad PV: output held, forced", Out=a, Forced=True, Status=2 + 4)
+    d.set(OpMode=1, OpOut=140.0); d.eq("Man clamps to 100", Out=100.0, Forced=False)
+
+
+@case("TA1", "Sim with a value that is no number")
+def test_TA1_A4e(d):
+    analog(d); d.set(Sim=True, SimVal=40.0); time.sleep(0.3); d.eq("simulated", Pv=40.0, ParLim=False)
+    d.set(SimVal=float("nan")); time.sleep(0.3); d.eq("no number: the last value stays, and it shows", Pv=40.0, ParLim=True)
+    d.set(SimVal=41.0); time.sleep(0.3); d.eq("healed", Pv=41.0, ParLim=False); d.set(Sim=False)
+
+
+@case("TP1", "values that are no number; the derivative after a bad PV; output limits outside 0..100")
+def test_TP1_P5(d):
+    nan = float("nan")
+    pid(d, BadAct=0); d.set(Td=10.0, OpMode=2); time.sleep(0.3); a = d.get("Out")
+    d.set(Pv=nan); time.sleep(0.3); d.eq("no number: bad, forced, output held", Forced=True, Out=a, PvUsed=50.0)
+    d.set(Pv=60.0); s = d.watch(1.5, "Out"); d.ok(f"healed with a step of 10: largest step {s:.3f} %", s < 0.5, "Out", "rD")
+    d.set(SpExt=nan); d.set(OpMode=3); time.sleep(0.3); d.ok("no number from the master: Sp stays", d.get("Sp") == 50.0, "Sp", "Out")
+    d.set(SpExt=50.0, TrkVal=nan, TrkOn=True); time.sleep(0.3); v = d.get("Out"); d.ok("no number to track: output stays", 0 <= v <= 100, "Out")
+    d.set(TrkOn=False, OpMode=1, OpOut=nan); time.sleep(0.3); v = d.get("OpOut"); d.ok("no number entered: the old output", 0 <= v <= 100, "OpOut", "Out")
+    d.set(BadAct=1, OpMode=2, Pv=nan); d.eq("BadAct 1: SafeOut", Out=0.0, Forced=True)
+    d.set(Pv=20.0, Td=0.0, OutLo=-20.0); time.sleep(0.5); d.eq("OutLo below 0: shown, and 0 is the limit", ParLim=True, Out=0.0)
+
+
+@case("TP1", "Sim: the loop settles on its own from 90 to 60, TS 1.0 from the test; reverse; derivative; ParLim; negative Kp")
+def test_TP1_SIM(d):
+    pid(d, TS=1.0); d.set(Ti=10.0, OpOut=10.0); time.sleep(0.3); d.set(Sim=True, OpSp=60.0); time.sleep(0.3); d.ok("starts at 90", abs(d.get("PvUsed") - 90) < 1, "PvUsed")
+    t = d.clock(1.0); d.set(OpMode=2)
+    d.until("on its way: 75", lambda: d.get("PvUsed") < 75, 60, 3, clock=t)
+    while t() < 200:
+        time.sleep(0.02)
+    d.watch(6.0, "PvUsed"); far = max(abs(x["PvUsed"] - 60) for x in d.rec["samples"]); d.ok(f"from 200 s on it stays at 60: farthest {far:.3f}", far < 0.5, "PvUsed", "Out")
+    d.set(TS=0.0)
+    d.set(Sim=False, OpMode=1, OpOut=40.0, Dir=False, Pv=55.0, OpSp=50.0, Ti=0.0); time.sleep(0.3)
+    d.ok("reverse: e = Sp - Pv", abs(d.get("Err") + 5) < 0.01, "Err")
+    d.set(Td=5.0, OpMode=2); time.sleep(0.2); a = d.get("Out"); d.set(Pv=56.0); time.sleep(0.15)
+    d.ok("the derivative acts against a rising PV", d.get("Out") < a - 4, "Out", "rD")
+    d.set(OutLo=60.0, OutHi=40.0); d.eq("output limits upside down: ParLim", ParLim=True)
+    d.set(OutLo=0.0, OutHi=100.0, SpLo=95.0); d.eq("set value limits upside down", ParLim=True)
+    d.set(SpLo=10.0, OpMode=1, OpOut=40.0, Td=0.0, Ti=10.0, Pv=80.0); time.sleep(0.3); d.eq("all in order", ParLim=False); d.set(Kp=-2.0); time.sleep(0.2); d.set(OpMode=2)
+    d.watch(3.0, "Out"); d.ok("negative Kp: it shows, and the output stands", d.get("ParLim") and abs(d.get("Out") - 40) < 0.01 and abs(d.get("rI")) < 1000, "ParLim", "Out", "rI")
+    d.set(OutHi=60.0, OpMode=1, OpOut=60.0, TS=1.0); time.sleep(0.2); d.set(OpMode=2); time.sleep(8)          # 80 s at the limit, then the error turns
+    a = d.get("rI"); d.ok("negative Kp, 80 s at the upper limit: the integral stands", abs(a - 60) < 0.1 and abs(d.get("Out") - 60) < 0.01, "rI", "Out")
+    d.set(Pv=20.0); time.sleep(8); d.ok("and 80 s with the error turned", abs(d.get("rI") - 60) < 0.1 and abs(d.get("Out") - 60) < 0.01, "rI", "Out")
+    d.set(Kp=2.0); time.sleep(1); d.eq("Kp right again: the output at the limit, where the error pushes it", Out=60.0)
+    d.set(Pv=80.0); d.until("the error turns: the output leaves the limit at once", lambda: d.get("Out") < 10, 0.5)
+    d.set(TS=0.0, OutHi=100.0)
+    for k, bad, good in (("DevLim", -1.0, 10.0), ("SpRate", -1.0, 0.0), ("SafeOut", -5.0, 0.0), ("DevDly", -1.0, 60.0)):
+        d.set(**{k: bad}); d.eq(f"{k} {bad:g}: shown", ParLim=True); d.set(**{k: good}); d.eq(f"{k} right again", ParLim=False)
+
+
+@case("TP2", "output at OutHi for 300 s by a fixed error, then reversed; TS 1.0 from the test: about ten times real time")
+def test_TP2_P3(d):
+    pid(d, TS=1.0); d.set(OutHi=80.0, Pv=80.0, OpMode=2)
+    d.until("at the limit", lambda: d.get("AtLim"), 120, 0, 1.0)
+    i0, t = d.get("rI"), d.clock(1.0)
+    while t() < 300:
+        time.sleep(0.05)
+    d.ok("300 s later: I frozen", d.get("Out") == 80.0 and d.get("rI") == i0, "Out", "rI")
+    d.set(Pv=20.0); d.until("leaves OutHi within 5 s", lambda: d.get("Out") < 80.0, 5, 0, 1.0)
+
+
+@case("TP2", "to Auto from Man 0 % with OutLo 20 and 30 % error; from 100 % with OutHi 80; real time")
+def test_TP2_P6(d):
+    pid(d); d.set(TS=0.0, OutLo=20.0, OutHi=80.0, OpOut=0.0, Pv=80.0); time.sleep(0.3); d.set(OpMode=2)
+    d.until("the output leaves OutLo at once", lambda: d.get("Out") > 20.01, 1.5)
+    d.set(OpMode=1); time.sleep(0.2); d.set(OpOut=100.0, Pv=20.0); time.sleep(0.3); d.set(OpMode=2)
+    d.until("the output leaves OutHi at once", lambda: d.get("Out") < 79.99, 1.5); d.set(OutLo=0.0, OutHi=100.0)
+
+
+@case("TP2", "OpSp 50 -> 70 at 10 per minute; deviation alarm after DevDly; TS 1.0 from the test")
+def test_TP2_P4(d):
+    pid(d, TS=1.0); d.set(OpMode=2, SpRate=10.0); time.sleep(0.3)
+    t = d.clock(1.0); d.set(OpSp=70.0); s = d.watch(2.0, "Out", "Sp"); d.ok(f"largest step in a cycle of 1 s: {s:.3f} %", s < 0.5, "Out")
+    d.until("Sp at 70 after 120 s", lambda: d.get("Sp") >= 70.0, 126, 114, clock=t)
+    d.set(DevDly=60.0, Pv=70.0); d.eq("no deviation", AlmDev=False)
+    d.set(Pv=95.0); d.until("deviation alarm at 60 s", lambda: d.get("AlmDev"), 63, 58, 1.0); d.eq("unacknowledged", Unack=True)
+
+
+# ----------------------------------------------------------------------------------------------------- the demo plant, SPEED
+SPEED = 30
+
+
+@case("fbAlarms", "a client writes the length of the alarm list: 1000 and -100")
+def test_PLANT_A4g(d):
+    c, bad = d.p.get("G.nCycle"), []
+    for v in (1000, -100, 32767, -32768) * 10:
+        d.p.write("G.fbAlarms.n", v); time.sleep(0.05)
+        if not 0 <= d.get("nCount") <= 64:
+            bad.append([v, d.get("nCount")])
+    d.rec["checks"].append({"check": "40 writes: the list stays inside its 64 lines", "ok": not bad, "wrong": bad})
+    time.sleep(0.3); d.ok("the PLC runs on and the list is right again", d.p.get("G.nCycle") > c and 0 <= d.get("n") <= 64, "n", "nCount")
+
+
+
+def plant(d, lvl=1.0):
+    p = d.p
+    for n, v in (("SPEED", SPEED), ("RUN", False), ("SupplyOk", True), ("LIC01.OpMode", 2), ("LIC01.OpSp", 50.0), ("P01.OpMode", 2), ("XV01.OpMode", 2)):
+        p.set("G." + n, v)
+    for h in ("HkFbBlk", "HkFbStk", "HkOvl", "HkXvStk", "HkLshh", "HkWire"):
+        p.set("G.T01." + h, False)
+    p.set("G.T01.Lvl", lvl); time.sleep(0.7)
+    for x in ("P01.OpReset", "XV01.OpReset", "AlmAck"):
+        p.set("G." + x, True)
+    time.sleep(0.3)
+    d.ok("start of the test: no trip, no fault, no start limit", not (p.get("G.P01.Tripped") or p.get("G.P01.Fault") or p.get("G.XV01.Fault") or p.get("G.P01.StartInh")))
+
+
+def lvl(d):
+    return d.get("T01.LvlPct")
+
+
+@case("", "empty tank, plant run; plant time 30 times real time")
+def test_PLANT_D1(d):
+    plant(d, 0.0); d.p.set("G.RUN", True)
+    c0, top, last_out, t = d.get("nCycle"), 0.0, 0.0, 0.0
+    while t < 1050:                                         # plant seconds
+        v, t = lvl(d), (d.get("nCycle") - c0) * SPEED * 0.1
+        top = max(top, v)
+        last_out = t if abs(v - 50) > 2 else last_out
+        d.rec["samples"].append({"t": round(t, 1), "level": round(v, 2), "fcv": round(d.get("LIC01.Out"), 1)})
+        time.sleep(0.09)
+    d.ok(f"level inside 50 +-2 % from {last_out:.0f} s on (15 min allowed)", last_out < 900, "T01.LvlPct", "LIC01.Out")
+    d.ok(f"never above 60 %: highest {top:.1f}", top < 60)
+
+
+@case("", "LIC01 in Man at 0 %, then Auto")
+def test_PLANT_D2(d):
+    plant(d); p = d.p; p.set("G.RUN", True); time.sleep(1)
+    p.set("G.LIC01.OpMode", 1); p.set("G.LIC01.OpOut", 0.0)
+    d.until("H", lambda: d.get("LT01.H"), 200, 0, SPEED * CYC); d.ok("H before HH", not d.get("LT01.HH") and d.get("P01.Out"), "T01.LvlPct")
+    d.until("HH stops P01", lambda: not d.get("P01.Out"), 100, 0, SPEED * CYC); d.ok("first-out 5, no trip", d.get("P01.FirstOut") == 5 and not d.get("P01.Tripped"), "P01.FirstOut", "T01.LvlPct")
+    line = p.get("G.fbAlarms.aLine[1].Tag"), p.get("G.fbAlarms.aLine[1].Text"); d.ok(f"first alarm line {line}", line == ("LT01", "High-high"))
+    p.set("G.LIC01.OpMode", 2)
+    d.until("P01 runs again", lambda: d.get("P01.Out"), 200, 0, SPEED * CYC); d.ok("below 89 %", lvl(d) < 89.1, "T01.LvlPct")
+
+
+@case("", "LSHH01 trips and heals, then reset")
+def test_PLANT_D3(d):
+    plant(d); p = d.p; p.set("G.RUN", True); time.sleep(1); d.ok("P01 runs", d.get("P01.Out"), "P01.Status")
+    p.set("G.T01.HkLshh", True); time.sleep(0.3); d.ok("tripped, first-out 1", d.get("P01.Tripped") and not d.get("P01.Out") and d.get("P01.FirstOut") == 1, "P01.FirstOut")
+    p.set("G.T01.HkLshh", False); time.sleep(0.5); d.ok("healed: still tripped", d.get("P01.Tripped") and not d.get("P01.Out"), "P01.Status")
+    p.set("G.P01.OpReset", True); time.sleep(0.4); d.ok("reset: no trip", not d.get("P01.Tripped"), "P01.Status")
+    d.ok("no start limit", not d.get("P01.StartInh"), "P01.StartWait"); d.ok("runs again", d.get("P01.Out"), "P01.Status")
+
+
+@case("", "LT01 wire break with the loop in Auto, real time; healed")
+def test_PLANT_D4(d):
+    plant(d); p = d.p; p.set("G.RUN", True); time.sleep(8); p.set("G.SPEED", 1); time.sleep(0.3)
+    d.ok("in control", d.get("LIC01.Out") > 40 and d.get("P01.Out"), "LIC01.Out")
+    p.set("G.T01.HkWire", True)
+    d.until("P01 off, output SafeOut in 1 s", lambda: not d.get("P01.Out") and d.get("LIC01.Out") == 0.0, 1.1); d.ok("first-out 6", d.get("P01.FirstOut") == 6, "P01.FirstOut")
+    time.sleep(2); p.set("G.T01.HkWire", False)
+    s = d.watch(3.0, "LIC01.Out", "LT01.Pv"); d.ok(f"healed: largest step {s:.3f} %", s < 0.5, "LIC01.Out", "LIC01.Forced"); d.ok("P01 runs again", d.get("P01.Out"), "P01.Status")
+
+
+@case("", "LT01 wire break that heals before anybody acknowledges: the alarm list keeps its line")
+def test_PLANT_D5(d):
+    plant(d); p = d.p; p.set("G.SPEED", 1); time.sleep(0.3)
+    lines = lambda: [(a, p.get(f"G.fbAlarms.aLine[{i}].Text"), p.get(f"G.fbAlarms.aLine[{i}].Act")) for i in range(1, 7) for a in [p.get(f"G.fbAlarms.aLine[{i}].Tag")] if a]
+    p.set("G.T01.HkWire", True); d.until("the line is there", lambda: ("LT01", "Bad signal", True) in lines(), 3)
+    p.set("G.T01.HkWire", False); d.until("healed", lambda: not d.get("LT01.AlmBad"), 5); time.sleep(0.3)
+    a = lines(); d.ok(f"not acknowledged: the line stays, as gone {a}", ("LT01", "Bad signal", False) in a and d.get("fbAlarms.nUnack") >= 1, "fbAlarms.nUnack", "fbAlarms.nCount", "LT01.Unack")
+    p.set("G.AlmAck", True); time.sleep(0.5); a = lines()
+    d.ok(f"acknowledged: the line goes {a}", not [x for x in a if x[0] == "LT01"] and not d.get("LT01.Unack"), "fbAlarms.nUnack")
+
+
+@case("", "the spare P02, added by one entry of devices.json, in Sim")
+def test_PLANT_P02(d):
+    p = d.p; p.set("G.P02.OpMode", 1); p.set("G.P02.OpStart", True); time.sleep(1.5); d.ok("runs simulated", d.get("P02.Running") and not d.get("P02.Out"), "P02.Status")
+    p.set("G.P02.OpStop", True); time.sleep(1.5); d.ok("stops", not d.get("P02.Running"), "P02.Status")

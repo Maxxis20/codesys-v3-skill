@@ -1,0 +1,140 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "values that are no number; the derivative after a bad PV; output limits outside 0..100",
+ "samples": [
+  {
+   "t": 0.0,
+   "Out": 40.0
+  },
+  {
+   "t": 0.02,
+   "Out": 40.0
+  },
+  {
+   "t": 0.13,
+   "Out": 40.016666412353516
+  },
+  {
+   "t": 0.23,
+   "Out": 40.03333282470703
+  },
+  {
+   "t": 0.32,
+   "Out": 40.04999923706055
+  },
+  {
+   "t": 0.42,
+   "Out": 40.06666564941406
+  },
+  {
+   "t": 0.53,
+   "Out": 40.08333206176758
+  },
+  {
+   "t": 0.62,
+   "Out": 40.099998474121094
+  },
+  {
+   "t": 0.73,
+   "Out": 40.11666488647461
+  },
+  {
+   "t": 0.83,
+   "Out": 40.13333511352539
+  },
+  {
+   "t": 0.93,
+   "Out": 40.150001525878906
+  },
+  {
+   "t": 1.03,
+   "Out": 40.16666793823242
+  },
+  {
+   "t": 1.13,
+   "Out": 40.18333435058594
+  },
+  {
+   "t": 1.22,
+   "Out": 40.20000076293945
+  },
+  {
+   "t": 1.33,
+   "Out": 40.21666717529297
+  },
+  {
+   "t": 1.43,
+   "Out": 40.233333587646484
+  }
+ ],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "no number: bad, forced, output held",
+   "ok": true,
+   "seen": {
+    "Forced": true,
+    "Out": 40.0,
+    "PvUsed": 50.0
+   }
+  },
+  {
+   "check": "healed with a step of 10: largest step 0.017 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.233333587646484,
+    "rD": 0.0
+   }
+  },
+  {
+   "check": "no number from the master: Sp stays",
+   "ok": true,
+   "seen": {
+    "Sp": 50.0,
+    "Out": 40.29999923706055
+   }
+  },
+  {
+   "check": "no number to track: output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.29999923706055
+   }
+  },
+  {
+   "check": "no number entered: the old output",
+   "ok": true,
+   "seen": {
+    "OpOut": 40.29999923706055,
+    "Out": 40.29999923706055
+   }
+  },
+  {
+   "check": "BadAct 1: SafeOut",
+   "ok": true,
+   "seen": {
+    "Out": 0.0,
+    "Forced": true
+   }
+  },
+  {
+   "check": "OutLo below 0: shown, and 0 is the limit",
+   "ok": true,
+   "seen": {
+    "ParLim": true,
+    "Out": 0.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

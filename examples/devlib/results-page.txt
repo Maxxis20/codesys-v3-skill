@@ -1,0 +1,90 @@
+ok    until G.nCycle>1 5  after 0.0 s
+ok    wait 2
+ok    click 569 25
+ok    until G.RUN=TRUE 2  after 0.0 s
+ok    click 225 334
+ok    until G.P01.Running=TRUE 5  after 0.8 s
+ok    wait 2
+ok    shot img/style1-running.png
+ok    click 776 717
+ok    until G.P01.Tripped=TRUE 2  after 0.1 s
+ok    click 1301 152
+ok    wait 1
+ok    shot img/style1-trip-interlocks.png
+ok    click 776 717
+ok    until G.T01.LshhOk=TRUE 2  after 0.1 s
+ok    click 1211 721
+ok    until G.P01.Tripped=FALSE 2  after 0.1 s
+ok    until G.P01.Running=TRUE 5  after 1.0 s
+ok    click 1412 152
+ok    wait 1.5
+ok    enter 1453 218 7.5
+ok    until G.P01.FbTime=7.5 2  after 0.0 s
+ok    enter 1453 218 5
+ok    until G.P01.FbTime=5 2  after 0.0 s
+ok    click 1523 152
+ok    wait 1
+ok    shot img/motor-maintenance.png
+ok    click 1358 496
+ok    until G.P01.StartsSvc=0 2  after 0.1 s
+ok    click 225 484
+ok    wait 1
+ok    click 1190 152
+ok    wait 1
+ok    click 1358 270
+ok    until G.P02.OpMode=1 2  after 0.0 s
+ok    click 1249 354
+ok    until G.P02.Running=TRUE 3  after 1.2 s
+ok    wait 1
+ok    shot img/spare-p02.png
+ok    click 1466 354
+ok    until G.P02.Running=FALSE 3  after 1.2 s
+ok    click 1213 270
+ok    until G.P02.OpMode=0 2  after 0.0 s
+ok    click 820 570
+ok    wait 1
+ok    shot img/valve.png
+ok    click 809 340
+ok    wait 1
+ok    click 1412 152
+ok    wait 1
+ok    shot img/analog-limits.png
+ok    click 959 340
+ok    wait 1.5
+ok    click 1190 152
+ok    wait 1
+ok    click 1213 270
+ok    until G.LIC01.OpMode=1 2  after 0.0 s
+ok    enter 1453 478 35
+ok    wait 1
+ok    shot img/pid.png
+ok    click 1358 270
+ok    until G.LIC01.OpMode=2 2  after 0.0 s
+ok    click 1063 398
+ok    wait 1
+ok    click 1307 25
+ok    wait 4
+ok    click 225 334
+ok    wait 1
+ok    shot img/style2-running.png
+ok    click 992 717
+ok    until G.LT01.Bad=TRUE 3  after 0.6 s
+ok    until G.P01.Out=FALSE 3  after 0.0 s
+ok    wait 1
+ok    shot img/style2-wire-break.png
+ok    click 992 717
+ok    until G.LT01.Bad=FALSE 3  after 0.5 s
+ok    click 776 717
+ok    until G.P01.Tripped=TRUE 2  after 0.1 s
+ok    click 1301 152
+ok    wait 1
+ok    shot img/style2-trip-interlocks.png
+ok    click 776 717
+ok    until G.T01.LshhOk=TRUE 2  after 0.1 s
+ok    click 1211 721
+ok    until G.P01.Tripped=FALSE 2  after 0.1 s
+ok    click 108 821
+ok    until G.fbAlarms.nUnack=0 3  after 0.1 s
+ok    click 656 25
+ok    until G.RUN=FALSE 2  after 0.0 s
+all steps passed

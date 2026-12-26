@@ -13,6 +13,7 @@
 CDS_HOME=${CDS_HOME:-$HOME/.codesys-skill}
 if [ -n "${CDS_CONFIG:-}" ]; then . "$CDS_CONFIG"; elif [ -f "$CDS_HOME/config" ]; then . "$CDS_HOME/config"; fi
 CDS_WORK=${CDS_WORK:-'C:\agentwork\codesys'}               # work folder on the CODESYS machine
+CDS_PLC_BIN=${CDS_PLC_BIN:-"$CDS_WORK\plc.bin"}          # the stored PLC password, encrypted for that one machine; with a work folder on a file server set a local path
 if [ -z "${CDS_TRANSPORT:-}" ]; then
   case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) CDS_TRANSPORT=local;; *) CDS_TRANSPORT=proxmox;; esac
 fi
@@ -33,5 +34,5 @@ foreach(\$cd in @(if((Split-Path (Split-Path \$cw) -Leaf) -eq 'agentwork'){ Spli
   if(\$LASTEXITCODE -eq 0){ \$null = icacls \$cd /inheritance:r /Q 2>&1 }; if(\$LASTEXITCODE -ne 0){ "the work folder \$cd could not be closed to other users; nothing was run"; exit 125 } }
 PS
 }
-export CDS_HOME CDS_WORK CDS_TRANSPORT PY
+export CDS_HOME CDS_WORK CDS_PLC_BIN CDS_TRANSPORT PY
 if [ -n "${CDS_SSH:-}" ]; then export CDS_SSH; fi

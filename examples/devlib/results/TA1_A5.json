@@ -1,0 +1,105 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "limits out of order: safe values; negative times; a value that is no number",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "LimH above LimHH: shown",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "H acts at LimHH, HH as given",
+   "ok": true,
+   "seen": {
+    "H": true,
+    "HH": true
+   }
+  },
+  {
+   "check": "in order again",
+   "ok": true,
+   "seen": {
+    "ParLim": false,
+    "H": false,
+    "HH": false
+   }
+  },
+  {
+   "check": "negative hysteresis: shown",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "negative delay: shown",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "BadLo above BadHi: shown",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "a span of 0: shown",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "all in order",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "no number: bad after 0.5 s",
+   "ok": true,
+   "after_s": 0.6,
+   "allowed_s": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "check": "the last good value is held",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0
+   }
+  },
+  {
+   "check": "and it heals",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "Pv": 50.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

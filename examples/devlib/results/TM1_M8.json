@@ -1,0 +1,76 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "old feedback that drops and stays away; a short stop in between; a welded contactor behind an overload",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "fault at 3 s from the start, not from the drop",
+   "ok": true,
+   "after_s": 3.2,
+   "allowed_s": [
+    2.7,
+    3.5
+   ]
+  },
+  {
+   "check": "code 1",
+   "ok": true,
+   "seen": {
+    "FaultCode": 1
+   }
+  },
+  {
+   "check": "reset",
+   "ok": true,
+   "seen": {
+    "Fault": false
+   }
+  },
+  {
+   "check": "a short stop starts the time again: no fault",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "overload",
+   "ok": true,
+   "seen": {
+    "FaultCode": 4,
+    "Out": false
+   }
+  },
+  {
+   "check": "the feedback never went: the fault stays with code 2, Auto does not start",
+   "ok": true,
+   "seen": {
+    "Fault": true,
+    "FaultCode": 2,
+    "Out": false
+   }
+  },
+  {
+   "check": "gone: reset works",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Out": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

@@ -1,0 +1,46 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "NaN and infinity into every parameter",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "each replaced parameter is shown by ParLim until somebody acknowledges",
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "check": "5 pins, three values each: TS, FbTime, FbLoss, StartWin, MaintHrs",
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "check": "the PLC kept running",
+   "ok": true,
+   "seen": {
+    "RunHrs": 0.008555833250284195
+   }
+  },
+  {
+   "check": "still runs",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "Fault": false,
+    "ParLim": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

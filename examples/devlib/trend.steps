@@ -1,0 +1,21 @@
+# the picture of the trend: 10 minutes of the plant at real speed, from an empty tank, with one step of the set value; 11 minutes
+until G.nCycle>1 5
+click 569 25
+until G.RUN=TRUE 2
+until G.T01.LvlPct>48 300
+wait 120
+click 959 340
+wait 1.5
+enter 1453 440 65
+until G.LIC01.OpSp=65 2
+until G.T01.LvlPct>62 240
+wait 170
+click 1063 398
+wait 15
+shot img/pid-trend.png
+click 959 340
+wait 1.5
+enter 1453 440 50
+until G.LIC01.OpSp=50 2
+click 656 25
+until G.RUN=FALSE 2

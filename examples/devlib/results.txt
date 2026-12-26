@@ -1,0 +1,64 @@
+lane TM3 lost its connection: repeated once
+--- TM1
+test_TM1_M1                              9.9 s  PASS
+test_TM1_M2                              3.0 s  PASS
+test_TM1_M3                              3.9 s  PASS
+test_TM1_M6                             11.6 s  PASS
+test_TM1_M7                              6.9 s  PASS
+test_TM1_M8                             17.8 s  PASS
+test_TM1_SIM                             8.5 s  PASS
+test_TM1_A4d                            13.4 s  PASS
+test_TM1_A4c                             7.1 s  PASS
+test_TM1_A4f                             2.8 s  PASS
+10 of 10 passed
+--- TM2
+test_TM2_M4                             26.7 s  PASS
+test_TM2_M9                             12.8 s  PASS
+test_TM2_M10                             7.3 s  PASS
+3 of 3 passed
+--- TM3
+test_TM3_M5                             26.1 s  PASS
+1 of 1 passed
+--- TV1
+test_TV1_A4d                             9.0 s  PASS
+test_TV1_A4c                             3.7 s  PASS
+test_TV1_V1                             16.2 s  PASS
+test_TV1_V2                              2.6 s  PASS
+test_TV1_V3                              9.0 s  PASS
+test_TV1_SIM                            11.9 s  PASS
+6 of 6 passed
+--- TA1
+test_TA1_A4d                            13.1 s  PASS
+test_TA1_A4c                            20.8 s  PASS
+test_TA1_A4f                             3.8 s  PASS
+test_TA1_A1                              4.7 s  PASS
+test_TA1_A2                             12.2 s  PASS
+test_TA1_A3                              6.7 s  PASS
+test_TA1_A4                              7.8 s  PASS
+test_TA1_A5                              7.4 s  PASS
+test_TA1_A4e                             2.8 s  PASS
+9 of 9 passed
+--- TP1
+test_TP1_A4d                            13.4 s  PASS
+test_TP1_A4c                            20.6 s  PASS
+test_TP1_A4e                             6.8 s  PASS
+test_TP1_P2                              3.7 s  PASS
+test_TP1_PC                              6.8 s  PASS
+test_TP1_P5                              5.2 s  PASS
+test_TP1_SIM                            51.4 s  PASS
+7 of 7 passed
+--- TP2
+test_TP2_P3                             39.1 s  PASS
+test_TP2_P6                              2.1 s  PASS
+test_TP2_P4                             19.6 s  PASS
+3 of 3 passed
+--- PLANT
+test_PLANT_A4g                           3.0 s  PASS
+test_PLANT_D1                           36.4 s  PASS
+test_PLANT_D2                            6.3 s  PASS
+test_PLANT_D3                            3.6 s  PASS
+test_PLANT_D4                           15.3 s  PASS
+test_PLANT_D5                            3.7 s  PASS
+test_PLANT_P02                           3.1 s  PASS
+7 of 7 passed
+46 tests passed, 8 lanes, exit code 0

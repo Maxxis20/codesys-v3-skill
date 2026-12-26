@@ -1,0 +1,53 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "NaN and infinity into every parameter, in Auto; a Pv too large to calculate with",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "3E38 is a bad PV",
+   "ok": true,
+   "seen": {
+    "Forced": true
+   }
+  },
+  {
+   "check": "each replaced parameter is shown by ParLim until somebody acknowledges",
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "check": "16 pins, three values each: TS, OpSp, OpOut, Kp, Ti, Td, PvLo, PvHi, SpLo, SpHi, SpRate, OutLo, OutHi, SafeOut, DevLim, DevDly",
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "check": "the PLC kept running",
+   "ok": true,
+   "seen": {
+    "Out": 40.0
+   }
+  },
+  {
+   "check": "controls on",
+   "ok": true,
+   "seen": {
+    "Mode": 2,
+    "Forced": false,
+    "ParLim": false,
+    "Out": 40.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

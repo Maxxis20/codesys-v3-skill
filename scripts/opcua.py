@@ -62,8 +62,8 @@ def same(v, want, tol=0.0):
 class Plc:
     """p.get / p.set by variable name; p.check, p.wait and p.stays judge and raise Failed with the values seen."""
 
-    def __init__(self, client, may_write):
-        self.client, self.may_write, self.nodes, self.types, self.changed = client, may_write, {}, {}, {}
+    def __init__(self, client, may_write, host=None):
+        self.host, self.client, self.may_write, self.nodes, self.types, self.changed = host, client, may_write, {}, {}, {}
 
     def node(self, name):
         if name not in self.nodes:
@@ -136,6 +136,25 @@ class Plc:
             time.sleep(0.03)
 
 
+def put_back(p, again=None, tries=5):
+    """After a lost connection: what the test had changed gets its old values over a new one, or a repeat would take the changed ones for the old."""
+    for i in range(tries if p.changed else 0):
+        try:
+            with (again or session)(p.host) as c:
+                q = Plc(c, p.may_write)
+                q.changed = p.changed
+                n = len(q.changed)
+                q.restore()
+            print(f"{n} values put back over a new connection", flush=True)
+            return True
+        except Exception as e:
+            why = f"{type(e).__name__}: {e}"
+            time.sleep(2 if i + 1 < tries else 0)
+    if p.changed:
+        print(f"NOT put back, set them by hand: {p.changed} ({why})", flush=True)
+    return not p.changed
+
+
 def run(p, tests):
     bad = 0
     for name, f in tests:
@@ -146,6 +165,7 @@ def run(p, tests):
             res = f"FAIL  {e}"
         except ConnectionError:                              # no result of the PLC: the tests after it would only fail too
             print(f"{name:36} {time.monotonic() - t0:7.1f} s  not judged", flush=True)
+            put_back(p)
             raise
         except Exception as e:                               # a broken test is not a passed one
             res = "ERROR " + traceback.format_exception_only(type(e), e)[-1].strip()
@@ -240,7 +260,7 @@ def main(a):
         raise SystemExit(__doc__)
     host, verb, rest = a[0], a[1], a[2:]
     with session(host) as c:
-        p = Plc(c, bench)
+        p = Plc(c, bench, host)
         if verb == "test":
             spec = importlib.util.spec_from_file_location("bench_tests", rest[0])
             m = importlib.util.module_from_spec(spec)

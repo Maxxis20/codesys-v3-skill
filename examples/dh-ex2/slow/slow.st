@@ -1,0 +1,77 @@
+// Test bench for the blocks of src/10_blocks.st alone, at real cycle times: a slow block is called many times in one task cycle, so hours pass in seconds.
+// Not part of the example: a project of its own (slow.sh)
+FUNCTION_BLOCK FB_SLOW
+VAR_INPUT
+    TS : REAL; // the cycle time under test, s
+    X0 : REAL; // the filter goes from X0 to X1
+    X1 : REAL;
+    TAU : REAL := 900.0;
+    SECS : REAL; // plant time to run
+    DELAY : REAL := 3600.0;
+    TI : REAL := 3600.0;
+    GO : BOOL;
+END_VAR
+VAR_OUTPUT
+    DONE : BOOL;
+    Y : REAL; // the filter
+    TDLY : LREAL; // when the delay came, s
+    I0 : LREAL; // output of the PI controller at the start and after one TI, %
+    I1 : LREAL;
+END_VAR
+VAR
+    fbLag : FB_LAG1;
+    fbDly : FB_DELAY;
+    fbPi : FB_PI;
+    nCall : LINT;
+    k : DINT;
+    xDly : BOOL;
+END_VAR
+IF NOT GO THEN
+    nCall := 0;
+    DONE := FALSE;
+    xDly := FALSE;
+    TDLY := 0.0;
+    fbLag(X := X0, TAU := 0.0, TS := TS, Y => Y);
+    fbDly(X := FALSE, DELAY := DELAY, TS := TS);
+    fbPi(PV := 0.0, SP := 0.5, EN_CTRL := FALSE, PBAND := 100.0, TI := TI, DZ := 0.1, TS := TS);
+    FOR k := 1 TO 140 DO // the integral starts at 70 %; a step counts 1 s at most
+        fbPi(PV := 0.0, SP := 0.5, EN_CTRL := TRUE, PBAND := 100.0, TI := 1.0, DZ := 0.1, TS := 1.0, Y => Y);
+    END_FOR
+    I0 := Y;
+    Y := X0;
+    RETURN;
+END_IF
+FOR k := 1 TO 10000 DO
+    IF LINT_TO_LREAL(nCall) * TS >= SECS THEN
+        DONE := TRUE;
+        EXIT;
+    END_IF
+    nCall := nCall + 1;
+    fbLag(X := X1, TAU := TAU, TS := TS, Y => Y);
+    fbDly(X := TRUE, DELAY := DELAY, TS := TS);
+    IF fbDly.Q AND NOT xDly THEN
+        xDly := TRUE;
+        TDLY := LINT_TO_LREAL(nCall) * TS;
+    END_IF
+    IF LINT_TO_LREAL(nCall) * TS <= TI THEN
+        fbPi(PV := 0.0, SP := 0.5, EN_CTRL := TRUE, PBAND := 100.0, TI := TI, DZ := 0.1, TS := TS);
+        I1 := fbPi.Y;
+    END_IF
+END_FOR
+END_FUNCTION_BLOCK
+
+// GVL G
+{attribute 'qualified_only'}
+VAR_GLOBAL
+    {attribute 'symbol' := 'readwrite'}
+    Slow : ARRAY[1..3] OF FB_SLOW;
+END_VAR
+
+PROGRAM PLC_PRG
+VAR
+    i : INT;
+END_VAR
+FOR i := 1 TO 3 DO
+    G.Slow[i]();
+END_FOR
+END_PROGRAM

@@ -1,0 +1,74 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "limits parked at 1E30 and -1E30; NaN into a parameter and its copy at once",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "out of reach still, and it shows",
+   "ok": true,
+   "seen": {
+    "LimHH": 999999995904.0,
+    "LimH": 999999995904.0,
+    "LimL": -999999995904.0,
+    "LimLL": -999999995904.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "no alarm at 100",
+   "ok": true,
+   "seen": {
+    "HH": false,
+    "H": false
+   }
+  },
+  {
+   "check": "no alarm at 0",
+   "ok": true,
+   "seen": {
+    "LL": false,
+    "L": false
+   }
+  },
+  {
+   "check": "no limit: its last good number",
+   "ok": true,
+   "seen": {
+    "Hyst": 1.0
+   }
+  },
+  {
+   "check": "the copy spoiled as well: the start value",
+   "ok": true,
+   "seen": {
+    "LimH": 80.0
+   }
+  },
+  {
+   "check": "measures on",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "Bad": false,
+    "H": false,
+    "L": false,
+    "ParLim": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

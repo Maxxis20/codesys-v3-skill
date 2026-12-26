@@ -19,7 +19,7 @@ left for the few things that have no call, and those are named below.
 | Commands, files and screenshots on the CODESYS machine | proven through a Proxmox guest agent; over ssh and on the machine itself **untested** | `scripts/vm.sh`, `reference/virtual-machine.md` |
 | Resident session without a window: jobs go to one CODESYS that keeps the project open | proven | `scripts/cds.sh` |
 | Project, tasks, libraries, ST by script; build with its messages | proven | `reference/project-and-plc.md` |
-| A library of your own, compiled and installed, with pages inside | proven | `reference/project-and-plc.md`, `devlib` (example, not published yet) |
+| A library of your own, compiled and installed, with pages inside | proven | `reference/project-and-plc.md`, `examples/devlib` |
 | SFC, FBD and ladder from a text description | proven; CFC not tried | `reference/project-and-plc.md` |
 | Soft PLC: first user, login, load, start, boot application | proven | `reference/project-and-plc.md` |
 | Values over OPC UA, encrypted, the server's certificate pinned | proven; **certificates by hand** | `reference/project-and-plc.md` |
@@ -30,7 +30,7 @@ left for the few things that have no call, and those are named below.
 | Table, alarm table | seen working when made by hand in the editor; **no script here places them and no template ships** | `reference/operator-page.md` |
 | WebVisu login page and HTTPS | proven; the login page is a **template made by hand**, certificate and HTTPS are **set by hand** once per PLC | `reference/operator-page.md` |
 | Add-ons with the CODESYS Installer: list them, install them, without an account | proven with two packages | `reference/project-and-plc.md` |
-| Modbus TCP server, MQTT client on the PLC, by script | proven on the soft PLC; how long they run without a licence is not measured | `reference/project-and-plc.md` |
+| Modbus TCP server, MQTT client on the PLC, by script | proven on the soft PLC; without a licence MQTT ends after 2 h, Modbus with the runtime (measured once) | `reference/project-and-plc.md` |
 
 Never tell the user that a part marked "by hand" was made without a click.
 

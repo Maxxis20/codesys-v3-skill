@@ -27,6 +27,8 @@ Part of the function block diagram and of the ladder in the CODESYS editor (not 
 | `gen.py` | the controller as 23 networks; writes `src/20_controllers.st`, `src/dh_fbd.json`, `src/dh_ld.json` |
 | `src/10_blocks.st` | filter, delay, PI controller, heating curve, plant model |
 | `dh_tests.py` | the tests, about 5 minutes, plant and controllers at ten times real speed |
+| `slow_tests.py`, `slow.sh`, `slow/slow.st` | filter, delay and PI controller alone at cycles of 20, 10 and 1 ms and at full length, about 90 s, in a project of its own (`results-slow.txt`) |
+| `gap.sh`, `gap/` | NaN written while the controllers work, about 3 minutes, in a project of its own (`results-gap.txt`) |
 | `page.py` | the operator page, one panel for each controller |
 | `page.steps` | the page test, at real speed |
 
@@ -51,9 +53,18 @@ User and password come from the environment (`CDS_PLC_USER`, `CDS_PLC_PASSWORD`)
   drops in or out. That step is 0.83 % for TV1 and 1.25 % for TV2 (picture above: TV2 24.3, 24.3 and 23.0 %).
 - **No NaN stays in a controller.** `PLC_PRG` checks every REAL input before the controllers run: NaN, infinite, larger than 2^40 or too near 0 to
   divide by goes back to the last good value (`F_GOOD`, test 8). Without it a NaN in a set value would act in every
-  cycle until somebody writes a number. It checks numbers, not limits.
+  cycle until somebody writes a number. It checks numbers, not limits. **A client can also write in the middle of a pass**, after that check: so filter, delay, PI and curve read their
+  inputs once, check that copy and hold their output for the call when it is no number, and the alarm limits are compared as "not inside", so that such a limit does not start a delay again. `gap.sh` writes
+  thousands of NaN into each controller while it works: with the first version outputs jumped, some were no number, and standing alarms went away; now nothing moves (`results-gap.txt`).
+  The time step `TS` counts from 0 to 1 s only: one write of 1E11 ended the summer stop's delay of an hour before.
+  What stays open: the networks hand signals such as `TE1`, `TV1` or `P2_RUN` to each other through the output pins, as a diagram does. A wrong but possible number that a client writes into such a pin
+  in the middle of a call acts on the networks after it for that one call; an alarm delay can start again. Give clients write access to set values and buttons only.
   A client can write the memory of the blocks too (OPC UA shows whole instances): filter, delay and PI start again when theirs is no number (tests 9 and 10). The lines of `F_GOOD` are in the program, not in the controllers: take them along
   when you copy one.
+- **The memory of filter, delay and integral is LREAL.** In the first version it was REAL, and the tests, ten times faster and with a filter of 10 s, did not show what that costs: with
+  900 s the steps of the filter get smaller than its last digit and it stops short of its input. Measured from 25 to 15.5 degC: 0.02 degC at a cycle of 20 ms, 0.04 at 10 ms, 0.86 at 1 ms; there
+  the summer stop would never have ended at 15.5 (start limit 16). The delay of 3600 s came 3 s early at 20 ms and 71 s late at 1 ms, and with an integral time of 3600 s an error of 0.5 degC added nothing at all.
+  Now all three are right at every cycle (`slow_tests.py`: 0 of 2 with the old blocks, 2 of 2 with these).
 - **A measured temperature that is no number is a sensor fault** with its alarm (test 11). The range check is written as "not inside": `NOT (X >= lo AND X <= hi)`. The
   usual `X < lo OR X > hi` is FALSE for a NaN and would let it through to the controller. Tested on Control Win V3 x64; other controllers may treat the comparison differently.
 - At real speed the heating loop needs up to about three minutes to settle from cold; the page test waits for it (limit 240 s).
@@ -65,4 +76,4 @@ starts at -5 degC outdoors: starting from 0, the 900 s filter showed a wrong out
 
 The "Demo mode" sign in the picture is drawn by a soft PLC without a licence; it stops by itself after about two hours.
 
-Not tested: a real controller or I/O; the delays at their real lengths (5 to 60 minutes); TE1 and TE2A out of their range (only as no number); two people on the page.
+Not tested: a real controller or I/O; the delays of 5 to 60 minutes in the whole controller at real speed (the delay block alone: yes); TE1 and TE2A out of their range (only as no number); two people on the page.

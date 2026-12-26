@@ -1,0 +1,23 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "a client writes the length of the alarm list: 1000 and -100",
+ "samples": [],
+ "checks": [
+  {
+   "check": "40 writes: the list stays inside its 64 lines",
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "check": "the PLC runs on and the list is right again",
+   "ok": true,
+   "seen": {
+    "n": 2,
+    "nCount": 2
+   }
+  }
+ ],
+ "verdict": "pass"
+}

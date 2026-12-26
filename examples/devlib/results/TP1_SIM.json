@@ -1,0 +1,545 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "Sim: the loop settles on its own from 90 to 60, TS 1.0 from the test; reverse; derivative; ParLim; negative Kp",
+ "samples": [
+  {
+   "t": 0.0,
+   "PvUsed": 60.0010871887207
+  },
+  {
+   "t": 0.09,
+   "PvUsed": 60.001060485839844
+  },
+  {
+   "t": 0.19,
+   "PvUsed": 60.00102233886719
+  },
+  {
+   "t": 0.28,
+   "PvUsed": 60.0009880065918
+  },
+  {
+   "t": 0.39,
+   "PvUsed": 60.00094223022461
+  },
+  {
+   "t": 0.5,
+   "PvUsed": 60.00090026855469
+  },
+  {
+   "t": 0.6,
+   "PvUsed": 60.000850677490234
+  },
+  {
+   "t": 0.69,
+   "PvUsed": 60.00080490112305
+  },
+  {
+   "t": 0.78,
+   "PvUsed": 60.000755310058594
+  },
+  {
+   "t": 0.88,
+   "PvUsed": 60.000709533691406
+  },
+  {
+   "t": 0.98,
+   "PvUsed": 60.00066375732422
+  },
+  {
+   "t": 1.1,
+   "PvUsed": 60.000614166259766
+  },
+  {
+   "t": 1.19,
+   "PvUsed": 60.00056457519531
+  },
+  {
+   "t": 1.29,
+   "PvUsed": 60.00052261352539
+  },
+  {
+   "t": 1.39,
+   "PvUsed": 60.0004768371582
+  },
+  {
+   "t": 1.49,
+   "PvUsed": 60.00043487548828
+  },
+  {
+   "t": 1.6,
+   "PvUsed": 60.000389099121094
+  },
+  {
+   "t": 1.73,
+   "PvUsed": 60.00035095214844
+  },
+  {
+   "t": 1.78,
+   "PvUsed": 60.00031280517578
+  },
+  {
+   "t": 1.88,
+   "PvUsed": 60.000274658203125
+  },
+  {
+   "t": 1.99,
+   "PvUsed": 60.000240325927734
+  },
+  {
+   "t": 2.09,
+   "PvUsed": 60.00020980834961
+  },
+  {
+   "t": 2.2,
+   "PvUsed": 60.00017547607422
+  },
+  {
+   "t": 2.3,
+   "PvUsed": 60.000144958496094
+  },
+  {
+   "t": 2.38,
+   "PvUsed": 60.0001220703125
+  },
+  {
+   "t": 2.49,
+   "PvUsed": 60.000099182128906
+  },
+  {
+   "t": 2.6,
+   "PvUsed": 60.00007247924805
+  },
+  {
+   "t": 2.7,
+   "PvUsed": 60.00004959106445
+  },
+  {
+   "t": 2.78,
+   "PvUsed": 60.000030517578125
+  },
+  {
+   "t": 2.88,
+   "PvUsed": 60.0000114440918
+  },
+  {
+   "t": 2.99,
+   "PvUsed": 59.999996185302734
+  },
+  {
+   "t": 3.08,
+   "PvUsed": 59.99998092651367
+  },
+  {
+   "t": 3.19,
+   "PvUsed": 59.999969482421875
+  },
+  {
+   "t": 3.28,
+   "PvUsed": 59.99995422363281
+  },
+  {
+   "t": 3.39,
+   "PvUsed": 59.99994659423828
+  },
+  {
+   "t": 3.5,
+   "PvUsed": 59.999942779541016
+  },
+  {
+   "t": 3.59,
+   "PvUsed": 59.99993133544922
+  },
+  {
+   "t": 3.7,
+   "PvUsed": 59.99992370605469
+  },
+  {
+   "t": 3.79,
+   "PvUsed": 59.99992370605469
+  },
+  {
+   "t": 3.88,
+   "PvUsed": 59.99991226196289
+  },
+  {
+   "t": 3.99,
+   "PvUsed": 59.99991226196289
+  },
+  {
+   "t": 4.08,
+   "PvUsed": 59.999908447265625
+  },
+  {
+   "t": 4.19,
+   "PvUsed": 59.999908447265625
+  },
+  {
+   "t": 4.29,
+   "PvUsed": 59.999908447265625
+  },
+  {
+   "t": 4.4,
+   "PvUsed": 59.999900817871094
+  },
+  {
+   "t": 4.5,
+   "PvUsed": 59.999908447265625
+  },
+  {
+   "t": 4.58,
+   "PvUsed": 59.999908447265625
+  },
+  {
+   "t": 4.69,
+   "PvUsed": 59.99991226196289
+  },
+  {
+   "t": 4.79,
+   "PvUsed": 59.99991226196289
+  },
+  {
+   "t": 4.89,
+   "PvUsed": 59.999916076660156
+  },
+  {
+   "t": 5.0,
+   "PvUsed": 59.99992370605469
+  },
+  {
+   "t": 5.09,
+   "PvUsed": 59.99992370605469
+  },
+  {
+   "t": 5.19,
+   "PvUsed": 59.99992370605469
+  },
+  {
+   "t": 5.29,
+   "PvUsed": 59.99992752075195
+  },
+  {
+   "t": 5.38,
+   "PvUsed": 59.99993133544922
+  },
+  {
+   "t": 5.49,
+   "PvUsed": 59.999935150146484
+  },
+  {
+   "t": 5.58,
+   "PvUsed": 59.999942779541016
+  },
+  {
+   "t": 5.69,
+   "PvUsed": 59.999942779541016
+  },
+  {
+   "t": 5.79,
+   "PvUsed": 59.99994659423828
+  },
+  {
+   "t": 5.89,
+   "PvUsed": 59.99995040893555
+  },
+  {
+   "t": 5.99,
+   "PvUsed": 59.99995422363281
+  },
+  {
+   "t": 0.01,
+   "Out": 40.0
+  },
+  {
+   "t": 0.06,
+   "Out": 40.0
+  },
+  {
+   "t": 0.16,
+   "Out": 40.0
+  },
+  {
+   "t": 0.26,
+   "Out": 40.0
+  },
+  {
+   "t": 0.36,
+   "Out": 40.0
+  },
+  {
+   "t": 0.45,
+   "Out": 40.0
+  },
+  {
+   "t": 0.56,
+   "Out": 40.0
+  },
+  {
+   "t": 0.65,
+   "Out": 40.0
+  },
+  {
+   "t": 0.76,
+   "Out": 40.0
+  },
+  {
+   "t": 0.87,
+   "Out": 40.0
+  },
+  {
+   "t": 0.97,
+   "Out": 40.0
+  },
+  {
+   "t": 1.06,
+   "Out": 40.0
+  },
+  {
+   "t": 1.15,
+   "Out": 40.0
+  },
+  {
+   "t": 1.26,
+   "Out": 40.0
+  },
+  {
+   "t": 1.36,
+   "Out": 40.0
+  },
+  {
+   "t": 1.46,
+   "Out": 40.0
+  },
+  {
+   "t": 1.56,
+   "Out": 40.0
+  },
+  {
+   "t": 1.65,
+   "Out": 40.0
+  },
+  {
+   "t": 1.76,
+   "Out": 40.0
+  },
+  {
+   "t": 1.85,
+   "Out": 40.0
+  },
+  {
+   "t": 1.96,
+   "Out": 40.0
+  },
+  {
+   "t": 2.06,
+   "Out": 40.0
+  },
+  {
+   "t": 2.17,
+   "Out": 40.0
+  },
+  {
+   "t": 2.26,
+   "Out": 40.0
+  },
+  {
+   "t": 2.35,
+   "Out": 40.0
+  },
+  {
+   "t": 2.45,
+   "Out": 40.0
+  },
+  {
+   "t": 2.55,
+   "Out": 40.0
+  },
+  {
+   "t": 2.66,
+   "Out": 40.0
+  },
+  {
+   "t": 2.76,
+   "Out": 40.0
+  },
+  {
+   "t": 2.86,
+   "Out": 40.0
+  },
+  {
+   "t": 2.96,
+   "Out": 40.0
+  }
+ ],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "starts at 90",
+   "ok": true,
+   "seen": {
+    "PvUsed": 90.0
+   }
+  },
+  {
+   "check": "on its way: 75",
+   "ok": true,
+   "after_s": 19.0,
+   "allowed_s": [
+    3,
+    60
+   ]
+  },
+  {
+   "check": "from 200 s on it stays at 60: farthest 0.001",
+   "ok": true,
+   "seen": {
+    "PvUsed": 59.99995422363281,
+    "Out": 39.99993896484375
+   }
+  },
+  {
+   "check": "reverse: e = Sp - Pv",
+   "ok": true,
+   "seen": {
+    "Err": -5.0
+   }
+  },
+  {
+   "check": "the derivative acts against a rising PV",
+   "ok": true,
+   "seen": {
+    "Out": 24.11111068725586,
+    "rD": -13.88888888888889
+   }
+  },
+  {
+   "check": "output limits upside down: ParLim",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "set value limits upside down",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "all in order",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "negative Kp: it shows, and the output stands",
+   "ok": true,
+   "seen": {
+    "ParLim": true,
+    "Out": 40.0,
+    "rI": 40.0
+   }
+  },
+  {
+   "check": "negative Kp, 80 s at the upper limit: the integral stands",
+   "ok": true,
+   "seen": {
+    "rI": 60.0,
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "and 80 s with the error turned",
+   "ok": true,
+   "seen": {
+    "rI": 60.0,
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "Kp right again: the output at the limit, where the error pushes it",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "the error turns: the output leaves the limit at once",
+   "ok": true,
+   "after_s": 0.1,
+   "allowed_s": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "check": "DevLim -1: shown",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "DevLim right again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SpRate -1: shown",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "SpRate right again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SafeOut -5: shown",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "SafeOut right again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "DevDly -1: shown",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "DevDly right again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

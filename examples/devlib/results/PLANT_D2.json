@@ -1,0 +1,69 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "LIC01 in Man at 0 %, then Auto",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: no trip, no fault, no start limit",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "H",
+   "ok": true,
+   "after_s": 57.0,
+   "allowed_s": [
+    0,
+    200
+   ]
+  },
+  {
+   "check": "H before HH",
+   "ok": true,
+   "seen": {
+    "T01.LvlPct": 83.06401062011719
+   }
+  },
+  {
+   "check": "HH stops P01",
+   "ok": true,
+   "after_s": 24.0,
+   "allowed_s": [
+    0,
+    100
+   ]
+  },
+  {
+   "check": "first-out 5, no trip",
+   "ok": true,
+   "seen": {
+    "P01.FirstOut": 5,
+    "T01.LvlPct": 91.94400787353516
+   }
+  },
+  {
+   "check": "first alarm line ('LT01', 'High-high')",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "P01 runs again",
+   "ok": true,
+   "after_s": 39.0,
+   "allowed_s": [
+    0,
+    200
+   ]
+  },
+  {
+   "check": "below 89 %",
+   "ok": true,
+   "seen": {
+    "T01.LvlPct": 88.74214935302734
+   }
+  }
+ ],
+ "verdict": "pass"
+}

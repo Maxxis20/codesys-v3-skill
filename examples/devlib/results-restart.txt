@@ -1,0 +1,12 @@
+   the start of TM2 is 99.7 s old, TP1 output 53.3 , cycles 1473
+test_before                              8.0 s  PASS
+1 of 1 passed
+soft PLC Running
+G.nCycle = 32
+   cycles since the restart 37
+   the start of TM2 is 110.5 s old
+   TP1 in Auto, output 0.0
+test_after                               0.1 s  PASS
+test_first_call                          0.1 s  PASS
+test_reset                               0.8 s  PASS
+3 of 3 passed

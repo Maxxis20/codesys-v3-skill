@@ -216,7 +216,7 @@ def messages(work):
 
 
 def password():
-    b = File.ReadAllBytes(os.path.join(WORK, 'plc.bin'))
+    b = File.ReadAllBytes(os.environ.get('CDS_PLC_BIN') or os.path.join(WORK, 'plc.bin'))
     return Encoding.UTF8.GetString(ProtectedData.Unprotect(b, None, DataProtectionScope.LocalMachine))
 
 

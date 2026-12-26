@@ -22,6 +22,8 @@ A screenshot taken from the hypervisor shows the lock screen while somebody is c
 - The work folder `C:\agentwork\codesys` (`CDS_WORK`): projects, jobs, results, the encrypted password `plc.bin`. Scripts are run from it, as SYSTEM, as the desktop user and on
   request elevated. The first call therefore closes it and `C:\agentwork` to everybody but SYSTEM, the administrators and the Windows user of the settings (`CDSVM_USER`).
   **Whoever can act as that Windows user can get code run as SYSTEM**: it should be an account that is an administrator anyway, on a machine for this work.
+  It can lie on a file server: `CDS_WORK='\\<server>\<share>\<folder>'` in the settings, tried with a small project (new, load, open again, build, tests). Then SYSTEM and the desktop user both need
+  rights there and nobody else may write, and `CDS_PLC_BIN` names a LOCAL file for the stored password.
 - `cds.sh start` empties `<work folder>\host`. `cds.sh new <name>` replaces a project of that name.
 - Two scheduled tasks, `cds-agent-ui` and `cds-agent-ui-high` (elevated): they start what `vm.sh ui` runs on the desktop.
 - `cds.sh plc start` restarts the Windows service of the soft PLC.

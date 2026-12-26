@@ -121,7 +121,7 @@ def test_8_no_number(p):
 def test_9_memory(p):
     """a client can write the memory of the blocks too: NaN and infinite there are gone by themselves"""
     start(p)
-    inner = ("fbOutFilt.Y", "fbPI1.rI", "fbPI2.rI", "fbPlant.fbTe1.Y", "fbPlant.fbTe2.Y")
+    inner = ("fbOutFilt.rY", "fbPI1.rI", "fbPI2.rI", "fbPlant.fbTe1.rY", "fbPlant.fbTe2.rY")
     for bad in (float("nan"), float("inf")):
         for g in PROGS:
             for n in inner:

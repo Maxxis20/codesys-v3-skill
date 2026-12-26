@@ -1,0 +1,9 @@
+   cycle 20 ms: filter 25.0 to 15.5: +0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
+   cycle 10 ms: filter 25.0 to 15.5: +0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
+   cycle 1 ms: filter 25.0 to 15.5: +0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
+test_1_after_summer                     30.0 s  PASS
+   cycle 20 ms: filter 0.0 to 18.5: -0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
+   cycle 10 ms: filter 0.0 to 18.5: -0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
+   cycle 1 ms: filter 0.0 to 18.5: -0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
+test_2_up                               30.0 s  PASS
+2 of 2 passed

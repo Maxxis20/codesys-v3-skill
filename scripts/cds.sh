@@ -59,7 +59,7 @@ Get-ChildItem '$H' | Remove-Item -Recurse -Force; exit 0"; then rc=0; else rc=$?
     [ $rc != 9 ] || { echo "the host is already running"; exit 0; }
     [ $rc = 0 ] || exit $rc
     libs host cdslib visu; templates
-    "$V" ui "\$env:CDS_WORK = '$CDS_WORK'; \$env:CDS_PLC_USER = '${CDS_PLC_USER:-agent}'
+    "$V" ui "\$env:CDS_WORK = '$(psname "$CDS_WORK")'; \$env:CDS_PLC_BIN = '$(psname "$CDS_PLC_BIN")'; \$env:CDS_PLC_USER = '$(psname "${CDS_PLC_USER:-agent}")'
 Start-Process '$EXE' -ArgumentList '--profile=\"$PROFILE\"', '--noUI', '--runscript=\"$H\\host.py\"'
 for(\$i = 0; \$i -lt 90; \$i++){ if(Test-Path '$H\\ready.txt'){ \"host ready after \$i s\"; exit 0 }; Start-Sleep 1 }
 'the host did not come up: vm.sh shot'; exit 1" 100 ;;
@@ -68,11 +68,12 @@ for(\$i = 0; \$i -lt 90; \$i++){ if(Test-Path '$H\\ready.txt'){ \"host ready aft
   status)  "$V" ps "$HOSTS
 if(\$p){ 'host running' } else { 'no host' }; Get-Service '$SERVICE' | % { \"soft PLC \$(\$_.Status)\" }" ;;
   plc)     case "${2:-}" in start) c=Restart-Service ;; stop) c=Stop-Service ;; status) c=Get-Service ;; *) usage ;; esac
-           "$V" ps "$c '$SERVICE' | Out-Null; Get-Service '$SERVICE' | % { \"soft PLC \$(\$_.Status)\" }" 60 ;;
+           [ "$2" != start ] || c="Restart-Service '$SERVICE' -ErrorAction SilentlyContinue; if((Get-Service '$SERVICE').Status -ne 'Running'){ 'not running after the restart: starting it once more'; Start-Service"   # seen after hours of running; the second start took 3 to 20 s
+           "$V" ps "$c '$SERVICE' | Out-Null$([ "$2" != start ] || echo ' }'); Get-Service '$SERVICE' | % { \"soft PLC \$(\$_.Status)\"; if('$2' -eq 'start' -and \$_.Status -ne 'Running'){ exit 1 } }" 90 ;;
   put-password) "$V" pipe 30 "Add-Type -A System.Security
-\$b = [Text.Encoding]::UTF8.GetBytes([Console]::In.ReadToEnd().Trim()); \$f = '$CDS_WORK\\plc.bin'
+\$b = [Text.Encoding]::UTF8.GetBytes([Console]::In.ReadToEnd().Trim()); \$f = '$(psname "$CDS_PLC_BIN")'
 [IO.File]::WriteAllBytes(\$f, [Security.Cryptography.ProtectedData]::Protect(\$b, \$null, 'LocalMachine'))
-icacls \$f /inheritance:r /grant:r '*S-1-5-18:F' '${CDSVM_USER:-${USERNAME:-}}:R' | Out-Null; 'stored'" ;;
+icacls \$f /inheritance:r /grant:r '*S-1-5-18:F' '$(psname "${CDSVM_USER:-${USERNAME:-}}"):R' | Out-Null; 'stored'" ;;
   first-user) job 'first_user()' ;;
   certs)   "$V" ps "\$d = @(Get-ChildItem 'C:\Windows\System32\config\systemprofile\AppData\Roaming\CODESYS', 'C:\ProgramData\CODESYS' -Directory -Recurse -Filter own -ErrorAction SilentlyContinue | ? FullName -like '*.pki*')
 if(-not \$d){ 'no certificate folder .pki\\own found; run it as administrator'; exit 1 }

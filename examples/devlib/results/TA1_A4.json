@@ -1,0 +1,89 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "wire break 3.0 mA; substitute; low side; Sim; limits out of order",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "bad after 0.5 s",
+   "ok": true,
+   "after_s": 0.6,
+   "allowed_s": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "check": "value held, no limit alarm",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "AlmBad": true,
+    "AlmLL": false,
+    "LL": false
+   }
+  },
+  {
+   "check": "substitute",
+   "ok": true,
+   "seen": {
+    "Pv": 33.0
+   }
+  },
+  {
+   "check": "good again after 0.5 s",
+   "ok": true,
+   "after_s": 0.6,
+   "allowed_s": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "check": "LL after 2 s",
+   "ok": true,
+   "after_s": 2.0,
+   "allowed_s": [
+    1.6,
+    2.4
+   ]
+  },
+  {
+   "check": "L not yet",
+   "ok": true,
+   "seen": {
+    "L": false
+   }
+  },
+  {
+   "check": "Sim before bad",
+   "ok": true,
+   "seen": {
+    "Pv": 60.0,
+    "Bad": false,
+    "LL": false
+   }
+  },
+  {
+   "check": "LimH above LimHH: ParLim",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

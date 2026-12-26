@@ -1,0 +1,203 @@
+# devlib: device library DevLib 1.0 for CODESYS, with faceplates and a demo plant
+
+Motor, valve, measurement and PID controller as a **real CODESYS library** (`DevLib, 1.0.4.0`), with one symbol and one faceplate per type inside
+the library. A small tank plant uses them. Pin names and behaviour follow a written specification that sister versions for PLCnext, TIA Portal and TwinCAT share; the specification
+is not published, and nothing here needs it.
+
+**Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 44 of 44 tests (`results.txt`, one record a test in
+`results/`), a rig that writes NaN while the blocks work (`results-gap.txt`), a restart test (`results-restart.txt`), and both page styles operated with the mouse by script (`results-page.txt`).
+**Not a safety function**: a real overfill or emergency stop is hardwired or in a safety controller. `SafIlk` is only its image here.
+
+Prompt to reproduce: [PROMPT.md](PROMPT.md)
+
+![style 1, P01 tripped, its interlocks](img/style1-trip-interlocks.png)
+![style 2, the same](img/style2-trip-interlocks.png)
+
+| File | What |
+|---|---|
+| `lib/*.st` | the library: helpers, `LibMotor`, `LibValve`, `LibAnalog`, `LibPid`, fault texts, colours and state texts for pages |
+| `faceplates.py` | the 22 pages inside the library, and the call that checks, compiles and installs it |
+| `devices.json` | the devices of the plant, one entry each |
+| `gen.py` | `devices.json` -> `demo/20_main.st` and `page.gen.py` |
+| `demo/10_plant.st` | tank model with fault switches, alarm list |
+| `project.py`, `page.py` | library reference and cycle of the demo project; the overview in two styles |
+| `check_defaults.py` | every parameter has the same start value at the pin, in its last-good copy and in its guard, and no block reads a REAL pin twice; `build.sh lib` runs it first |
+| `gap.sh`, `gap/` | NaN written into the pins and the memory while the blocks work, about 90 s, in a project of its own |
+| `cold.py` | what must hold in the first call after a download; run it right after `build.sh load` |
+| `devlib_tests.py`, `tests.sh` | the tests; eight lanes at the same time, about 1.5 minutes; a lane that lost its connection gets its values back and runs once more |
+| `restart_1.py`, `restart_2.py`, `restart.sh` | what survives a restart of the soft PLC |
+| `page.steps`, `trend.steps` | the page test; 10 minutes of the plant for the picture of the trend |
+
+```bash
+S=../../scripts
+$S/cds.sh start && $S/cds.sh plc start
+./make.sh                          # library, project, pages, download: about 3 minutes
+./tests.sh <host>
+./restart.sh <host>
+uv run $S/webvisu.py <host> 1600x900 page.steps --bench --login
+```
+
+User and password come from the environment (`CDS_PLC_USER`, `CDS_PLC_PASSWORD`).
+
+## Use the library in another project
+
+1. `./build.sh lib` installs it on the CODESYS machine; `library('DevLib')` in a job of `cds.sh` adds it to a project.
+2. Declare the device in a global list and call it once in every cycle. Task cycle 100 ms, at most 1 s. **Call each measurement before the devices that are interlocked on it**: `Bad` is
+   FALSE until its block has run once, so a motor called earlier would start in the first cycle on a broken signal.
+   **Do not serve `TS` to clients, or leave it 0**: a client that writes 1 makes the times of a 100 ms block run ten times too fast. One that writes 0.001 makes them a hundred times too slow: a broken wire
+   is reported after 50 s instead of 0.5 s. `ParLim` shows a `TS` that is less than half of the real time between two calls, below 0.001 (not taken) or above 1; it cannot show one that is too large within that.
+3. **Never give a retained pin a start value in the declaration.** `P01 : LibMotor := (OpMode := 2)` sets `OpMode` again at every restart and
+   undoes what the operator chose. Set such pins once, as `gen.py` does:
+
+```
+VAR_GLOBAL RETAIN
+    P01_Set : BOOL;
+END_VAR
+...
+IF NOT P01_Set THEN
+    P01.OpMode := 2;
+    P01.MaxStarts := 20;
+    P01_Set := TRUE;
+END_IF
+```
+
+   The retained pins are those under `VAR_INPUT RETAIN` in `lib/*.st`. The others (`Sim`, `OvlOk` ...) may have a start value.
+   After an online change these flags are still set: a parameter changed in `devices.json` then does nothing until a full download.
+4. Do not put the device into a `VAR_GLOBAL RETAIN` list: then its timers and edges are retained too.
+5. **Trend: record a plain copy, not a pin of these blocks.** The trend recorder stored only zeros for every variable of an instance that has
+   retained pins, without an error, while the page showed the right values. `gen.py` makes the copies `TrendPv`, `TrendSp`, `TrendOut`.
+6. Page: a Frame with `DevLib.SymMotor` or `DevLib.FpMotor` (`Valve`, `Analog`, `Pid`) and the device as parameter `Dev`; `page.py` shows it.
+
+Adding a device to the demo: one entry in `devices.json`, a place for its symbol in `AT` of `page.py`, `./build.sh load`. `P02` was made so.
+
+## Pins
+
+The pins are declared at the head of each file in `lib/`. More than the common specification asks for:
+
+| Type | More pins |
+|---|---|
+| all | `TS` in: 0 = the block measures its cycle; 0.001 to 1 = seconds since the last call, for tests. `Unack` out |
+| `LibMotor` | out `RunCmd` (the command, also in `Sim`), `StartWait` (s), `IlkAct` |
+| `LibValve` | out `Mode`, `OpenCmd`, `Travel`, `IlkAct` |
+| `LibAnalog` | out `PvMeas` (before the filter) |
+| `LibPid` | out `Err`, `Trk`, `PvUsed`, `AlmDev` |
+
+`Status` is a WORD, its bits are listed in `lib/*.st`. Operator pins are inputs that the block itself clears.
+
+## Behaviour worth knowing
+
+- **Motor**: a start while the feedback of the run before is still there: that feedback may drop once; it
+  must be back `FbTime` after the start, else code 1.
+- A reset with another cause still there (overload open, feedback of a stopped motor) keeps the fault and changes its code to that cause.
+- **Limits out of order** (`ParLim`): `LimHH` and `LimLL` stay as set, `LimH` acts at most at `LimHH`, `LimL` at least at `LimLL`.
+- 0 is allowed for a delay, a filter time or `Ti` (= none). Below 0, or above 0 but shorter than one cycle, sets `ParLim`. So does every parameter that cannot
+  work: a negative `StartWin`, `MaintHrs`, `MaintStarts`, `SpRate`, `DevLim` or `Hyst`, `SafeOut` outside 0 to 100, `BadLo` above `BadHi`, a span of 0 (from 1.0.4 on).
+- A `Raw` that is no number (NaN) is bad: test A5. Its bits are tested before anything compares it. Control Win V3 x64 **kept running** when an
+  earlier version compared the NaN directly, and the comparison gave "bad"; the TwinCAT runtime of the sister version stopped with a floating point exception (seen there, not published here). Other
+  CODESYS controllers were not tried.
+- A **parameter** that is no number (NaN, infinite, or above 1.1E12, where products could overflow) goes back to its last good number in the same
+  call, or to the pin's start value if that copy is spoiled too; the number is retained. **Each call reads a pin once, into a copy that no client reaches, checks the copy and calculates with
+  nothing else** (from 1.0.4 on). Outputs are the same: each block calculates in copies and writes its outputs at the end; the limit checks do not read `Pv` back.
+  What stays open: see "What a client can still do". A client can write in the middle of a call. Up to 1.0.3 a NaN that came between the check and the use still acted for one call: the rig (`gap.sh`) saw
+  the controller's output jump, high-high go away for its whole delay and the start limit open. In a plant that needs a write within some microseconds of a 100 ms cycle. **`ParLim` shows it until somebody resets or acknowledges** (from 1.0.2 on; before that it was silent). `OutLo` and `OutHi` act within 0 to 100.
+- **A limit or a delay parked at a huge number** (1E30, "never") becomes 1E12 with its sign and stays out of reach; `ParLim` shows it once (from 1.0.3 on). In 1.0.3 a
+  `StartWin` parked that way blocked every start for good; from 1.0.4 on a motor without a start in its history may start, however long the window is. Up to 1.0.2 it was
+  thrown away and the last good limit, or the start value, acted again: an alarm that somebody had switched off that way came back.
+- `SpExt`, `TrkVal` and `SimVal` are signals, not parameters: one that is no number and in use keeps the value in force **and shows**: `ExtBad` of the controller (an alarm,
+  bit 11 of `Status`, a line on the faceplate; from 1.0.2 on), `ParLim` of the measurement. The controller treats such a `Pv` as bad.
+- **The memory of a block repairs itself** (from 1.0.1 on). OPC UA serves the inner variables of a library block too, and a client can write them. In 1.0.0 a NaN
+  in the integral of `LibPid` stayed there and the output stood at 100 % for good. A value that is thrown away is not set to 0 but starts again from what is still known; the table below says what each one costs. A wrong but possible number
+  cannot be recognised. The limit for a number that a block remembers is 1.1E12; the largest rightful one is far below (run hours in seconds: 3E9 in 100 years; the
+  integral at a gain of a million: 8E7, tested).
+- A signal that is out of range or no number in the **first call** after a start is bad at once, without `BadDly`: a motor interlocked on `Bad`
+  gets no `Out` and counts no start. Every later change takes `BadDly`.
+- **Starts in `Sim` are not in the start history** and do not use up the start limit; `Sim` off while the motor runs is one start, because the contactor pulls in then
+  (from 1.0.4 on). **It passes the same gate as every start**: past the start limit or without a permissive the motor stops instead. A valve has neither; its interlocks act in `Sim` too.
+- A negative `Kp` acts as 0 and sets `ParLim`: the direction is `Dir`. The integral stands meanwhile, also at a limit of the output (test SIM; in 1.0.3 it wound from 60 to 474 there in 80 s of block time).
+- **After a restart the output of a controller in Auto starts from 0, or from `OutLo`** and moves from there with `Kp` and `Ti`; the mode, the set value and the parameters are kept.
+- The age of a start does not count the time the PLC stood still: the start limit errs to the safe side.
+- **After a restart a motor in Auto whose `AutoCmd` is on starts in the first cycle.** Hold the request back if a person must release it.
+
+## What a client can still do
+
+The demo serves everything for reading and writing, because the tests need it. **That is a test setup only: in a plant, clients get write access to set values and buttons, nothing else.**
+A client that can write the outputs and the memory of a block can do this (found by reading the code; not every row was tried):
+
+| Write | Effect |
+|---|---|
+| Motor: `Tripped` or `Fault` FALSE when the cause is gone | cleared without a reset; in Auto with `AutoCmd` on the motor starts in the next call |
+| Motor: inner `xCmd` TRUE with `xOutOld` | a start past the start limit and the permissives; interlocks and trips still win |
+| Motor: `xOutOld` TRUE before a start, or an age in `aAge` 1E9 | the start is not in the history: start limit escaped |
+| Motor: `StartsSvc`, `rSecSvc` | maintenance is due later |
+| Measurement: `HH`, `H`, `L`, `LL` FALSE while the value is inside the hysteresis | the limit stays off until the value passes it again and the delay has run; in the demo P01 starts at 89.5 % with `LimHH` 90. `gap.sh` tests it far above the limit only, where it comes back in the next call |
+| Measurement: `fbGood.ET` large | `Bad` clears without `BadDly` |
+| Valve: `OpenCmd` changed again and again | the travel time starts again each time: a stuck valve is not found |
+
+## What a thrown-away value costs
+
+| Value | Starts again from | Lost |
+|---|---|---|
+| `LibPid`: output | the last output that `OpOut` followed (in 1.0.1 from `SafeOut`, and with `BadAct` 0 it stayed there) | nothing in Auto; in Man it is the operator's value |
+| `LibPid`: integral | the present output, as when Auto is switched on | no step; the controller settles once more |
+| `LibPid`: derivative | 0 | one derivative kick is missing |
+| `LibPid`: set value in force, ramp | `OpSp`, or the external one in the same call | the rest of a set value ramp |
+| `LibPid`: simulated process | the present output | the simulated value jumps |
+| `LibAnalog`: filter | the measurement, or the value last shown when that is bad | the filter time once |
+| `LibMotor`: run hours | the hours last shown | less than the last digit shown |
+| `LibMotor`: a start in the history | a start just now | the start limit can block earlier than it must, up to `StartWin` |
+| any delay or timer | 0 | the delay runs once more in full |
+
+## Tests
+
+| Tests | What | Result |
+|---|---|---|
+| M1 to M5 | motor: start, stop, trips and first cause, supervision, start limit, counters | pass |
+| M6, M7, M8 | faults 2 and 4, held start button, permissive, trip while stopped; restart with the old feedback; welded contactor | pass |
+| V1, V2, V3 | valve: travel, interlocks; both limits, lost end position, not closed, fail open | pass |
+| A1 to A5 | measurement: scaling, limits, delays; substitute, `Sim`, limits out of order, NaN | pass |
+| P2 to P6, PC | controller: step, limits, bumpless changes; NaN, derivative after a bad PV; cascade, tracking, bad PV with hold | pass |
+| SIM (motor, valve, PID) | `Sim` of each type | pass |
+| A4b (`cold.py`, `restart_2.py`) | no good signal in the first call, cold and warm: motor in Auto behind it, start counter | pass |
+| A4c (one a type; `cold.py`, `restart_2.py`) | NaN and both infinities into every REAL parameter; a NaN in every call from the first on, also over a restart | pass |
+| A4d (one a type) | NaN, both infinities and 3E38 written by a client into every REAL and LREAL that a block remembers, its delays included | pass |
+| A4e (`LibPid`, `LibAnalog`) | what the guards themselves may break: a held output spoiled, external values that are no number, an integral of 8E7; on 1.0.1 these and the new check in A4c failed | pass |
+| A4f (`LibMotor`, `LibAnalog`) | 100 years of run hours stay; limits parked at 1E30 stay out of reach; a parameter spoiled together with its copy gets its start value; on 1.0.2 both failed; a parked `StartWin` lets the motor start: failed on 1.0.3 | pass |
+| A4g (`FB_ALARMS`) | the length of the demo's alarm list written by a client: it stays inside its 64 lines | pass |
+| M9, M10 | starts in `Sim` and the start limit; `Sim` off passes the start limit and the permissives; `TS` 1E-30 does not stop the supervision, 0.001 shows | pass |
+| gap (`gap.sh`) | 3000 to 8000 writes into each block while it works, NaN into the inputs, wrong numbers and states into the outputs: nothing moves. 0 of 5 on 1.0.3, 5 of 5 on 1.0.4 (`results-gap.txt`) | pass |
+| D1 to D5, P02 | the plant. D4: a wire break (within the loop: `SafeOut` within 1 s, back without a jump). D5: an alarm that goes before it is acknowledged keeps its line in the list | pass |
+| restart | latches, start history, counters, mode, parameters kept; run commands, timers, integrator fresh | pass |
+
+M4, M5, P3, P4 and SIM of the controller give the block its time (`TS`) and run 5 to 10 times faster than real time. The plant tests run 30 times faster, D4 and D5 at real speed.
+Each file in `results/` names the library version, a hash of its sources and the date.
+The first restart test failed: see point 3 above.
+
+## Pages
+
+- One faceplate per type, shared by all devices, for both styles: the parameter `nStyle` chooses the colours.
+- **The open faceplate, its tab and the style belong to the browser**, not to the PLC.
+- Two level numbers: the tank shows the level of the plant model, LT01 its signal after the 2 s filter, so LT01 is about 0.8 % behind while the
+  tank fills (0.4 % a second).
+- **"Demo mode" at the top right** is drawn by the PLC when it has no licence for the web visualisation (its log: `No valid license found for the
+  webvisualization`). Measured in Chrome: once, from about 31 to 70 s after the program starts, whenever the browser was opened; not again in the
+  10 minutes watched. It is 160 x 40 pixels, 10 from the edges, in every window size, while the page scales: nothing lies there at 1600 x 900,
+  in a much smaller window it covers the style buttons. The page works the same; the whole PLC stops after 2 hours.
+- **Made by hand once, as templates:** the login page and the trend element. The script imports them and sets the trend's three variables.
+
+## Choices and limits
+
+1. The trend is one page for level, set value and output, opened by a button beside LIC01, not a tab of the faceplate: a trend needs a recorder
+   of the project and cannot live in the library. LT01 has no trend of its own.
+2. The alarm list is a block of the demo, not the CODESYS alarm configuration, which the skill cannot fill by script yet: no history, no time
+   stamps. It shows what is active or not acknowledged: an alarm that goes before anybody acknowledges it stays, marked "gone, not acknowledged".
+3. The two styles are two pages with a button between them, not both on one page.
+4. `TS` can be written over OPC UA in the demo, because the tests need it. No page shows it.
+5. A variable speed motor, a positioning valve and a totaliser are not built.
+
+## Not tested
+
+Real I/O and a real controller; a power cut (Control Win writes retained values when its service stops in order); an online change; two browsers at
+once; long delays at full length; `Td` together with `Ti` in a closed loop.
+
+The blocks started from the source of the TwinCAT version of this library; changed here: see "Behaviour", retention, texts, pages. Each version was then
+read against the other: six faults were found here, all missed by the tests of that time and now covered.

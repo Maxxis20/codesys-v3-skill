@@ -1,12 +1,28 @@
-// TRUE for a number, FALSE for NaN and infinite. The bits are tested, a NaN is never compared
+// TRUE for a number below about 10^12, FALSE for larger ones, NaN and infinite. The bits are tested, a NaN is never compared
 FUNCTION F_FINITE : BOOL
 VAR_INPUT
-    pVal : POINTER TO DWORD; // ADR of the REAL
+    pVal : POINTER TO ARRAY[0..1] OF DWORD; // ADR of the LREAL
 END_VAR
-F_FINITE := (pVal^ AND DWORD#16#7F800000) <> DWORD#16#7F800000;
+F_FINITE := (pVal^[1] AND DWORD#16#7FF00000) < DWORD#16#42700000;
 END_FUNCTION
 
-// First-order low-pass. The first call takes the input as it is, also the first one after its own memory was spoiled (a client can write it).
+// The same for a REAL. It gets a copy, not the address: what was checked is what the caller goes on with
+FUNCTION F_NUM : BOOL
+VAR_INPUT
+    X : REAL;
+END_VAR
+VAR
+    pX : POINTER TO DWORD;
+END_VAR
+pX := ADR(X);
+F_NUM := (pX^ AND DWORD#16#7F800000) < DWORD#16#53800000;
+END_FUNCTION
+
+// In all blocks here: a client can write inputs and memory at any moment, also in the middle of a call. So each call reads them once into VAR_TEMP, which no client
+// reaches, checks those copies and calculates with nothing else. An input that is no number: the block holds its output for this call.
+
+// First-order low-pass. Its memory is LREAL: in REAL the steps of a slow filter in a fast task get smaller than the last digit, and it stops short of its
+// input (900 s at 10 ms: 0.09 degC, at 1 ms: 0.9 degC). The first call takes the input as it is, also the first one after its own memory was spoiled.
 FUNCTION_BLOCK FB_LAG1
 VAR_INPUT
     X : REAL;
@@ -17,14 +33,33 @@ VAR_OUTPUT
     Y : REAL;
 END_VAR
 VAR
+    rY : LREAL;
     xInit : BOOL;
 END_VAR
-IF NOT xInit OR TAU <= TS OR NOT F_FINITE(ADR(Y)) THEN
-    Y := X;
+VAR_TEMP
+    tX : REAL;
+    tTau : REAL;
+    tTs : REAL;
+    tY : LREAL;
+END_VAR
+tX := X;
+tTau := TAU;
+tTs := TS;
+IF F_NUM(tTs) THEN
+    tTs := LIMIT(0.0, tTs, 1.0); // as FB_CYCLE gives it: a wrong one ends no delay
+END_IF
+tY := rY;
+IF NOT F_NUM(tX) OR NOT F_NUM(tTau) OR NOT F_NUM(tTs) THEN
+    RETURN;
+END_IF
+IF NOT xInit OR tTau <= tTs OR NOT F_FINITE(ADR(tY)) THEN
+    tY := tX;
     xInit := TRUE;
 ELSE
-    Y := Y + (X - Y) * TS / TAU;
+    tY := tY + (tX - tY) * tTs / tTau;
 END_IF
+rY := tY;
+Y := LREAL_TO_REAL(tY);
 END_FUNCTION_BLOCK
 
 // On-delay in seconds
@@ -38,14 +73,31 @@ VAR_OUTPUT
     Q : BOOL;
 END_VAR
 VAR
-    rT : REAL;
+    rT : LREAL; // in REAL an hour of short cycles adds up wrong
 END_VAR
-IF NOT X OR NOT F_FINITE(ADR(rT)) THEN
-    rT := 0.0;
-ELSIF rT < DELAY THEN
-    rT := rT + TS;
+VAR_TEMP
+    xNow : BOOL;
+    tDelay : REAL;
+    tTs : REAL;
+    tT : LREAL;
+END_VAR
+xNow := X;
+tDelay := DELAY;
+tTs := TS;
+IF F_NUM(tTs) THEN
+    tTs := LIMIT(0.0, tTs, 1.0); // as FB_CYCLE gives it: a wrong one ends no delay
 END_IF
-Q := X AND rT >= DELAY;
+tT := rT;
+IF NOT F_NUM(tDelay) OR NOT F_NUM(tTs) THEN
+    RETURN;
+END_IF
+IF NOT xNow OR NOT F_FINITE(ADR(tT)) THEN
+    tT := 0.0;
+ELSIF tT < tDelay THEN
+    tT := tT + tTs;
+END_IF
+rT := tT;
+Q := xNow AND tT >= tDelay;
 END_FUNCTION_BLOCK
 
 // PI controller, heating direction: the output rises when PV is below SP. Gain = 100 / proportional band.
@@ -64,32 +116,61 @@ VAR_OUTPUT
     Y : REAL; // 0...100 %
 END_VAR
 VAR
+    rI : LREAL; // in REAL a small error with a long integral time adds nothing
+END_VAR
+VAR_TEMP
+    tPv : REAL;
+    tSp : REAL;
+    tBand : REAL;
+    tTi : REAL;
+    tDz : REAL;
+    tTs : REAL;
+    tInt : LREAL;
     rErr : REAL;
     rKp : REAL;
-    rI : REAL;
-    rU : REAL;
+    rU : LREAL;
+    rOut : LREAL;
 END_VAR
-IF NOT F_FINITE(ADR(rI)) THEN
-    rI := 0.0; // spoiled from outside: the loop starts again
+tPv := PV;
+tSp := SP;
+tBand := PBAND;
+tTi := TI;
+tDz := DZ;
+tTs := TS;
+IF F_NUM(tTs) THEN
+    tTs := LIMIT(0.0, tTs, 1.0); // as FB_CYCLE gives it: a wrong one ends no delay
 END_IF
-IF NOT EN_CTRL OR PBAND <= 0.0 THEN
+tInt := rI;
+IF NOT EN_CTRL THEN
     rI := 0.0;
     Y := 0.0;
     RETURN;
 END_IF
-rErr := SP - PV;
-IF ABS(rErr) < DZ THEN
+IF NOT F_NUM(tPv) OR NOT F_NUM(tSp) OR NOT F_NUM(tBand) OR NOT F_NUM(tTi) OR NOT F_NUM(tDz) OR NOT F_NUM(tTs) THEN
+    RETURN;
+END_IF
+IF tBand <= 0.000001 THEN
+    rI := 0.0;
+    Y := 0.0;
+    RETURN;
+END_IF
+IF NOT F_FINITE(ADR(tInt)) THEN
+    tInt := 0.0; // spoiled from outside: the loop starts again
+END_IF
+rErr := tSp - tPv;
+IF ABS(rErr) < tDz THEN
     rErr := 0.0;
 END_IF
-rKp := 100.0 / PBAND;
-IF TI > 0.0 THEN
-    rI := rI + rKp * rErr * TS / TI;
+rKp := 100.0 / tBand;
+IF tTi > 0.000001 THEN
+    tInt := tInt + REAL_TO_LREAL(rKp * rErr) * tTs / tTi;
 ELSE
-    rI := 0.0;
+    tInt := 0.0;
 END_IF
-rU := rKp * rErr + rI;
-Y := LIMIT(0.0, rU, 100.0);
-rI := rI + Y - rU;
+rU := rKp * rErr + tInt;
+rOut := LIMIT(0.0, rU, 100.0);
+rI := tInt + rOut - rU;
+Y := LREAL_TO_REAL(rOut);
 END_FUNCTION_BLOCK
 
 // Three-point heating curve at -20 / 0 / +20 degC outdoor, end values held outside, then cut to TSMIN ... TSMAX
@@ -105,20 +186,35 @@ END_VAR
 VAR_OUTPUT
     Y : REAL;
 END_VAR
-VAR
-    rX : REAL;
+VAR_TEMP
+    tX : REAL;
+    tN20 : REAL;
+    t0 : REAL;
+    tP20 : REAL;
+    tMin : REAL;
+    tMax : REAL;
+    tY : REAL;
 END_VAR
-rX := LIMIT(-20.0, X, 20.0);
-IF rX < 0.0 THEN
-    Y := Y0 + (Y0 - YN20) * rX / 20.0;
-ELSE
-    Y := Y0 + (YP20 - Y0) * rX / 20.0;
+tX := X;
+tN20 := YN20;
+t0 := Y0;
+tP20 := YP20;
+tMin := TSMIN;
+tMax := TSMAX;
+IF NOT F_NUM(tX) OR NOT F_NUM(tN20) OR NOT F_NUM(t0) OR NOT F_NUM(tP20) OR NOT F_NUM(tMin) OR NOT F_NUM(tMax) THEN
+    RETURN;
 END_IF
-Y := LIMIT(TSMIN, Y, TSMAX);
+tX := LIMIT(-20.0, tX, 20.0);
+IF tX < 0.0 THEN
+    tY := t0 + (t0 - tN20) * tX / 20.0;
+ELSE
+    tY := t0 + (tP20 - t0) * tX / 20.0;
+END_IF
+Y := LIMIT(tMin, tY, tMax);
 END_FUNCTION_BLOCK
 
 // Seconds since the last call, 0 at the first call, at most 1. SPEED 10 makes controller and plant run ten times faster (tests).
-// Below 1 it acts as 1: at 0 the time would stand still, and no delayed alarm would ever come
+// Below 1, or when it is no number, it acts as 1: at 0 the time would stand still, and no delayed alarm would ever come
 FUNCTION_BLOCK FB_CYCLE
 VAR_INPUT
     SPEED : REAL;
@@ -128,12 +224,19 @@ VAR_OUTPUT
 END_VAR
 VAR
     tOld : TIME;
-    tNow : TIME;
     xInit : BOOL;
 END_VAR
+VAR_TEMP
+    tNow : TIME;
+    tSpeed : REAL;
+END_VAR
+tSpeed := SPEED;
+IF NOT F_NUM(tSpeed) THEN
+    tSpeed := 1.0;
+END_IF
 tNow := TIME();
 IF xInit THEN
-    TS := LIMIT(0.0, MAX(SPEED, 1.0) * TIME_TO_REAL(tNow - tOld) / 1000.0, 1.0);
+    TS := LIMIT(0.0, MAX(tSpeed, 1.0) * TIME_TO_REAL(tNow - tOld) / 1000.0, 1.0);
 END_IF
 tOld := tNow;
 xInit := TRUE;
@@ -169,7 +272,13 @@ VAR
     rV2 : REAL;
     rT2 : REAL;
 END_VAR
-TE2B := LIMIT(-50.0, TOUT, 50.0);
+VAR_TEMP
+    tOutside : REAL;
+END_VAR
+tOutside := TOUT;
+IF F_NUM(tOutside) THEN
+    TE2B := LIMIT(-50.0, tOutside, 50.0);
+END_IF
 P1_ON := P1 AND NOT P1_TRIP;
 P2_ON := P2 AND NOT P2_TRIP;
 rV1 := LIMIT(0.0, TV1, 100.0);

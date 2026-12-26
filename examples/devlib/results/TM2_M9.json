@@ -1,0 +1,126 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "starts in Sim and the start limit; Sim off while running",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "start 1 in Sim",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": false,
+    "Out": false
+   }
+  },
+  {
+   "check": "start 2 in Sim",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": false,
+    "Out": false
+   }
+  },
+  {
+   "check": "start 3 in Sim",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": false,
+    "Out": false
+   }
+  },
+  {
+   "check": "none of them is in the history",
+   "ok": true,
+   "seen": {
+    "aAge[1]": 1000000000.0
+   }
+  },
+  {
+   "check": "Sim off while running: the contactor pulls in, one start",
+   "ok": true,
+   "seen": {
+    "Out": true,
+    "aAge[1]": 0.30000000000000004,
+    "aAge[2]": 1000000000.0
+   }
+  },
+  {
+   "check": "limit 1: reached, and the motor runs on",
+   "ok": true,
+   "seen": {
+    "StartInh": true,
+    "Out": true
+   }
+  },
+  {
+   "check": "Sim on: the contactor drops",
+   "ok": true,
+   "seen": {
+    "Out": false,
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "Sim off past the start limit: refused, the motor stops",
+   "ok": true,
+   "seen": {
+    "Out": false,
+    "RunCmd": false,
+    "aAge[2]": 1000000000.0
+   }
+  },
+  {
+   "check": "no permissive: no start in Sim",
+   "ok": true,
+   "seen": {
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "in Sim it runs",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "Sim off without the permissive: refused, the motor stops",
+   "ok": true,
+   "seen": {
+    "Out": false,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "the same in Auto",
+   "ok": true,
+   "seen": {
+    "Out": false,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "in Auto it starts when the permissive comes",
+   "ok": true,
+   "seen": {
+    "Out": true,
+    "RunCmd": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

@@ -140,16 +140,19 @@
      "X": [
       "AND",
       [
-       "OR",
+       "NOT",
        [
-        "LT",
-        "TE1",
-        "DHW_LO_LIM"
-       ],
-       [
-        "GT",
-        "TE1",
-        "DHW_HI_LIM"
+        "AND",
+        [
+         "GE",
+         "TE1",
+         "DHW_LO_LIM"
+        ],
+        [
+         "LE",
+         "TE1",
+         "DHW_HI_LIM"
+        ]
        ]
       ],
       "xEn1"
@@ -191,9 +194,12 @@
       "take": "Q",
       "in": {
        "X": [
-        "GT",
-        "TE2B_F",
-        "SUM_STOP"
+        "NOT",
+        [
+         "LE",
+         "TE2B_F",
+         "SUM_STOP"
+        ]
        ],
        "DELAY": "SUM_DLY",
        "TS": "TS"
@@ -272,16 +278,19 @@
     "take": "Q",
     "in": {
      "X": [
-      "OR",
+      "NOT",
       [
-       "LT",
-       "TE2A",
-       "HEAT_LO_LIM"
-      ],
-      [
-       "GT",
-       "TE2A",
-       "HEAT_HI_LIM"
+       "AND",
+       [
+        "GE",
+        "TE2A",
+        "HEAT_LO_LIM"
+       ],
+       [
+        "LE",
+        "TE2A",
+        "HEAT_HI_LIM"
+       ]
       ]
      ],
      "DELAY": "HEAT_ALM_DLY",

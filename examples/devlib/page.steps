@@ -1,0 +1,99 @@
+# page.py operated with the mouse in both styles. Real speed; it starts with an empty or a filled tank
+until G.nCycle>1 5
+wait 2
+# style 1: the plant runs, P01 and its faceplate
+click 569 25
+until G.RUN=TRUE 2
+click 225 334
+until G.P01.Running=TRUE 5
+wait 2
+shot img/style1-running.png
+# interlocks: LSHH01 trips P01, healed, reset on the faceplate
+click 776 717
+until G.P01.Tripped=TRUE 2
+click 1301 152
+wait 1
+shot img/style1-trip-interlocks.png
+click 776 717
+until G.T01.LshhOk=TRUE 2
+click 1211 721
+until G.P01.Tripped=FALSE 2
+until G.P01.Running=TRUE 5
+# maintenance and alarms tabs: a value entered, service done
+click 1412 152
+wait 1.5
+enter 1453 218 7.5
+until G.P01.FbTime=7.5 2
+enter 1453 218 5
+until G.P01.FbTime=5 2
+click 1523 152
+wait 1
+shot img/motor-maintenance.png
+click 1358 496
+until G.P01.StartsSvc=0 2
+# P02, the same faceplate, another device: Manual, Start, Stop
+click 225 484
+wait 1
+click 1190 152
+wait 1
+click 1358 270
+until G.P02.OpMode=1 2
+click 1249 354
+until G.P02.Running=TRUE 3
+wait 1
+shot img/spare-p02.png
+click 1466 354
+until G.P02.Running=FALSE 3
+click 1213 270
+until G.P02.OpMode=0 2
+# valve in Manual: open command, interlocks
+click 820 570
+wait 1
+shot img/valve.png
+# analog limits
+click 809 340
+wait 1
+click 1412 152
+wait 1
+shot img/analog-limits.png
+# controller: Manual, output entered, Auto
+click 959 340
+wait 1.5
+click 1190 152
+wait 1
+click 1213 270
+until G.LIC01.OpMode=1 2
+enter 1453 478 35
+wait 1
+shot img/pid.png
+click 1358 270
+until G.LIC01.OpMode=2 2
+click 1063 398
+wait 1
+# the picture of the trend: trend.steps
+# style 2: the same devices; feedback of P01 blocked, wire break
+click 1307 25
+wait 4
+click 225 334
+wait 1
+shot img/style2-running.png
+click 992 717
+until G.LT01.Bad=TRUE 3
+until G.P01.Out=FALSE 3
+wait 1
+shot img/style2-wire-break.png
+click 992 717
+until G.LT01.Bad=FALSE 3
+click 776 717
+until G.P01.Tripped=TRUE 2
+click 1301 152
+wait 1
+shot img/style2-trip-interlocks.png
+click 776 717
+until G.T01.LshhOk=TRUE 2
+click 1211 721
+until G.P01.Tripped=FALSE 2
+click 108 821
+until G.fbAlarms.nUnack=0 3
+click 656 25
+until G.RUN=FALSE 2

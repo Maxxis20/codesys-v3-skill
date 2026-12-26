@@ -13,6 +13,10 @@ The function block diagram of the same controller in the CODESYS editor, made fr
 
 ![Networks 1 to 6 in the CODESYS editor](examples/dh-ex2/shot-fbd.png)
 
+A library with a motor, a valve, a measurement and a PID controller, each with its symbol and faceplate, on a small simulated tank plant. Here the feed pump was tripped by the high-high level switch, and its faceplate shows the first cause: [examples/devlib](examples/devlib/README.md)
+
+![Tank plant with the faceplate of the tripped pump P01](examples/devlib/img/style1-trip-interlocks.png)
+
 ## Install
 
 Clone it into your skills folder as `codesys-v3`:
@@ -50,7 +54,7 @@ Measured without a licence:
 
 - The soft PLC ended by itself 2 h 5 min after its start, the program with it. Starting the service again gives the time back, and the boot application comes up by itself.
 - WebVisu shows "Demo mode" in the top right corner for part of the time.
-- A Modbus TCP server and an MQTT client ran without a licence for minutes. How long they run is not measured.
+- An MQTT client ended 2 h 0 min after the start. A Modbus TCP server ran until the soft PLC itself ended. Measured once, both in the same run.
 
 Demo mode and add-ons without a licence are for evaluation and tests. Check the vendor's licence terms before any other use.
 

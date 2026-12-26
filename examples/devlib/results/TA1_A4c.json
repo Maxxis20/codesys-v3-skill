@@ -1,0 +1,50 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "NaN and infinity into every parameter",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "each replaced parameter is shown by ParLim until somebody acknowledges",
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "check": "17 pins, three values each: TS, RawLo, RawHi, EuLo, EuHi, BadLo, BadHi, BadDly, FiltT, LimHH, LimH, LimL, LimLL, Hyst, DlyHL, DlyHHLL, SubstVal",
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "check": "the PLC kept running",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0
+   }
+  },
+  {
+   "check": "measures on",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "Bad": false,
+    "H": false,
+    "L": false,
+    "ParLim": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

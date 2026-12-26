@@ -1,0 +1,33 @@
+gap.sh on the blocks here
+   DhSt: 7776 writes of NaN, the passes fill 11.6 of 20 ms; passes gone wrong (all three controllers): none
+test_1_structured_text                  45.5 s  PASS
+   DhFbd: 7776 writes of NaN, the passes fill 12.3 of 20 ms; passes gone wrong (all three controllers): none
+test_2_function_blocks                  45.1 s  PASS
+   DhLd: 7680 writes of NaN, the passes fill 11.6 of 20 ms; passes gone wrong (all three controllers): none
+test_3_ladder                           45.2 s  PASS
+   DhSt: 6320 writes of 1E11 and -1E11 into TS; summer stop still waits
+test_4_step_st                          40.4 s  PASS
+   DhFbd: 6240 writes of 1E11 and -1E11 into TS; summer stop still waits
+test_5_step_fbd                         40.3 s  PASS
+   DhLd: 6280 writes of 1E11 and -1E11 into TS; summer stop still waits
+test_6_step_ld                          40.3 s  PASS
+6 of 6 passed
+
+The same rig on the blocks before (they checked a pin in place, the block read it again)
+test_0_settle                           31.3 s  PASS
+1 of 1 passed
+   DhSt: 8640 writes of NaN, the passes fill 6.4 of 20 ms; passes gone wrong (all three controllers): {'output that is no number': 2704, 'jump of an output': 12707, 'a standing alarm gone, or a false sensor alarm': 17854752}
+test_1_structured_text                  45.4 s  ERROR AssertionError: {'output that is no number': 2704, 'jump of an output': 12707, 'a standing alarm gone, or a false sensor alarm': 17854752}
+   DhFbd: 8640 writes of NaN, the passes fill 6.3 of 20 ms; passes gone wrong (all three controllers): {'output that is no number': 2703, 'jump of an output': 12703, 'a standing alarm gone, or a false sensor alarm': 17924489}
+test_2_function_blocks                  45.5 s  ERROR AssertionError: {'output that is no number': 2703, 'jump of an output': 12703, 'a standing alarm gone, or a false sensor alarm': 17924489}
+   DhLd: 8640 writes of NaN, the passes fill 6.3 of 20 ms; passes gone wrong (all three controllers): {'output that is no number': 2703, 'jump of an output': 12699, 'a standing alarm gone, or a false sensor alarm': 17780489}
+test_3_ladder                           45.3 s  ERROR AssertionError: {'output that is no number': 2703, 'jump of an output': 12699, 'a standing alarm gone, or a false sensor alarm': 17780489}
+0 of 3 passed
+
+The blocks before the limit of TS, tests 4 to 6
+   DhSt: 2460 writes of 1E11 and -1E11 into TS; summer stop came at once
+test_4_step_st                          21.6 s  ERROR AssertionError: a delay of 3600 s ended at once
+   DhFbd: 60 writes of 1E11 and -1E11 into TS; summer stop came at once
+test_5_step_fbd                         10.1 s  ERROR AssertionError: a delay of 3600 s ended at once
+   DhLd: 240 writes of 1E11 and -1E11 into TS; summer stop came at once
+test_6_step_ld                          11.0 s  ERROR AssertionError: a delay of 3600 s ended at once

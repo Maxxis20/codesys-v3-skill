@@ -52,7 +52,7 @@ ok    click 988 857
 ok    click 1513 857
 ok    until G.DhSt.P2_ON=TRUE 2  after 0.0 s
 ok    until G.DhFbd.P2_ON=TRUE 2  after 0.0 s
-ok    until G.DhLd.P2_ON=TRUE 2  after 0.1 s
+ok    until G.DhLd.P2_ON=TRUE 2  after 0.0 s
 ok    click 357 811
 ok    click 882 811
 ok    click 1407 811
@@ -74,7 +74,7 @@ ok    click 988 811
 ok    click 1513 811
 ok    until G.DhSt.ALARM_SUM=FALSE 2  after 0.0 s
 ok    until G.DhFbd.ALARM_SUM=FALSE 2  after 0.0 s
-ok    until G.DhLd.ALARM_SUM=FALSE 2  after 0.0 s
+ok    until G.DhLd.ALARM_SUM=FALSE 2  after 0.1 s
 ok    click 463 719
 ok    click 988 719
 ok    click 1513 719
@@ -93,9 +93,9 @@ ok    click 1513 765
 ok    until G.DhSt.TE1<57.0 20  after 0.0 s
 ok    until G.DhFbd.TE1<57.0 20  after 0.0 s
 ok    until G.DhLd.TE1<57.0 20  after 0.1 s
-ok    until G.DhSt.TE1>57.2 90  after 65.7 s
+ok    until G.DhSt.TE1>57.2 90  after 65.8 s
 ok    until G.DhFbd.TE1>57.2 90  after 0.3 s
-ok    until G.DhLd.TE1>57.2 90  after 0.3 s
+ok    until G.DhLd.TE1>57.2 90  after 0.2 s
 ok    until G.DhSt.TV1>15.0 20  after 0.0 s
 ok    until G.DhFbd.TV1>15.0 20  after 0.0 s
 ok    until G.DhLd.TV1>15.0 20  after 0.0 s

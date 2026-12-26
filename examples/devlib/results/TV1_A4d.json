@@ -1,0 +1,49 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "NaN, infinity and 3E38 into the memory of the block; NaN into a delay that runs",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and closed",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "FirstOut": 0,
+    "Closed": true,
+    "Out": false
+   }
+  },
+  {
+   "check": "6 numbers in the memory, four values each: fbSim.ET, fbTrav.ET, fbLeft.ET, fbBoth.ET, aGood[1], aGood[2]",
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "check": "the PLC kept running",
+   "ok": true,
+   "seen": {
+    "Travel": false
+   }
+  },
+  {
+   "check": "healthy",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Closed": true
+   }
+  },
+  {
+   "check": "a spoiled delay starts again, and the fault still comes",
+   "ok": true,
+   "after_s": 2.0,
+   "allowed_s": [
+    1.5,
+    3.0
+   ]
+  }
+ ],
+ "verdict": "pass"
+}

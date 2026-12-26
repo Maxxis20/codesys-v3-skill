@@ -1,0 +1,24 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "the spare P02, added by one entry of devices.json, in Sim",
+ "samples": [],
+ "checks": [
+  {
+   "check": "runs simulated",
+   "ok": true,
+   "seen": {
+    "P02.Status": 41
+   }
+  },
+  {
+   "check": "stops",
+   "ok": true,
+   "seen": {
+    "P02.Status": 40
+   }
+  }
+ ],
+ "verdict": "pass"
+}

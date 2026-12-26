@@ -1,0 +1,37 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "to Auto from Man 0 % with OutLo 20 and 30 % error; from 100 % with OutHi 80; real time",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "the output leaves OutLo at once",
+   "ok": true,
+   "after_s": 0.1,
+   "allowed_s": [
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "check": "the output leaves OutHi at once",
+   "ok": true,
+   "after_s": 0.2,
+   "allowed_s": [
+    0.0,
+    1.5
+   ]
+  }
+ ],
+ "verdict": "pass"
+}

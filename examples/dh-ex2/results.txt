@@ -1,183 +1,183 @@
-   settled at -5: 124 s of plant time 
-      G.DhSt {'TE1': 58.46, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.46, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.46, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0}
+   settled at -5: 184 s of plant time 
+      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 46.01, 'TV2': 25.28, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 46.01, 'TV2': 25.28, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 46.01, 'TV2': 25.28, 'ALARM_SUM': 0.0}
    P2 tripped: 4 s of plant time 
-      G.DhSt {'TE1': 58.48, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 41.58, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
-      G.DhFbd {'TE1': 58.48, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 41.44, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
-      G.DhLd {'TE1': 58.48, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 41.44, 'TV2': 0.0, 'ALARM_SUM': 1.0}
-   P2 reset: 193 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.59, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.59, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.59, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 42.9, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 42.75, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 42.75, 'TV2': 0.0, 'ALARM_SUM': 1.0}
+   P2 reset: 196 s of plant time 
+      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0}
    P1 tripped, TV1 controls: 4 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.53, 'TV2': 23.64, 'ALARM_SUM': 1.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.53, 'TV2': 23.64, 'ALARM_SUM': 1.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.53, 'TV2': 23.64, 'ALARM_SUM': 1.0}
-   P1 reset: 3 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.56, 'TV2': 23.67, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.56, 'TV2': 23.67, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.56, 'TV2': 23.67, 'ALARM_SUM': 0.0}
-test_1_pump_faults                      43.5 s  PASS
+      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.54, 'TV2': 23.64, 'ALARM_SUM': 1.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.54, 'TV2': 23.65, 'ALARM_SUM': 1.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.54, 'TV2': 23.65, 'ALARM_SUM': 1.0}
+   P1 reset: 5 s of plant time 
+      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.58, 'TV2': 23.69, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.58, 'TV2': 23.69, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.58, 'TV2': 23.69, 'ALARM_SUM': 0.0}
+test_1_pump_faults                      39.8 s  PASS
    settled at -5: 5 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.62, 'TV2': 23.73, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.62, 'TV2': 23.73, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.62, 'TV2': 23.73, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.63, 'TV2': 23.74, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.63, 'TV2': 23.74, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.63, 'TV2': 23.75, 'ALARM_SUM': 0.0}
    TE1 dips: 5 s of plant time 
-      G.DhSt {'TE1': 48.24, 'TV1': 25.32, 'HEAT_SP': 45.25, 'TE2A': 44.65, 'TV2': 23.77, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 47.8, 'TV1': 25.9, 'HEAT_SP': 45.25, 'TE2A': 44.65, 'TV2': 23.77, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 47.8, 'TV1': 25.9, 'HEAT_SP': 45.25, 'TE2A': 44.65, 'TV2': 23.77, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 48.24, 'TV1': 25.32, 'HEAT_SP': 45.25, 'TE2A': 44.67, 'TV2': 23.78, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 47.81, 'TV1': 25.88, 'HEAT_SP': 45.25, 'TE2A': 44.67, 'TV2': 23.78, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 47.81, 'TV1': 25.88, 'HEAT_SP': 45.25, 'TE2A': 44.67, 'TV2': 23.78, 'ALARM_SUM': 0.0}
    TE1 back at 10 l/min: 103 s of plant time 
-      G.DhSt {'TE1': 57.27, 'TV1': 61.09, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.37, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 57.27, 'TV1': 61.1, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.36, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 57.27, 'TV1': 61.11, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.36, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 57.27, 'TV1': 61.1, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.37, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 57.27, 'TV1': 61.11, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.37, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 57.28, 'TV1': 61.12, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.62, 'ALARM_SUM': 0.0}
 test_2_tapping                          11.5 s  PASS
    settled at -5: 120 s of plant time 
-      G.DhSt {'TE1': 58.43, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.43, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.43, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.62, 'ALARM_SUM': 0.0}
-   outdoor -20: 231 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 58.0, 'TE2A': 57.24, 'TV2': 51.82, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 58.0, 'TE2A': 57.24, 'TV2': 51.82, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 58.0, 'TE2A': 57.24, 'TV2': 51.83, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.49, 'TV1': 5.88, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.49, 'TV1': 5.88, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.88, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0}
+   outdoor -20: 230 s of plant time 
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 58.0, 'TE2A': 57.23, 'TV2': 51.82, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 58.0, 'TE2A': 57.23, 'TV2': 51.82, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 58.0, 'TE2A': 57.23, 'TV2': 51.82, 'ALARM_SUM': 0.0}
    outdoor +10: 219 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 30.5, 'TE2A': 31.25, 'TV2': 5.58, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 30.5, 'TE2A': 31.25, 'TV2': 5.58, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 30.5, 'TE2A': 31.25, 'TV2': 5.57, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 30.5, 'TE2A': 31.26, 'TV2': 5.58, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 30.5, 'TE2A': 31.25, 'TV2': 5.58, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 30.5, 'TE2A': 31.25, 'TV2': 5.57, 'ALARM_SUM': 0.0}
 test_3_outdoor                          67.4 s  PASS
-   settled at -5: 134 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.51, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.51, 'TV2': 23.62, 'ALARM_SUM': 0.0}
-   sensor fault, fallback 0: 32 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 41.19, 'TE2A': 42.31, 'TV2': 17.48, 'ALARM_SUM': 1.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 41.18, 'TE2A': 42.3, 'TV2': 17.48, 'ALARM_SUM': 1.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 41.18, 'TE2A': 42.29, 'TV2': 17.49, 'ALARM_SUM': 1.0}
-test_4_outdoor_sensor                   16.8 s  PASS
+   settled at -5: 133 s of plant time 
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.51, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0}
+   sensor fault, fallback 0: 30 s of plant time 
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 41.21, 'TE2A': 42.37, 'TV2': 17.43, 'ALARM_SUM': 1.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 41.21, 'TE2A': 42.36, 'TV2': 17.44, 'ALARM_SUM': 1.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 41.21, 'TE2A': 42.35, 'TV2': 17.44, 'ALARM_SUM': 1.0}
+test_4_outdoor_sensor                   16.6 s  PASS
    settled at -5: 50 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.23, 'TE2A': 44.5, 'TV2': 24.12, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.23, 'TE2A': 44.51, 'TV2': 24.12, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.23, 'TE2A': 44.52, 'TV2': 24.11, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.23, 'TE2A': 44.52, 'TV2': 24.11, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.23, 'TE2A': 44.53, 'TV2': 24.11, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 45.23, 'TE2A': 44.54, 'TV2': 24.1, 'ALARM_SUM': 0.0}
    summer stop: 39 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 20.0, 'TE2A': 30.62, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 20.0, 'TE2A': 30.55, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 20.0, 'TE2A': 30.55, 'TV2': 0.0, 'ALARM_SUM': 0.0}
-   17: still stopped: 30 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 22.76, 'TE2A': 23.82, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 22.77, 'TE2A': 23.79, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 22.77, 'TE2A': 23.79, 'TV2': 0.0, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 20.0, 'TE2A': 30.63, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 20.0, 'TE2A': 30.62, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 20.0, 'TE2A': 30.55, 'TV2': 0.0, 'ALARM_SUM': 0.0}
+   17: still stopped: 31 s of plant time 
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 22.77, 'TE2A': 23.79, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 22.78, 'TE2A': 23.76, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 22.79, 'TE2A': 23.71, 'TV2': 0.0, 'ALARM_SUM': 0.0}
    heating again: 6 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 26.12, 'TE2A': 24.11, 'TV2': 5.27, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 26.13, 'TE2A': 24.09, 'TV2': 5.32, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 26.21, 'TE2A': 24.15, 'TV2': 5.52, 'ALARM_SUM': 0.0}
-test_5_summer_stop                      12.9 s  PASS
-   settled at -5: 158 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 26.14, 'TE2A': 24.08, 'TV2': 5.39, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 26.14, 'TE2A': 24.08, 'TV2': 5.52, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 26.23, 'TE2A': 24.17, 'TV2': 5.64, 'ALARM_SUM': 0.0}
+test_5_summer_stop                      13.0 s  PASS
+   settled at -5: 157 s of plant time 
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0}
    HEAT_HI_LIM and DHW_LO_LIM passed for the delay: 10 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.69, 'TV2': 23.81, 'ALARM_SUM': 1.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.69, 'TV2': 23.81, 'ALARM_SUM': 1.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.69, 'TV2': 23.81, 'ALARM_SUM': 1.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.69, 'TV2': 23.81, 'ALARM_SUM': 1.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.69, 'TV2': 23.81, 'ALARM_SUM': 1.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.69, 'TV2': 23.81, 'ALARM_SUM': 1.0}
    limits back, no latch: 4 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.72, 'TV2': 23.84, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.72, 'TV2': 23.84, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.72, 'TV2': 23.84, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.72, 'TV2': 23.84, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.72, 'TV2': 23.84, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.72, 'TV2': 23.84, 'ALARM_SUM': 0.0}
    HEAT_LO_LIM and DHW_HI_LIM passed for the delay: 10 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.15, 'ALARM_SUM': 1.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 22.9, 'ALARM_SUM': 1.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.16, 'ALARM_SUM': 1.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.15, 'ALARM_SUM': 1.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 22.9, 'ALARM_SUM': 1.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 22.9, 'ALARM_SUM': 1.0}
    limits back, no latch: 3 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.2, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.2, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 22.95, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.19, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 22.94, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.2, 'ALARM_SUM': 0.0}
 test_6_temperature_alarms               22.0 s  PASS
    settled at -5: 5 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.27, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.27, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.27, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.02, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.28, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.46, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.03, 'ALARM_SUM': 0.0}
    both off: 5 s of plant time 
-      G.DhSt {'TE1': 38.42, 'TV1': 0.0, 'HEAT_SP': 45.25, 'TE2A': 41.65, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 37.65, 'TV1': 0.0, 'HEAT_SP': 45.25, 'TE2A': 41.65, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 36.91, 'TV1': 0.0, 'HEAT_SP': 45.25, 'TE2A': 41.51, 'TV2': 0.0, 'ALARM_SUM': 0.0}
-test_7_enables                           1.2 s  PASS
+      G.DhSt {'TE1': 38.43, 'TV1': 0.0, 'HEAT_SP': 45.25, 'TE2A': 41.8, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 38.43, 'TV1': 0.0, 'HEAT_SP': 45.25, 'TE2A': 41.65, 'TV2': 0.0, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 36.91, 'TV1': 0.0, 'HEAT_SP': 45.25, 'TE2A': 41.36, 'TV2': 0.0, 'ALARM_SUM': 0.0}
+test_7_enables                           1.3 s  PASS
    settled at -5: 119 s of plant time 
-      G.DhSt {'TE1': 58.49, 'TV1': 5.88, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.49, 'TV1': 5.88, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.49, 'TV1': 5.88, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.62, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.48, 'TV1': 5.88, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.48, 'TV1': 5.88, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.48, 'TV1': 5.88, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.62, 'ALARM_SUM': 0.0}
    nan: 0 of 72 inputs not put back, spoiled: []
    inf: 0 of 72 inputs not put back, spoiled: []
    -inf: 0 of 72 inputs not put back, spoiled: []
    1e-38: 0 of 72 inputs not put back, spoiled: []
    still at the set values: 5 s of plant time 
-      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.53, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.27, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.28, 'ALARM_SUM': 0.0}
-test_8_no_number                        32.5 s  PASS
+      G.DhSt {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.26, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.26, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.51, 'ALARM_SUM': 0.0}
+test_8_no_number                        32.2 s  PASS
    settled at -5: 5 s of plant time 
-      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.31, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 24.56, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.31, 'ALARM_SUM': 0.0}
-   nan into the memory, back at the set values: 147 s of plant time 
-      G.DhSt {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.51, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.51, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.47, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.3, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.29, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.75, 'TV2': 23.29, 'ALARM_SUM': 0.0}
+   nan into the memory, back at the set values: 146 s of plant time 
+      G.DhSt {'TE1': 58.48, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.49, 'TV1': 5.86, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.6, 'ALARM_SUM': 0.0}
    inf into the memory, back at the set values: 148 s of plant time 
-      G.DhSt {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0}
-test_9_memory                           31.7 s  PASS
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.6, 'ALARM_SUM': 0.0}
+test_9_memory                           31.5 s  PASS
    settled at -5: 5 s of plant time 
-      G.DhSt {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.56, 'TV2': 23.66, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.56, 'TV2': 23.66, 'ALARM_SUM': 0.0} 
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.55, 'TV2': 23.66, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.55, 'TV2': 23.66, 'ALARM_SUM': 0.0} 
       G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.56, 'TV2': 23.66, 'ALARM_SUM': 0.0}
    nan into the delays, they start again and end: 10 s of plant time 
-      G.DhSt {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 41.36, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
-      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 41.5, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
-      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 41.5, 'TV2': 0.0, 'ALARM_SUM': 1.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 41.64, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 41.65, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 41.79, 'TV2': 0.0, 'ALARM_SUM': 1.0}
    limits back: 4 s of plant time 
-      G.DhSt {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 40.14, 'TV2': 13.55, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 40.31, 'TV2': 13.13, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 40.41, 'TV2': 12.87, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 40.33, 'TV2': 13.04, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 40.43, 'TV2': 12.87, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 40.57, 'TV2': 12.46, 'ALARM_SUM': 0.0}
    inf into the delays, they start again and end: 10 s of plant time 
-      G.DhSt {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.84, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
-      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.85, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
-      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.84, 'TV2': 0.0, 'ALARM_SUM': 1.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.72, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.6, 'TV2': 0.0, 'ALARM_SUM': 1.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.72, 'TV2': 0.0, 'ALARM_SUM': 1.0}
    limits back: 4 s of plant time 
-      G.DhSt {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.75, 'TV2': 19.96, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.98, 'TV2': 19.49, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.98, 'TV2': 19.49, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.64, 'TV2': 20.21, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.79, 'TV2': 19.96, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 37.87, 'TV2': 19.72, 'ALARM_SUM': 0.0}
 test_10_memory_of_the_delays             8.0 s  PASS
    settled at -5: 179 s of plant time 
-      G.DhSt {'TE1': 58.49, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.59, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.59, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 58.5, 'TV1': 5.87, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.6, 'ALARM_SUM': 0.0}
    not seen:
       nothing
    all good again: 195 s of plant time 
-      G.DhSt {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.53, 'TV2': 23.63, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.51, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.5, 'TV2': 23.6, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.52, 'TV2': 23.62, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.51, 'TV2': 23.61, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.49, 'TV2': 23.59, 'ALARM_SUM': 0.0}
 test_11_measured_no_number              38.7 s  PASS
    settled at -5: 5 s of plant time 
-      G.DhSt {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.58, 'TV2': 23.69, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.57, 'TV2': 23.67, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.56, 'TV2': 23.66, 'ALARM_SUM': 0.0}
+      G.DhSt {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.58, 'TV2': 23.68, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.56, 'TV2': 23.67, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.55, 'TV2': 23.65, 'ALARM_SUM': 0.0}
    SIM_SPEED 0.0: the alarm comes: 24 s of plant time 
-      G.DhSt {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.61, 'TV2': 23.71, 'ALARM_SUM': 1.0} 
-      G.DhFbd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.59, 'TV2': 23.7, 'ALARM_SUM': 1.0} 
+      G.DhSt {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.6, 'TV2': 23.71, 'ALARM_SUM': 1.0} 
+      G.DhFbd {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.59, 'TV2': 23.69, 'ALARM_SUM': 1.0} 
       G.DhLd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.58, 'TV2': 23.68, 'ALARM_SUM': 1.0}
-   and goes: 3 s of plant time 
-      G.DhSt {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.61, 'TV2': 23.72, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.6, 'TV2': 23.7, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.58, 'TV2': 23.69, 'ALARM_SUM': 0.0}
-   SIM_SPEED -5.0: the alarm comes: 24 s of plant time 
-      G.DhSt {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.63, 'TV2': 23.74, 'ALARM_SUM': 1.0} 
-      G.DhFbd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.61, 'TV2': 23.72, 'ALARM_SUM': 1.0} 
-      G.DhLd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.6, 'TV2': 23.71, 'ALARM_SUM': 1.0}
    and goes: 4 s of plant time 
-      G.DhSt {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.63, 'TV2': 23.74, 'ALARM_SUM': 0.0} 
-      G.DhFbd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.62, 'TV2': 23.72, 'ALARM_SUM': 0.0} 
-      G.DhLd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.61, 'TV2': 23.71, 'ALARM_SUM': 0.0}
-test_12_speed                            6.4 s  PASS
+      G.DhSt {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.61, 'TV2': 23.71, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.59, 'TV2': 23.7, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.58, 'TV2': 23.68, 'ALARM_SUM': 0.0}
+   SIM_SPEED -5.0: the alarm comes: 24 s of plant time 
+      G.DhSt {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.62, 'TV2': 23.73, 'ALARM_SUM': 1.0} 
+      G.DhFbd {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.61, 'TV2': 23.72, 'ALARM_SUM': 1.0} 
+      G.DhLd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.6, 'TV2': 23.7, 'ALARM_SUM': 1.0}
+   and goes: 3 s of plant time 
+      G.DhSt {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.63, 'TV2': 23.73, 'ALARM_SUM': 0.0} 
+      G.DhFbd {'TE1': 57.52, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.61, 'TV2': 23.72, 'ALARM_SUM': 0.0} 
+      G.DhLd {'TE1': 57.53, 'TV1': 5.58, 'HEAT_SP': 45.25, 'TE2A': 44.6, 'TV2': 23.71, 'ALARM_SUM': 0.0}
+test_12_speed                            6.5 s  PASS
 12 of 12 passed

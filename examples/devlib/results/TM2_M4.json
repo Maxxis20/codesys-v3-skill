@@ -1,0 +1,116 @@
+{
+ "library": "DevLib 1.0.4.0",
+ "lib_sources_sha256": "24dab47cd2808ec7",
+ "date": "2026-12-26",
+ "stimulus": "StartWin 120 s, 7 starts in 60 s; TS 0.5 from the test: about five times real time",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "start 1",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start 2",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start 3",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start 4",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start 5",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start 6",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start limit shown",
+   "ok": true,
+   "seen": {
+    "StartInh": true
+   }
+  },
+  {
+   "check": "7th start refused",
+   "ok": true,
+   "seen": {
+    "RunCmd": false,
+    "StartInh": true
+   }
+  },
+  {
+   "check": "inside the window",
+   "ok": true,
+   "seen": {
+    "aAge[6]": 59.5,
+    "StartWait": 60.5
+   }
+  },
+  {
+   "check": "allowed again",
+   "ok": true,
+   "after_s": 60.5,
+   "allowed_s": [
+    57.5,
+    62.5
+   ]
+  },
+  {
+   "check": "when the first start is 120 s old",
+   "ok": true,
+   "seen": {
+    "aAge[6]": 120.0
+   }
+  },
+  {
+   "check": "7th start accepted",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "the limit does not stop a running motor",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}
