@@ -1,0 +1,112 @@
+# page.py operated with the mouse, the same on all three panels. Real speed: the first lines wait until the loops are settled
+until G.DhSt.TE1>57.2 90
+until G.DhFbd.TE1>57.2 90
+until G.DhLd.TE1>57.2 90
+until G.DhSt.TE1<58.8 90
+until G.DhFbd.TE1<58.8 90
+until G.DhLd.TE1<58.8 90
+until G.DhSt.TE2A>44.45 240
+until G.DhFbd.TE2A>44.45 240
+until G.DhLd.TE2A>44.45 240
+until G.DhSt.TE2A<46.05 60
+until G.DhFbd.TE2A<46.05 60
+until G.DhLd.TE2A<46.05 60
+until G.DhSt.ALARM_SUM=FALSE 2
+until G.DhFbd.ALARM_SUM=FALSE 2
+until G.DhLd.ALARM_SUM=FALSE 2
+wait 1
+colour 420 174 2e9e4f
+colour 945 174 2e9e4f
+colour 1470 174 2e9e4f
+colour 420 444 2e9e4f
+colour 945 444 2e9e4f
+colour 1470 444 2e9e4f
+colour 277 510 dff1e4
+colour 802 510 dff1e4
+colour 1327 510 dff1e4
+shot shot-normal.png
+# P2 tripped: alarm, TV2 closed
+click 357 857
+click 882 857
+click 1407 857
+until G.DhSt.P2_FAULT=TRUE 2
+until G.DhFbd.P2_FAULT=TRUE 2
+until G.DhLd.P2_FAULT=TRUE 2
+until G.DhSt.ALARM_SUM=TRUE 2
+until G.DhFbd.ALARM_SUM=TRUE 2
+until G.DhLd.ALARM_SUM=TRUE 2
+until G.DhSt.TV2=0.0 2
+until G.DhFbd.TV2=0.0 2
+until G.DhLd.TV2=0.0 2
+until G.DhSt.P2_ON=FALSE 2
+until G.DhFbd.P2_ON=FALSE 2
+until G.DhLd.P2_ON=FALSE 2
+wait 1
+colour 420 444 c0392b
+colour 945 444 c0392b
+colour 1470 444 c0392b
+colour 277 510 c0392b
+colour 802 510 c0392b
+colour 1327 510 c0392b
+shot shot-p2-fault.png
+click 463 857
+click 988 857
+click 1513 857
+until G.DhSt.P2_ON=TRUE 2
+until G.DhFbd.P2_ON=TRUE 2
+until G.DhLd.P2_ON=TRUE 2
+# P1 tripped: alarm only, TV1 goes on
+click 357 811
+click 882 811
+click 1407 811
+until G.DhSt.P1_FAULT=TRUE 2
+until G.DhFbd.P1_FAULT=TRUE 2
+until G.DhLd.P1_FAULT=TRUE 2
+until G.DhSt.ALARM_SUM=TRUE 2
+until G.DhFbd.ALARM_SUM=TRUE 2
+until G.DhLd.ALARM_SUM=TRUE 2
+until G.DhSt.TV1>1.0 2
+until G.DhFbd.TV1>1.0 2
+until G.DhLd.TV1>1.0 2
+wait 1
+colour 420 174 c0392b
+colour 945 174 c0392b
+colour 1470 174 c0392b
+click 463 811
+click 988 811
+click 1513 811
+until G.DhSt.ALARM_SUM=FALSE 2
+until G.DhFbd.ALARM_SUM=FALSE 2
+until G.DhLd.ALARM_SUM=FALSE 2
+# outdoor temperature by its buttons
+click 463 719
+click 988 719
+click 1513 719
+until G.DhSt.SIM_TOUT=0.0 2
+until G.DhFbd.SIM_TOUT=0.0 2
+until G.DhLd.SIM_TOUT=0.0 2
+click 357 719
+click 882 719
+click 1407 719
+until G.DhSt.SIM_TOUT=-5.0 2
+until G.DhFbd.SIM_TOUT=-5.0 2
+until G.DhLd.SIM_TOUT=-5.0 2
+# tapping 5 l/min: TE1 dips and comes back with TV1 further open
+click 463 765
+click 988 765
+click 1513 765
+until G.DhSt.TE1<57.0 20
+until G.DhFbd.TE1<57.0 20
+until G.DhLd.TE1<57.0 20
+until G.DhSt.TE1>57.2 90
+until G.DhFbd.TE1>57.2 90
+until G.DhLd.TE1>57.2 90
+until G.DhSt.TV1>15.0 20
+until G.DhFbd.TV1>15.0 20
+until G.DhLd.TV1>15.0 20
+click 357 765
+click 882 765
+click 1407 765
+until G.DhSt.SIM_TAP=0.0 2
+until G.DhFbd.SIM_TAP=0.0 2
+until G.DhLd.SIM_TAP=0.0 2

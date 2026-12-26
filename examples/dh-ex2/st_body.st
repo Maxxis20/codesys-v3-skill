@@ -1,0 +1,36 @@
+fbCycle(SPEED := SIM_SPEED, TS => TS);
+// inputs: no I/O modules, the temperatures are those of the plant model in the last cycle
+TE2B := fbPlant.TE2B;
+TE1 := fbPlant.TE1;
+TE2A := fbPlant.TE2A;
+
+// outdoor temperature: range check, fallback, slow filter. Written as "not inside": a NaN is inside no range, so it is a sensor fault too
+TE2B_FAULT := NOT (TE2B >= -45.0 AND TE2B <= 50.0);
+rOut := SEL(TE2B_FAULT, TE2B, TOUT_FALLBACK);
+fbOutFilt(X := rOut, TAU := TOUT_FILT_T, TS := TS, Y => TE2B_F);
+
+// domestic hot water TC1. A fault of P1 is an alarm only: hot water flows through the exchanger without it
+TE1_FAULT := NOT (TE1 >= -20.0 AND TE1 <= 120.0);
+P1_RUN := DHW_ENABLE;
+P1_FAULT := SIM_P1_TRIP;
+xEn1 := P1_RUN AND NOT TE1_FAULT;
+fbPI1(PV := TE1, SP := DHW_SP, EN_CTRL := xEn1, PBAND := DHW_PID_P, TI := DHW_PID_I, DZ := 0.5, TS := TS, Y => TV1);
+fbAlm1(X := xEn1 AND (TE1 > DHW_HI_LIM OR TE1 < DHW_LO_LIM), DELAY := DHW_ALM_DLY, TS := TS, Q => DHW_TEMP_ALM);
+
+// heating TC2. Summer stop: reset dominant, overlapping limits give heating. A fault of P2 closes TV2
+TE2A_FAULT := NOT (TE2A >= -20.0 AND TE2A <= 120.0);
+fbSumDly(X := TE2B_F > SUM_STOP, DELAY := SUM_DLY, TS := TS);
+fbSummer(SET := fbSumDly.Q, RESET1 := TE2B_F < SUM_START, Q1 => SUMMER);
+P2_RUN := HEAT_ENABLE AND NOT SUMMER;
+P2_FAULT := SIM_P2_TRIP;
+fbCurve(X := TE2B_F, YN20 := CRV_N20, Y0 := CRV_0, YP20 := CRV_P20, TSMIN := TS_MIN, TSMAX := TS_MAX, Y => HEAT_SP);
+xEn2 := P2_RUN AND NOT TE2A_FAULT AND NOT P2_FAULT;
+fbPI2(PV := TE2A, SP := HEAT_SP, EN_CTRL := xEn2, PBAND := HEAT_PID_P, TI := HEAT_PID_I, DZ := 0.5, TS := TS, Y => TV2);
+fbAlm2(X := TE2A > HEAT_HI_LIM OR TE2A < HEAT_LO_LIM, DELAY := HEAT_ALM_DLY, TS := TS, Q => HEAT_TEMP_ALM);
+
+// common alarm: no latching, no acknowledgement
+ALARM_SUM := TE2B_FAULT OR TE1_FAULT OR DHW_TEMP_ALM OR TE2A_FAULT OR HEAT_TEMP_ALM OR P1_FAULT OR P2_FAULT;
+
+// plant model: the temperatures of the next cycle
+fbPlant(TV1 := TV1, TV2 := TV2, P1 := P1_RUN, P2 := P2_RUN, TOUT := SIM_TOUT, TAP := SIM_TAP, P1_TRIP := SIM_P1_TRIP,
+    P2_TRIP := SIM_P2_TRIP, TS := TS, P1_ON => P1_ON, P2_ON => P2_ON);
