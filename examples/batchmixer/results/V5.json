@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27 20:19",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
+ "test": "V5",
+ "what": "by hand, no phase: the transfer pump on an empty vessel and on a scale that stands still, and the return pump of the cleaning on an empty vessel",
+ "pass": true,
+ "plant_s": 19,
+ "checks": [
+  {
+   "check": "0 kg: the pump runs",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "0 kg: dry: it stops",
+   "expected": "within 32 s",
+   "got": 14.0,
+   "ok": true
+  },
+  {
+   "check": "300 kg: the pump runs",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "it empties the vessel: no dry run",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "300 kg: scale broken: it stops",
+   "expected": "within 32 s",
+   "got": 24.0,
+   "ok": true
+  },
+  {
+   "check": "return pump by hand, empty vessel: does not run",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

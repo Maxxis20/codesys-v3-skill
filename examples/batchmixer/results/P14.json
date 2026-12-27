@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 16:13",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "dc07b04b4a",
+ "date": "2026-12-27 21:12",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
  "test": "P14",
  "what": "power loss in a dose of 100 kg: in the fine feed",
  "pass": true,

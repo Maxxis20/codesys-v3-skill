@@ -390,7 +390,7 @@ F_Fix(ADR(WgHeld), -1.0E5, 1.0E5, 0.0);
 F_Fix(ADR(WgScale), -1.0E5, 1.0E5, 0.0);
 F_Fix(ADR(WgOpen), -1.0E5, 1.0E5, 0.0);
 F_Fix(ADR(Used), 0.0, 1.0E5, 0.0);
-IF DecOpen < 0 OR DecOpen > 4 THEN
+IF DecOpen < 0 OR DecOpen > 4 OR State = 0 THEN // put away: an answer from a run without a batch belongs into no later report
     DecOpen := 0;
 END_IF
 P1 := aOk[1];

@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 16:09",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "dc07b04b4a",
+ "date": "2026-12-27 20:26",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
  "test": "Z7",
  "what": "a batch, power loss in the one pass behind an answer, and behind a dose that was broken off with an open question: the batch report has the entry, once",
  "pass": true,

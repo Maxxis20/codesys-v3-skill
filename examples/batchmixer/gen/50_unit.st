@@ -43,6 +43,8 @@ VAR_INPUT // blocks with operator pins: as inputs the pages can write them
     Proc : FB_PROC;
     XvOut : LibValve;
     Late : FB_LATE;
+    Full : FB_FULL;
+    OpAlmAck : BOOL; // operator: seen, a valve is not shut
 END_VAR
 VAR
     Evt : FB_EVTS;
@@ -118,7 +120,7 @@ Chk.Free := NOT DoseOn;
 FOR i := 1 TO CFG.phTransfer DO
     Chk.Free := Chk.Free AND apPh[i]^.State = 0;
 END_FOR
-Proc(pPh := apPh, Chk := Chk, Kg := Sc.Kg, Stamp := Stamp, Tm := Tm, Rc := Rcp, Evt := Evt);
+Proc(pPh := apPh, Chk := Chk, Kg := Sc.Kg, LateKg := Late.Sum, Stamp := Stamp, Tm := Tm, Rc := Rcp, Evt := Evt);
 IF Proc.Ph.Started THEN // the start checks have seen an empty vessel
     Reject := FALSE;
 ELSIF Proc.Ph.Entered AND (Proc.Ph.State = 7 OR Proc.Ph.State = 9) THEN
@@ -132,6 +134,11 @@ xTotRst := OpTotRst;
 IF xTotRst THEN
     OpTotRst := FALSE;
 //@mat     Dose#.OpTotRst := TRUE;
+END_IF
+
+IF OpAlmAck THEN
+    OpAlmAck := FALSE;
+//@mat     Dose#.OpOpenAck := TRUE;
 END_IF
 
 // one scale, one dose: a line is busy from START until nothing can flow any more
@@ -211,7 +218,8 @@ Cmd.Outlet := XvOut.Out;
 //@mat Late.aCmd[$] := Dose#.OutC OR Dose#.OutF;
 //@mat Late.aKg[$] := Dose#.Stock;
 //@mat Late.aBad[$] := Dose#.Tk.Bad;
-Late(Free := Route = 0 AND OutClosed AND NOT CipOn, TS := Tm.TS, MT := Tm.MT, Sc := Sc, Evt := Evt);
+Late(New := Proc.Ph.Started, Free := Route = 0 AND OutClosed AND NOT CipOn, TS := Tm.TS, MT := Tm.MT, Sc := Sc, Evt := Evt);
+Full(MT := Tm.MT, Sc := Sc, Evt := Evt);
 
 METHOD PRIVATE OtherBusy : BOOL // a line other than Me is busy
 VAR_INPUT

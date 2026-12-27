@@ -122,7 +122,7 @@ CASE Cause OF
     13: F_CauseText := 'other recipes were loaded';
     14: F_CauseText := 'the weight changed';
     15: F_CauseText := 'a step was changed from outside';
-    16: F_CauseText := 'the temperature reading does not stand';
+    16: F_CauseText := 'the measured value does not come to rest';
 ELSE
     F_CauseText := '';
 END_CASE
@@ -303,6 +303,9 @@ CASE Code OF
     25: sBuf := CONCAT(CONCAT(F_R(Val, 1), ' kg used, '), F_ByText(REAL_TO_INT(LIMIT(0.0, F_Num(Val2, 0.0), 3.0))));
     26: sBuf := CONCAT(CONCAT('alarm: material comes that nobody has ordered, ', F_R(Val, 1)), SEL(Val2 > 0.0, ' kg by the scale', ' kg by the level of its tank'));
     27: sBuf := CONCAT(F_R(Val, 1), ' kg came through a valve that shut late: not booked as added');
+    28: sBuf := CONCAT(CONCAT('alarm: the vessel is too full, ', F_R(Val, 0)), SEL(Val2 >= 2.0, ' kg, limit 950', ' kg, limit 1000'));
+    29: sBuf := 'alarm: valve or pump NOT shut, liquid may be flowing: shut the supply by hand';
+    30: sBuf := 'the operator has seen that the valve or pump is not shut';
 ELSE
     sBuf := '';
 END_CASE
@@ -453,7 +456,10 @@ VAR_OUTPUT
     sScale : STRING(20);
     sDiff : STRING(20);
     BatchSec : REAL; // since START; after the end how long the batch took
-    nAsk : INT; // number of the open questions of the unit, for the lamp in the header
+    nAsk : INT; // number of the open questions of the unit
+    nTop : INT; // for the lamp in the header: 0 nothing, 1 a question, 2 material that nobody ordered, 3 a valve is not shut, 4 the vessel is too full
+    sTop : STRING(60);
+    xOpen : BOOL; // a dosing valve or pump is not shut
     AskPh : INT; // the phase that asks, also outside of a batch
     MstVer : INT; // version of the master behind the control recipe
     sTot : STRING(80); // totals of the raw materials
@@ -604,6 +610,24 @@ sDiff := '';
 IF U.Proc.Ph.State = 3 AND U.Proc.Ph.HoldCause <> 12 THEN // 12: a phase holds it, and says why itself
     sCause := CONCAT('Batch: ', F_CauseText(U.Proc.Ph.HoldCause));
 END_IF
+sTop := SEL(nAsk > 0, 'nothing to decide', 'the operator must decide');
+nTop := SEL(nAsk > 0, 0, 1);
+IF U.Late.Alarm THEN
+    nTop := 2;
+    sTop := CONCAT(CONCAT('Material comes: ', F_R(U.Late.Kg, 1)), ' kg');
+END_IF
+xOpen := FALSE;
+FOR i := 1 TO CFG.nMat DO
+    IF U.apDose[i] <> 0 AND_THEN U.apDose[i]^.AlmOpen THEN
+        xOpen := TRUE;
+        nTop := 3;
+        sTop := CONCAT(CONCAT('Line ', INT_TO_STRING(i)), ': valve NOT shut');
+    END_IF
+END_FOR
+IF U.Full.Alarm THEN
+    nTop := 4;
+    sTop := CONCAT(CONCAT('VESSEL TOO FULL: ', F_R(U.Sc.Kg, 0)), ' kg');
+END_IF
 IF sCause = '' AND U.Late.Alarm THEN
     sCause := CONCAT(CONCAT('Material comes that nobody has ordered: ', F_R(U.Late.Kg, 1)), ' kg');
 END_IF
@@ -662,6 +686,12 @@ ELSIF U.Proc.Rep.tEnd > U.Proc.Rep.tStart THEN
     BatchSec := LREAL_TO_REAL(U.Proc.Rep.tEnd - U.Proc.Rep.tStart);
 END_IF
 
+IF nTop = 4 THEN // before every other cause
+    sCause := sTop;
+ELSIF nTop = 3 THEN
+    sCause := CONCAT(sTop, ', liquid may be flowing: shut the supply by hand');
+END_IF
+
 // the report on the page
 OpRep := LIMIT(0, OpRep, 10);
 IF OpRep > U.Proc.nHist THEN
@@ -692,6 +722,10 @@ FOR i := 1 TO 8 DO
     END_IF
 END_FOR
 k := MAX(MIN(H.nDec, 8), 0); // behind the answers: raw material that the scale could not tell
+IF H.LateKg > 0.0 AND k < 8 THEN
+    k := k + 1;
+    aNote[k] := CONCAT(CONCAT('At least ', F_R(H.LateKg, 1)), ' kg came that nobody ordered: the weights of all doses are in doubt');
+END_IF
 FOR i := 1 TO 12 DO
     IF H.aS[i].UsedBy > 0 AND k < 8 THEN
         k := k + 1;
@@ -955,6 +989,7 @@ ELSE
     AddF(F_StateText(Proc.aHist[k].Result));
     AddF(F_CauseText(Proc.aHist[k].Cause));
     AddF(F_R(Proc.aHist[k].Mass, 1));
+    AddF(F_R(Proc.aHist[k].LateKg, 1));
     Send();
     FOR i := 1 TO 12 DO
         IF Proc.aHist[k].aS[i].Phase > 0 THEN

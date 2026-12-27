@@ -86,6 +86,7 @@ VAR
     xSup : BOOL;
     xRet : BOOL;
     xDevOld : BOOL;
+    xWet : BOOL;
     xRetFree : BOOL; // the return may be opened
     xUnknown : BOOL; // nobody knows how long the controller was off
 END_VAR
@@ -199,18 +200,19 @@ XvR.OpMode := OwnVR.Q;
 F_VlvPins(V := XvR, Trav := 15.0);
 XvR(AutoCmd := xRet, ZSO := RetOp, ZSC := RetCl, Ilk1 := ProdShut, Ilk2 := xRetFree, TS := Tm.TS);
 RetShut := fbRc.Q AND NOT XvR.OpenCmd;
-OwnPR(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := PmpR.OpMode, Want := PmpR.OpStart, Healthy := OutOpen AND fbRo.Q, Dev := CFG.dvCipRetPump, MT := Tm.MT, Evt := Evt);
+xWet := Ph.Going OR (Kg > 1.0 AND NOT KgBad); // a cleaning runs it with little in the vessel; by hand an empty one runs it dry
+OwnPR(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := PmpR.OpMode, Want := PmpR.OpStart, Healthy := OutOpen AND fbRo.Q AND xWet, Dev := CFG.dvCipRetPump, MT := Tm.MT, Evt := Evt);
 PmpR.OpMode := OwnPR.Q;
 F_MotPins(M := PmpR);
-PmpR(AutoCmd := xRet, RunFb := RetRun, OvlOk := TRUE, PrcIlk1 := OutOpen AND fbRo.Q, TS := Tm.TS);
+PmpR(AutoCmd := xRet, RunFb := RetRun, OvlOk := TRUE, PrcIlk1 := OutOpen AND fbRo.Q, PrcIlk2 := xWet, TS := Tm.TS);
 OwnVS(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := XvS.OpMode, Want := XvS.OpOpen, Healthy := NOT DoseOn AND NOT Batch AND NOT RouteTrf AND ProdShut, Dev := CFG.dvCipSup, MT := Tm.MT, Evt := Evt);
 XvS.OpMode := OwnVS.Q;
 F_VlvPins(V := XvS, Trav := 15.0);
 XvS(AutoCmd := xSup, ZSO := SupO, ZSC := SupC, Ilk1 := NOT DoseOn, Ilk2 := NOT Batch, Ilk3 := NOT RouteTrf, Ilk4 := ProdShut, TS := Tm.TS);
-OwnPS(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := PmpS.OpMode, Want := PmpS.OpStart, Healthy := fbSo.Q AND Kg < 50.0, Dev := CFG.dvCipSupPump, MT := Tm.MT, Evt := Evt);
+OwnPS(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := PmpS.OpMode, Want := PmpS.OpStart, Healthy := fbSo.Q AND Kg < 50.0 AND NOT KgBad, Dev := CFG.dvCipSupPump, MT := Tm.MT, Evt := Evt);
 PmpS.OpMode := OwnPS.Q;
 F_MotPins(M := PmpS);
-PmpS(AutoCmd := xSup, RunFb := SupRun, OvlOk := TRUE, PrcIlk1 := fbSo.Q, PrcIlk2 := Kg < 50.0, TS := Tm.TS);
+PmpS(AutoCmd := xSup, RunFb := SupRun, OvlOk := TRUE, PrcIlk1 := fbSo.Q, PrcIlk2 := Kg < 50.0 AND NOT KgBad, TS := Tm.TS);
 CipOn := (Ph.Active AND Ph.State <> 5) OR NOT fbSc.Q OR XvS.OpenCmd OR NOT RetShut;
 Ph.Target := Par.Secs;
 Ph.Actual := LREAL_TO_REAL(rCnt);

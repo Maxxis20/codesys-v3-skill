@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27 20:19",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
+ "test": "V3",
+ "what": "the scale fails: the agitator by hand and in a phase, and both cleaning pumps by hand, work on no old weight",
+ "pass": true,
+ "plant_s": 18,
+ "checks": [
+  {
+   "check": "agitator by hand, 400 kg: runs",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "scale broken: the agitator stops",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "and does not start",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "scale good again: it starts by hand",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "cleaning supply pump by hand, empty vessel: runs",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "scale broken: it stops, or the vessel could fill unseen",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 16:25",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "dc07b04b4a",
+ "date": "2026-12-27 20:50",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
  "test": "S7",
  "what": "every input of the devices, phases and the controller that is no operator's, written once: after a pass it is what it was",
  "pass": true,

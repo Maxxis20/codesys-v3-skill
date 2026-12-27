@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-27 20:19",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
+ "test": "V8",
+ "what": "two wrong readings of the scale in a row, 45 kg up and down, are no material that nobody has ordered; a spike of the raw tank level is no filling",
+ "pass": true,
+ "plant_s": 192,
+ "checks": [
+  {
+   "check": "+45 kg for 0.2 s: no alarm",
+   "expected": "0",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "-45 kg for 0.2 s: no alarm",
+   "expected": "0",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "20 kg poured in at once: alarm",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "level 150 kg up for 0.6 s: not filled",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "100 kg up for good: filled",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,25 +1,25 @@
 {
- "date": "2026-12-27 16:09",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "dc07b04b4a",
+ "date": "2026-12-27 20:26",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
  "test": "Z2",
  "what": "a slow leak after STOP: the coarse valve shows shut (0.12 and 0.07 kg/s), and does not (0.07 kg/s); then the same with nothing ordered since long, and none without a leak",
  "pass": true,
- "plant_s": 1974,
+ "plant_s": 2000,
  "checks": [
   {
    "check": "0.12 kg/s, shown shut: it says so",
    "expected": "one entry, before 200 s are over",
    "got": [
     1,
-    26
+    34
    ],
    "ok": true
   },
   {
-   "check": "0.12 kg/s, shown shut: kg, 3.4 came",
-   "expected": "3.35722 +- 2",
-   "got": 3.156,
+   "check": "0.12 kg/s, shown shut: kg, 4.1 came",
+   "expected": "4.08348 +- 2",
+   "got": 3.011,
    "ok": true
   },
   {
@@ -36,14 +36,14 @@
    "expected": "one entry, before 200 s are over",
    "got": [
     1,
-    43
+    51
    ],
    "ok": true
   },
   {
-   "check": "0.07 kg/s, shown shut: kg, 3.2 came",
-   "expected": "3.16879 +- 2",
-   "got": 3.041,
+   "check": "0.07 kg/s, shown shut: kg, 3.7 came",
+   "expected": "3.74761 +- 2",
+   "got": 3.101,
    "ok": true
   },
   {
@@ -56,18 +56,27 @@
    "ok": true
   },
   {
-   "check": "0.07 kg/s, not shown shut: it says so",
-   "expected": "one entry, before 200 s are over",
+   "check": "a valve that is not shown shut: the state waits",
+   "expected": "[True, True]",
    "got": [
-    1,
-    42
+    true,
+    true
    ],
    "ok": true
   },
   {
-   "check": "0.07 kg/s, not shown shut: kg, 3.0 came",
-   "expected": "3.02185 +- 2",
-   "got": 3.014,
+   "check": "0.07 kg/s, not shown shut: it says so",
+   "expected": "one entry, before 200 s are over",
+   "got": [
+    1,
+    52
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.07 kg/s, not shown shut: kg, 3.8 came",
+   "expected": "3.75279 +- 2",
+   "got": 3.035,
    "ok": true
   },
   {

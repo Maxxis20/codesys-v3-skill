@@ -249,22 +249,22 @@ def process():
     for n, m in zip(LINES, MAT):
         names = ('Outlet closed', 'No cleaning, no other dose', 'Vessel below 1000 kg', 'Weight settled, for a dose by hand')
         if m['pump']:
-            dev('FpVsd', n + '.Pmp', m['name'] + ': pump', *names[:3])
+            dev('FpVsd', n + '.Pmp', m['name'] + ': pump', *(names[:2] + ('Vessel below 1000 kg, tank not empty',)))
         else:
             dev('FpValve', n + '.XvC', m['name'] + ': coarse', *names)
             dev('FpValve', n + '.XvF', m['name'] + ': fine', *names)
-    dev('FpVsd', 'Agi.Ag', 'Agitator', 'Weight above the minimum', '-', '-')
+    dev('FpVsd', 'Agi.Ag', 'Agitator', 'Weight above the minimum', 'Scale is good', '-')
     dev('FpValve', 'Temp.XvSt', 'Steam shut-off', 'Heating allowed')
     dev('FpCtlVlv', 'Temp.TcvH', 'Heating valve', 'Heating allowed', 'No trip', '-')
     dev('FpCtlVlv', 'Temp.TcvC', 'Cooling valve', 'Heating proven closed', '-', '-')
     dev('FpValve', 'XvOut', 'Vessel outlet', 'No dose active')
-    dev('FpMotor', 'Trf.Pmp', 'Transfer pump', 'Route open', '-', '-')
+    dev('FpMotor', 'Trf.Pmp', 'Transfer pump', 'Route open', 'No dry run', '-')
     dev('FpValve', 'Trf.XvP1', 'Route to tank P1', 'No cleaning liquid about')
     dev('FpValve', 'Trf.XvP2', 'Route to tank P2', 'No cleaning liquid about')
     dev('FpValve', 'Cip.XvS', 'CIP supply valve', 'Product route closed')
-    dev('FpMotor', 'Cip.PmpS', 'CIP supply pump', 'Way is open', '-', '-')
+    dev('FpMotor', 'Cip.PmpS', 'CIP supply pump', 'Way is open', 'Vessel below 50 kg, scale is good', '-')
     dev('FpValve', 'Cip.XvR', 'CIP return valve', 'Product route closed')
-    dev('FpMotor', 'Cip.PmpR', 'CIP return pump', 'Way is open', '-', '-')
+    dev('FpMotor', 'Cip.PmpR', 'CIP return pump', 'Way is open', 'Vessel not empty, or a cleaning runs', '-')
     at['ctl'], at['model'] = len(refs), len(refs) + 1
     refs += [('FpCtl', {'nTheme': 'nTheme'}), ('FpModel', {'nTheme': 'nTheme'})]
     face = p.frame(1126, 48, FW, FH, refs)
@@ -526,7 +526,7 @@ def sequence():
     for i, (t, v) in enumerate((('Target', 'sTgt'), ('Actual', 'sAct'), ('Remaining', 'sRem'))):
         p.value(1024 + i * 184, 134, 180, t, '%s', 'G.V.' + v, 22)
     p.say(1024, 190, 546, 26, '%s', 'G.V.sExtra', size=14, c='dim')
-    p.say(1024, 222, 546, 26, '%s', 'G.V.sCause', size=17, bold=True, c='warn')
+    p.say(1024, 222, 546, 26, '%s', 'G.V.sCause', size=14, bold=True, c='warn')
     p.say(1024, 250, 546, 26, '%s', 'G.V.sRef', size=14, c='dim')
     ask = 'G.V.PhAsk'
     p.box(1022, 290, 550, 390, 'warn', show=ask + ' > 0')
@@ -554,9 +554,11 @@ def sequence():
             asks(p, t, None, 30 + i * 200, 762, 190, 60, 8 + 100 * (t == 'STOP'), 20)
         else:
             p.key(30 + i * 200, 762, 190, 60, t, 'G.U.Proc.Ph.OpCmd := %d;' % CMD[t], 20)
-    p.key(1030, 762, 260, 60, 'Acknowledge', 'G.U.Proc.Ph.OpCmd := 7; G.U.Late.OpAck := TRUE; G.V.PhCmd := 7;', 18, c=p.pick('G.U.Proc.Ph.AckNeeded OR G.U.Late.Alarm', 'button', 'warn'))
-    p.say(1310, 768, 260, 24, 'These commands act on every', size=13, c='dim')
-    p.say(1310, 790, 260, 24, 'phase of the batch', size=13, c='dim')
+    p.key(1030, 762, 260, 60, 'Acknowledge', 'G.U.Proc.Ph.OpCmd := 7; G.U.Late.OpAck := TRUE; G.U.Full.OpAck := TRUE; G.V.PhCmd := 7;', 18, c=p.pick('G.U.Proc.Ph.AckNeeded OR G.U.Late.Alarm OR G.U.Full.Unack', 'button', 'warn'))
+    p.say(1310, 768, 260, 24, 'These commands act on every', size=13, c='dim', show='NOT G.V.xOpen')
+    p.say(1310, 790, 260, 24, 'phase of the batch', size=13, c='dim', show='NOT G.V.xOpen')
+    # its own key: without a limit switch only a person can say that the weight is final, and an ACK of the batch does not say that
+    p.key(1310, 762, 260, 60, 'Seen: valve is not shut', 'G.U.OpAlmAck := TRUE;', 18, show='G.V.xOpen', c='warn')
     p.done()
 
 
@@ -640,8 +642,8 @@ def top(key, theme):
         c = 'accent' if k == key else 'button'
         p.goto(16 + i * 108, 8, 102, 34, n, name(k, theme), size=15, colour=p.col(c), ink=p.ink(c))
     p.chip(680, 8, 330, 34, '%s', "CONCAT(CONCAT(G.V.Name, ' '), F_StateText(G.U.Proc.Ph.State))", 'F_StateCol(G.U.Proc.Ph.State)', 15)
-    p.goto(1020, 8, 270, 34, '%s', name('Sequence', theme), size=14, colour=p.col(p.pick('G.V.nAsk > 0', 'button', 'warn')), ink=p.ink(p.pick('G.V.nAsk > 0', 'button', 'warn')),
-           var="SEL(G.V.nAsk > 0, 'nothing to decide', 'the operator must decide')")
+    p.goto(1020, 8, 270, 34, '%s', name('Sequence', theme), size=14, colour=p.col(p.pick('G.V.nTop > 0', 'button', 'warn')), ink=p.ink(p.pick('G.V.nTop > 0', 'button', 'warn')),
+           var='G.V.sTop')
     twin = LIGHT if theme == DARK else DARK
     p.goto(1300, 8, 110, 34, 'Light' if theme == DARK else 'Dark', name(key, twin), size=15, colour=p.col('button'), ink=p.ink('button'))
     if key == 'Trend':

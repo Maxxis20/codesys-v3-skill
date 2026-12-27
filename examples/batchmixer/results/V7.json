@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-27 20:19",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
+ "test": "V7",
+ "what": "the vessel fills: a message at 950 and at 1000 kg, once each; the alarm stays until it is acknowledged and the weight is below again",
+ "pass": true,
+ "plant_s": 124,
+ "checks": [
+  {
+   "check": "940 kg: nothing",
+   "expected": "[False, 0]",
+   "got": [
+    false,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "960 kg: alarm, entries",
+   "expected": "[True, 1, 1]",
+   "got": [
+    true,
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "1010 kg: alarm, entries",
+   "expected": "[True, 2, 2]",
+   "got": [
+    true,
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "acknowledged, still too full: it stays",
+   "expected": "[True, False]",
+   "got": [
+    true,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "500 kg: gone",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "up and down again, not seen by anybody: it stays",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

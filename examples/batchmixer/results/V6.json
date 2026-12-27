@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-27 20:19",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
+ "test": "V6",
+ "what": "a valve that is not shown shut has its alarm 10 s after the command, in HELD, in STOPPING and in IDLE; STOPPED only when it is shut, or when the operator has seen just that alarm",
+ "pass": true,
+ "plant_s": 18,
+ "checks": [
+  {
+   "check": "HOLD: alarm, s after the command",
+   "expected": "one entry, 9 to 13",
+   "got": [
+    10.1
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP: alarm, s after the command",
+   "expected": "one entry, 9 to 13",
+   "got": [
+    10.1
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP: nothing flows, no switch: no final state by itself",
+   "expected": "6",
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "STOP: an ACK of the phase and the batch does not say it",
+   "expected": "6",
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "STOP: seen: over; the alarm stays",
+   "expected": "[7, True]",
+   "got": [
+    7,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP: shut: the alarm goes",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "ABORT: alarm, s after the command",
+   "expected": "one entry, 9 to 13",
+   "got": [
+    10.1
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT: nothing flows, no switch: no final state by itself",
+   "expected": "8",
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "ABORT: an ACK of the phase and the batch does not say it",
+   "expected": "8",
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "ABORT: seen: over; the alarm stays",
+   "expected": "[9, True]",
+   "got": [
+    9,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT: shut: the alarm goes",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "IDLE, the switch is lost: alarm",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

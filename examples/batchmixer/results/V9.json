@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-27 20:19",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
+ "test": "V9",
+ "what": "the scale never comes to rest before a dose, 3 kg up and down: held with a cause of its own after a minute, and not a wait without an end; it rests again: RESTART, and the dose ends",
+ "pass": true,
+ "plant_s": 140,
+ "checks": [
+  {
+   "check": "held",
+   "expected": "after 58 to 70 s",
+   "got": 61.1,
+   "ok": true
+  },
+  {
+   "check": "cause, nothing was dosed",
+   "expected": "[3, 16, 0]",
+   "got": [
+    3,
+    16,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "goes on to its end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

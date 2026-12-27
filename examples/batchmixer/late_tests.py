@@ -43,6 +43,14 @@ def ack(r):
         r.w("U.Late.OpAck", True)
 
 
+def seen(r):
+    """the valve is not shown shut: only the operator's answer to just that alarm lets the state end"""
+    r.run(14)
+    if field(r, "U.DoseA.AlmOpen") != "no such value":
+        r.same("a valve that is not shown shut: the state waits", [r.g("U.DoseA.AlmOpen"), r.state("DoseA") in (STOPPING, ABORTING)], [True, True])
+        r.w("U.OpAlmAck", True); r.run(0.2)
+
+
 def late(r, what, m0, since, most, tol):
     """the unit says that something comes, how much, and it says so once; m0: what was in the vessel when the dose ended"""
     r.until(lambda: r.events(since, None, LATE), most, 2)
@@ -78,7 +86,10 @@ def Z2(r):
     for pos, lost in ((0.04, False), (0.024, False), (0.024, True)):
         clear(r); r.start("DoseA", 300, 0); r.until(lambda: r.g("U.DoseA.Net") > 80, 60)
         r.w("Pl.VC[1].StuckPos", pos); r.w("Pl.VC[1].Stuck", 3); r.w("Pl.VC[1].LostZsc", lost)
-        r.cmd("DoseA", STOP); r.until(lambda: r.state("DoseA") == STOPPED, 60); m0, t0 = true(r), r.t
+        r.cmd("DoseA", STOP)
+        if lost:
+            seen(r)
+        r.until(lambda: r.state("DoseA") == STOPPED, 60); m0, t0 = true(r), r.t
         late(r, f"{3 * pos:.2f} kg/s, {'not ' if lost else ''}shown shut", m0, t0, 200, 2.0)
         r.w("Pl.VC[1].LostZsc", False); r.w("Pl.VC[1].Stuck", 0); ack(r); r.run(30)
         r.same("shut and acknowledged: gone", [field(r, "U.Late.Alarm"), len(r.events(t0, None, LATE))], [False, 1])
@@ -97,7 +108,7 @@ def Z3(r):
     used(r, "0.9 kg/s", s0, tot, 1)
     clear(r); r.start("DoseA", 300, 0); r.until(lambda: r.g("U.DoseA.Net") > 80, 60)
     r.w("Pl.WtBreak", True); r.w("Pl.VC[1].StuckPos", 0.06); r.w("Pl.VC[1].Stuck", 3)
-    r.cmd("DoseA", STOP); r.until(lambda: r.state("DoseA") == STOPPED, 60)
+    r.cmd("DoseA", STOP); seen(r); r.until(lambda: r.state("DoseA") == STOPPED, 60)
     m0, t0 = true(r), r.t
     late(r, "0.18 kg/s, scale broken", m0, t0, 200, 6.0)
     r.same("whose tank says so", field(r, "U.Late.Line"), 1)
@@ -123,7 +134,7 @@ def Z4(r):
 def Z5(r):
     clear(r); r.start("DoseA", 300, 0); r.until(lambda: r.g("U.DoseA.Net") > 80, 60)
     r.w("Pl.LtBreak", True); r.w("Pl.WtBreak", True); r.w("Pl.VC[1].StuckPos", 0.3); r.w("Pl.VC[1].Stuck", 3)
-    r.cmd("DoseA", STOP); r.until(lambda: r.state("DoseA") == STOPPED, 60)
+    r.cmd("DoseA", STOP); seen(r); r.until(lambda: r.state("DoseA") == STOPPED, 60)
     r.same("STOPPED; the number is 'at least'", [r.state("DoseA"), r.g("U.DoseA.Ph.UsedBy"), r.g("U.DoseA.Ph.NoShut")], [STOPPED, 3, True])
     r.w("Pl.VC[1].Stuck", 0); r.w("Pl.LtBreak", False); r.w("Pl.WtBreak", False); r.run(20)
 
@@ -230,7 +241,8 @@ def Z13(r):
         r.check(name + ": fault of the valve, s after the command", "one entry within 15 s", d := [round(x[0] - t0, 1) for x in r.events(t0, 1, 4)], len(d) == 1 and d[0] < 15)
         full = r.until(lambda: true(r) >= 1000, 600, 1)
         r.check(name + ": 1000 kg in the vessel, s after the command", "a number", r.t - t0, full is not None)
-        r.run(30); r.same(name + ": the scale is above its highest limit, and the log says nothing", [r.g("U.Sc.Wt.AlmHH"), len(r.events(t0 + 15))], [True, 0])
+        r.run(30); r.same(name + ": the vessel is too full: alarm, and entries at 950 and 1000 kg", [field(r, "U.Full.Alarm"), [e[4] for e in r.events(t0, None, 28)]], [True, [1.0, 2.0]])
+        r.same(name + ": alarm that the valve is not shut", [field(r, "U.DoseA.AlmOpen"), len(r.events(t0, 1, 29))], [True, 1])
         r.run(270); r.same(name + ": still waiting, every output is off", [r.state("DoseA"), sorted(r.rec()[-1][1])], [wait, []])
         r.check(name + ": kg in the end, and s after the command", "far beyond full", [round(true(r)), round(r.t - t0)], true(r) > 1500)
         r.w("Pl.VC[1].Stuck", 0); r.run(30); r.same(name + ": the valve shuts by itself: the state ends", r.state("DoseA"), end)

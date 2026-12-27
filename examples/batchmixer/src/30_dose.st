@@ -137,6 +137,7 @@ VAR_INPUT
     InBatch : BOOL;
     Owned : BOOL; // a batch works: its devices stay in Auto, also those of a phase that is not active
     OpTotRst : BOOL; // operator pulse, cleared by the block
+    OpOpenAck : BOOL; // the same: seen, the valve or pump of AlmOpen is not shut
     Tm : ST_Time;
 END_VAR
 VAR_IN_OUT
@@ -152,6 +153,7 @@ VAR_OUTPUT
     TimeOut : REAL; // s of feeding allowed
     Stock : REAL; // kg in the raw tank
     Settled : BOOL; // valves shut, everything has landed, the weight stands and is good
+    AlmOpen : BOOL; // a valve or the pump is not shown shut 10 s after its command: liquid may be flowing. Until it is shown shut
     HandAct : BOOL; // a dose by hand is being weighed
     OutC : BOOL;
     OutF : BOOL;
@@ -237,6 +239,14 @@ VAR
     tLeak : REAL; // s that something flows, or a limit switch is not back, without a command
     tFall : REAL;
     rFall : REAL; // stock 5 s ago
+    xRise : BOOL; // it has risen in the last window
+    rRise : REAL; // stock before that
+    rRiseF : LREAL; // and what the feed had given by then
+    rFallF : LREAL;
+    xSeen : BOOL;
+    xSrc : BOOL; // something is in the raw tank of a pump
+    xLow : BOOL;
+    xOpenSeen : BOOL; // the operator has acknowledged AlmOpen
     xFall : BOOL; // the stock falls
     xFallOk : BOOL; // the stock of 5 s ago was a good signal
     tLateC : REAL; // s that a valve does not show shut without a command
@@ -292,6 +302,9 @@ F_FixL(ADR(rOutOld), 0.0, 1.0E9, 0.0);
 F_Fix(ADR(tLeak), 0.0, 1000.0, 0.0);
 F_Fix(ADR(tFall), 0.0, 5.0, 0.0);
 F_Fix(ADR(rFall), -1.0E5, 1.0E5, Stock);
+F_Fix(ADR(rRise), -1.0E5, 1.0E5, Stock);
+F_FixL(ADR(rRiseF), -1.0E9, 1.0E9, Feed.Out);
+F_FixL(ADR(rFallF), -1.0E9, 1.0E9, Feed.Out);
 F_Fix(ADR(rLate), 0.0, 1000.0, 0.0);
 F_Fix(ADR(tLateC), 0.0, 1000.0, 0.0);
 F_Fix(ADR(tLateF), 0.0, 1000.0, 0.0);
@@ -318,7 +331,9 @@ rValve := rValve + MAX(Feed.Out - rOutOld, 0.0);
 rOutOld := Feed.Out;
 Leaks();
 xKgOk := Sc.Kg < 1000.0 AND NOT Sc.Wt.Bad; // without a scale nothing says when the vessel is full, by hand neither
-xIlk := OutClosed AND NOT Cip AND NOT Other AND xKgOk; // Other: two materials at once cannot be told apart on one scale
+xLow := Stock < Mat.Heel + Mat.Tank * SEL(xLow, 0.002, 0.005);
+xSrc := NOT (Mat.Pump AND xLow); // the pump runs dry on an empty tank, by hand too
+xIlk := OutClosed AND NOT Cip AND NOT Other AND xKgOk AND xSrc; // Other: two materials at once cannot be told apart on one scale
 Tol := SEL(Ph.P2 > 0.0, MAX(Ph.P1 * Mat.TolPct / 100.0, Mat.TolMin), Ph.P2);
 Band := MIN(Mat.Band, Tol);
 
@@ -398,6 +413,8 @@ ELSIF xNoFlow THEN
     nFault := 2;
 ELSIF rFeed >= TimeOut AND xFeed THEN
     nFault := 1;
+ELSIF (Seq.nStep = 1 OR Seq.nStep = 4 OR Seq.nStep = 9) AND Seq.rTime >= 60.0 THEN // the weight does not come to rest. It waited without an end
+    nFault := 16;
 END_IF
 
 // the weight before a possible hold, and what is still falling; the last one stays when the state is not RUNNING any more
@@ -448,6 +465,7 @@ IF Ph.Started THEN
     xDoubt := FALSE;
     xLeak := FALSE;
     xFill := FALSE;
+    xRise := FALSE;
     rLate := 0.0;
 END_IF
 IF Ph.State = 4 AND Ph.Entered AND Ph.HoldCause = 1 THEN
@@ -511,7 +529,8 @@ IF xPend THEN // the phase stays STOPPING or ABORTING until the weight stands; w
     tPend := tPend + Tm.TS;
     // a dosing valve that does not shut: not before the scale and the tank stand still
     // after a leak: what came last must have landed, so the time counts from the closing
-    IF Settled OR (tPend >= 9.7 AND ((Shut AND (NOT xLeak OR tShut >= 9.7)) OR (NOT Shut AND NOT xFall AND (Sc.Wt.Bad OR ABS(Sc.Kg - Sc.Ago(5.0)) < 0.4)))) OR Ph.State = 7 OR Ph.State = 9 THEN
+    // STOPPED and ABORTED say that the weight is final: with a valve that is not shown shut only a person can say so, by the ACK of its alarm
+    IF Settled OR (tPend >= 9.7 AND ((Shut AND (NOT xLeak OR tShut >= 9.7)) OR (NOT Shut AND xOpenSeen AND NOT xFall AND (Sc.Wt.Bad OR ABS(Sc.Kg - Sc.Ago(5.0)) < 0.4)))) OR Ph.State = 7 OR Ph.State = 9 THEN
         xPend := FALSE;
         xAsk := nHold = 3 OR rOpen > 0.0 OR NOT Settled;
         IF nHand > 0 THEN // a dose by hand: the same rule as in the hold, and nothing else may have come before it
@@ -597,7 +616,7 @@ xHandOk := NOT Ph.Held OR nHand > 0 OR (nHold = 2 AND Settled);
 IF Mat.Pump THEN
     OwnC(Active := Ph.Active OR Owned, Held := Ph.Held AND nHold <> 3, Mode := Pmp.M.OpMode, Want := xWantF OR Pmp.M.OpStart, Healthy := xIlk AND NOT Soiled AND xHandOk, Dev := No * 2 - 1, MT := Tm.MT, Evt := Evt);
     Pmp(SetMode := OwnC.Q, AutoCmd := xWantF, AutoSpd := SEL(xWantC, 100.0 * Mat.RateF / Mat.RateC, 100.0), RunFb := F.PRun, OvlOk := F.POvl, SpdFb := F.PSpd, Ilk1 := OutClosed,
-        Ilk2 := NOT Cip AND NOT Other AND NOT Soiled, Ilk3 := xKgOk, Perm1 := xHandOk, SpdMin := 10.0, Ramp := 0.0, TS := Tm.TS);
+        Ilk2 := NOT Cip AND NOT Other AND NOT Soiled, Ilk3 := xKgOk AND xSrc, Perm1 := xHandOk, SpdMin := 10.0, Ramp := 0.0, TS := Tm.TS);
     OutC := FALSE;
     OutF := Pmp.Out;
     OutSpd := Pmp.Spd;
@@ -678,6 +697,21 @@ END_VAR
 xC := NOT Mat.Pump AND NOT F.CZsc AND NOT XvC.OpenCmd;
 xF := SEL(Mat.Pump, NOT F.FZsc AND NOT XvF.OpenCmd, F.PRun AND NOT Pmp.M.RunCmd);
 tLeak := SEL(xC OR xF, 0.0, MIN(tLeak + Tm.TS, 1000.0));
+// in every state, also with no dose at work
+xSeen := OpOpenAck;
+IF xSeen THEN
+    OpOpenAck := FALSE;
+END_IF
+IF tLeak < 10.0 THEN
+    AlmOpen := FALSE;
+    xOpenSeen := FALSE;
+ELSIF NOT AlmOpen THEN
+    AlmOpen := TRUE;
+    Evt.Put(Tm.MT, No, 29, 0.0);
+ELSIF xSeen AND NOT xOpenSeen THEN
+    xOpenSeen := TRUE;
+    Evt.Put(Tm.MT, No, 30, 0.0);
+END_IF
 IF tLeak >= 6.0 AND Ph.State >= 1 AND Ph.State <= 8 AND Ph.State <> 5 AND Ph.State <> 7 THEN // a coarse valve needs 3 s
     IF NOT Ph.NoShut THEN
         Ph.NoShut := TRUE;
@@ -688,9 +722,18 @@ END_IF
 tFall := tFall + Tm.TS;
 IF tFall >= 4.95 THEN
     xFall := NOT Tk.Bad AND rFall - Stock > 1.0;
-    xFill := xFill OR (xFallOk AND NOT Tk.Bad AND Stock - rFall > MAX(Mat.Tank * 0.001, 1.0));
+    IF xRise AND NOT Tk.Bad THEN // it is still there a window later: filled, and no spike of the signal
+        xFill := xFill OR Stock - rRise + LREAL_TO_REAL(Feed.Out - rRiseF) > MAX(Mat.Tank * 0.001, 1.0);
+        xRise := FALSE;
+    END_IF
+    IF NOT xRise AND xFallOk AND NOT Tk.Bad AND Stock - rFall > MAX(Mat.Tank * 0.001, 1.0) THEN
+        xRise := TRUE;
+        rRise := rFall;
+        rRiseF := rFallF;
+    END_IF
     xFallOk := NOT Tk.Bad;
     rFall := Stock;
+    rFallF := Feed.Out;
     tFall := 0.0;
 END_IF
 IF Tk.Bad THEN

@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-27 20:19",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
+ "test": "V1",
+ "what": "coarse valve of A shows shut and lets 0.06 and 0.15 kg/s through while B doses 260 kg: B is short, and the alarm and the report say that kg came which nobody ordered",
+ "pass": true,
+ "plant_s": 813,
+ "checks": [
+  {
+   "check": "0.06 kg/s, 2.6 kg of A came during B: alarm",
+   "expected": "one entry",
+   "got": [
+    1,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.06 kg/s: the report says so",
+   "expected": "more than 2 kg",
+   "got": 21.939,
+   "ok": true
+  },
+  {
+   "check": "0.15 kg/s, 88.2 kg of A came during B: alarm",
+   "expected": "one entry",
+   "got": [
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.15 kg/s: the report says so",
+   "expected": "more than 2 kg",
+   "got": 91.457,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

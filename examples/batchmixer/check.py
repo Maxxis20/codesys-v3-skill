@@ -17,8 +17,8 @@ LIB = sorted((HERE / "../devlib/lib").glob("*.st"))
 OPER = {"LibMotor": "OpMode OpStart OpStop OpSvcDone OpReset OpAck MaintHrs MaintStarts", "LibValve": "OpMode OpOpen OpClose OpReset OpAck",
         "LibAnalog": "OpReset OpAck Unit", "LibPid": "OpMode OpSp OpOut OpReset OpAck Kp Ti", "FB_CTLVALVE": "OpMode OpPos OpReset OpAck", "FB_VSD": "OpSpd M",
         "FB_PHASE": "OpCmd PrCmd P1 P2 P3 Reason WgHand WgAdd WgOff WgHeld WgScale WgOpen Used UsedBy Actual NoShut DecOpen StepNo Target Remain Undecided",
-        "FB_DOSE": "OpTotRst Ph XvC XvF Pmp", "FB_TEMP": "Ph Tt Tic TcvC TcvH XvSt", "FB_AGITATE": "Ph Ag", "FB_TRANSFER": "Ph XvP1 XvP2 Pmp OpRelease", "FB_CIP": "Ph XvS XvR PmpS PmpR",
-        "FB_LATE": "OpAck", "FB_PROC": "Ph OpName", "FB_RECIPES": "*", "FB_UNIT": "*", "FB_PLANT": "*", "FB_TIME": "*", "FB_VIEW": "*", "FB_BTREND": "*", "FB_REPFILE": "*", "FB_RIG": "*", "FB_VMOD": "*", "FB_MMOD": "*"}
+        "FB_DOSE": "OpTotRst OpOpenAck Ph XvC XvF Pmp", "FB_TEMP": "Ph Tt Tic TcvC TcvH XvSt", "FB_AGITATE": "Ph Ag", "FB_TRANSFER": "Ph XvP1 XvP2 Pmp OpRelease", "FB_CIP": "Ph XvS XvR PmpS PmpR",
+        "FB_LATE": "OpAck", "FB_FULL": "OpAck", "FB_PROC": "Ph OpName", "FB_RECIPES": "*", "FB_UNIT": "*", "FB_PLANT": "*", "FB_TIME": "*", "FB_VIEW": "*", "FB_BTREND": "*", "FB_REPFILE": "*", "FB_RIG": "*", "FB_VMOD": "*", "FB_MMOD": "*"}
 HELPER = {"F_MotPins": "M", "F_VlvPins": "V", "F_AnaPins": "A"}
 # index: (file, line that keeps it inside)
 LIMITED = {

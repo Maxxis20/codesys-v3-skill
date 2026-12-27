@@ -4,8 +4,8 @@ A vessel of 1000 l on load cells, three materials by weight, agitator, jacket fo
 place. Phases and the batch share one state model in the spirit of ISA-88. Plant model, operator pages in a dark and a light style. The devices come from the library
 of [devlib](../devlib/README.md) (`LibMotor`, `LibValve`, `LibAnalog`, `LibPid`).
 
-**State (2026-12-27): works on a soft PLC, Control Win V3 x64.** 160 tests pass (one of them, Z13, only shows a known fault) and a whole batch run by mouse, all on one build. The ten faults that a last reader had
-found are repaired, each with a test that failed on the blocks before; what is left of them stands under "Known and open", also a new fault that one of the repairs brought (a decision in the wrong report).
+**State (2026-12-27): works on a soft PLC, Control Win V3 x64, with DevLib 1.0.8.** 169 tests pass and a whole batch run by mouse, all on one build. The faults that the last reader had found are repaired, each with a test that
+failed on the blocks before (V1 to V9, `results-before-2.txt`); what is left stands under "Known and open".
 
 **Bench only.** The interlocks here are program, not safety functions. The page "Model" writes faults into the plant model.
 
@@ -16,7 +16,8 @@ Prompt to reproduce: [PROMPT.md](PROMPT.md)
 ![recipe, size and start checks](img/recipe-light.png)
 ![the batch report](img/report-light.png)
 
-In the pictures the plant ran faster than the clock. In the report *Start* and *End* are the clock on the wall, *Duration* and the times of the steps are the plant's.
+In the pictures the plant ran faster than the clock. In the report *Start* and *End* are the clock on the wall, *Duration* and the times of the steps are the plant's. The picture of the question is from the build that stands here;
+the other three are from the build before it. Taken again on this build, only their dates, times and measured values were different.
 
 | File | What |
 |---|---|
@@ -28,7 +29,7 @@ In the pictures the plant ran faster than the clock. In the report *Start* and *
 | `src/42_recipe.st`, `src/44_proc.st` | master and control recipe; the batch and its report |
 | `src/60_plant.st`, `src/80_rigs.st` | plant model; four more copies of unit and plant for the tests, each with its own clock |
 | `src/65_view.st`, `page.py` | texts, trend and report file; the pages |
-| `dose_tests.py`, `close_tests.py`, `phase_tests.py`, `batch_tests.py`, `memory_tests.py`, `chart_tests.py`, `late_tests.py` | run by `tests.sh`, four lanes at the same time |
+| `dose_tests.py`, `close_tests.py`, `phase_tests.py`, `batch_tests.py`, `memory_tests.py`, `chart_tests.py`, `late_tests.py`, `round4_tests.py` | run by `tests.sh`, four lanes at the same time |
 | `restart_tests.py`, `restart.sh` | restart of the soft PLC in the middle of twenty situations, one of them in each step of a dose |
 | `once_tests.py` | one wrong reading, one write from outside, one press at the wrong moment |
 | `check.py` | three searches over all sources, see below; `build.sh` runs it before each build |
@@ -37,7 +38,7 @@ In the pictures the plant ran faster than the clock. In the report *Start* and *
 ```bash
 export CDS_PLC_USER=...  CDS_PLC_PASSWORD=...
 ./build.sh new && ./build.sh load            # project, sources and pages into the soft PLC
-for t in dose close phase batch memory chart once late; do ./tests.sh <host> ${t}_tests.py; done;  ./restart.sh <host>
+for t in dose close phase batch memory chart once late round4; do ./tests.sh <host> ${t}_tests.py; done;  ./restart.sh <host>
 uv run ../../scripts/webvisu.py <host> 1600x900 ui.steps --bench --login
 ```
 
@@ -62,13 +63,20 @@ uv run ../../scripts/webvisu.py <host> 1600x900 ui.steps --bench --login
 - **The weight is taken when the valve has been shut for long enough**, counted from the closing and not from the start of the step. A fine valve that shut 3 to 6 s late was weighed up to 0.46 kg too low
   before; now the difference is at most 0.07<!-- S13:3 to 6 s:.2f --> kg. The price: a dose of A or B settles about 1 s longer, each pulse too (worked out).
 - **A valve that shuts late in a hold**: what it can have let through, by time and flow, is not booked as "added" when the operator says that the material is in the vessel. It came from the raw tank (Z4).
-- **Material that comes when nobody has ordered it** (`FB_LATE`): no dose at work, no valve told to open for 10 s, the outlet shut. The scale tells 3 kg; when it is bad, a level that falls by 0.4 % of its tank
-  tells (20 kg for A and B, 0.8 kg for C). An alarm on the batch page and one entry in the log, with the kg, until it is acknowledged. It closes nothing: the valve is told to be shut already. It speaks up as well when somebody
-  pours something into the vessel, or when the scale drifts by 3 kg.
-- **STOP and ABORT** shut everything at once, but the state ends only when the weight stands, 6 to 10 s later. With a dosing valve that does not shut it
-  waits until nothing moves, also through a power loss (Z3). If the weight is not the expected one, or there is no scale, the last sure weight is booked and the record says "not verified".
+- **Material that comes when nobody has ordered it** (`FB_LATE`). While no dose is at work, no valve is told to open for 10 s and the outlet is shut, the scale tells 3 kg. The level of a raw tank tells 0.4 % of the tank (20 kg for
+  A and B, 0.8 kg for C) whenever its OWN line has been at rest for 10 s, also while another line doses. An alarm in the head of every page and one entry in the log, with the kg, until it is acknowledged. What came
+  since the START of a batch goes into its report as well ("at least x kg came that nobody ordered: the weights of all doses are in doubt"). It closes nothing: the valve is told to be shut already.
+  It speaks up as well when somebody pours something into the vessel, when a raw tank is emptied, or when the scale drifts by 3 kg.
+- **A valve or pump that is not shown shut** 10 s after its command has an alarm of its own, in every state, also with no dose at work: "valve or pump NOT shut, liquid may be flowing: shut the supply by hand". It goes when the
+  valve is shown shut (V6).
+- **The vessel is too full**: an alarm and an entry at 950 and at 1000 kg, in the head of every page. It stays until it is acknowledged and the weight is below again (V7).
+- **STOP and ABORT** shut everything at once, but the state ends only when the weight stands, 6 to 10 s later. With a dosing valve that is not shown shut it waits
+  without a time limit, also through a power loss (Z3): STOPPED and ABORTED say that the weight is final. The way out is the key "Seen: valve is not shut" for a lost limit switch; an Acknowledge of the
+  batch or the phase does not count. That key does not end it while the scale moves by 0.4 kg or more in 5 s; what flows more slowly, or without a good scale, see "Known and open". If the weight is not the expected one, or there is no scale, the last sure weight is booked and the record says "not verified".
 - **Product of an aborted or stopped batch**: TRANSFER is refused and the route valves stay shut, by hand too, until the operator releases it. That is logged.
 - **The soak begins when the vessel has been within 1 K for 20 s.** The integral that carried the ramp is taken away once at that moment; without the 20 s one wrong sample did it too early.
+- **A dose whose scale does not come to rest at the tare** is held after 60 s with a cause of its own (V9). Only the tare waits for the scale to rest. Behind the feed a dose waits for a time and for the valve to be shut; the same 60 s are only
+  a backstop there.
 - **By hand in a hold**: a dosing valve of the dose's own material may be opened. It is weighed until it is shut and settled, and counts to the target. If scale and
   valve disagree, nothing is booked and the question comes at once.
 - **Batch**: it owns every device, so they stay in auto; in a hold the operator may help by hand. A phase that holds itself holds the batch.
@@ -120,11 +128,10 @@ its use on every way. `S7` and `A4i` test the first two kinds in the PLC.
 
 Four copies of the unit with its plant run at the same time, as fast as the PLC can. Records: `results/`, list: `results.txt`, pages: `results-page.txt`.
 
-What stands behind "before" comes from runs of the same tests on the older blocks; of Z1 to Z12 and S13 that run is in `results-before.txt`, of the others there is no record here.
+What stands behind "before" comes from runs of the same tests on the older blocks; of Z1 to Z12 and S13 that run is in `results-before.txt`, of V1 to V9 in `results-before-2.txt`, of the others there is no record here.
 
-**Repeats.** The network to the PLC broke during three sets of this build. `memory` lost all four lanes, and `tests.sh` ran them once more. `once` lost lane 4 and `chart` lanes 2 and 3, also in that second try, and both sets were then run
-again as a whole. The records are of the last run. **`tests.sh` does not keep the first output of a lane that lost its connection: a FAIL in it, before the loss, would stand nowhere.** These outputs are gone, so
-nobody can say what they showed. All that was printed of the sets has no FAIL.
+**Repeats.** A lane of `tests.sh` that loses its connection runs again, up to four times; what it had shown before is printed. In the run of these records lane 2 of `chart` lost it five times and was run once more by itself
+afterwards, and lane 1 of `close` once. Nothing that was printed before a loss had a FAIL. **Such a FAIL would only be printed**: count, exit code and `results/` know the last run alone.
 
 | Tests | What | Result |
 |---|---|---|
@@ -154,11 +161,17 @@ nobody can say what they showed. All that was printed of the sets has no FAIL.
 | C8 to C11 | a cleaning: HOLD and RESTART, STOP, ABORT in each step, 2 to 7 | pass |
 | P13 to P20 | the PLC stopped and started in each step of a dose | pass |
 | Z1, Z7 | power loss (its first pass written into the blocks, no restart) in the one pass behind an answer: before, the question came again and 20 kg were booked twice; the entry was missing in the batch report | pass |
-| Z2, Z3 | leaks of 0.07 to 0.9 kg/s behind a STOP, by the scale, and by the level when the scale is broken; 20 min without a leak: no alarm. The power loss of Z3 is written into the blocks, no restart | pass |
+| Z2, Z3 | leaks of 0.07 to 0.9 kg/s behind a STOP, by the scale, and by the level when the scale is broken, with and without the operator's answer to the alarm of the valve; 20 min without a leak: no alarm. The power loss of Z3 is written into the blocks, no restart | pass |
 | Z4 to Z6 | a valve that shuts late in a hold, a leak that nobody measures, a tank that is filled during a dose | pass |
 | Z8, Z9 | STOPPING for 5 min: one alarm; ABORT behind the TRANSFER: nothing to release | pass |
 | Z10 to Z12 | a temperature that never stands, a reading 10 K wrong right after a start of the PLC, a new set value together with a HOLD of the batch: before, the vessel's set value began 10 K off, and the new one was forgotten | pass |
-| Z13 | **known fault, shown and not repaired:** the coarse valve of A sticks fully open, then ABORT, STOP or HOLD | shown |
+| Z13 | the coarse valve of A sticks fully open, then ABORT, STOP or HOLD: nothing here can stop it, all alarms come, see "Known and open" | pass |
+| V1 | A shows shut and leaks 0.06 and 0.15 kg/s while B and C are dosed: alarm, and the kg in the report | pass |
+| V2 | ACCEPT and a dose broken off, both without a batch, then a batch: none of it in its report. Before, the old decision was kept for it | pass |
+| V3 to V5 | by hand, without a phase: agitator and supply pump of the cleaning with a broken scale; the pump of C, the transfer pump and the return pump on nothing: before, all ran on | pass |
+| V6, V7 | a valve that is not shown shut, a vessel that gets too full: before, no message, and STOPPED while the valve was open | pass |
+| V8 | two wrong readings of the scale in a row (45 kg, up and down), a spike of the raw tank level: before, a false alarm and "the tank was filled" | pass |
+| V9 | the scale never rests before a dose: before, it waited without an end | pass |
 | `ui.steps` | a whole batch by mouse with a hold, a decision and the report, then material that nobody has ordered; pictures in both styles. The scale has no noise in this run, or a good dose of C may ask for a decision | pass |
 
 Some values: three doses of 300 kg from in-flight 0 end 0.72<!-- T2:error of the three:.2f:0 -->, 0.53<!-- T2:error of the three:.2f:1 --> and 0.28<!-- T2:error of the three:.2f:2 --> kg too high, learned in-flight 0.70<!-- T2:learned:.2f:2 --> kg. Batch of 800 kg: 520.7, 260.6 and 20.01 kg for
@@ -166,7 +179,7 @@ Some values: three doses of 300 kg from in-flight 0 end 0.72<!-- T2:error of the
 
 ## What the readers found
 
-Other agents read the blocks six times. What they found had passed all tests of its time.
+Other agents read the blocks seven times. What they found had passed all tests of its time.
 
 1. The dosing block: 8 faults and 4 small ones. Worst kind: a weight booked that was not in the vessel.
 2. The repairs of that: 6 faults, 1 plausible, 1 small.
@@ -176,23 +189,35 @@ Other agents read the blocks six times. What they found had passed all tests of 
    3 others. All repaired in the round after 6, with the tests Z1 to Z9 and S13.
 6. One reader from outside, before this example went public: what ONE wrong reading, ONE write from outside or ONE press at the wrong moment does. 4 faults that had to go, 12 smaller
    ones. All are repaired or stand below. The last three of them have the tests Z10 to Z12. The tests for them (S1 to S15) found two more: the controller took its start from one reading, and from the set value of the time before.
+7. A last reader before that round was published: a leak under another line's dose, an old decision in a later report, five protections that worked only through a phase, a false alarm from a glitch. Repaired, with the tests V1 to V9,
+   except what stands below. Writing them turned up one more: a dose whose scale never rests waited without an end.
 
 ## Known and open
 
 - **A dosing valve that sticks open cannot be stopped by anything in this program, and the vessel runs over** (Z13). There is no second shut-off behind the dosing valves, and the program has no hand on
   the pump of the raw material line. Coarse valve of A stuck fully open at about 200 kg, then ABORT, STOP or HOLD: the log says "a dosing valve does not shut" after 6.2<!-- Z13:does not shut:.1f:0 --> s, the valve shows
-  its fault after 10.1<!-- Z13:fault of the valve:.1f:0 --> s, every output is off, and 3 kg/s go on. The vessel of 1000 l is full after 265<!-- Z13:1000 kg in the vessel:.0f --> s. ABORTING and STOPPING have no time limit: they end when the valve has shut or the raw tank is
-  empty (HOLD shows HELD after 10 s all the same). After nine and a half minutes 1900<!-- Z13:kg in the end:.0f:0 --> kg had come. **No message says that the vessel is too full**: at 1000 kg the dosing valves are locked, which does not
-  move one that sticks, and the limit at 950 kg locks nothing; neither is on a page or in the log. A real plant needs a high level switch in the vessel that is wired, without this program, to a shut-off of its own in each feed line
-  (and to the pump of the line), and an alarm on the weight before that.
-- **A dosing valve that shows shut and leaks while ANOTHER line doses puts its leak into that dose.** The scale cannot tell the two apart, and the dose settles all the same as long as the leak is small (below about
-  0.16 kg/s for A and B, 0.08 kg/s for C). B of a batch of 800 kg is then short by about 19 to 26 of its 260 kg, C by about 11 of its 20 kg, and **the report says that they are in tolerance**. The alarm for material that
-  nobody has ordered looks only while no dose is at work: it comes in the next quiet time, after the dose is closed, and changes nothing in the report. The sizes are worked out from `materials.json`, not run.
-- **A decision can stand in the report of a batch in which nobody took it.** Every phase keeps a decision (ACCEPT, the answer about a weight, or "broken off without an answer") until a batch has booked it, also one that was
-  taken while the phase ran alone. Only the next START that the phase takes clears it. When a batch starts that phase and the phase refuses at first (the heating in its first 16 s, the heating without the agitator, a
-  dose whose valve is not shut), the batch books the old decision with its old numbers as one of its own. No weight is wrong by it. Found by reading, not run.
-- **What is left of a leak behind a dose.** The alarm comes after 3 kg, or 20 kg of A by the level when the scale is broken: at 0.1 kg/s that is after half a minute and after more than three. The report of the batch or
-  dose is closed by then and is not changed: the kg stand in the log only. **Without scale and level nobody sees anything**: up to 180 kg a minute through the coarse valve of A. The program sets no
+  its fault and the alarm "shut the supply by hand" comes after about 10 s, every output is off, and 3 kg/s go on. The vessel of 1000 l is full after 265<!-- Z13:1000 kg in the vessel:.0f --> s, with an alarm at 950 and at 1000 kg.
+  After nine and a half minutes 1900<!-- Z13:kg in the end:.0f:0 --> kg had come. HOLD shows HELD after 10 s all the same: a hold says nothing about the weight. **These are messages only.** A real plant needs a high level switch
+  in the vessel that is wired, without this program, to a shut-off of its own in each feed line (and to the pump of the line).
+  As long as the valve is not shown shut the outlet stays locked too, by hand as well, and TRANSFER and CIP are refused: the vessel cannot be pumped out to gain time.
+- **Nothing stops the filling of a full product tank.** Its room is checked only when a batch or a TRANSFER starts. After that, and by hand, neither the route valves nor the transfer pump look at the level of the
+  product tank: by hand, or over the other route during a hold, the pump fills a tank that is full. The high-high alarm at 2950 of 3000 kg stops nothing. (Found by reading, not run on the PLC.) A real tank needs an overfill
+  switch that is wired to the pump.
+- **The key "Seen: valve is not shut" can end STOPPING while liquid still flows.** It holds the state only when a good scale moves by 0.4 kg or more in 5 s, which is about 0.08 kg/s. With a broken scale it looks at the level of the raw
+  tank, 1 kg in 5 s or 0.2 kg/s; with both broken at nothing. The tests themselves end the state with that key while something flows: 0.07 kg/s with a good scale (Z2), 0.18 kg/s with the scale broken (Z3), 0.9 kg/s with scale and
+  level broken (Z5). No test presses the key while the weight moves faster than that.
+- **One press of that key answers the alarm of every line that has it**, and the head of the page names only one of them, the one with the highest number. Look at all three lines before you press it.
+- **A weight that is wrong for a second can be reported as material.** Two wrong readings in a row do nothing (V8), and a jump of more than 10 kg within 0.5 s makes the comparison wait. Below that it does not: 9 kg too much for 1 s gives
+  3.2 kg, and a push of 30 kg on the vessel that builds up over 2 s gives 25 to 30 kg (a reader's model, not run on the PLC). The report of a good batch can then say "at least x kg came that nobody ordered".
+- **The pump of C can run its tank dry by hand when the level transmitter is broken.** The protection reads the level, and a broken level is held at its last good value. In a dose only the check for "no flow" is left.
+- **A scale that sways never tares.** The tare needs the weight to stay within 0.5 kg for 3 s. With noise up to 0.4 kg (standard deviation) it takes 3 s each time, and at 1.5 kg 2 of 200 doses are held. But the scale of a vessel with a running
+  agitator that sways slowly by 1 kg up and down never tares: every dose with the agitator running is then held after 60 s (a reader's model, not run on the PLC). Look at your own scale before you use this.
+- **A dosing valve that shows shut and leaks while ANOTHER line doses puts its leak into that dose.** The scale cannot tell the two apart. The alarm comes when 20 kg of A or B (0.8 kg of C) are missing in the raw tank, or 3 kg
+  after the last dose, when no line is at work; until then the report shows the doses in tolerance. It then says how much came at least, not into which dose, and it corrects no weight. A leak that ends before that is seen by nobody:
+  up to 20 kg. A leak that is large enough takes the next dose over its tolerance, and the operator is asked. No test checks that question; in V1 the dose of B, with 88 kg of A in it, was still
+  waiting after 600 s. With the levels of a real transmitter the limit may have to be wider.
+- **What is left of a leak behind a dose.** The alarm comes after 3 kg, or 20 kg of A by the level when the scale is broken: at 0.1 kg/s that is after half a minute and after more than three. Behind the end of a
+  batch its report is closed and is not changed: the kg stand in the log only. **Without scale and level nobody sees anything**: up to 180 kg a minute through the coarse valve of A. The program sets no
   upper limit for a leak that goes on: the most that can come is what the raw tank holds.
 - **A tank that is filled more slowly than the dose takes** does not rise, so nobody sees it. If the weight is in doubt as well, the estimate from the level is too low by what was filled in.
 - **What came through a valve that shut late** is worked out at full flow, so it is the most that it can have been. If somebody poured something in during the same hold, that much of it is taken for raw material (up to 3 kg for each s with A).
@@ -201,24 +226,15 @@ Other agents read the blocks six times. What they found had passed all tests of 
 - **What a real loss of the agitator costs**: without it the steam is shut and the phase holds. Feedback missing for 1.5 s, RESTART a minute later: the vessel is up to 4.4<!-- S12:1.5 s, restarted:.1f:3 --> K behind a run without the loss, about
   4 min of a ramp of 1 K/min. A single false reading of 96 degC trips as well and costs 4.1<!-- S12:96 degC, restarted:.1f:3 --> K in the same way (S12).
 - **Two or more wrong weights in a row** in the last 1.5 s of the settling go into the mean: 9 kg for 0.2 s moves the booked weight by up to 1.3 kg (worked out). A single one does nothing (S8).
-- **A false alarm "material that nobody has ordered"** comes when the weight is wrong by 45 kg or more, up or down, for 0.2 s while no dose is at work (worked out by a reader, not run). A single wrong reading raises none. It is only an alarm: nothing
-  stops, and Acknowledge clears it.
-- **One wrong reading of a raw tank level**, about 2 % too high, can count as "the tank was filled" until the next START. It matters only when the weight of that dose is in doubt as well: the estimate then comes from the
-  time that the valve was open, not from the level.
+- **One wrong reading of a raw tank level** counts as "the tank was filled" only if the level is still up 5 s later. A spike of more than about 5 % of the range can outlive that in the filter (worked out).
 - **An interlock that is lost for 1 s or longer holds the phase**, also when it is only the switch that has failed: outlet, bottom valve, supply and return for a dose, the agitator for the heating.
-- **Five protections work only through a phase, not at the device** (read in the program, no test). While the phase works, it stops the device. Started by hand, in a hold or without a phase, nothing does:
-  - the **transfer pump** can run dry: that is looked for only in the pumping step;
-  - the **supply pump of the cleaning** goes on with a broken scale, with the last good weight;
-  - the **agitator** starts and runs with a broken scale: its interlock (130 kg, 150 kg for a start) takes the last good weight, so it can turn in an empty vessel;
-  - the **pump of C** can run dry: the low-low limit of its raw tank is no interlock of the pump;
-  - the **return pump of the cleaning** can run with an empty vessel: its interlocks are the outlet and the return valve only.
-
-  The other interlocks of the dosing valves, the outlet, the route and cleaning valves, steam and cooling take the command away at the device itself, by hand too.
+- **The dry run of the transfer pump by hand** is found by the weight: it must fall by 15 kg in 15 s. A pump by hand that gives less than 1 kg/s, or the last 15 kg of a vessel, stops after 15 s. So does one with a broken scale.
 - There is no route to a drain or a reject tank. The product of an aborted batch can only go to a product tank, after a release by the operator.
 - After a hold late in the fine feed, with nothing learned yet and a target of 240 kg or less, a dose of A can end above its tolerance. The operator then gets the
   decision "too much".
 - A small dose of C with the agitator running may ask about the weight, or about its tolerance, without a reason: the tolerance of 0.1 kg is as large as the noise of the scale. In P1 3 kg are ordered and
   3.035<!-- P1:asked about C:.3f --> come; when the scale reads 3.11 (lab run, no record here) the batch waits for an ACCEPT.
+- The descriptions in the records of V1 and V3 are older than this text and say too much: B doses 57 kg in V1, not 260 kg, and V3 runs the agitator by hand only, not in a phase. The scripts have the right words for the next run.
 - Tests that prove less than one may think: Z1, Z3 and Z7 do not restart the PLC, they write what the first pass after a power loss finds into the blocks (the flags of the first pass and some of the values that are not
   kept; the charts and the rings of the scale go on); real restarts are P1 to P20; the restart with a valve that does not shut (P12) sees the valve shut, for the model forgets that fault; no restart test covers the
   release for the transfer.

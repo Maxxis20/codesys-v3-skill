@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 16:25",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "dc07b04b4a",
+ "date": "2026-12-27 20:50",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
  "test": "S15",
  "what": "TEMP: where the output starts, 800 kg from 45 to 75 degC: first start of all, after a phase at 15 degC, after a phase at 85 degC, after a hold with the heating off",
  "pass": true,

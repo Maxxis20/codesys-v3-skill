@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-27 20:19",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
+ "test": "V4",
+ "what": "by hand, no phase: the pump of line C at an empty raw tank",
+ "pass": true,
+ "plant_s": 46,
+ "checks": [
+  {
+   "check": "6 kg, heel 5: runs",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "stops when the tank is empty",
+   "expected": "within 120 s",
+   "got": 7.0,
+   "ok": true
+  },
+  {
+   "check": "and does not start",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "filled: it starts",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

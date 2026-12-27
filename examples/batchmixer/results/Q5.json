@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 15:36",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "dc07b04b4a",
+ "date": "2026-12-27 20:31",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
  "test": "Q5",
  "what": "product in the vessel, CIP return by hand, TRANSFER; cleaning supply by hand with the product route open",
  "pass": true,

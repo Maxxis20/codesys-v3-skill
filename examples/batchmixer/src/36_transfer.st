@@ -64,6 +64,8 @@ VAR
     rOld : REAL;
     tWin : LREAL;
     xDry : BOOL;
+    tDry : LREAL; // s that the pump stays locked after a dry run
+    xAuto : BOOL;
     tIdle : LREAL; // s in a pumping step without the pump
     xRouteOpen : BOOL;
     xLock : BOOL;
@@ -124,12 +126,17 @@ fb2o(X := F2o, Stay := XvP2.OpenCmd, TS := Tm.TS);
 fb1c(X := F1c, Stay := NOT XvP1.OpenCmd, TS := Tm.TS);
 fb2c(X := F2c, Stay := NOT XvP2.OpenCmd, TS := Tm.TS);
 xRouteOpen := SEL(Ph.P1 = 1.0, fb2o.Q, fb1o.Q);
-// dry run: looked at every 15 s of pumping
+// dry run: looked at every 15 s of pumping, by hand and in a hold too; there the vessel may not be empty either. It stands for 3 s: the pump is off by then
+tDry := MAX(tDry - Tm.TS, 0.0);
 xDry := FALSE;
-IF Seq.nStep = 4 AND PmpRun THEN
+xAuto := Ph.Going AND (Seq.nStep = 4 OR Seq.nStep = 5);
+IF PmpRun AND Seq.nStep <> 5 THEN
     tWin := tWin + Tm.TS;
     IF tWin >= 15.0 THEN
-        xDry := Kg > rOld - 15.0 AND Kg >= 5.0;
+        xDry := Kg > rOld - 15.0 AND (Kg >= 5.0 OR NOT xAuto);
+        IF xDry THEN
+            tDry := 3.0;
+        END_IF
         rOld := Kg;
         tWin := 0.0;
     END_IF
@@ -137,6 +144,7 @@ ELSE
     rOld := Kg;
     tWin := 0.0;
 END_IF
+F_FixL(ADR(tDry), 0.0, 3.0, 0.0);
 F_FixL(ADR(tIdle), 0.0, 1.0E6, 0.0);
 tIdle := SEL((Seq.nStep = 4 OR Seq.nStep = 5) AND NOT PmpRun, 0.0, tIdle + Tm.TS);
 nFault := 0;
@@ -144,7 +152,7 @@ IF xChart THEN
     nFault := 15;
 ELSIF xDev THEN
     nFault := SEL(KgBad, 4, 3);
-ELSIF xDry THEN
+ELSIF xDry AND xAuto THEN
     nFault := 9;
 ELSIF DoseOn THEN
     nFault := 8;
@@ -173,10 +181,10 @@ F_VlvPins(V := XvP2, Trav := 15.0);
 XvP1(AutoCmd := xOpen AND Ph.P1 = 1.0, ZSO := F1o, ZSC := F1c, Ilk1 := RetShut, Ilk2 := NOT Soiled AND NOT xLock, TS := Tm.TS);
 XvP2(AutoCmd := xOpen AND Ph.P1 = 2.0, ZSO := F2o, ZSC := F2c, Ilk1 := RetShut, Ilk2 := NOT Soiled AND NOT xLock, TS := Tm.TS);
 Shut := fb1c.Q AND fb2c.Q AND NOT XvP1.OpenCmd AND NOT XvP2.OpenCmd;
-OwnP(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := Pmp.OpMode, Want := Pmp.OpStart, Healthy := OutOpen AND (fb1o.Q OR fb2o.Q), Dev := CFG.dvPump, MT := Tm.MT, Evt := Evt);
+OwnP(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := Pmp.OpMode, Want := Pmp.OpStart, Healthy := OutOpen AND (fb1o.Q OR fb2o.Q) AND tDry <= 0.0, Dev := CFG.dvPump, MT := Tm.MT, Evt := Evt);
 Pmp.OpMode := OwnP.Q;
 F_MotPins(M := Pmp);
-Pmp(AutoCmd := Ph.State = 1 AND (Seq.nStep = 4 OR Seq.nStep = 5), RunFb := PmpRun, OvlOk := TRUE, PrcIlk1 := OutOpen AND (fb1o.Q OR fb2o.Q), TS := Tm.TS);
+Pmp(AutoCmd := Ph.State = 1 AND (Seq.nStep = 4 OR Seq.nStep = 5), RunFb := PmpRun, OvlOk := TRUE, PrcIlk1 := OutOpen AND (fb1o.Q OR fb2o.Q), PrcIlk2 := tDry <= 0.0, TS := Tm.TS);
 Ph.Target := 5.0;
 Ph.Actual := Kg;
 Ph.Remain := MAX(Kg - 5.0, 0.0);

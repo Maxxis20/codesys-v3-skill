@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 16:08",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "dc07b04b4a",
+ "date": "2026-12-27 20:21",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
  "test": "T24",
  "what": "a hold of the batch and a phase that holds itself; the operator's hands off the phases",
  "pass": true,

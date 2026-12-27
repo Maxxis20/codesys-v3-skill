@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 16:09",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "dc07b04b4a",
+ "date": "2026-12-27 20:26",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
  "test": "Z9",
  "what": "ABORT of a batch in the pass behind its TRANSFER: the vessel is empty, there is nothing to release; ABORT in the middle of the TRANSFER: there is",
  "pass": true,

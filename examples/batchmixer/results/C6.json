@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 16:32",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "dc07b04b4a",
+ "date": "2026-12-27 21:22",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
  "test": "C6",
  "what": "a dose of 60 kg: HOLD and RESTART, STOP, ABORT from each of its steps",
  "pass": true,

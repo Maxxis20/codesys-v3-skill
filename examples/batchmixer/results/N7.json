@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 16:06",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "dc07b04b4a",
+ "date": "2026-12-27 21:09",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
  "test": "N7",
  "what": "a closed limit lost on a shut valve in a hold, for 100 s: nothing has flowed, so nothing is booked for it; with the level of the raw tank good and bad, and with the scale bad too",
  "pass": true,

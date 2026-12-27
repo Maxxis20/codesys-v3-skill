@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 15:44",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "dc07b04b4a",
+ "date": "2026-12-27 20:40",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "d4214a4cde",
  "test": "W4",
  "what": "a step of the scale while the material is still falling, 0.1 to 4 s after the HOLD in the coarse feed",
  "pass": true,

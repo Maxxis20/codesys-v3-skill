@@ -62,6 +62,7 @@ STRUCT
     Result : INT; // 0 runs, 5 complete, 7 stopped, 9 aborted
     Cause : INT; // hold cause behind a stop or an abort
     Mass : REAL; // kg before the transfer
+    LateKg : REAL; // material that nobody has ordered came during the batch, at least so much: it may be in the weight of any dose
     nStep : INT;
     aCons : ARRAY[1..CFG.nMat] OF REAL; // kg of each material
     aS : ARRAY[1..12] OF ST_RepStep;
@@ -78,6 +79,7 @@ VAR_INPUT
     pPh : ARRAY[1..CFG.phTransfer] OF POINTER TO FB_PHASE; // set in every pass
     Chk : ST_Checks;
     Kg : REAL;
+    LateKg : REAL; // material that nobody has ordered, 0 = none
     Stamp : STRING(19); // wall clock, 2026-12-25-23:10:11
     Tm : ST_Time;
 END_VAR
@@ -157,6 +159,9 @@ F_FixL(ADR(rStep), 0.0, 1.0E9, 0.0);
 F_FixL(ADR(rHoldS), 0.0, 1.0E9, 0.0);
 F_FixL(ADR(tWait), 0.0, 1.0E9, 0.0);
 F_FixL(ADR(tTry), 0.0, 1.0E9, 0.0);
+IF InBatch THEN
+    Rep.LateKg := MAX(F_Num(Rep.LateKg, 0.0), LateKg);
+END_IF
 AllOk := Chk.Rcp AND Chk.Stock AND Chk.Empty AND Chk.Clean AND Chk.Outlet AND Chk.Dest AND Chk.NoCip AND Chk.Dev AND Chk.Auto AND Chk.Free;
 IF iS < 1 OR iS > 12 THEN
     iS := 1;
@@ -414,6 +419,7 @@ VAR
 END_VAR
 F_Fix(ADR(R1.Size), 0.0, 1.0E5, 0.0);
 F_Fix(ADR(R1.Mass), -1.0E5, 1.0E5, 0.0);
+F_Fix(ADR(R1.LateKg), 0.0, 1.0E5, 0.0);
 F_FixL(ADR(R1.tStart), 0.0, 1.0E10, 0.0);
 F_FixL(ADR(R1.tEnd), 0.0, 1.0E10, 0.0);
 FOR m := 1 TO CFG.nMat DO
@@ -566,6 +572,7 @@ Rep.tEnd := 0.0;
 Rep.Result := 0;
 Rep.Cause := 0;
 Rep.Mass := 0.0;
+Rep.LateKg := 0.0;
 Rep.nStep := CFG.aRcp[nRc].nStep;
 FOR m := 1 TO CFG.nMat DO
     Rep.aCons[m] := 0.0;
