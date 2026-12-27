@@ -85,12 +85,14 @@ FOR k := 1 TO 300 DO
             pI := ADR(Lib.rI3);
             pI^ := 2000.0;
         END_IF
-        IF nPass = 252 OR (Kase = 6 AND (nPass = 253 OR nPass = 254)) THEN
+        IF nPass = 252 OR (Kase = 6 AND nPass >= 253 AND nPass <= 255) THEN
             pI := ADR(Lib.rI);
             IF nPass = 253 THEN
                 pI := ADR(Lib.rI2);
             ELSIF nPass = 254 THEN
                 pI := ADR(Lib.rI3);
+            ELSIF nPass = 255 THEN
+                pI := ADR(Lib.rI4);
             END_IF
             pI^ := 4000.0;
             nHit := nHit + 1;

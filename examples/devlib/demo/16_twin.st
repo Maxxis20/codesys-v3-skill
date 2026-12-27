@@ -3,7 +3,7 @@
 FUNCTION_BLOCK FB_TWIN
 VAR_INPUT
     Go : BOOL; // starts; the block clears it
-    Place : INT; // 1 to 3 one copy of the integral; 4 the output it remembers; 5 the pin Out; 6 copies 1 and 2; 7 copies 1 and 3; 8 copies 2 and 3; 9 all three; 10 to 12 FALSE into one copy of the memory of the mode
+    Place : INT; // 1 to 3 one copy of the integral; 4 the output it remembers; 5 the pin Out; 6 copies 1 and 2; 7 copies 1 and 3; 8 copies 2 and 3; 9 all four; 10 to 12 FALSE into one copy of the memory of the mode
     Kind : INT; // 1 NaN, 2 infinite, 3 minus infinite, 4 2E12, 5 -2E12
     Jump : REAL; // of the measurement 25 s after the start, %
     Jump2 : REAL; // a second one in the pass of the write, %
@@ -76,6 +76,10 @@ FOR k := 1 TO 300 DO
         END_IF
         IF Place = 3 OR Place = 7 OR Place = 8 OR Place = 9 THEN
             NoNumL(ADR(Lib.rI3), Kind);
+            nHit := nHit + 1;
+        END_IF
+        IF Place = 9 THEN
+            NoNumL(ADR(Lib.rI4), Kind);
             nHit := nHit + 1;
         END_IF
         IF Place = 4 THEN

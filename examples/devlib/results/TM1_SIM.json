@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 17:28",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "b5d4d7a15a",
- "lib_sources_sha256": "7f51b1b223dcca5d",
+ "date": "2026-12-27 22:06",
+ "library": "DevLib, 1.0.9.0 (Examples)",
+ "sources": "5077f0b1d8",
+ "lib_sources_sha256": "073c934d952b1fc7",
  "stimulus": "Sim on and off, also while running; status bits",
  "samples": [],
  "checks": [
@@ -32,7 +32,7 @@
     "Out": false,
     "RunCmd": true,
     "Fault": false,
-    "Starts": 10
+    "Starts": 21
    }
   },
   {

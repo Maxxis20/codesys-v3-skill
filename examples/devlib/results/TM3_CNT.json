@@ -1,0 +1,134 @@
+{
+ "date": "2026-12-27 22:06",
+ "library": "DevLib, 1.0.9.0 (Examples)",
+ "sources": "5077f0b1d8",
+ "lib_sources_sha256": "073c934d952b1fc7",
+ "stimulus": "a client writes FALSE into the memory 'a start whose feedback has not come yet', once into each copy, between the command and the feedback; and a feedback that comes 2 s after the fault 'no feedback': the start is counted",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "FALSE into xCount, then the feedback: one start",
+   "ok": true,
+   "seen": {
+    "Starts": 9
+   }
+  },
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "FALSE into xCoun2, then the feedback: one start",
+   "ok": true,
+   "seen": {
+    "Starts": 10
+   }
+  },
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "FALSE into xCoun3, then the feedback: one start",
+   "ok": true,
+   "seen": {
+    "Starts": 11
+   }
+  },
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "no feedback for 3 s: fault 1, the command is gone",
+   "ok": true,
+   "seen": {
+    "FaultCode": 1,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "the contactor pulls in 2 s after the fault: one start",
+   "ok": true,
+   "seen": {
+    "Starts": 12
+   }
+  },
+  {
+   "check": "feedback 11 s later without a command: no start",
+   "ok": true,
+   "seen": {
+    "Starts": 12
+   }
+  },
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

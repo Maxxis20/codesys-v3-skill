@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 17:28",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "b5d4d7a15a",
- "lib_sources_sha256": "7f51b1b223dcca5d",
+ "date": "2026-12-27 22:06",
+ "library": "DevLib, 1.0.9.0 (Examples)",
+ "sources": "5077f0b1d8",
+ "lib_sources_sha256": "073c934d952b1fc7",
  "stimulus": "the running feedback is missing for one or two calls and for 0.5 s while the command stays on, and it comes without a command: a start is counted only behind a command",
  "samples": [],
  "checks": [
@@ -20,15 +20,15 @@
    "check": "command, no feedback yet: not counted",
    "ok": true,
    "seen": {
-    "Starts": 0
+    "Starts": 6
    }
   },
   {
    "check": "the feedback comes: one start",
    "ok": true,
    "seen": {
-    "Starts": 1,
-    "StartsSvc": 1
+    "Starts": 7,
+    "StartsSvc": 7
    }
   },
   {
@@ -50,8 +50,8 @@
    "check": "feedback missing for one or two calls, three times: no start more, no fault",
    "ok": true,
    "seen": {
-    "Starts": 1,
-    "StartsSvc": 1,
+    "Starts": 7,
+    "StartsSvc": 7,
     "Fault": false,
     "RunCmd": true
    }
@@ -75,8 +75,8 @@
    "check": "feedback missing for 0.5 s, three times: no start more, no fault",
    "ok": true,
    "seen": {
-    "Starts": 1,
-    "StartsSvc": 1,
+    "Starts": 7,
+    "StartsSvc": 7,
     "Fault": false,
     "RunCmd": true
    }
@@ -85,16 +85,16 @@
    "check": "off and on, the feedback falls late and comes again: one start",
    "ok": true,
    "seen": {
-    "Starts": 2,
-    "StartsSvc": 2
+    "Starts": 8,
+    "StartsSvc": 8
    }
   },
   {
    "check": "feedback without a command: no start",
    "ok": true,
    "seen": {
-    "Starts": 2,
-    "StartsSvc": 2
+    "Starts": 8,
+    "StartsSvc": 8
    }
   },
   {

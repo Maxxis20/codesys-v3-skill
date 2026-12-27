@@ -1,0 +1,341 @@
+{
+ "date": "2026-12-27 22:06",
+ "library": "DevLib, 1.0.9.0 (Examples)",
+ "sources": "5077f0b1d8",
+ "lib_sources_sha256": "073c934d952b1fc7",
+ "stimulus": "POSSIBLE values written by a client in one gap between two calls, in a ramp of the set value, during a bad measurement, behind a jump and before Man goes to Auto, beside a twin: what each costs, with its sign",
+ "samples": [],
+ "checks": [
+  {
+   "check": "'it was in Cas' in the middle of a ramp, copy 1",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 44.419,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "'it was in Cas' in the middle of a ramp, copy 2",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 44.419,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "'it was in Cas' in the middle of a ramp, copy 3",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 44.419,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "'never called' in the middle of a ramp, copy 1",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 40.632,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "'never called' in the middle of a ramp, copy 2",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 40.632,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "'never called' in the middle of a ramp, copy 3",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 40.632,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "the remembered output 90 while the measurement is bad, copy 1",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 40.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "the remembered output 90 while the measurement is bad, copy 2",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 40.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "the remembered output 90 while the measurement is bad, copy 3",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 40.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "'was not in Auto', two of the copies 1 to 3, not 1, behind a jump of -10 %",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 100.0,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "'was not in Auto', two of the copies 1 to 3, not 2, behind a jump of -10 %",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 100.0,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "'was not in Auto', two of the copies 1 to 3, not 3, behind a jump of -10 %",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 100.0,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "'was in Auto', two of the copies 1 to 3, not 1, before Man goes to Auto",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 80.0,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "'was in Auto', two of the copies 1 to 3, not 2, before Man goes to Auto",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 80.0,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "'was in Auto', two of the copies 1 to 3, not 3, before Man goes to Auto",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 80.0,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "4000 into copy 1 of the integral, no number into two others, behind a jump of -10 %",
+   "ok": true,
+   "seen": {
+    "DiffUp": 22.746,
+    "DiffDn": -19.279,
+    "Off1": 428.717,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.503,
+    "EndSp": 0.0,
+    "OutBefore": 100.0,
+    "nHit": 3
+   }
+  },
+  {
+   "check": "4000 into copy 2 of the integral, no number into two others, behind a jump of -10 %",
+   "ok": true,
+   "seen": {
+    "DiffUp": 22.746,
+    "DiffDn": -19.279,
+    "Off1": 428.717,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.503,
+    "EndSp": 0.0,
+    "OutBefore": 100.0,
+    "nHit": 3
+   }
+  },
+  {
+   "check": "4000 into copy 3 of the integral, no number into two others, behind a jump of -10 %",
+   "ok": true,
+   "seen": {
+    "DiffUp": 22.746,
+    "DiffDn": -19.279,
+    "Off1": 428.717,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.503,
+    "EndSp": 0.0,
+    "OutBefore": 100.0,
+    "nHit": 3
+   }
+  },
+  {
+   "check": "4000 into two of the copies 1 to 3 of the integral, not 1, behind a jump of -10 %",
+   "ok": true,
+   "seen": {
+    "DiffUp": 22.746,
+    "DiffDn": -19.279,
+    "Off1": 428.717,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.503,
+    "EndSp": 0.0,
+    "OutBefore": 100.0,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "4000 into two of the copies 1 to 3 of the integral, not 2, behind a jump of -10 %",
+   "ok": true,
+   "seen": {
+    "DiffUp": 22.746,
+    "DiffDn": -19.279,
+    "Off1": 428.717,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.503,
+    "EndSp": 0.0,
+    "OutBefore": 100.0,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "4000 into two of the copies 1 to 3 of the integral, not 3, behind a jump of -10 %",
+   "ok": true,
+   "seen": {
+    "DiffUp": 22.746,
+    "DiffDn": -19.279,
+    "Off1": 428.717,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.503,
+    "EndSp": 0.0,
+    "OutBefore": 100.0,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "no write",
+   "ok": true,
+   "seen": {
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "Off1": 0.0,
+    "SpUp": 0.0,
+    "SpDn": 0.0,
+    "EndDiff": 0.0,
+    "EndSp": 0.0,
+    "OutBefore": 40.0,
+    "nHit": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

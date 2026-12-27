@@ -52,3 +52,33 @@ FLK, starts that LibMotor counts: 4 of 14 checks fail
   FAIL  feedback missing for 0.5 s, three times: no start more, no fault: Starts 7
   FAIL  off and on, the feedback falls late and comes again: one start: Starts 8
   FAIL  feedback without a command: no start: Starts 9
+
+
+2026-12-27, DevLib, 1.0.8.0 (Examples), soft PLC Control Win V3 x64: the two new tests of 1.0.9 on the version before. All kinds of writes must fail there.
+Made from the records of these runs. Up and down: most that the output stood above and below the twin's, %; off: s with more than 1 % between them, of 540 s; end: difference after 10 min; Sp: the same for the set value in force.
+1.0.8 has one copy of the last mode and of the remembered output, and a flag xInit for "never called"; three copies of the others.
+How to read two of the marks. The three runs of A4s with 4000 ran with a limit of 60 % and passed it (51.84 %); they are marked FAIL afterwards, against the 30 % that the test has today.
+CNT "feedback 11 s later without a command: no start" fails only because the start before it was lost: 1.0.8 counted nothing there, and that is right.
+
+A4s (LibPid)
+  FAIL  'it was in Cas' in the middle of a ramp: up 0.0, down -16.397, off 517 s, end -16.397; Sp up 0.0, down -16.667; OpSp in the end -16.667
+  FAIL  'never called' in the middle of a ramp: up 39.333, down -1.109, off 103 s, end 0.094; Sp up 19.65, down 0.0; OpSp in the end 0.0
+  FAIL  the remembered output 90 while the measurement is bad: up 50.0, down 0.0, off 530 s, end 3.166; Sp up 0.0, down 0.0; OpSp in the end 0.0
+  FAIL  'was not in Auto', all copies but 1, behind a jump of -10 %: up 22.746, down -19.279, off 429 s, end 0.503; Sp up 0.0, down 0.0; OpSp in the end 0.0
+  FAIL  'was not in Auto', all copies but 2, behind a jump of -10 %: up 22.746, down -19.279, off 429 s, end 0.503; Sp up 0.0, down 0.0; OpSp in the end 0.0
+  FAIL  'was not in Auto', all copies but 3, behind a jump of -10 %: up 22.746, down -19.279, off 429 s, end 0.503; Sp up 0.0, down 0.0; OpSp in the end 0.0
+  FAIL  'was in Auto', all copies but 1, before Man goes to Auto: up 0.0, down -80.0, off 540 s, end -1.156; Sp up 0.0, down 0.0; OpSp in the end 0.0
+  FAIL  'was in Auto', all copies but 2, before Man goes to Auto: up 0.0, down -80.0, off 540 s, end -1.156; Sp up 0.0, down 0.0; OpSp in the end 0.0
+  FAIL  'was in Auto', all copies but 3, before Man goes to Auto: up 0.0, down -80.0, off 540 s, end -1.156; Sp up 0.0, down 0.0; OpSp in the end 0.0
+  FAIL  4000 into copy 1 of the integral, no number into two others, behind a jump of -10 %: up 51.84, down 0.0, off 539 s, end 50.095; Sp up 0.0, down 0.0; OpSp in the end 0.0
+  FAIL  4000 into copy 2 of the integral, no number into two others, behind a jump of -10 %: up 51.84, down 0.0, off 539 s, end 50.095; Sp up 0.0, down 0.0; OpSp in the end 0.0
+  FAIL  4000 into copy 3 of the integral, no number into two others, behind a jump of -10 %: up 51.84, down 0.0, off 539 s, end 50.095; Sp up 0.0, down 0.0; OpSp in the end 0.0
+  ok    no write: up 0.0, down 0.0, off 0 s, end 0.0; Sp up 0.0, down 0.0; OpSp in the end 0.0
+  (the three runs with 4000 were run with a limit of 60 %; with the limit of the test as it stands now, 30 %, they fail)
+
+CNT (LibMotor). The test ends its first part when a copy does not exist; the start counter stood at 2 all the time
+  FAIL  FALSE into xCount, then the feedback: one start: {"Starts": 2}
+  FAIL  xCoun2 can be written: "Failed"
+  ok    no feedback for 3 s: fault 1, the command is gone: {"FaultCode": 1, "RunCmd": false}
+  FAIL  the contactor pulls in 2 s after the fault: one start: {"Starts": 2}
+  FAIL  feedback 11 s later without a command: no start: {"Starts": 2}

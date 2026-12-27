@@ -7,6 +7,8 @@ One block, `FB_Tune`, measures a loop with a relay test (Åström and Hägglund)
 with `LibPid` of the library [devlib](../devlib/README.md) (version 1.0.8), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them.
 [PROMPT.md](PROMPT.md) says the task in a user's words.
 
+**The records here were made on DevLib 1.0.8. A new project takes the newest version installed, with this repository that is 1.0.9: on that one this example has not been built or run.**
+
 **Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 68 of 68 tests, one of them (T12) a restart of the PLC
 (`results.txt`, `results-restart.txt` and one record each in `results/`, with date, library version and a checksum of the sources), and the pages by mouse in both styles, two browsers at the same time (`results-page.txt`). No I/O, no real valve, no real plant.
 

@@ -90,7 +90,10 @@ VAR
     xPerm : BOOL;
     xFb : BOOL;
     xFbOld : BOOL;
-    xCount : BOOL; // a start by command whose feedback has not come yet: only that one is counted
+    xCount : BOOL; // a start by command whose feedback has not come yet: only that one is counted. In three copies: two of them are right
+    xCoun2 : BOOL;
+    xCoun3 : BOOL;
+    rGone : LREAL; // s since the command has gone: a contactor that pulls in later than FbTime has started the motor all the same
     xOvl : BOOL;
     xSimFb : BOOL;
     xSimOld : BOOL;
@@ -148,6 +151,7 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     tFault : BOOL;
     tFaultCode : INT;
     tTripped : BOOL;
+    tCount : BOOL;
     tFirstOut : INT;
     tStatus : WORD;
 END_VAR
@@ -387,9 +391,17 @@ IF xCmd AND NOT tSim AND NOT xOutOld THEN // the contactor pulls in: a start for
     END_FOR
     aAge[1] := 0.0;
     xCount := TRUE;
+    xCoun2 := TRUE;
+    xCoun3 := TRUE;
 END_IF
-IF NOT xCmd THEN
-    xCount := FALSE;
+tCount := (xCount AND xCoun2) OR (xCount AND xCoun3) OR (xCoun2 AND xCoun3);
+IF xCmd OR NOT LibNumL(ADR(rGone)) THEN
+    rGone := 0.0;
+ELSE
+    rGone := MIN(rGone + tCyc, 1000.0);
+    IF rGone > 10.0 THEN
+        tCount := FALSE;
+    END_IF
 END_IF
 xOutOld := xCmd AND NOT tSim;
 Out := xOutOld;
@@ -414,8 +426,8 @@ IF NOT LibNumL(ADR(tSecSvc)) THEN
     END_IF
 END_IF
 IF NOT tSim THEN
-    IF xFb AND NOT xFbOld AND xCount THEN // a feedback that was missing for a moment is no start
-        xCount := FALSE;
+    IF xFb AND NOT xFbOld AND tCount THEN // a feedback that was missing for a moment is no start
+        tCount := FALSE;
         tStarts := tStarts + 1;
         tStartsSvc := tStartsSvc + 1;
     END_IF
@@ -425,6 +437,9 @@ IF NOT tSim THEN
     END_IF
 END_IF
 xFbOld := xFb;
+xCount := tCount;
+xCoun2 := tCount;
+xCoun3 := tCount;
 IF fbSvc.Q THEN
     tSecSvc := 0.0;
     tStartsSvc := 0;

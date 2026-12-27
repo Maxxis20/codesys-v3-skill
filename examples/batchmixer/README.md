@@ -6,6 +6,7 @@ of [devlib](../devlib/README.md) (`LibMotor`, `LibValve`, `LibAnalog`, `LibPid`)
 
 **State (2026-12-27): works on a soft PLC, Control Win V3 x64, with DevLib 1.0.8.** 169 tests pass and a whole batch run by mouse, all on one build. The faults that the last reader had found are repaired, each with a test that
 failed on the blocks before (V1 to V9, `results-before-2.txt`); what is left stands under "Known and open".
+**The records here were made on DevLib 1.0.8. A new project takes the newest version installed, with this repository that is 1.0.9: on that one this example has not been built or run.**
 
 **Bench only.** The interlocks here are program, not safety functions. The page "Model" writes faults into the plant model.
 

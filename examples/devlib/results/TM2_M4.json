@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 17:28",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "b5d4d7a15a",
- "lib_sources_sha256": "7f51b1b223dcca5d",
+ "date": "2026-12-27 22:06",
+ "library": "DevLib, 1.0.9.0 (Examples)",
+ "sources": "5077f0b1d8",
+ "lib_sources_sha256": "073c934d952b1fc7",
  "stimulus": "StartWin 120 s, 7 starts in 60 s; TS 0.5 from the test: about five times real time",
  "samples": [],
  "checks": [
@@ -77,17 +77,17 @@
    "check": "inside the window",
    "ok": true,
    "seen": {
-    "aAge[6]": 59.5,
-    "StartWait": 60.5
+    "aAge[6]": 60.0,
+    "StartWait": 60.0
    }
   },
   {
    "check": "allowed again",
    "ok": true,
-   "after_s": 60.5,
+   "after_s": 60.0,
    "allowed_s": [
-    57.5,
-    62.5
+    57.0,
+    62.0
    ]
   },
   {

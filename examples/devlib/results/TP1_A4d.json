@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 17:28",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "b5d4d7a15a",
- "lib_sources_sha256": "7f51b1b223dcca5d",
+ "date": "2026-12-27 22:06",
+ "library": "DevLib, 1.0.9.0 (Examples)",
+ "sources": "5077f0b1d8",
+ "lib_sources_sha256": "073c934d952b1fc7",
  "stimulus": "NaN, infinity and 3E38 into the memory of the block, in Auto with a ramp and a D part",
  "samples": [],
  "checks": [
@@ -16,7 +16,7 @@
    }
   },
   {
-   "check": "15 numbers in the memory, four values each: Out, Sp, Err, PvUsed, rXOld, rLast, rSimX, rI, rI2, rI3, rD, rSp, fbDev.ET, aGood[1], aGood[16]",
+   "check": "18 numbers in the memory, four values each: Out, Sp, Err, PvUsed, rXOld, rLast, rLast2, rLast3, rSimX, rI, rI2, rI3, rI4, rD, rSp, fbDev.ET, aGood[1], aGood[16]",
    "ok": true,
    "wrong": []
   },

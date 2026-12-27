@@ -477,15 +477,15 @@ def test_TS1_A4l(d):
                     side(d, f"{what}, jump {jump:+.0f} %, error {err:+.0f} %, Ti {ti:.0f}, Td {td:.0f}: as with a derivative that starts at 0", 1, Err=err, Kase=kase, Kp=2.0, Ti=ti, Td=td, Jump=jump)
 
 
-@case("TP1", "4000 written into the three copies of the integral in Auto, one in each call, 0.2 s after a jump of the measurement of 1 %, or of 10 % (output at its limit), Td 10 and 0: the integral comes back without the derivative in it")
+@case("TP1", "4000 written into the four copies of the integral in Auto, one in each call, 0.2 s after a jump of the measurement of 1 %, or of 10 % (output at its limit), Td 10 and 0: the integral comes back without the derivative in it")
 def test_TS1_A4m(d):
     for jump in 1.0, -1.0, 10.0, -10.0:
         for err in 5.0, -5.0:
             for ti, td in (120.0, 10.0), (0.0, 10.0), (120.0, 0.0):
-                side(d, f"jump {jump:+.0f} %, error {err:+.0f} %, Ti {ti:.0f}, Td {td:.0f}: as if nobody had written", 3, Err=err, Kase=6, Kp=2.0, Ti=ti, Td=td, Jump=jump)
+                side(d, f"jump {jump:+.0f} %, error {err:+.0f} %, Ti {ti:.0f}, Td {td:.0f}: as if nobody had written", 4, Err=err, Kase=6, Kp=2.0, Ti=ti, Td=td, Jump=jump)
 
 
-@case("TP1", "three different numbers in the three copies of the integral, 0.2 s after a jump of the measurement of 1 or 10 %, Td 10 and 0: no two agree, the integral starts again from the output; what that costs")
+@case("TP1", "three different numbers in three of the four copies of the integral, 0.2 s after a jump of the measurement of 1 or 10 %, Td 10 and 0: no two agree, the integral starts again from the output; what that costs")
 def test_TS1_A4n(d):
     for jump in 1.0, -1.0, 10.0, -10.0:
         for err in 5.0, -5.0:
@@ -521,15 +521,33 @@ def test_TW1_A4o(d):
         twins(d, place, name, 1, 0.0)
 
 
+@case("TP1", "POSSIBLE values written by a client in one gap between two calls, in a ramp of the set value, during a bad measurement, behind a jump and before Man goes to Auto, beside a twin: what each costs, with its sign")
+def test_TW2_A4s(d):
+    p, runs = d.p, [(f"{name}, copy {c}", what, c, 0.0) for what, name in ((1, "'it was in Cas' in the middle of a ramp"), (2, "'never called' in the middle of a ramp"), (3, "the remembered output 90 while the measurement is bad")) for c in (1, 2, 3)]
+    runs += [(f"'was not in Auto', two of the copies 1 to 3, not {c}, behind a jump of -10 %", 4, c, 0.0) for c in (1, 2, 3)] + [(f"'was in Auto', two of the copies 1 to 3, not {c}, before Man goes to Auto", 5, c, 0.0) for c in (1, 2, 3)]
+    runs += [(f"4000 into copy {c} of the integral, no number into two others, behind a jump of -10 %", 6, c, 30.0) for c in (1, 2, 3)] + [(f"4000 into two of the copies 1 to 3 of the integral, not {c}, behind a jump of -10 %", 8, c, 30.0) for c in (1, 2, 3)] + [("no write", 7, 1, 0.0)]
+    for part in [runs[k:k + 7] for k in range(0, len(runs), 7)]:      # seven rigs
+        for i, (_, what, copy, _) in enumerate(part, 1):
+            for n, v in ("What", what), ("Copy", copy), ("Go", True):
+                p.write(f"Writes.T[{i}].{n}", v)
+        end = time.time() + 30
+        while any(p.get(f"Writes.T[{i}].{n}") for i in range(1, len(part) + 1) for n in ("Go", "Busy")) and time.time() < end:
+            time.sleep(0.05)
+        for i, (name, what, copy, most) in enumerate(part, 1):
+            r = {n: round(p.get(f"Writes.T[{i}].{n}"), 3) for n in ("DiffUp", "DiffDn", "Off1", "SpUp", "SpDn", "EndDiff", "EndSp", "OutBefore", "nHit")}
+            run = not p.get(f"Writes.T[{i}].Go") and not p.get(f"Writes.T[{i}].Busy") and r["nHit"] == (0 if what == 7 else 1 if what < 4 else 2 if what < 6 or what == 8 else 3)
+            d.rec["checks"].append({"check": name, "ok": run and max(r["DiffUp"], -r["DiffDn"]) <= most and r["EndSp"] == 0, "seen": r})
+
+
 @case("TP1", "the same into two copies of the integral in the same call: the third one is still a number and is taken")
 def test_TW1_A4p(d):
     for place, name in (6, "copies 1 and 2"), (7, "copies 1 and 3"), (8, "copies 2 and 3"):
         twins(d, place, name, 2, 0.0)
 
 
-@case("TP1", "the same into all three copies in the same call: nothing is left, the integral starts from the output; what that costs")
+@case("TP1", "the same into all four copies in the same call: nothing is left, the integral starts from the output; what that costs")
 def test_TW1_A4q(d):
-    twins(d, 9, "all three copies", 3, 100.0)
+    twins(d, 9, "all four copies", 4, 100.0)
     worst = max(c["seen"]["Diff"] for c in d.rec["checks"])
     d.rec["checks"].append({"check": "the test sees a lost integral", "ok": worst > 5.0, "seen": worst})
 
@@ -553,6 +571,24 @@ def test_TM3_FLK(d):
     d.set(AutoCmd=False); time.sleep(0.3); d.set(AutoCmd=True); time.sleep(0.3); d.set(RunFb=False); time.sleep(0.3); d.set(RunFb=True)
     d.eq("off and on, the feedback falls late and comes again: one start", Starts=n + 2, StartsSvc=s + 2)
     d.set(AutoCmd=False); time.sleep(0.3); d.set(RunFb=False); time.sleep(0.3); d.set(RunFb=True); d.eq("feedback without a command: no start", Starts=n + 2, StartsSvc=s + 2)
+    d.set(RunFb=False); motor(d, 0)
+
+
+@case("TM3", "a client writes FALSE into the memory 'a start whose feedback has not come yet', once into each copy, between the command and the feedback; and a feedback that comes 2 s after the fault 'no feedback': the start is counted")
+def test_TM3_CNT(d):
+    for name in ("xCount", "xCoun2", "xCoun3"):
+        motor(d, 2); d.set(MaxStarts=0, FbTime=5.0, FbLoss=2.0); time.sleep(0.3); n = d.get("Starts")
+        d.set(AutoCmd=True); time.sleep(0.4)
+        try:
+            d.set(**{name: False})
+        except Exception as e:                               # up to 1.0.8 there was one copy
+            d.rec["checks"].append({"check": f"{name} can be written", "ok": False, "seen": type(e).__name__}); break
+        time.sleep(0.2); d.set(RunFb=True); time.sleep(0.3); d.eq(f"FALSE into {name}, then the feedback: one start", Starts=n + 1)
+        d.set(AutoCmd=False); time.sleep(0.3); d.set(RunFb=False); time.sleep(0.3); motor(d, 0)
+    motor(d, 2); d.set(MaxStarts=0, FbTime=2.0, FbLoss=2.0); time.sleep(0.3); n = d.get("Starts")
+    d.set(AutoCmd=True); time.sleep(3.0); d.eq("no feedback for 3 s: fault 1, the command is gone", FaultCode=1, RunCmd=False)
+    time.sleep(1.0); d.set(RunFb=True); time.sleep(0.3); d.eq("the contactor pulls in 2 s after the fault: one start", Starts=n + 1)
+    d.set(AutoCmd=False, RunFb=False); time.sleep(11.0); d.set(RunFb=True); time.sleep(0.3); d.eq("feedback 11 s later without a command: no start", Starts=n + 1)
     d.set(RunFb=False); motor(d, 0)
 
 

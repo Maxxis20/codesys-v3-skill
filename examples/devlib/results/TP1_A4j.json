@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 17:28",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "b5d4d7a15a",
- "lib_sources_sha256": "7f51b1b223dcca5d",
+ "date": "2026-12-27 22:06",
+ "library": "DevLib, 1.0.9.0 (Examples)",
+ "sources": "5077f0b1d8",
+ "lib_sources_sha256": "073c934d952b1fc7",
  "stimulus": "limits of the set value tightened while it stands outside of the new ones, SpRate 600 per minute: it goes there on the ramp, without a step",
  "samples": [],
  "checks": [
@@ -19,7 +19,7 @@
    "check": "no step",
    "ok": true,
    "seen": {
-    "Sp": 76.0
+    "Sp": 77.0
    }
   },
   {
@@ -32,7 +32,7 @@
   {
    "check": "on the ramp to the new limit",
    "ok": true,
-   "after_s": 2.6,
+   "after_s": 2.7,
    "allowed_s": [
     1.5,
     4.0

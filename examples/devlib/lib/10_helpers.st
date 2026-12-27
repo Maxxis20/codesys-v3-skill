@@ -101,6 +101,29 @@ END_VAR
 LibNumL := (pVal^[1] AND DWORD#16#7FF00000) < DWORD#16#42700000;
 END_FUNCTION
 
+// how many of four copies of a number say the same as the first one, itself included; 0 = the first one is no number
+FUNCTION INTERNAL LibVotes : INT
+VAR_INPUT
+    rOne : LREAL;
+    rB : LREAL;
+    rC : LREAL;
+    rD : LREAL;
+END_VAR
+LibVotes := 0;
+IF LibNumL(ADR(rOne)) THEN
+    LibVotes := 1;
+    IF LibNumL(ADR(rB)) AND_THEN rB = rOne THEN
+        LibVotes := LibVotes + 1;
+    END_IF
+    IF LibNumL(ADR(rC)) AND_THEN rC = rOne THEN
+        LibVotes := LibVotes + 1;
+    END_IF
+    IF LibNumL(ADR(rD)) AND_THEN rD = rOne THEN
+        LibVotes := LibVotes + 1;
+    END_IF
+END_IF
+END_FUNCTION
+
 // Takes a parameter over for this call. The pin is read ONCE, that copy is checked, and the block calculates with nothing but the copy (pUse, a VAR_TEMP that
 // no client can reach): a client may write the pin at any moment, also between a check and the use. No number: the last good one is taken and put back
 // into the pin. xLim, for a limit or a delay: one that is only too large to calculate with, but a number, becomes 1E12 with its sign. A limit that

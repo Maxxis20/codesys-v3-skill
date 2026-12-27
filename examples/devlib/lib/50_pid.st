@@ -57,22 +57,27 @@ VAR
     fbRst : LibEdge;
     fbAck : LibEdge;
     fbDev : LibDelay;
-    nModeOld : INT := -1;
-    xInit : BOOL;
+    nModeOld : INT := -1; // the mode of the last call, in three copies; -1 = never called. A new copy says nothing until it is written, so an online change does nothing
+    nModeOl2 : INT := -1;
+    nModeOl3 : INT := -1;
     xBad : BOOL;
     xBadOld : BOOL;
     rXOld : REAL; // the PV of the last call
     rLast : REAL; // the output of the last call. The pins are written at the end and never read back: a client may have written them
+    rLast2 : REAL := -1.0; // its second and third copy; -1 = not written yet
+    rLast3 : REAL := -1.0;
     rSimX : LREAL;
     rI : LREAL;
-    rI2 : LREAL; // its second and third copy
+    rI2 : LREAL; // three more copies
     rI3 : LREAL;
+    rI4 : LREAL;
     rD : LREAL;
     rSp : LREAL; // the ramp, finer than the pin
     xPid : BOOL;
-    xPidOld : BOOL; // PID in the last call, and its second and third copy
+    xPidOld : BOOL; // PID in the last call, and three more copies
     xPidOl2 : BOOL;
     xPidOl3 : BOOL;
+    xPidOl4 : BOOL;
     xDevOld : BOOL;
     xExtOld : BOOL;
 END_VAR
@@ -122,6 +127,16 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     tSimX : LREAL;
     tInt : LREAL;
     tInt2 : LREAL;
+    tInt4 : LREAL;
+    tOut2 : REAL;
+    tOut3 : REAL;
+    nOld : INT; // mode of the last call
+    nTrue : INT;
+    n1 : INT; // how many copies of the integral say the same as this one, itself included; 0 = no number
+    n2 : INT;
+    n3 : INT;
+    n4 : INT;
+    nMost : INT;
     tInt3 : LREAL;
     xWas : BOOL; // PID in the last call
     xN1 : BOOL; // the copies are numbers
@@ -202,31 +217,51 @@ tDer := rD;
 tSimX := rSimX;
 tXOld := rXOld;
 tRamp := rSp;
-IF NOT LibNum(ADR(tOut)) OR_ELSE tOut < 0.0 OR_ELSE tOut > 100.0 THEN
+tOut2 := rLast2;
+tOut3 := rLast3;
+xN1 := LibNum(ADR(tOut)) AND_THEN tOut >= 0.0 AND_THEN tOut <= 100.0;
+xN2 := LibNum(ADR(tOut2)) AND_THEN tOut2 >= 0.0 AND_THEN tOut2 <= 100.0;
+xN3 := LibNum(ADR(tOut3)) AND_THEN tOut3 >= 0.0 AND_THEN tOut3 <= 100.0;
+IF (xN1 AND xN2) AND_THEN tOut = tOut2 THEN
+    ;
+ELSIF (xN1 AND xN3) AND_THEN tOut = tOut3 THEN
+    ;
+ELSIF (xN2 AND xN3) AND_THEN tOut2 = tOut3 THEN
+    tOut := tOut2;
+ELSIF NOT xN1 OR nModeOl2 <> -1 OR nModeOl3 <> -1 THEN // at the first call the first copy stands alone
     tOut := LIMIT(0.0, tOpOut, 100.0); // OpOut follows the output in every mode but Man: the last good one
 END_IF
 tInt2 := rI2;
 tInt3 := rI3;
-xWas := (xPidOld AND xPidOl2) OR (xPidOld AND xPidOl3) OR (xPidOl2 AND xPidOl3); // two of three: one write does not start the integral again
-xN1 := LibNumL(ADR(tInt));
-xN2 := LibNumL(ADR(tInt2));
-xN3 := LibNumL(ADR(tInt3));
-// the block writes all three alike. When they differ, one was written from outside: the two that agree are right. No limit here: after Man to Auto with a large error the integral is rightly far outside of 0 to 100
-IF (xN1 AND xN2) AND_THEN tInt = tInt2 THEN
+tInt4 := rI4;
+// The block writes all copies alike. When they differ, a client wrote some of them: what most of them say is right. No limit for the integral: after Man to Auto with a large error it is rightly far outside of 0 to 100
+nOld := nModeOld;
+IF nOld <> nModeOl2 AND nOld <> nModeOl3 THEN
+    IF nModeOl2 = nModeOl3 AND nModeOl2 <> -1 THEN
+        nOld := nModeOl2;
+    ELSIF nModeOl2 <> -1 OR nModeOl3 <> -1 THEN // no two agree
+        nOld := nMode;
+    END_IF
+END_IF
+nTrue := BOOL_TO_INT(xPidOld) + BOOL_TO_INT(xPidOl2) + BOOL_TO_INT(xPidOl3) + BOOL_TO_INT(xPidOl4);
+xWas := nTrue > 2 OR (nTrue = 2 AND nOld >= 2 AND NOT Trk AND NOT tForced); // two against two: what else is known of the last call
+n1 := LibVotes(tInt, tInt2, tInt3, tInt4);
+n2 := LibVotes(tInt2, tInt, tInt3, tInt4);
+n3 := LibVotes(tInt3, tInt, tInt2, tInt4);
+n4 := LibVotes(tInt4, tInt, tInt2, tInt3);
+nMost := MAX(MAX(n1, n2), MAX(n3, n4));
+nTrue := n1 + n2 + n3 + n4;
+IF nMost = 0 OR (nMost = 1 AND nTrue > 1) OR nTrue = 8 THEN // no number left, no two agree, or two against two: I is set from the present output, as at a start
+    tInt := 0.0;
+    xWas := FALSE;
+ELSIF n1 = nMost THEN // also one good copy that is left alone
     ;
-ELSIF (xN1 AND xN3) AND_THEN tInt = tInt3 THEN
-    ;
-ELSIF (xN2 AND xN3) AND_THEN tInt2 = tInt3 THEN
+ELSIF n2 = nMost THEN
     tInt := tInt2;
-ELSIF xN1 AND NOT xN2 AND NOT xN3 THEN // what is no number has no vote: one good copy that is left alone is kept
-    ;
-ELSIF xN2 AND NOT xN1 AND NOT xN3 THEN
-    tInt := tInt2;
-ELSIF xN3 AND NOT xN1 AND NOT xN2 THEN
+ELSIF n3 = nMost THEN
     tInt := tInt3;
 ELSE
-    tInt := 0.0;
-    xWas := FALSE; // no two agree: I is set from the present output, as at a start
+    tInt := tInt4;
 END_IF
 IF NOT LibNumL(ADR(tDer)) THEN
     tDer := 0.0;
@@ -264,13 +299,15 @@ IF ABS(tXOld - tPvLo) > 100.0 * rSpan THEN // far away from the span: no PV of t
     tPvUsed := tXOld;
 END_IF
 
-IF nMode <> nModeOld THEN
-    IF nModeOld = 3 THEN
+IF nMode <> nOld THEN
+    IF nOld = 3 THEN
         tOpSp := tSp;
         OpSp := tOpSp;
     END_IF
-    nModeOld := nMode;
 END_IF
+nModeOld := nMode;
+nModeOl2 := nMode;
+nModeOl3 := nMode;
 Mode := nMode;
 
 // PV, or in Sim the loop-back, with the sign that makes the loop stable
@@ -306,10 +343,9 @@ IF tRamp < tPvLo - rSpan OR tRamp > tPvLo + 2.0 * rSpan THEN // far outside of t
     tRamp := rTgt;
 END_IF // inside the span, after the limits were tightened: it goes to the new limit on the ramp, without a step
 rStep := tSpRate / 60.0 * LREAL_TO_REAL(tCyc);
-IF NOT xInit THEN
+IF nOld = -1 THEN // the first call
     tRamp := rTgt;
     tXOld := tPvUsed;
-    xInit := TRUE;
 ELSIF tSpRate > 0.0 THEN
     tRamp := LIMIT(tRamp - rStep, REAL_TO_LREAL(rTgt), tRamp + rStep);
 ELSE
@@ -361,11 +397,14 @@ END_IF
 xPidOld := xPid;
 xPidOl2 := xPid;
 xPidOl3 := xPid;
+xPidOl4 := xPid;
 AtLim := xPid AND (tU >= rOutHi - 0.0001 OR tU <= rOutLo + 0.0001);
 IF LibNumL(ADR(tU)) THEN // the last look before it is the output
     tOut := LREAL_TO_REAL(tU);
 END_IF
 rLast := tOut;
+rLast2 := tOut;
+rLast3 := tOut;
 Out := tOut;
 Sp := tSp;
 Err := tErr;
@@ -375,6 +414,7 @@ rSimX := tSimX;
 rI := tInt;
 rI2 := tInt;
 rI3 := tInt;
+rI4 := tInt;
 rD := tDer;
 rSp := tRamp;
 IF nMode <> 1 OR tTrkOn THEN

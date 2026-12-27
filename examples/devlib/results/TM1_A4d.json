@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 17:28",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "b5d4d7a15a",
- "lib_sources_sha256": "7f51b1b223dcca5d",
+ "date": "2026-12-27 22:06",
+ "library": "DevLib, 1.0.9.0 (Examples)",
+ "sources": "5077f0b1d8",
+ "lib_sources_sha256": "073c934d952b1fc7",
  "stimulus": "NaN, infinity and 3E38 into the memory of the block",
  "samples": [],
  "checks": [
@@ -17,7 +17,7 @@
    }
   },
   {
-   "check": "13 numbers in the memory, four values each: RunHrs, RunHrsSvc, StartWait, rSec, rSecSvc, aAge[1], aAge[32], fbNoOn.ET, fbNoOff.ET, fbLost.ET, fbSim.ET, aGood[1], aGood[5]",
+   "check": "14 numbers in the memory, four values each: RunHrs, RunHrsSvc, StartWait, rSec, rSecSvc, aAge[1], aAge[32], rGone, fbNoOn.ET, fbNoOff.ET, fbLost.ET, fbSim.ET, aGood[1], aGood[5]",
    "ok": true,
    "wrong": []
   },
@@ -25,7 +25,7 @@
    "check": "the PLC kept running",
    "ok": true,
    "seen": {
-    "RunHrs": 0.00688916677609086
+    "RunHrs": 0.015668055042624474
    }
   },
   {

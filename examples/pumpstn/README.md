@@ -3,6 +3,7 @@
 One pump type, one station type, three stations in a chain with telemetry, a plant model, and operator pages in a dark and a light style. The pump, the
 level measurement and the level controller are built on the library of [devlib](../devlib/README.md), version 1.0.8 (`LibMotor`, `LibAnalog`, `LibPid`).
 A project keeps the version it was made with: after an update of the library run `./build.sh new`. `./build.sh load` prints the version in use.
+**The records here were made on DevLib 1.0.8. A new project takes the newest version installed, with this repository that is 1.0.9: on that one this example has not been built or run.**
 
 **Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 79 of 79 tests of one station, 5 of 5 of the chain, a restart during an overflow (`results.txt`, one record a test in
 `results/`, each with date, version of the library and checksum of the sources), and the pages operated by mouse in both styles (`results-page.txt`).
@@ -197,7 +198,7 @@ OPC UA shows whole blocks here, for the tests. In a plant give clients write acc
 | set values `P_Set`, inside their limits and in order | works with them; they are the operator's |
 | `OpMode`, `ManSpd`, `ByHours`, `TariffOn` and the buttons | as if the operator had done it. A pump in Manual still stops at the low float and at a fault |
 | any number that is possible, into a measured value, a total, run hours, a baseline, a record of an overflow | not recognised. A measured value is right again in the next call, a total stays wrong; a baseline until "New baseline" |
-| 1E11 into the memory of the level controller or the filter of the level | the controller goes on as before (also for a possible number in one of the three copies of the integral), the filter from the measurement (with DevLib 1.0.4 the speed stayed at a limit) |
+| 1E11 into the memory of the level controller or the filter of the level | the controller goes on as before (also for a possible number in one of the three copies of the integral that DevLib 1.0.8 keeps), the filter from the measurement (with DevLib 1.0.4 the speed stayed at a limit) |
 | outputs of the step charts (`fbSupply.Ok`, `OnGen`, `fbClean.Busy`, `Run`, `Rev`) | right again in the next call, and nothing of it stays: a pump in Manual runs on (B21) |
 | flags of a step (`fbSupply.MainsRun._x`), one write | no step or two are active: the chart starts again, a minute without pumps, or a cleaning that ends (B23) |
 | flags of two steps between the same two calls, the active one FALSE and another one TRUE | not recognised, one step is active as it should be: the chart goes on from there. `fbClean.Backwards`: the pump turns backwards for the time of a cleaning, also one without a converter, and is flushed; `fbSupply.GenRun` or `MainsRun`: the pumps start before the supply has been stable for its time |
