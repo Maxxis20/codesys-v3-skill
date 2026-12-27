@@ -1,0 +1,2261 @@
+{
+ "date": "2026-12-27 17:28",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "b5d4d7a15a",
+ "lib_sources_sha256": "7f51b1b223dcca5d",
+ "stimulus": "FALSE written once into each copy of the memory of the mode (it was in Auto in the last call), 0.2 s after a jump of the measurement, beside a twin: the integral must not start again from the output",
+ "samples": [],
+ "checks": [
+  {
+   "check": "NaN into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3 of the memory of the mode, FALSE; the kind has no meaning here, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

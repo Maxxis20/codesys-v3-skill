@@ -1,8 +1,8 @@
-2026-12-27 07:01, DevLib, 1.0.7.0 (Examples), sources 4e62edd6a3, soft PLC Control Win V3 x64
-lane TM3 lost its connection: repeated once
-lane TP1 lost its connection: repeated once
+2026-12-27 17:23, DevLib, 1.0.8.0 (Examples), sources b5d4d7a15a, soft PLC Control Win V3 x64
+lane TA1 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane PLANT lost its connection, repeat 1. Before the loss: 0 passed, failed: none
 --- TM1
-test_TM1_M1                              9.8 s  PASS
+test_TM1_M1                              9.9 s  PASS
 test_TM1_M2                              3.0 s  PASS
 test_TM1_M3                              3.9 s  PASS
 test_TM1_M6                             11.7 s  PASS
@@ -14,65 +14,71 @@ test_TM1_A4c                             7.1 s  PASS
 test_TM1_A4f                             2.9 s  PASS
 10 of 10 passed
 --- TM2
-test_TM2_M4                             26.6 s  PASS
-test_TM2_M9                             12.8 s  PASS
+test_TM2_M4                             26.7 s  PASS
+test_TM2_M9                             12.9 s  PASS
 test_TM2_M10                             7.2 s  PASS
 3 of 3 passed
 --- TM3
-test_TM3_M5                             26.1 s  PASS
-1 of 1 passed
+test_TM3_M5                             26.3 s  PASS
+test_TM3_FLK                             9.0 s  PASS
+2 of 2 passed
 --- TV1
 test_TV1_A4d                             9.1 s  PASS
 test_TV1_A4c                             3.7 s  PASS
 test_TV1_V1                             16.2 s  PASS
 test_TV1_V2                              2.6 s  PASS
 test_TV1_V3                              9.0 s  PASS
-test_TV1_SIM                            12.0 s  PASS
+test_TV1_SIM                            11.9 s  PASS
 6 of 6 passed
 --- TA1
 test_TA1_A4d                            13.0 s  PASS
 test_TA1_A4c                            20.8 s  PASS
 test_TA1_A4f                             3.8 s  PASS
-test_TA1_A4h                            13.3 s  PASS
+test_TA1_A4h                            13.1 s  PASS
 test_TA1_A1                              4.7 s  PASS
 test_TA1_A2                             12.2 s  PASS
-test_TA1_A3                              6.7 s  PASS
-test_TA1_A4                              7.9 s  PASS
+test_TA1_A3                              6.6 s  PASS
+test_TA1_A4                              7.8 s  PASS
 test_TA1_A5                              7.4 s  PASS
 test_TA1_A4e                             2.8 s  PASS
 10 of 10 passed
 --- TP1
 test_TP1_A4d                            15.1 s  PASS
-test_TP1_A4c                            20.6 s  PASS
+test_TP1_A4c                            20.5 s  PASS
 test_TP1_A4e                             6.8 s  PASS
-test_TP1_A4h                            44.3 s  PASS
+test_TP1_A4h                            44.2 s  PASS
 test_TP1_A4i                            14.2 s  PASS
 test_TP1_A4j                             7.8 s  PASS
-test_TP1_A4k                            18.1 s  PASS
-test_TP1_A4l                            24.1 s  PASS
-test_TP1_A4m                            24.1 s  PASS
-test_TP1_A4n                            24.4 s  PASS
-test_TP1_A4o                            65.6 s  PASS
-test_TP1_A4p                            39.3 s  KNOWN FAULT  LibPid 1.0.7 throws the last good copy away, repaired in 1.0.8; 150 of 150 checks fail
-test_TP1_A4q                            13.2 s  PASS
-test_TP1_P2                              3.7 s  PASS
+test_TP1_P2                              3.6 s  PASS
 test_TP1_PC                              6.8 s  PASS
-test_TP1_P5                              5.1 s  PASS
-test_TP1_SIM                            51.5 s  PASS
-17 of 17 passed, 1 of them a known fault
+test_TP1_P5                              5.2 s  PASS
+test_TP1_SIM                            51.4 s  PASS
+10 of 10 passed
+--- TS1
+test_TS1_A4k                            18.5 s  PASS
+test_TS1_A4l                            24.3 s  PASS
+test_TS1_A4m                            24.0 s  PASS
+test_TS1_A4n                            24.5 s  PASS
+4 of 4 passed
+--- TW1
+test_TW1_A4o                            68.3 s  PASS
+test_TW1_A4p                            41.2 s  PASS
+test_TW1_A4q                            13.6 s  PASS
+test_TW1_A4r                            40.7 s  PASS
+4 of 4 passed
 --- TP2
-test_TP2_TRK                            28.3 s  PASS
+test_TP2_TRK                            28.5 s  PASS
 test_TP2_P3                             39.1 s  PASS
-test_TP2_P6                              2.1 s  PASS
+test_TP2_P6                              2.2 s  PASS
 test_TP2_P4                             19.6 s  PASS
 4 of 4 passed
 --- PLANT
 test_PLANT_A4g                           2.9 s  PASS
 test_PLANT_D1                           36.4 s  PASS
-test_PLANT_D2                            6.3 s  PASS
-test_PLANT_D3                            3.5 s  PASS
+test_PLANT_D2                            6.2 s  PASS
+test_PLANT_D3                            3.6 s  PASS
 test_PLANT_D4                           15.2 s  PASS
-test_PLANT_D5                            3.7 s  PASS
+test_PLANT_D5                            3.6 s  PASS
 test_PLANT_P02                           3.1 s  PASS
 7 of 7 passed
-57 tests passed, 1 known faults, 8 lanes, exit code 0
+60 tests passed, 0 known faults, 10 lanes, exit code 0

@@ -3,7 +3,7 @@
 FUNCTION_BLOCK FB_TWIN
 VAR_INPUT
     Go : BOOL; // starts; the block clears it
-    Place : INT; // 1 to 3 one copy of the integral; 4 the output it remembers; 5 the pin Out; 6 copies 1 and 2; 7 copies 1 and 3; 8 copies 2 and 3; 9 all three
+    Place : INT; // 1 to 3 one copy of the integral; 4 the output it remembers; 5 the pin Out; 6 copies 1 and 2; 7 copies 1 and 3; 8 copies 2 and 3; 9 all three; 10 to 12 FALSE into one copy of the memory of the mode
     Kind : INT; // 1 NaN, 2 infinite, 3 minus infinite, 4 2E12, 5 -2E12
     Jump : REAL; // of the measurement 25 s after the start, %
     Jump2 : REAL; // a second one in the pass of the write, %
@@ -13,6 +13,8 @@ END_VAR
 VAR_OUTPUT
     Busy : BOOL;
     Diff : REAL; // largest difference of the two outputs from the write on, %
+    DiffUp : REAL; // most that the output of the block stood above the other one, %
+    DiffDn : REAL; // most below it, a negative number
     OffTime : REAL; // seconds in which they were more than 0.05 % apart
     OutBefore : REAL; // of the second one, in the pass before the write
     OutRight : REAL; // of the second one, in the pass of the write
@@ -32,6 +34,7 @@ VAR_TEMP
     rOut : REAL;
     rAbs : REAL;
     pBits : POINTER TO DWORD;
+    pFlag : POINTER TO BOOL;
 END_VAR
 IF Go THEN
     Go := FALSE;
@@ -39,6 +42,8 @@ IF Go THEN
     nPass := 0;
     x := 0.0;
     Diff := 0.0;
+    DiffUp := 0.0;
+    DiffDn := 0.0;
     OffTime := 0.0;
     nHit := 0;
     nBad := 0;
@@ -79,6 +84,15 @@ FOR k := 1 TO 300 DO
         ELSIF Place = 5 THEN
             NoNumR(ADR(Lib.Out), Kind);
             nHit := nHit + 1;
+        ELSIF Place >= 10 AND Place <= 12 THEN
+            pFlag := ADR(Lib.xPidOld);
+            IF Place = 11 THEN
+                pFlag := ADR(Lib.xPidOl2);
+            ELSIF Place = 12 THEN
+                pFlag := ADR(Lib.xPidOl3);
+            END_IF
+            pFlag^ := FALSE;
+            nHit := nHit + 1;
         END_IF
     END_IF
     CallPid(Lib, rPv, Ti, Td, nPass);
@@ -96,6 +110,8 @@ FOR k := 1 TO 300 DO
             nBad := nBad + BOOL_TO_INT(rOut < 0.0 OR rOut > 100.0);
             rAbs := ABS(rOut - Twin.Out);
             Diff := MAX(Diff, rAbs);
+            DiffUp := MAX(DiffUp, rOut - Twin.Out);
+            DiffDn := MIN(DiffDn, rOut - Twin.Out);
             IF rAbs > 0.05 THEN
                 OffTime := OffTime + 0.1;
             END_IF

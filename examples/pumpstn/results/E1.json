@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26 23:34",
- "library": "DevLib, 1.0.7.0 (Examples)",
+ "date": "2026-12-27 17:39",
+ "library": "DevLib, 1.0.8.0 (Examples)",
  "sources": "190a28dab6",
  "stimulus": "one dry day without and one with the tariff; hours above 1.5 x the median of the day are dear; then a storm in a dear hour",
  "checks": [

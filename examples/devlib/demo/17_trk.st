@@ -34,7 +34,11 @@ VAR_OUTPUT
     OutBefore : REAL;
     LvlBefore : REAL;
     Diff : REAL; // largest difference of the two outputs, %
+    DiffUp : REAL; // most that the output of the block stood above the other one, %
+    DiffDn : REAL; // most below it, a negative number
     LvlDiff : REAL; // of the two levels, %
+    LvlUp : REAL; // most that the level of the block stood above the other one, %
+    LvlDn : REAL; // most below it, a negative number
     OffTime : REAL; // seconds with more than 1 % between the outputs
     OutShut : REAL; // largest output from 1 s after the command to shut until the command to open
     LvlMax : REAL; // after the command to open
@@ -55,7 +59,11 @@ IF Go THEN
     Busy := TRUE;
     n := 0;
     Diff := 0.0;
+    DiffUp := 0.0;
+    DiffDn := 0.0;
     LvlDiff := 0.0;
+    LvlUp := 0.0;
+    LvlDn := 0.0;
     OffTime := 0.0;
     OutShut := 0.0;
     LvlMax := 0.0;
@@ -75,7 +83,11 @@ FOR k := 1 TO 150 DO
     ELSIF n > 24000 THEN
         rAbs := ABS(A.Out - B.Out);
         Diff := MAX(Diff, rAbs);
+        DiffUp := MAX(DiffUp, A.Out - B.Out);
+        DiffDn := MIN(DiffDn, A.Out - B.Out);
         LvlDiff := MAX(LvlDiff, ABS(A.Lvl - B.Lvl));
+        LvlUp := MAX(LvlUp, A.Lvl - B.Lvl);
+        LvlDn := MIN(LvlDn, A.Lvl - B.Lvl);
         IF rAbs > 1.0 THEN
             OffTime := OffTime + 0.1;
         END_IF

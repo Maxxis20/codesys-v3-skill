@@ -1,7 +1,7 @@
 # pumpstn: wastewater pumping station with three pumps, and a chain of three stations
 
 One pump type, one station type, three stations in a chain with telemetry, a plant model, and operator pages in a dark and a light style. The pump, the
-level measurement and the level controller are built on the library of [devlib](../devlib/README.md), version 1.0.7 (`LibMotor`, `LibAnalog`, `LibPid`).
+level measurement and the level controller are built on the library of [devlib](../devlib/README.md), version 1.0.8 (`LibMotor`, `LibAnalog`, `LibPid`).
 A project keeps the version it was made with: after an update of the library run `./build.sh new`. `./build.sh load` prints the version in use.
 
 **Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 79 of 79 tests of one station, 5 of 5 of the chain, a restart during an overflow (`results.txt`, one record a test in
@@ -179,7 +179,7 @@ Other agents read the blocks three times, and the faults found in another build 
 
 ## Known limits
 
-- **A running feedback that is missing for a moment counts as one more start** of that pump in the display (`LibMotor`); the level control goes on: missing for 0.5 and 2 s, the speed stayed within 0.25 % of a station without the fault (lab run, no record here).
+- **A running feedback that is missing for a moment** is no start any more (`LibMotor` of DevLib 1.0.8; up to 1.0.7 it counted one more in the display; test FLK of [devlib](../devlib/README.md)), and the level control goes on: missing for 0.5 and 2 s, the speed stayed within 0.25 % of a station without the fault (lab run, no record here).
 - The level controller takes its integral from one measured value when it takes over: "`LibPid` starts from ONE measured value" in [devlib](../devlib/README.md).
 - **A transmitter that reads too little** is found only when a float or the weir contradicts it: at 1.0 m too little the pumps start at a true 2.2 m, and
   nothing reports it until the high float lifts at 2.3 m.

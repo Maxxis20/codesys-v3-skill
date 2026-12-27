@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27 12:22",
- "library": "DevLib, 1.0.7.0 (Examples)",
+ "date": "2026-12-27 17:53",
+ "library": "DevLib, 1.0.8.0 (Examples)",
  "sources": "0488dab8a3",
  "test": "G11b",
  "what": "a PI without a D part: no PID rule, no Ti of 0, no Td; NaN and infinity to its band and Ti",

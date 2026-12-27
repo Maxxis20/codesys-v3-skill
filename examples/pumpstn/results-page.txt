@@ -1,4 +1,4 @@
-2026-12-26 23:37, DevLib, 1.0.7.0 (Examples), sources 190a28dab6, soft PLC Control Win V3 x64
+2026-12-27 17:52, DevLib, 1.0.8.0 (Examples), sources 190a28dab6, soft PLC Control Win V3 x64
 ok    colour 10 590 12181F
 ok    click 1474 662
 ok    until G.Link[1].Cut=TRUE 3  after 0.0 s
@@ -65,7 +65,7 @@ ok    until G.Sta[2].P[1].OpMode=2 3  after 0.0 s
 ok    click 1267 77
 ok    wait 1
 ok    click 1214 219
-ok    until G.Sta[2].P[2].OpMode=0 3  after 0.1 s
+ok    until G.Sta[2].P[2].OpMode=0 3  after 0.0 s
 ok    enter 1505 307 85
 ok    until G.Sta[2].P[2].ManSpd=85 3  after 0.0 s
 ok    enter 1505 307 100

@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26 23:32",
- "library": "DevLib, 1.0.7.0 (Examples)",
+ "date": "2026-12-27 17:41",
+ "library": "DevLib, 1.0.8.0 (Examples)",
  "sources": "190a28dab6",
  "stimulus": "Station 2 put to 2.20 m with its pumps off; then the link of Station 2 cut",
  "checks": [
@@ -12,7 +12,7 @@
   {
    "check": "starts at 1.80 m",
    "ok": true,
-   "level": 1.801
+   "level": 1.802
   },
   {
    "check": "one pump at its lowest speed",
@@ -23,7 +23,7 @@
   {
    "check": "past its own 2.10 m it pumps as always",
    "ok": true,
-   "level": 2.114,
+   "level": 2.115,
    "running": 3
   },
   {
@@ -44,22 +44,22 @@
   "       6 s  Station 2  2.200 m  alarm no pump",
   "      33 s  Station 2  2.200 m  alarm high level",
   "      38 s  Station 1  0.951 m  alarm hold",
-  "     480 s  Station 3  1.200 m  start Pump02",
-  "     676 s  Station 1  1.801 m  start Pump02",
-  "     684 s  Station 3  0.597 m  stop Pump02",
-  "     730 s  Station 2  2.300 m  alarm high float",
-  "     923 s  Station 1  2.102 m  start Pump03",
-  "     923 s  Station 1  2.102 m  gone  hold",
-  "     930 s  Station 2  2.724 m  alarm overflow",
-  "     933 s  Station 1  2.115 m  start Pump01",
-  "     953 s  Station 1  2.115 m  alarm high level",
-  "     976 s  Station 1  2.044 m  gone  high level",
+  "     482 s  Station 3  1.201 m  start Pump02",
+  "     676 s  Station 1  1.802 m  start Pump02",
+  "     685 s  Station 3  0.597 m  stop Pump02",
+  "     731 s  Station 2  2.300 m  alarm high float",
+  "     922 s  Station 1  2.103 m  start Pump03",
+  "     922 s  Station 1  2.103 m  gone  hold",
+  "     930 s  Station 2  2.725 m  alarm overflow",
+  "     932 s  Station 1  2.115 m  start Pump01",
+  "     952 s  Station 1  2.116 m  alarm high level",
+  "     976 s  Station 1  2.045 m  gone  high level",
   "    1220 s  Station 1  0.593 m  stop Pump02",
-  "    1225 s  Station 1  0.565 m  stop Pump03",
+  "    1225 s  Station 1  0.566 m  stop Pump03",
   "    1226 s  Station 1  0.563 m  alarm hold",
   "    1230 s  Station 1  0.548 m  stop Pump01",
-  "    1453 s  Station 1  0.548 m  alarm no data",
-  "    1573 s  Station 1  0.548 m  gone  hold"
+  "    1452 s  Station 1  0.548 m  alarm no data",
+  "    1572 s  Station 1  0.548 m  gone  hold"
  ],
  "verdict": "pass"
 }

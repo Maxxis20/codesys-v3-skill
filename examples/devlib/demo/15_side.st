@@ -16,6 +16,8 @@ END_VAR
 VAR_OUTPUT
     Busy : BOOL;
     Diff : REAL; // largest difference of the outputs, %
+    DiffUp : REAL; // most that the output of the block stood above the other one, %
+    DiffDn : REAL; // most below it, a negative number
     DiffLate : REAL; // the same without the time of the disturbance and five times the filter of the derivative after it
     OutLib : REAL; // 15 s after the disturbance began
     OutPlain : REAL;
@@ -53,6 +55,8 @@ IF Go THEN
     xAuto := FALSE;
     dwRnd := 12345;
     Diff := 0.0;
+    DiffUp := 0.0;
+    DiffDn := 0.0;
     DiffLate := 0.0;
     nHit := 0;
 END_IF
@@ -135,6 +139,8 @@ FOR k := 1 TO 300 DO
     IF nPass > 10 THEN // the first passes: the derivative of the library starts with its first measurement
         rAbs := ABS(Lib.Out - LREAL_TO_REAL(rOut));
         Diff := MAX(Diff, rAbs);
+        DiffUp := MAX(DiffUp, Lib.Out - LREAL_TO_REAL(rOut));
+        DiffDn := MIN(DiffDn, Lib.Out - LREAL_TO_REAL(rOut));
         IF nPass < 250 OR nPass >= 350 + REAL_TO_INT(5.0 * Td) THEN
             DiffLate := MAX(DiffLate, rAbs);
         END_IF

@@ -70,7 +70,9 @@ VAR
     rD : LREAL;
     rSp : LREAL; // the ramp, finer than the pin
     xPid : BOOL;
-    xPidOld : BOOL;
+    xPidOld : BOOL; // PID in the last call, and its second and third copy
+    xPidOl2 : BOOL;
+    xPidOl3 : BOOL;
     xDevOld : BOOL;
     xExtOld : BOOL;
 END_VAR
@@ -121,6 +123,7 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     tInt : LREAL;
     tInt2 : LREAL;
     tInt3 : LREAL;
+    xWas : BOOL; // PID in the last call
     xN1 : BOOL; // the copies are numbers
     xN2 : BOOL;
     xN3 : BOOL;
@@ -204,6 +207,7 @@ IF NOT LibNum(ADR(tOut)) OR_ELSE tOut < 0.0 OR_ELSE tOut > 100.0 THEN
 END_IF
 tInt2 := rI2;
 tInt3 := rI3;
+xWas := (xPidOld AND xPidOl2) OR (xPidOld AND xPidOl3) OR (xPidOl2 AND xPidOl3); // two of three: one write does not start the integral again
 xN1 := LibNumL(ADR(tInt));
 xN2 := LibNumL(ADR(tInt2));
 xN3 := LibNumL(ADR(tInt3));
@@ -214,9 +218,15 @@ ELSIF (xN1 AND xN3) AND_THEN tInt = tInt3 THEN
     ;
 ELSIF (xN2 AND xN3) AND_THEN tInt2 = tInt3 THEN
     tInt := tInt2;
+ELSIF xN1 AND NOT xN2 AND NOT xN3 THEN // what is no number has no vote: one good copy that is left alone is kept
+    ;
+ELSIF xN2 AND NOT xN1 AND NOT xN3 THEN
+    tInt := tInt2;
+ELSIF xN3 AND NOT xN1 AND NOT xN2 THEN
+    tInt := tInt3;
 ELSE
     tInt := 0.0;
-    xPidOld := FALSE; // no two agree: I is set from the present output, as at a start
+    xWas := FALSE; // no two agree: I is set from the present output, as at a start
 END_IF
 IF NOT LibNumL(ADR(tDer)) THEN
     tDer := 0.0;
@@ -340,7 +350,7 @@ ELSIF NOT xPid THEN
     END_IF
     tU := tOpOut;
 ELSE
-    IF NOT xPidOld THEN
+    IF NOT xWas THEN
         tDer := 0.0; // the derivative starts here: a jump of the measurement just before would else go into the integral with the wrong sign and stay there for the time of Ti
         tInt := LIMIT(rOutLo, tOut, rOutHi) - REAL_TO_LREAL(rKp) * tErr; // from inside the limits: else the output waits at the limit until the integral has made up the gap
     ELSIF rTi > 0.0 AND NOT (tOut >= rOutHi - 0.0001 AND tErr > 0.0) AND NOT (tOut <= rOutLo + 0.0001 AND tErr < 0.0) THEN
@@ -349,6 +359,8 @@ ELSE
     tU := LIMIT(rOutLo, REAL_TO_LREAL(rKp) * tErr + tInt + tDer, rOutHi);
 END_IF
 xPidOld := xPid;
+xPidOl2 := xPid;
+xPidOl3 := xPid;
 AtLim := xPid AND (tU >= rOutHi - 0.0001 OR tU <= rOutLo + 0.0001);
 IF LibNumL(ADR(tU)) THEN // the last look before it is the output
     tOut := LREAL_TO_REAL(tU);

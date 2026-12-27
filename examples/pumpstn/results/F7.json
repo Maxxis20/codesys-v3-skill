@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26 23:34",
- "library": "DevLib, 1.0.7.0 (Examples)",
+ "date": "2026-12-27 17:39",
+ "library": "DevLib, 1.0.8.0 (Examples)",
  "sources": "190a28dab6",
  "stimulus": "no voltage at the pumps for 5 min, the mains signal stays; two pumps ran",
  "checks": [

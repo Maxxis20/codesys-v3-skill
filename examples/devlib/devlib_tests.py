@@ -449,7 +449,7 @@ def test_TP1_A4j(d):
 
 
 @case("TP1", "the controller beside the plain law of a PID, on the same loop in the PLC: Man 40 % to Auto with an error of +45 and -45 %, then one sample 60 % off, a set value that crosses the measurement for 10 s, or noise")
-def test_TP1_A4k(d):
+def test_TS1_A4k(d):
     for kase, what in (1, "one sample 60 % off"), (2, "set value on the other side for 10 s"), (3, "noise of 2 %"):
         for err in 45.0, -45.0:
             for ti, td in (120.0, 0.0), (120.0, 10.0), (0.0, 0.0):
@@ -464,12 +464,12 @@ def side(d, what, hits, most=0.05, **k):
     end = time.time() + 20
     while (p.get(x + "Go") or p.get(x + "Busy")) and time.time() < end:
         time.sleep(0.02)
-    r = {n: round(p.get(x + n), 3) for n in ("Diff", "DiffLate", "OutLib", "OutPlain", "IntPlain", "nHit")}
+    r = {n: round(p.get(x + n), 3) for n in ("Diff", "DiffUp", "DiffDn", "DiffLate", "OutLib", "OutPlain", "IntPlain", "nHit")}
     d.rec["checks"].append({"check": what, "ok": not p.get(x + "Go") and not p.get(x + "Busy") and r["Diff"] < most and r["nHit"] == hits, "seen": r})
 
 
 @case("TP1", "the measurement jumps by 40 % 0.3 s before the controller takes over, from Man or from tracking, Td 10 and 0: the derivative of the jump must not stay in the integral")
-def test_TP1_A4l(d):
+def test_TS1_A4l(d):
     for kase, what in (4, "Man to Auto"), (5, "end of tracking"):
         for jump in 40.0, -40.0:
             for err in 5.0, -5.0:
@@ -478,7 +478,7 @@ def test_TP1_A4l(d):
 
 
 @case("TP1", "4000 written into the three copies of the integral in Auto, one in each call, 0.2 s after a jump of the measurement of 1 %, or of 10 % (output at its limit), Td 10 and 0: the integral comes back without the derivative in it")
-def test_TP1_A4m(d):
+def test_TS1_A4m(d):
     for jump in 1.0, -1.0, 10.0, -10.0:
         for err in 5.0, -5.0:
             for ti, td in (120.0, 10.0), (0.0, 10.0), (120.0, 0.0):
@@ -486,7 +486,7 @@ def test_TP1_A4m(d):
 
 
 @case("TP1", "three different numbers in the three copies of the integral, 0.2 s after a jump of the measurement of 1 or 10 %, Td 10 and 0: no two agree, the integral starts again from the output; what that costs")
-def test_TP1_A4n(d):
+def test_TS1_A4n(d):
     for jump in 1.0, -1.0, 10.0, -10.0:
         for err in 5.0, -5.0:
             for ti, td in (120.0, 10.0), (0.0, 10.0), (120.0, 0.0):
@@ -509,30 +509,51 @@ def twins(d, place, name, hits, most):
         while any(p.get(f"Twins.T[{i}].{n}") for i in range(1, 6) for n in ("Go", "Busy")) and time.time() < end:
             time.sleep(0.02)
         for i, kind in enumerate(KIND, 1):
-            r = {n: round(p.get(f"Twins.T[{i}].{n}"), 3) for n in ("Diff", "OffTime", "OutBefore", "OutRight", "OutLib", "nHit", "nBad")}
+            r = {n: round(p.get(f"Twins.T[{i}].{n}"), 3) for n in ("Diff", "DiffUp", "DiffDn", "OffTime", "OutBefore", "OutRight", "OutLib", "nHit", "nBad")}
             run = not p.get(f"Twins.T[{i}].Go") and not p.get(f"Twins.T[{i}].Busy")
             d.rec["checks"].append({"check": f"{kind} into {name}, jump {jump:+.0f} %" + (f", {jump2:+.0f} % in the pass of the write" if jump2 else "") + f", Ti {ti:.0f}, Td {td:.0f}",
                                     "ok": run and r["Diff"] <= most and r["nHit"] == hits and r["nBad"] == 0, "seen": r})
 
 
 @case("TP1", "NaN, infinite and beyond 1.1E12 written into each single copy of the integral, into the remembered output and into the pin Out, in Auto, 0.2 s after a jump of the measurement, beside a twin without the write: as if nobody had written")
-def test_TP1_A4o(d):
+def test_TW1_A4o(d):
     for place, name in (1, "copy 1"), (2, "copy 2"), (3, "copy 3"), (4, "the remembered output"), (5, "the pin Out"):
         twins(d, place, name, 1, 0.0)
 
 
-@case("TP1", "the same into two copies of the integral in the same call: the third one is still a number and should be taken",
-      known="LibPid 1.0.7 throws the last good copy away, repaired in 1.0.8")
-def test_TP1_A4p(d):
+@case("TP1", "the same into two copies of the integral in the same call: the third one is still a number and is taken")
+def test_TW1_A4p(d):
     for place, name in (6, "copies 1 and 2"), (7, "copies 1 and 3"), (8, "copies 2 and 3"):
         twins(d, place, name, 2, 0.0)
 
 
 @case("TP1", "the same into all three copies in the same call: nothing is left, the integral starts from the output; what that costs")
-def test_TP1_A4q(d):
+def test_TW1_A4q(d):
     twins(d, 9, "all three copies", 3, 100.0)
     worst = max(c["seen"]["Diff"] for c in d.rec["checks"])
     d.rec["checks"].append({"check": "the test sees a lost integral", "ok": worst > 5.0, "seen": worst})
+
+
+@case("TP1", "FALSE written once into each copy of the memory of the mode (it was in Auto in the last call), 0.2 s after a jump of the measurement, beside a twin: the integral must not start again from the output")
+def test_TW1_A4r(d):
+    for place in 10, 11, 12:
+        twins(d, place, f"copy {place - 9} of the memory of the mode, FALSE; the kind has no meaning here", 1, 0.0)
+
+
+@case("TM3", "the running feedback is missing for one or two calls and for 0.5 s while the command stays on, and it comes without a command: a start is counted only behind a command")
+def test_TM3_FLK(d):
+    motor(d, 2); d.set(MaxStarts=0, FbTime=5.0, FbLoss=2.0); time.sleep(0.3); n, s = d.get("Starts"), d.get("StartsSvc")
+    d.set(AutoCmd=True); time.sleep(0.4); d.eq("command, no feedback yet: not counted", Starts=n)
+    d.set(RunFb=True); d.eq("the feedback comes: one start", Starts=n + 1, StartsSvc=s + 1)
+    for secs, what in (0.1, "one or two calls"), (0.5, "0.5 s"):
+        for _ in range(3):
+            d.set(RunFb=False); time.sleep(secs); seen = d.get("Running"); d.set(RunFb=True); time.sleep(0.3)
+            d.rec["checks"].append({"check": f"the block has seen the feedback missing for {what}", "ok": seen is False, "seen": seen})
+        d.eq(f"feedback missing for {what}, three times: no start more, no fault", Starts=n + 1, StartsSvc=s + 1, Fault=False, RunCmd=True)
+    d.set(AutoCmd=False); time.sleep(0.3); d.set(AutoCmd=True); time.sleep(0.3); d.set(RunFb=False); time.sleep(0.3); d.set(RunFb=True)
+    d.eq("off and on, the feedback falls late and comes again: one start", Starts=n + 2, StartsSvc=s + 2)
+    d.set(AutoCmd=False); time.sleep(0.3); d.set(RunFb=False); time.sleep(0.3); d.set(RunFb=True); d.eq("feedback without a command: no start", Starts=n + 2, StartsSvc=s + 2)
+    d.set(RunFb=False); motor(d, 0)
 
 
 @case("TP2", "level loop of the demo: the open limit switch of the outlet valve is wrong for one call and 2 s, beside a twin: nothing; for 10 s: the valve trips; and both valves shut for 10 min, then open")
@@ -545,7 +566,7 @@ def test_TP2_TRK(d):
     while any(p.get(f"Trk.T[{i}].{n}") for i in range(1, 5) for n in ("Go", "Busy")) and time.time() < end:
         time.sleep(0.2)
     for i, (n, shut) in enumerate(runs, 1):
-        r = {k: round(p.get(f"Trk.T[{i}].{k}"), 3) for k in ("OutBefore", "LvlBefore", "Diff", "LvlDiff", "OffTime", "OutShut", "LvlMax", "Fault")}
+        r = {k: round(p.get(f"Trk.T[{i}].{k}"), 3) for k in ("OutBefore", "LvlBefore", "Diff", "DiffUp", "DiffDn", "LvlDiff", "LvlUp", "LvlDn", "OffTime", "OutShut", "LvlMax", "Fault")}
         run = not p.get(f"Trk.T[{i}].Go") and not p.get(f"Trk.T[{i}].Busy") and abs(r["LvlBefore"] - 50.0) < 1.0 and r["OutBefore"] > 60.0
         if shut:
             d.rec["checks"].append({"check": "shut for 10 min, then open: the control valve stays shut, the integral does not wind up", "ok": run and r["OutShut"] == 0.0 and r["LvlMax"] < 70.0 and not r["Fault"], "seen": r})

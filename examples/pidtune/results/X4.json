@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27 12:22",
- "library": "DevLib, 1.0.7.0 (Examples)",
+ "date": "2026-12-27 17:53",
+ "library": "DevLib, 1.0.8.0 (Examples)",
  "sources": "0488dab8a3",
  "test": "X4",
  "what": "set value, span, direction, group lock changed in the test",

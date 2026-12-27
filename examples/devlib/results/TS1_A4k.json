@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 07:09",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "4e62edd6a3",
- "lib_sources_sha256": "89c2cb5692c55364",
+ "date": "2026-12-27 17:28",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "b5d4d7a15a",
+ "lib_sources_sha256": "7f51b1b223dcca5d",
  "stimulus": "the controller beside the plain law of a PID, on the same loop in the PLC: Man 40 % to Auto with an error of +45 and -45 %, then one sample 60 % off, a set value that crosses the measurement for 10 s, or noise",
  "samples": [],
  "checks": [
@@ -11,6 +11,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 27.282,
     "OutPlain": 27.282,
@@ -23,6 +25,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 29.814,
     "OutPlain": 29.814,
@@ -35,6 +39,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
     "DiffLate": 0.0,
     "OutLib": 39.911,
     "OutPlain": 39.911,
@@ -47,6 +53,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 52.683,
     "OutPlain": 52.683,
@@ -59,6 +67,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 50.165,
     "OutPlain": 50.165,
@@ -71,6 +81,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
     "DiffLate": 0.0,
     "OutLib": 40.06,
     "OutPlain": 40.06,
@@ -83,6 +95,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 7.736,
     "OutPlain": 7.736,
@@ -95,6 +109,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 23.649,
     "OutPlain": 23.649,
@@ -107,6 +123,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 19.391,
     "OutPlain": 19.391,
@@ -119,6 +137,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 65.841,
     "OutPlain": 65.841,
@@ -131,6 +151,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 55.376,
     "OutPlain": 55.376,
@@ -143,6 +165,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 53.739,
     "OutPlain": 53.739,
@@ -155,6 +179,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 24.157,
     "OutPlain": 24.157,
@@ -167,6 +193,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 0.395,
     "OutPlain": 0.395,
@@ -179,6 +207,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
     "DiffLate": 0.0,
     "OutLib": 36.72,
     "OutPlain": 36.72,
@@ -191,6 +221,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 49.442,
     "OutPlain": 49.442,
@@ -203,6 +235,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": -0.0,
     "DiffLate": 0.0,
     "OutLib": 22.222,
     "OutPlain": 22.222,
@@ -215,6 +249,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
     "DiffLate": 0.0,
     "OutLib": 36.72,
     "OutPlain": 36.72,

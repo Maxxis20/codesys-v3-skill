@@ -1,0 +1,54 @@
+2026-12-27, DevLib, 1.0.7.0 (Examples), soft PLC Control Win V3 x64: the three new tests of 1.0.8 on the version before. All of them must fail there.
+Made from the output of these runs. Diff: largest difference to the twin, %; OffTime: s with more than 0.05 %, of 275 s behind the write. The direction was not recorded yet.
+
+A4p, two copies of the integral no number in the same call. Each line stands for five runs (NaN, infinite, -infinite, 2E12, -2E12) with the same result: 150 of 150 off
+  FAIL  copies 1 and 2, jump +1 %, Ti 120, Td 10: Diff 15.418, OffTime 274.908
+  FAIL  copies 1 and 2, jump -1 %, Ti 120, Td 10: Diff 15.418, OffTime 274.908
+  FAIL  copies 1 and 2, jump +10 %, Ti 120, Td 10: Diff 21.497, OffTime 274.808
+  FAIL  copies 1 and 2, jump -10 %, Ti 120, Td 10: Diff 40.896, OffTime 274.808
+  FAIL  copies 1 and 2, jump +10 %, Ti 0, Td 10: Diff 21.655, OffTime 274.808
+  FAIL  copies 1 and 2, jump -10 %, Ti 0, Td 10: Diff 40.799, OffTime 274.808
+  FAIL  copies 1 and 2, jump +40 %, Ti 120, Td 0: Diff 29.74, OffTime 274.808
+  FAIL  copies 1 and 2, jump -40 %, Ti 120, Td 0: Diff 16.283, OffTime 274.808
+  FAIL  copies 1 and 2, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0: Diff 38.466, OffTime 274.908
+  FAIL  copies 1 and 2, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0: Diff 58.732, OffTime 274.908
+  FAIL  copies 1 and 3, jump +1 %, Ti 120, Td 10: Diff 15.418, OffTime 274.908
+  FAIL  copies 1 and 3, jump -1 %, Ti 120, Td 10: Diff 15.418, OffTime 274.908
+  FAIL  copies 1 and 3, jump +10 %, Ti 120, Td 10: Diff 21.497, OffTime 274.808
+  FAIL  copies 1 and 3, jump -10 %, Ti 120, Td 10: Diff 40.896, OffTime 274.808
+  FAIL  copies 1 and 3, jump +10 %, Ti 0, Td 10: Diff 21.655, OffTime 274.808
+  FAIL  copies 1 and 3, jump -10 %, Ti 0, Td 10: Diff 40.799, OffTime 274.808
+  FAIL  copies 1 and 3, jump +40 %, Ti 120, Td 0: Diff 29.74, OffTime 274.808
+  FAIL  copies 1 and 3, jump -40 %, Ti 120, Td 0: Diff 16.283, OffTime 274.808
+  FAIL  copies 1 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0: Diff 38.466, OffTime 274.908
+  FAIL  copies 1 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0: Diff 58.732, OffTime 274.908
+  FAIL  copies 2 and 3, jump +1 %, Ti 120, Td 10: Diff 15.418, OffTime 274.908
+  FAIL  copies 2 and 3, jump -1 %, Ti 120, Td 10: Diff 15.418, OffTime 274.908
+  FAIL  copies 2 and 3, jump +10 %, Ti 120, Td 10: Diff 21.497, OffTime 274.808
+  FAIL  copies 2 and 3, jump -10 %, Ti 120, Td 10: Diff 40.896, OffTime 274.808
+  FAIL  copies 2 and 3, jump +10 %, Ti 0, Td 10: Diff 21.655, OffTime 274.808
+  FAIL  copies 2 and 3, jump -10 %, Ti 0, Td 10: Diff 40.799, OffTime 274.808
+  FAIL  copies 2 and 3, jump +40 %, Ti 120, Td 0: Diff 29.74, OffTime 274.808
+  FAIL  copies 2 and 3, jump -40 %, Ti 120, Td 0: Diff 16.283, OffTime 274.808
+  FAIL  copies 2 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0: Diff 38.466, OffTime 274.908
+  FAIL  copies 2 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0: Diff 58.732, OffTime 274.908
+
+A4r, FALSE into the memory of "it was in Auto" (1.0.7 has one copy of it). Each line is one run, done five times with the same result: 50 of 50 off
+  FAIL  jump +1 %, Ti 120, Td 10: Diff 15.418, OffTime 274.908
+  FAIL  jump -1 %, Ti 120, Td 10: Diff 15.418, OffTime 274.908
+  FAIL  jump +10 %, Ti 120, Td 10: Diff 21.497, OffTime 274.808
+  FAIL  jump -10 %, Ti 120, Td 10: Diff 40.896, OffTime 274.808
+  FAIL  jump +10 %, Ti 0, Td 10: Diff 21.655, OffTime 274.808
+  FAIL  jump -10 %, Ti 0, Td 10: Diff 40.799, OffTime 274.808
+  FAIL  jump +40 %, Ti 120, Td 0: Diff 29.74, OffTime 274.808
+  FAIL  jump -40 %, Ti 120, Td 0: Diff 16.283, OffTime 274.808
+  FAIL  jump +40 %, -39 % in the pass of the write, Ti 120, Td 0: Diff 38.466, OffTime 274.908
+  FAIL  jump -40 %, +39 % in the pass of the write, Ti 120, Td 0: Diff 58.732, OffTime 274.908
+
+FLK, starts that LibMotor counts: 4 of 14 checks fail
+  ok    command, no feedback yet: not counted: Starts 0
+  ok    the feedback comes: one start: Starts 1
+  FAIL  feedback missing for one or two calls, three times: no start more, no fault: Starts 4
+  FAIL  feedback missing for 0.5 s, three times: no start more, no fault: Starts 7
+  FAIL  off and on, the feedback falls late and comes again: one start: Starts 8
+  FAIL  feedback without a command: no start: Starts 9

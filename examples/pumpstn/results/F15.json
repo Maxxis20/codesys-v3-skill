@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26 23:35",
- "library": "DevLib, 1.0.7.0 (Examples)",
+ "date": "2026-12-27 17:42",
+ "library": "DevLib, 1.0.8.0 (Examples)",
  "sources": "190a28dab6",
  "stimulus": "restart of the controller during an overflow",
  "checks": [
@@ -8,12 +8,12 @@
    "check": "the controller was restarted: its counters that are not kept began again",
    "ok": true,
    "cycles": [
-    2891,
-    50
+    3863,
+    62
    ],
    "telegrams": [
-    57739,
-    1
+    57753,
+    2
    ]
   },
   {
@@ -33,8 +33,8 @@
   {
    "check": "the clock goes on",
    "ok": true,
-   "before": 1084921.0,
-   "after": 1084925.911
+   "before": 1084901.0,
+   "after": 1084907.103
   },
   {
    "check": "the same overflow, not a second one",
@@ -44,32 +44,32 @@
   {
    "check": "aOvf[1].M3 kept",
    "ok": true,
-   "before": 11.809,
-   "after": 11.967
+   "before": 11.816,
+   "after": 12.019
   },
   {
    "check": "aOvf[1].Dur kept",
    "ok": true,
    "before": 478.5,
-   "after": 483.411
+   "after": 484.503
   },
   {
    "check": "Today.M3 kept",
    "ok": true,
-   "before": 464.096,
-   "after": 464.096
+   "before": 463.551,
+   "after": 463.551
   },
   {
    "check": "Today.OvfM3 kept",
    "ok": true,
-   "before": 11.809,
-   "after": 11.967
+   "before": 11.816,
+   "after": 12.019
   },
   {
    "check": "P[1].Hours kept",
    "ok": true,
-   "before": 28.183,
-   "after": 28.183
+   "before": 28.188,
+   "after": 28.188
   },
   {
    "check": "P[1].Starts kept",
@@ -86,8 +86,8 @@
   {
    "check": "P[2].Hours kept",
    "ok": true,
-   "before": 27.638,
-   "after": 27.638
+   "before": 27.633,
+   "after": 27.633
   },
   {
    "check": "diagnosed faults known: flow meter, high float",
@@ -134,44 +134,44 @@
   {
    "check": "the overflow ended once, still one record",
    "ok": true,
-   "minutes": 10.334
+   "minutes": 10.352
   },
   {
    "check": "pumps ran after the restart",
    "ok": true,
-   "level": 0.956
+   "level": 0.953
   }
  ],
  "log": [],
  "before": {
   "aAlm[2]": true,
   "aUn[2]": false,
-  "aT0[2]": 1084332.5,
+  "aT0[2]": 1084312.5,
   "aAlm[10]": true,
   "aUn[10]": false,
-  "aT0[10]": 1084279.5,
+  "aT0[10]": 1084257.5,
   "aAlm[17]": true,
   "aUn[17]": false,
-  "aT0[17]": 1084100.5,
+  "aT0[17]": 1084080.5,
   "OvfCount": 2,
-  "aOvf[1].T0": 1084442.5,
-  "aOvf[1].M3": 11.809377553465257,
+  "aOvf[1].T0": 1084422.5,
+  "aOvf[1].M3": 11.816389959120048,
   "aOvf[1].Dur": 478.5,
-  "Today.M3": 464.09552556038045,
-  "Today.OvfM3": 11.809377553465257,
+  "Today.M3": 463.5507707829459,
+  "Today.OvfM3": 11.816389959120048,
   "MeterBad": true,
   "HfBad": true,
   "aUn[1]": true,
-  "aT0[1]": 1084452.5,
-  "P[1].Hours": 28.183195114135742,
+  "aT0[1]": 1084432.5,
+  "P[1].Hours": 28.187639236450195,
   "P[1].Starts": 276,
-  "P[1].CapBase": 34.98406219482422,
-  "P[2].Hours": 27.637500762939453,
-  "TStale": 1084279.0,
-  "T": 1084921.0,
-  "truth": 12.303256129159196,
-  "cycle": 2891,
-  "sent": 57739,
+  "P[1].CapBase": 34.98365020751953,
+  "P[2].Hours": 27.633472442626953,
+  "TStale": 1084257.0,
+  "T": 1084901.0,
+  "truth": 12.299619216096463,
+  "cycle": 3863,
+  "sent": 57753,
   "limit": [
    true,
    true,
@@ -183,27 +183,27 @@
  "after": {
   "aAlm[2]": true,
   "aUn[2]": false,
-  "aT0[2]": 1084332.5,
+  "aT0[2]": 1084312.5,
   "aAlm[10]": true,
   "aUn[10]": false,
-  "aT0[10]": 1084279.5,
+  "aT0[10]": 1084257.5,
   "aAlm[17]": true,
   "aUn[17]": false,
-  "aT0[17]": 1084100.5,
+  "aT0[17]": 1084080.5,
   "OvfCount": 2,
-  "aOvf[1].T0": 1084442.5,
-  "aOvf[1].M3": 11.966778742164257,
-  "aOvf[1].Dur": 483.41100000264123,
-  "Today.M3": 464.09552556038045,
-  "Today.OvfM3": 11.966778742164257,
+  "aOvf[1].T0": 1084422.5,
+  "aOvf[1].M3": 12.018969286925303,
+  "aOvf[1].Dur": 484.5030000049155,
+  "Today.M3": 463.5507707829459,
+  "Today.OvfM3": 12.018969286925303,
   "MeterBad": true,
   "HfBad": true,
   "aUn[1]": true,
-  "aT0[1]": 1084452.5,
-  "P[1].Hours": 28.183195114135742,
+  "aT0[1]": 1084432.5,
+  "P[1].Hours": 28.187639236450195,
   "P[1].Starts": 276,
-  "P[1].CapBase": 34.98406219482422,
-  "P[2].Hours": 27.637500762939453
+  "P[1].CapBase": 34.98365020751953,
+  "P[2].Hours": 27.633472442626953
  },
  "verdict": "pass"
 }

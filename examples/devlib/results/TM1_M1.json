@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 07:09",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "4e62edd6a3",
- "lib_sources_sha256": "89c2cb5692c55364",
+ "date": "2026-12-27 17:28",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "b5d4d7a15a",
+ "lib_sources_sha256": "7f51b1b223dcca5d",
  "stimulus": "Man start with the feedback blocked; later the feedback lost while running",
  "samples": [],
  "checks": [

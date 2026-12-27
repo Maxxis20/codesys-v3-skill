@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 07:09",
- "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "4e62edd6a3",
- "lib_sources_sha256": "89c2cb5692c55364",
+ "date": "2026-12-27 17:28",
+ "library": "DevLib, 1.0.8.0 (Examples)",
+ "sources": "b5d4d7a15a",
+ "lib_sources_sha256": "7f51b1b223dcca5d",
  "stimulus": "three different numbers in the three copies of the integral, 0.2 s after a jump of the measurement of 1 or 10 %, Td 10 and 0: no two agree, the integral starts again from the output; what that costs",
  "samples": [],
  "checks": [
@@ -11,6 +11,8 @@
    "ok": true,
    "seen": {
     "Diff": 15.045,
+    "DiffUp": 0.0,
+    "DiffDn": -15.045,
     "DiffLate": 15.045,
     "OutLib": 22.916,
     "OutPlain": 37.961,
@@ -23,6 +25,8 @@
    "ok": true,
    "seen": {
     "Diff": 15.42,
+    "DiffUp": 0.0,
+    "DiffDn": -15.42,
     "DiffLate": 15.42,
     "OutLib": 23.837,
     "OutPlain": 39.257,
@@ -35,6 +39,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.008,
+    "DiffUp": 0.0,
+    "DiffDn": -0.008,
     "DiffLate": 0.008,
     "OutLib": 37.517,
     "OutPlain": 37.525,
@@ -47,6 +53,8 @@
    "ok": true,
    "seen": {
     "Diff": 15.791,
+    "DiffUp": 0.0,
+    "DiffDn": -15.791,
     "DiffLate": 15.791,
     "OutLib": 24.633,
     "OutPlain": 40.424,
@@ -59,6 +67,8 @@
    "ok": true,
    "seen": {
     "Diff": 15.42,
+    "DiffUp": 0.0,
+    "DiffDn": -15.42,
     "DiffLate": 15.42,
     "OutLib": 23.837,
     "OutPlain": 39.257,
@@ -71,6 +81,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.015,
+    "DiffUp": 0.0,
+    "DiffDn": -0.015,
     "DiffLate": 0.015,
     "OutLib": 40.32,
     "OutPlain": 40.335,
@@ -83,6 +95,8 @@
    "ok": true,
    "seen": {
     "Diff": 15.791,
+    "DiffUp": 15.791,
+    "DiffDn": 0.0,
     "DiffLate": 15.791,
     "OutLib": 55.367,
     "OutPlain": 39.576,
@@ -95,6 +109,8 @@
    "ok": true,
    "seen": {
     "Diff": 15.42,
+    "DiffUp": 15.42,
+    "DiffDn": 0.0,
     "DiffLate": 15.42,
     "OutLib": 56.163,
     "OutPlain": 40.743,
@@ -107,6 +123,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.015,
+    "DiffUp": 0.015,
+    "DiffDn": -0.0,
     "DiffLate": 0.015,
     "OutLib": 39.68,
     "OutPlain": 39.665,
@@ -119,6 +137,8 @@
    "ok": true,
    "seen": {
     "Diff": 15.045,
+    "DiffUp": 15.045,
+    "DiffDn": 0.0,
     "DiffLate": 15.045,
     "OutLib": 57.084,
     "OutPlain": 42.039,
@@ -131,6 +151,8 @@
    "ok": true,
    "seen": {
     "Diff": 15.42,
+    "DiffUp": 15.42,
+    "DiffDn": 0.0,
     "DiffLate": 15.42,
     "OutLib": 56.163,
     "OutPlain": 40.743,
@@ -143,6 +165,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.008,
+    "DiffUp": 0.008,
+    "DiffDn": 0.0,
     "DiffLate": 0.008,
     "OutLib": 42.483,
     "OutPlain": 42.475,
@@ -155,6 +179,8 @@
    "ok": true,
    "seen": {
     "Diff": 21.344,
+    "DiffUp": 21.344,
+    "DiffDn": -19.638,
     "DiffLate": 19.638,
     "OutLib": 10.416,
     "OutPlain": 30.054,
@@ -167,6 +193,8 @@
    "ok": true,
    "seen": {
     "Diff": 21.655,
+    "DiffUp": 21.655,
+    "DiffDn": -20.532,
     "DiffLate": 20.532,
     "OutLib": 11.419,
     "OutPlain": 31.952,
@@ -179,6 +207,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.113,
+    "DiffUp": 0.0,
+    "DiffDn": -0.113,
     "DiffLate": 0.113,
     "OutLib": 27.782,
     "OutPlain": 27.894,
@@ -191,6 +221,8 @@
    "ok": true,
    "seen": {
     "Diff": 21.765,
+    "DiffUp": 20.823,
+    "DiffDn": -21.765,
     "DiffLate": 21.765,
     "OutLib": 10.667,
     "OutPlain": 32.432,
@@ -203,6 +235,8 @@
    "ok": true,
    "seen": {
     "Diff": 21.655,
+    "DiffUp": 21.655,
+    "DiffDn": -20.532,
     "DiffLate": 20.532,
     "OutLib": 11.419,
     "OutPlain": 31.952,
@@ -215,6 +249,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.119,
+    "DiffUp": 0.0,
+    "DiffDn": -0.119,
     "DiffLate": 0.119,
     "OutLib": 30.585,
     "OutPlain": 30.704,
@@ -227,6 +263,8 @@
    "ok": true,
    "seen": {
     "Diff": 42.002,
+    "DiffUp": 42.002,
+    "DiffDn": -24.107,
     "DiffLate": 42.002,
     "OutLib": 89.326,
     "OutPlain": 47.325,
@@ -239,6 +277,8 @@
    "ok": true,
    "seen": {
     "Diff": 40.799,
+    "DiffUp": 40.799,
+    "DiffDn": -24.059,
     "DiffLate": 40.799,
     "OutLib": 88.64,
     "OutPlain": 47.842,
@@ -251,6 +291,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.119,
+    "DiffUp": 0.119,
+    "DiffDn": 0.0,
     "DiffLate": 0.119,
     "OutLib": 49.415,
     "OutPlain": 49.296,
@@ -263,6 +305,8 @@
    "ok": true,
    "seen": {
     "Diff": 39.789,
+    "DiffUp": 39.789,
+    "DiffDn": -23.81,
     "DiffLate": 39.789,
     "OutLib": 89.52,
     "OutPlain": 49.731,
@@ -275,6 +319,8 @@
    "ok": true,
    "seen": {
     "Diff": 40.799,
+    "DiffUp": 40.799,
+    "DiffDn": -24.059,
     "DiffLate": 40.799,
     "OutLib": 88.64,
     "OutPlain": 47.842,
@@ -287,6 +333,8 @@
    "ok": true,
    "seen": {
     "Diff": 0.113,
+    "DiffUp": 0.113,
+    "DiffDn": 0.0,
     "DiffLate": 0.113,
     "OutLib": 52.218,
     "OutPlain": 52.106,

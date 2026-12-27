@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27 12:22",
- "library": "DevLib, 1.0.7.0 (Examples)",
+ "date": "2026-12-27 17:53",
+ "library": "DevLib, 1.0.8.0 (Examples)",
  "sources": "0488dab8a3",
  "test": "D4",
  "what": "dead time 4 times the lag (lag 5 s, gain 0.8): each rule applied, then a set value step of 5 %",

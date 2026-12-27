@@ -90,6 +90,7 @@ VAR
     xPerm : BOOL;
     xFb : BOOL;
     xFbOld : BOOL;
+    xCount : BOOL; // a start by command whose feedback has not come yet: only that one is counted
     xOvl : BOOL;
     xSimFb : BOOL;
     xSimOld : BOOL;
@@ -385,6 +386,10 @@ IF xCmd AND NOT tSim AND NOT xOutOld THEN // the contactor pulls in: a start for
         aAge[i] := aAge[i - 1];
     END_FOR
     aAge[1] := 0.0;
+    xCount := TRUE;
+END_IF
+IF NOT xCmd THEN
+    xCount := FALSE;
 END_IF
 xOutOld := xCmd AND NOT tSim;
 Out := xOutOld;
@@ -409,7 +414,8 @@ IF NOT LibNumL(ADR(tSecSvc)) THEN
     END_IF
 END_IF
 IF NOT tSim THEN
-    IF xFb AND NOT xFbOld THEN
+    IF xFb AND NOT xFbOld AND xCount THEN // a feedback that was missing for a moment is no start
+        xCount := FALSE;
         tStarts := tStarts + 1;
         tStartsSvc := tStartsSvc + 1;
     END_IF

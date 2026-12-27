@@ -1,4 +1,4 @@
-2026-12-26, one build, DevLib, 1.0.7.0 (Examples), sources 190a28dab6, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values and the events).
+2026-12-27, one build, DevLib, 1.0.8.0 (Examples), sources 190a28dab6, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values and the events).
 
 One station (tests.sh): 79 of 79
   P1   pass  4 checks  dry-weather inflow of the daily curve, 4 h

@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26 23:34",
- "library": "DevLib, 1.0.7.0 (Examples)",
+ "date": "2026-12-27 17:39",
+ "library": "DevLib, 1.0.8.0 (Examples)",
  "sources": "190a28dab6",
  "stimulus": "a low float that never goes down and a dead transmitter: 12 h at 5 l/s, 8 h at 10 l/s; the same with a frozen one",
  "checks": [
