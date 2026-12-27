@@ -1,16 +1,18 @@
+2026-12-27, sources 8c7ac00d5c (cat src/* | shasum), soft PLC Control Win V3 x64; for the first part
 gap.sh on the blocks here
-   DhSt: 8544 writes of NaN, the passes fill 12.4 of 20 ms; passes gone wrong (all three controllers): none
-test_1_structured_text                  45.1 s  PASS
-   DhFbd: 8640 writes of NaN, the passes fill 14.0 of 20 ms; passes gone wrong (all three controllers): none
-test_2_function_blocks                  45.2 s  PASS
-   DhLd: 8640 writes of NaN, the passes fill 11.9 of 20 ms; passes gone wrong (all three controllers): none
-test_3_ladder                           45.3 s  PASS
-   DhSt: 6860 writes of 1E11 and -1E11 into TS; summer stop still waits
-test_4_step_st                          40.3 s  PASS
-   DhFbd: 6880 writes of 1E11 and -1E11 into TS; summer stop still waits
-test_5_step_fbd                         40.3 s  PASS
-   DhLd: 6920 writes of 1E11 and -1E11 into TS; summer stop still waits
-test_6_step_ld                          40.2 s  PASS
+test_0_settle                           31.3 s  PASS
+   DhSt: 3072 writes of NaN, the passes fill 14.9 of 20 ms; passes gone wrong (all three controllers): none
+test_1_structured_text                  46.4 s  PASS
+   DhFbd: 8256 writes of NaN, the passes fill 15.0 of 20 ms; passes gone wrong (all three controllers): none
+test_2_function_blocks                  45.5 s  PASS
+   DhLd: 8256 writes of NaN, the passes fill 15.2 of 20 ms; passes gone wrong (all three controllers): none
+test_3_ladder                           45.6 s  PASS
+   DhSt: 6280 writes of 1E11 and -1E11 into TS; summer stop still waits
+test_4_step_st                          39.8 s  PASS
+   DhFbd: 6340 writes of 1E11 and -1E11 into TS; summer stop still waits
+test_5_step_fbd                         39.8 s  PASS
+   DhLd: 6340 writes of 1E11 and -1E11 into TS; summer stop still waits
+test_6_step_ld                          39.8 s  PASS
 6 of 6 passed
 
 The same rig on the blocks before (they checked a pin in place, the block read it again)

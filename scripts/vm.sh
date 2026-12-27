@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # vm.sh - reach the machine that runs CODESYS. Three transports (scripts/config.sh):
 #   local    the scripts run on that Windows machine itself, in Git Bash: PowerShell is started directly
-#   ssh      the machine is reached with OpenSSH (key login, PowerShell as the remote shell, an administrator)
+#   ssh      the machine is reached with OpenSSH (key login, PowerShell as the remote shell, an administrator); scp must be allowed there as well as ssh
 #   proxmox  the machine is a Windows VM on a Proxmox host, reached through the qemu guest agent (no password, no RDP)
 #
 #   vm.sh ps  '<powershell>' | -      run PowerShell, no desktop needed (proxmox: as SYSTEM). '-' = script on stdin
@@ -58,11 +58,24 @@ WUSER=${CDSVM_USER:?CDSVM_USER: Windows user at the screen}
 if [ "$CDS_TRANSPORT" = ssh ]; then
   : "${CDS_SSH:?CDS_SSH: the ssh command that reaches the machine, e.g. \"ssh -i ~/.ssh/key admin@host\" (in $CDS_HOME/config)}"
   VMID=ssh
+  upload() { # upload <local> <name>: scp into the home folder there, with the options of CDS_SSH (its -p is scp's -P)
+    local a=() w n; for w in $CDS_SSH; do [ "$w" = -p ] && w=-P; a+=("$w"); done
+    n=${#a[@]}; perl -e 'alarm shift; exec @ARGV' 180 "${a[0]%ssh}scp" -q "${a[@]:1:n-2}" "$1" "${a[n-1]}:$2" </dev/null
+  }
   # run a command line there with this call's stdin, print its stdout, return its exit code
   gx() { # gx <timeout> <command...>
-    local t=$1 err rc; shift; err=$(mktemp)
+    local t=$1 err rc in far cmd first=${CDS_SSH%% *}; shift; err=$(mktemp); in=$(mktemp); cat > "$in"; cmd="$*; exit \$LASTEXITCODE"
+    # OpenSSH on Windows now and then loses the end of a longer standard input, and the command there waits for ever (4 kB 8 of 8 good, 16 kB 5 of 8, 140 kB 2 of 8).
+    # So more than 3000 bytes go over as a file in the home folder there. The command deletes it as soon as it has read it (pse); one that stays, because the connection broke
+    # before that, goes at the first call an hour later. Shorter input is never written to a disk there. So a SECRET must not travel in more than 3000 bytes of input, nor in the
+    # text of a script of that size: send it alone, as the stdin of a short "pipe". When CDS_SSH is a program of your own and not ssh, it gets all of it on stdin
+    if [ "${first##*/}" = ssh ] && [ "$(wc -c < "$in")" -gt 3000 ]; then
+      far="cds-in-$(date +%s)-$$-$RANDOM.txt"
+      upload "$in" "$far" 2>"$err" || { echo "vm.sh: the input could not be copied to the CODESYS machine, nothing was started: $(tail -1 "$err")" >&2; rm -f "$err" "$in"; return 1; }
+      cmd="\$env:CDS_IN=(Join-Path \$HOME '$far'); $*; exit \$LASTEXITCODE"; : > "$in"
+    fi
     # PowerShell as the remote shell makes every exit code but 0 of a program to 1: hand it on
-    perl -e 'alarm shift; exec @ARGV' $((t + 20)) $CDS_SSH "$*; exit \$LASTEXITCODE" 2>"$err" | LC_ALL=C tr -d '\r'; rc=${PIPESTATUS[0]}
+    perl -e 'alarm shift; exec @ARGV' $((t + 20)) $CDS_SSH "$cmd" < "$in" 2>"$err" | LC_ALL=C tr -d '\r'; rc=${PIPESTATUS[0]}; rm -f "$in"
     grep -v -e '^#< CLIXML' -e '^<Objs' "$err" >&2 || true; rm -f "$err"
     [ "$rc" = 142 ] && { echo "vm.sh: no answer from the CODESYS machine within $((t + 20)) s; the command MAY STILL RUN there" >&2; return 124; }
     [ "$rc" = 255 ] && { echo "vm.sh: ssh failed or the connection broke: the command MAY HAVE STARTED, look at the state of the machine before you send it again" >&2; return 121; }
@@ -136,7 +149,8 @@ Get-ChildItem (Split-Path \$t) -Filter 'tok-*' | ? { \$_.LastWriteTime -lt (Get-
 PS
 }
 enc() { printf '%s' "$1" | iconv -f utf-8 -t utf-16le | base64 | tr -d '\n'; }
-pse() { echo "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand $(enc "$(mark)$(closed)"$'\n'"$1")"; }
+pse() { echo "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand $(enc "$(mark)$FROMFILE$(closed)"$'\n'"$1")"; }
+FROMFILE=""; if [ "$CDS_TRANSPORT" = ssh ]; then FROMFILE='if($env:CDS_IN){ $x=[IO.File]::ReadAllText($env:CDS_IN); Remove-Item -LiteralPath $env:CDS_IN -Force; $env:CDS_IN=$null; [Console]::SetIn((New-Object IO.StringReader $x)) }; Get-ChildItem -LiteralPath $HOME -Filter "cds-in-*.txt" -ErrorAction SilentlyContinue | ? { $_.LastWriteTime -lt (Get-Date).AddHours(-1) } | Remove-Item -Force -ErrorAction SilentlyContinue; '; fi
 mark() { [ "$CDS_TRANSPORT" = ssh ] || echo "[Console]::Out.WriteLine('#ans-$(date +%s)-$$-$RANDOM'); "; }
 
 put() { # put <local> <win path>: base64 over stdin in 700 kB pieces

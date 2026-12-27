@@ -16,7 +16,7 @@ left for the few things that have no call, and those are named below.
 | Part | State | Details |
 |---|---|---|
 | Silent installation | proven | `reference/project-and-plc.md` |
-| Commands, files and screenshots on the CODESYS machine | proven through a Proxmox guest agent; over ssh and on the machine itself **untested** | `scripts/vm.sh`, `reference/virtual-machine.md` |
+| Commands, files and screenshots on the CODESYS machine | proven through a Proxmox guest agent; over plain ssh `ps`, `pipe` and `put` proven, the rest **untested** (scp must be allowed there too; a key login cannot open a file share); on the machine itself **untested** | `scripts/vm.sh`, `reference/virtual-machine.md` |
 | Resident session without a window: jobs go to one CODESYS that keeps the project open | proven | `scripts/cds.sh` |
 | Project, tasks, libraries, ST by script; build with its messages | proven | `reference/project-and-plc.md` |
 | A library of your own, compiled and installed, with pages inside | proven | `reference/project-and-plc.md`, `examples/devlib` |

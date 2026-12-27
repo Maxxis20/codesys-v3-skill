@@ -1161,11 +1161,18 @@ def test_8_T14(p):
 
 
 def test_8_X13(p):
-    b = Bench(p, 8, "X13", "sensor of the hot water fails in the test: the valve closes")
+    b = Bench(p, 8, "X13", "sensor of the hot water fails in the test: 1 s does nothing, after 2 s the valve closes")
     b.run(900)
     b.relay()
+    step = b.get("H[1].nStep")
     b.put("Dh.BRK1", True)
     b.run(1)
+    b.check("1 s: no fault, the test goes on", [b.get("Dh.TE1_FAULT"), b.get("H[1].nStep")], [False, step])
+    b.put("Dh.BRK1", False)
+    b.run(5)
+    b.check("healed: the test goes on", b.get("H[1].nStep"), step)
+    b.put("Dh.BRK1", True)
+    b.run(3)
     b.check("reason", b.q("Reason"), 2)
     b.check("valve, %", b.get("Dh.TV1"), 0.0)
     b.done()

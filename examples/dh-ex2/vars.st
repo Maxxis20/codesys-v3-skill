@@ -55,9 +55,15 @@ END_VAR
 VAR
     TS : REAL; // seconds since the last cycle
     rOut : REAL;
+    rTout : REAL; // the temperatures the program works with: the last good value until the fault counts
+    rT1 : REAL;
+    rT2 : REAL;
     xEn1 : BOOL;
     xEn2 : BOOL;
     fbCycle : FB_CYCLE;
+    fbTe2b : FB_SENSOR;
+    fbTe1 : FB_SENSOR;
+    fbTe2a : FB_SENSOR;
     fbOutFilt : FB_LAG1;
     fbPI1 : FB_PI;
     fbPI2 : FB_PI;

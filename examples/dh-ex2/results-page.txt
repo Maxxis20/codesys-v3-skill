@@ -1,3 +1,4 @@
+2026-12-27, sources 8c7ac00d5c (cat src/* | shasum), soft PLC Control Win V3 x64
 ok    until G.DhSt.TE1>57.2 90  after 0.0 s
 ok    until G.DhFbd.TE1>57.2 90  after 0.0 s
 ok    until G.DhLd.TE1>57.2 90  after 0.0 s
@@ -29,7 +30,7 @@ ok    click 882 857
 ok    click 1407 857
 ok    until G.DhSt.P2_FAULT=TRUE 2  after 0.0 s
 ok    until G.DhFbd.P2_FAULT=TRUE 2  after 0.0 s
-ok    until G.DhLd.P2_FAULT=TRUE 2  after 0.1 s
+ok    until G.DhLd.P2_FAULT=TRUE 2  after 0.0 s
 ok    until G.DhSt.ALARM_SUM=TRUE 2  after 0.0 s
 ok    until G.DhFbd.ALARM_SUM=TRUE 2  after 0.0 s
 ok    until G.DhLd.ALARM_SUM=TRUE 2  after 0.0 s
@@ -58,7 +59,7 @@ ok    click 882 811
 ok    click 1407 811
 ok    until G.DhSt.P1_FAULT=TRUE 2  after 0.0 s
 ok    until G.DhFbd.P1_FAULT=TRUE 2  after 0.0 s
-ok    until G.DhLd.P1_FAULT=TRUE 2  after 0.0 s
+ok    until G.DhLd.P1_FAULT=TRUE 2  after 0.1 s
 ok    until G.DhSt.ALARM_SUM=TRUE 2  after 0.0 s
 ok    until G.DhFbd.ALARM_SUM=TRUE 2  after 0.0 s
 ok    until G.DhLd.ALARM_SUM=TRUE 2  after 0.0 s
@@ -74,7 +75,7 @@ ok    click 988 811
 ok    click 1513 811
 ok    until G.DhSt.ALARM_SUM=FALSE 2  after 0.0 s
 ok    until G.DhFbd.ALARM_SUM=FALSE 2  after 0.0 s
-ok    until G.DhLd.ALARM_SUM=FALSE 2  after 0.1 s
+ok    until G.DhLd.ALARM_SUM=FALSE 2  after 0.0 s
 ok    click 463 719
 ok    click 988 719
 ok    click 1513 719
@@ -86,14 +87,14 @@ ok    click 882 719
 ok    click 1407 719
 ok    until G.DhSt.SIM_TOUT=-5.0 2  after 0.0 s
 ok    until G.DhFbd.SIM_TOUT=-5.0 2  after 0.0 s
-ok    until G.DhLd.SIM_TOUT=-5.0 2  after 0.1 s
+ok    until G.DhLd.SIM_TOUT=-5.0 2  after 0.0 s
 ok    click 463 765
 ok    click 988 765
 ok    click 1513 765
 ok    until G.DhSt.TE1<57.0 20  after 0.0 s
-ok    until G.DhFbd.TE1<57.0 20  after 0.0 s
-ok    until G.DhLd.TE1<57.0 20  after 0.1 s
-ok    until G.DhSt.TE1>57.2 90  after 65.7 s
+ok    until G.DhFbd.TE1<57.0 20  after 0.1 s
+ok    until G.DhLd.TE1<57.0 20  after 0.3 s
+ok    until G.DhSt.TE1>57.2 90  after 65.5 s
 ok    until G.DhFbd.TE1>57.2 90  after 0.3 s
 ok    until G.DhLd.TE1>57.2 90  after 0.3 s
 ok    until G.DhSt.TV1>15.0 20  after 0.0 s

@@ -2,7 +2,7 @@
 #
 # Where the scripts run:
 #   - on the Windows machine that runs CODESYS, in Git Bash (what Claude Code uses there): nothing to set.
-#   - on another machine, reaching the Windows machine over ssh (OpenSSH server there, key login, PowerShell as
+#   - on another machine, reaching the Windows machine over ssh (OpenSSH server there, scp allowed too, key login, PowerShell as
 #     the remote shell, the user an administrator): CDS_TRANSPORT=ssh, CDS_SSH="ssh -i <key> <user>@<host>" and
 #     CDSVM_USER (the Windows user logged on at the screen).
 #   - on another machine, reaching a Windows VM on a Proxmox host through the qemu guest agent: CDS_TRANSPORT=proxmox

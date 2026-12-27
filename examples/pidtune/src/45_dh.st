@@ -83,8 +83,14 @@ VAR_OUTPUT // measurements and status
 END_VAR
 VAR
     rOut : REAL;
+    rTout : REAL; // the temperatures the program works with: the last good value until the fault counts
+    rT1 : REAL;
+    rT2 : REAL;
     xEn1 : BOOL;
     xEn2 : BOOL;
+    fbTe2b : FB_SENSOR;
+    fbTe1 : FB_SENSOR;
+    fbTe2a : FB_SENSOR;
     fbOutFilt : FB_LAG1;
     fbPI1 : FB_PI;
     fbPI2 : FB_PI;
@@ -150,18 +156,19 @@ TE1 := SEL(BRK1, fbDead1.Y, 500.0);
 fbDead2(X := fbPlant.TE2A, Dead := DEAD2, TS := TS);
 TE2A := fbDead2.Y;
 
-// outdoor temperature: range check, fallback, slow filter. Written as "not inside": a NaN is inside no range, so it is a sensor fault too
-TE2B_FAULT := NOT (TE2B >= -45.0 AND TE2B <= 50.0);
-rOut := SEL(TE2B_FAULT, TE2B, TOUT_FALLBACK);
+// A temperature out of its range, or no number: on with the last good value, a fault after 2 s
+// outdoor temperature: range check, fallback, slow filter
+fbTe2b(X := TE2B, LOW := -45.0, HIGH := 50.0, DELAY := 2.0, TS := TS, Y => rTout, FAULT => TE2B_FAULT);
+rOut := SEL(TE2B_FAULT, rTout, TOUT_FALLBACK);
 fbOutFilt(X := rOut, TAU := TOUT_FILT_T, TS := TS, Y => TE2B_F);
 
 // "not inside" for the limits of the alarms too: one that is no number for a single cycle does not start the delay again
 // domestic hot water TC1. A fault of P1 is an alarm only: hot water flows through the exchanger without it
-TE1_FAULT := NOT (TE1 >= -20.0 AND TE1 <= 120.0);
+fbTe1(X := TE1, LOW := -20.0, HIGH := 120.0, DELAY := 2.0, TS := TS, Y => rT1, FAULT => TE1_FAULT);
 P1_RUN := DHW_ENABLE;
 P1_FAULT := SIM_P1_TRIP;
 xEn1 := P1_RUN AND NOT TE1_FAULT;
-T1(Pv := TE1, Bad := TE1_FAULT, Sp := DHW_SP, En := P1_RUN, U := TV1, Held := FALSE, Span := 100.0, Dz := 0.5, TS := TS, Par := Par1, PBand := DHW_PID_P, Ti := DHW_PID_I, H := H1, Keep := Keep1, Grp := Grp, Evt := Evt);
+T1(Pv := rT1, Bad := TE1_FAULT, Sp := DHW_SP, En := P1_RUN, U := TV1, Held := FALSE, Span := 100.0, Dz := 0.5, TS := TS, Par := Par1, PBand := DHW_PID_P, Ti := DHW_PID_I, H := H1, Keep := Keep1, Grp := Grp, Evt := Evt);
 IF T1.Pre THEN
     fbPI1.Preset(I := T1.PreI);
 END_IF
@@ -173,14 +180,14 @@ END_IF
 fbAlm1(X := xEn1 AND NOT (TE1 >= DHW_LO_LIM AND TE1 <= DHW_HI_LIM), DELAY := DHW_ALM_DLY, TS := TS, Q => DHW_TEMP_ALM);
 
 // heating TC2. Summer stop: reset dominant, overlapping limits give heating. A fault of P2 closes TV2
-TE2A_FAULT := NOT (TE2A >= -20.0 AND TE2A <= 120.0);
+fbTe2a(X := TE2A, LOW := -20.0, HIGH := 120.0, DELAY := 2.0, TS := TS, Y => rT2, FAULT => TE2A_FAULT);
 fbSumDly(X := NOT (TE2B_F <= SUM_STOP), DELAY := SUM_DLY, TS := TS);
 fbSummer(SET := fbSumDly.Q, RESET1 := TE2B_F < SUM_START, Q1 => SUMMER);
 P2_RUN := HEAT_ENABLE AND NOT SUMMER;
 P2_FAULT := SIM_P2_TRIP;
 fbCurve(X := TE2B_F, YN20 := CRV_N20, Y0 := CRV_0, YP20 := CRV_P20, TSMIN := TS_MIN, TSMAX := TS_MAX, Y => HEAT_SP);
 xEn2 := P2_RUN AND NOT TE2A_FAULT AND NOT P2_FAULT;
-T2(Pv := TE2A, Bad := TE2A_FAULT, Sp := HEAT_SP, En := P2_RUN, U := TV2, Held := P2_FAULT, Span := 100.0, Dz := 0.5, TS := TS, Par := Par2, PBand := HEAT_PID_P, Ti := HEAT_PID_I, H := H2, Keep := Keep2, Grp := Grp, Evt := Evt);
+T2(Pv := rT2, Bad := TE2A_FAULT, Sp := HEAT_SP, En := P2_RUN, U := TV2, Held := P2_FAULT, Span := 100.0, Dz := 0.5, TS := TS, Par := Par2, PBand := HEAT_PID_P, Ti := HEAT_PID_I, H := H2, Keep := Keep2, Grp := Grp, Evt := Evt);
 IF T2.Pre THEN
     fbPI2.Preset(I := T2.PreI);
 END_IF

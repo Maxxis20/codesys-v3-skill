@@ -1,4 +1,4 @@
-2026-12-27, one build, DevLib, 1.0.7.0 (Examples), sources cb59913f5c, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).
+2026-12-27, one build, DevLib, 1.0.7.0 (Examples), sources 0488dab8a3, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).
 
 68 of 68 passed
   A4c   pass   7 checks  NaN, both infinities and 3E38 into every parameter of the tuner, at rest and in the test
@@ -61,7 +61,7 @@
   X7    pass   4 checks  d 2.5 %: swing below twice the hysteresis
   X9    pass   6 checks  PID rule on model A, set value step of 10 %
   X10   pass   3 checks  proposal outside its limits
-  X13   pass   2 checks  sensor of the hot water fails in the test: the valve closes
+  X13   pass   4 checks  sensor of the hot water fails in the test: 1 s does nothing, after 2 s the valve closes
   Y1    pass  10 checks  span or direction changed while a result waits, and before Undo: neither is taken
   Y2    pass  26 checks  no number or nonsense in the kept values, then Undo and Apply: nothing of it reaches the controller
   Y3    pass  15 checks  band and Ti of the district heating PI changed at an error of 5 K: the valve does not jump

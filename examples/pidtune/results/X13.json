@@ -1,12 +1,30 @@
 {
- "date": "2026-12-27 01:03",
+ "date": "2026-12-27 12:22",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "cb59913f5c",
+ "sources": "0488dab8a3",
  "test": "X13",
- "what": "sensor of the hot water fails in the test: the valve closes",
+ "what": "sensor of the hot water fails in the test: 1 s does nothing, after 2 s the valve closes",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
  "pass": true,
  "checks": [
+  {
+   "check": "1 s: no fault, the test goes on",
+   "expected": [
+    false,
+    3
+   ],
+   "got": [
+    false,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "healed: the test goes on",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
   {
    "check": "reason",
    "expected": 2,

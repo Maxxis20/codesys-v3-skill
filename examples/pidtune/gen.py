@@ -102,8 +102,8 @@ def tuner(k, pv, bad, sp, en, held, p, i, out):
 def heating():
     src = (DH / "20_controllers.st").read_text()
     t = src[src.index("FUNCTION_BLOCK FB_DhSt"):src.index("END_FUNCTION_BLOCK")]
-    pi = {1: "fbPI1(PV := TE1, SP := DHW_SP, EN_CTRL := xEn1, PBAND := DHW_PID_P, TI := DHW_PID_I, DZ := 0.5, TS := TS, Y => TV1);\n",
-          2: "fbPI2(PV := TE2A, SP := HEAT_SP, EN_CTRL := xEn2, PBAND := HEAT_PID_P, TI := HEAT_PID_I, DZ := 0.5, TS := TS, Y => TV2);\n"}
+    pi = {1: "fbPI1(PV := rT1, SP := DHW_SP, EN_CTRL := xEn1, PBAND := DHW_PID_P, TI := DHW_PID_I, DZ := 0.5, TS := TS, Y => TV1);\n",
+          2: "fbPI2(PV := rT2, SP := HEAT_SP, EN_CTRL := xEn2, PBAND := HEAT_PID_P, TI := HEAT_PID_I, DZ := 0.5, TS := TS, Y => TV2);\n"}
 
     def bound(k, pv, sp, call):
         c = pi[k].replace(f"PV := {pv}", f"PV := T{k}.PvPi").replace(f"SP := {sp}", f"SP := T{k}.SpPi").replace(f"xEn{k}", f"xEn{k} AND T{k}.Ok")
@@ -119,8 +119,8 @@ def heating():
         ("fbCycle(SPEED := SIM_SPEED, TS => TS);\n", ""),
         ("TE1 := fbPlant.TE1;\n", "fbDead1(X := fbPlant.TE1, Dead := DEAD1, TS := TS);\nTE1 := SEL(BRK1, fbDead1.Y, 500.0);\n"),
         ("TE2A := fbPlant.TE2A;\n", "fbDead2(X := fbPlant.TE2A, Dead := DEAD2, TS := TS);\nTE2A := fbDead2.Y;\n"),
-        (pi[1], bound(1, "TE1", "DHW_SP", tuner(1, "TE1", "TE1_FAULT", "DHW_SP", "P1_RUN", "FALSE", "DHW_PID_P", "DHW_PID_I", "TV1"))),
-        (pi[2], bound(2, "TE2A", "HEAT_SP", tuner(2, "TE2A", "TE2A_FAULT", "HEAT_SP", "P2_RUN", "P2_FAULT", "HEAT_PID_P", "HEAT_PID_I", "TV2")))]
+        (pi[1], bound(1, "rT1", "DHW_SP", tuner(1, "rT1", "TE1_FAULT", "DHW_SP", "P1_RUN", "FALSE", "DHW_PID_P", "DHW_PID_I", "TV1"))),
+        (pi[2], bound(2, "rT2", "HEAT_SP", tuner(2, "rT2", "TE2A_FAULT", "HEAT_SP", "P2_RUN", "P2_FAULT", "HEAT_PID_P", "HEAT_PID_I", "TV2")))]
     for old, new in BIND:
         t = once(t, old, new)
     # every REAL input keeps its last good number: one NaN would stay in the filters of the plant for ever. Band and Ti are guarded by the binding

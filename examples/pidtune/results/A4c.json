@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 01:03",
+ "date": "2026-12-27 12:22",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "cb59913f5c",
+ "sources": "0488dab8a3",
  "test": "A4c",
  "what": "NaN, both infinities and 3E38 into every parameter of the tuner, at rest and in the test",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",

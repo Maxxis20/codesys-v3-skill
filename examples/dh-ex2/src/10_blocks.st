@@ -100,6 +100,105 @@ rT := tT;
 Q := xNow AND tT >= tDelay;
 END_FUNCTION_BLOCK
 
+// A measured value with a range. Outside of it, or no number: Y is at once the middle one of the last three good values, because the last one before a sensor
+// fails is often wrong already. FAULT comes when that lasts for DELAY, and never from a single call; it goes with the first good value.
+// Without any good value since the start there is nothing to go on with: FAULT at once.
+FUNCTION_BLOCK FB_SENSOR
+VAR_INPUT
+    X : REAL;
+    LOW : REAL;
+    HIGH : REAL;
+    DELAY : REAL; // s
+    TS : REAL;
+END_VAR
+VAR_OUTPUT
+    Y : REAL;
+    FAULT : BOOL;
+END_VAR
+VAR
+    rG1 : REAL; // the last three good values, the newest first
+    rG2 : REAL;
+    rG3 : REAL;
+    xGood : BOOL; // there was a good one
+    nBad : INT;
+    rT : LREAL;
+END_VAR
+VAR_TEMP
+    tX : REAL;
+    tLow : REAL;
+    tHigh : REAL;
+    tDelay : REAL;
+    tTs : REAL;
+    t1 : REAL;
+    t2 : REAL;
+    t3 : REAL;
+    x1 : BOOL;
+    x2 : BOOL;
+    x3 : BOOL;
+    tN : INT;
+    tT : LREAL;
+END_VAR
+tX := X;
+tLow := LOW;
+tHigh := HIGH;
+tDelay := DELAY;
+tTs := TS;
+IF F_NUM(tTs) THEN
+    tTs := LIMIT(0.0, tTs, 1.0); // as FB_CYCLE gives it: a wrong one ends no delay
+END_IF
+IF NOT F_NUM(tLow) OR NOT F_NUM(tHigh) OR NOT F_NUM(tDelay) OR NOT F_NUM(tTs) THEN
+    RETURN;
+END_IF
+t1 := rG1;
+t2 := rG2;
+t3 := rG3;
+IF F_NUM(tX) AND_THEN (tX >= tLow AND tX <= tHigh) THEN
+    IF NOT xGood THEN
+        t1 := tX;
+        t2 := tX;
+    END_IF
+    rG3 := t2;
+    rG2 := t1;
+    rG1 := tX;
+    xGood := TRUE;
+    nBad := 0;
+    rT := 0.0;
+    Y := tX;
+    FAULT := FALSE;
+    RETURN;
+END_IF
+// a kept value that a client spoiled has no say
+x1 := F_NUM(t1) AND_THEN (t1 >= tLow AND t1 <= tHigh);
+x2 := F_NUM(t2) AND_THEN (t2 >= tLow AND t2 <= tHigh);
+x3 := F_NUM(t3) AND_THEN (t3 >= tLow AND t3 <= tHigh);
+IF NOT xGood OR NOT (x1 OR x2 OR x3) THEN
+    Y := LIMIT(tLow, REAL#0.0, tHigh);
+    FAULT := TRUE;
+    RETURN;
+END_IF
+IF NOT x1 THEN
+    t1 := SEL(x2, t3, t2);
+END_IF
+IF NOT x2 THEN
+    t2 := t1;
+END_IF
+IF NOT x3 THEN
+    t3 := t2;
+END_IF
+Y := MAX(MIN(t1, t2), MIN(MAX(t1, t2), t3));
+tN := LIMIT(0, nBad, 1) + 1;
+tT := rT;
+IF NOT F_FINITE(ADR(tT)) THEN
+    tT := 0.0;
+END_IF
+IF tT < tDelay THEN
+    tT := tT + tTs;
+END_IF
+nBad := tN;
+rT := tT;
+FAULT := tN >= 2 AND tT >= tDelay;
+END_FUNCTION_BLOCK
+
 // PI controller, heating direction: the output rises when PV is below SP. Gain = 100 / proportional band.
 // At 0 and 100 % the integral does not move further towards the limit (anti wind-up).
 FUNCTION_BLOCK FB_PI

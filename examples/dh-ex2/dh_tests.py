@@ -121,7 +121,7 @@ def test_8_no_number(p):
 def test_9_memory(p):
     """a client can write the memory of the blocks too: NaN and infinite there are gone by themselves"""
     start(p)
-    inner = ("fbOutFilt.rY", "fbPI1.rI", "fbPI2.rI", "fbPlant.fbTe1.rY", "fbPlant.fbTe2.rY")
+    inner = ("fbOutFilt.rY", "fbPI1.rI", "fbPI2.rI", "fbPlant.fbTe1.rY", "fbPlant.fbTe2.rY") + tuple(f"{s}.{m}" for s in ("fbTe2b", "fbTe1", "fbTe2a") for m in ("rG1", "rG2", "rG3", "rT"))
     for bad in (float("nan"), float("inf")):
         for g in PROGS:
             for n in inner:
@@ -157,24 +157,22 @@ def test_10_memory_of_the_delays(p):
         until(p, "limits back", lambda g: not g("ALARM_SUM") and not g("SUMMER"), 10)
 
 
-def test_11_measured_no_number(p):
-    """NaN and infinite as a measured temperature: a sensor fault with its alarm. The plant model writes the next value in the same cycle, so it lasts one cycle"""
+def test_11_one_wrong_value(p):
+    """NaN, infinite and a value far out of range as a measured temperature for one cycle: no fault, no alarm, and the valves do not move. (The plant model writes
+    the next value in the same cycle.) That a longer one is a fault, and what a sensor that fails costs: sensor.sh"""
     start(p)
-    missed = []
-    for bad in (float("nan"), float("inf")):
+    until(p, "at the set values", lambda g: settled(45.25)(g) and not g("ALARM_SUM"), 300, True)
+    put(p, "SIM_SPEED", 1.0); time.sleep(1)
+    old, wrong = {f"{g}.{v}": p.get(f"{g}.{v}") for g in PROGS for v in ("TV1", "TV2")}, []
+    for bad in (float("nan"), float("inf"), 500.0):
         for g in PROGS:
             for n in ("TE2B", "TE1", "TE2A"):
-                seen = {f"{n}_FAULT": False, "ALARM_SUM": False}
-                for what in seen:
-                    for _ in range(5):                       # a write that falls into the cycle itself is lost
-                        p.write(f"{g}.fbPlant.{n}", bad)
-                        t0 = time.time()
-                        while not seen[what] and time.time() - t0 < 0.3:
-                            seen[what] = p.get(f"{g}.{what}")
-                missed += [f"{g}.{n} = {bad}: no {what}" for what, came in seen.items() if not came]
-    print("   not seen:", *(missed or ["nothing"]), sep="\n      ")
-    assert not missed, f"{len(missed)} of {2 * 2 * 3 * len(PROGS)} not seen"
-    until(p, "all good again", lambda g: settled(45.25)(g) and not g("ALARM_SUM"), 300)
+                for _ in range(10):                          # a write that falls into the cycle itself is lost
+                    p.write(f"{g}.fbPlant.{n}", bad)
+                    wrong += [f"{g}.{n} = {bad}: {w}" for w in (f"{n}_FAULT", "ALARM_SUM") if p.get(f"{g}.{w}")]
+                    wrong += [f"{g}.{n} = {bad}: {v} {p.get(f'{g}.{v}')}, before {old[f'{g}.{v}']}" for v in ("TV1", "TV2") if not abs(p.get(f"{g}.{v}") - old[f"{g}.{v}"]) < 3]
+    print("   disturbed:", *(wrong or ["nothing"]), sep="\n      ")
+    assert not wrong, f"{len(wrong)} times disturbed"
 
 
 def test_12_speed(p):

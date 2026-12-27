@@ -85,8 +85,9 @@ heating does not keep its I part over a restart, with or without a test: it star
 **The new values are not better here.** Both loops were calm before, and the calm rule makes them slower. The test shows that the tuner measures and binds correctly.
 The PV stops up to 0.5 K beside the set value because the controller of that example has a dead band of 0.5 K.
 
-**Known fault, taken over from dh-ex2:** `TE1` or `TE2A` outside of its range for a single call is a sensor fault at once, which closes the valve and clears the integral of
-the controller. Measured there: 39 and 24 % of output, for one and more than two minutes. These are the same blocks, not measured here.
+**A sensor of dh-ex2 out of its range**: the last good value goes on for 2 s, for controller and tuner alike, and a tuning test goes on with it. Then it is a fault: the valve shuts and the test ends (X13).
+
+**`LibPid` starts from ONE measured value**, also at the end of a tuning test: if exactly that one is wrong, the output is off for the time of `Ti`. Sizes and what to do: [devlib](../devlib/README.md).
 
 As it is, the plant model of dh-ex2 has no dead time: the swing is only as wide as the hysteresis, and both tests end with "swing no wider than the hysteresis" (T13a).
 So the copy here delays the measured value for controller and tuner alike.
