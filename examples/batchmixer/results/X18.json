@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X18",
+ "what": "TEMP: running and speed feedback of the agitator missing for one call and for 0.5 s, beside a twin; for 5 s the phase holds",
+ "pass": true,
+ "plant_s": 257,
+ "checks": [
+  {
+   "check": "missing for 0.1 s: integral beside the twin",
+   "expected": "64.1591 +- 1",
+   "got": 64.159,
+   "ok": true
+  },
+  {
+   "check": "missing for 0.1 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "missing for 0.1 s: the phase went on",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "missing for 0.5 s: integral beside the twin",
+   "expected": "64.189 +- 1",
+   "got": 64.189,
+   "ok": true
+  },
+  {
+   "check": "missing for 0.5 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "missing for 0.5 s: the phase went on",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "missing for 5 s: HELD, cause 8, steam shut",
+   "expected": "[3, 8, False]",
+   "got": [
+    3,
+    8,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

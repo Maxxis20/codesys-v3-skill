@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "R5",
+ "what": "HOLD in the one pass between the good weight and COMPLETE, 20 kg poured in, 'it is in the vessel'",
+ "pass": true,
+ "plant_s": 100,
+ "checks": [
+  {
+   "check": "the pass is met",
+   "expected": "[10, 1]",
+   "got": [
+    10,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "HELD, and the sequence knows it",
+   "expected": "[3, 8]",
+   "got": [
+    3,
+    8
+   ],
+   "ok": true
+  },
+  {
+   "check": "weighed again: 20 kg too much, the operator decides",
+   "expected": "[1, 2]",
+   "got": [
+    1,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "the record has what is there",
+   "expected": "120.749 +- 0.6",
+   "got": 120.772,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

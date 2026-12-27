@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-27 11:38",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "N6",
+ "what": "a batch aborted in the coarse feed: the report is closed after the dose has stopped and has its weight; TRANSFER of the rest needs a release of its own",
+ "pass": true,
+ "plant_s": 201,
+ "checks": [
+  {
+   "check": "closed after the dose",
+   "expected": "dose first, then the batch",
+   "got": [
+    78.9,
+    79.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Actual in the report",
+   "expected": "212.615 +- 1.5",
+   "got": 212.629,
+   "ok": true
+  },
+  {
+   "check": "used in the report",
+   "expected": "212.615 +- 6",
+   "got": 212.629,
+   "ok": true
+  },
+  {
+   "check": "TRANSFER refused without a release",
+   "expected": "[0, 120]",
+   "got": [
+    0,
+    120
+   ],
+   "ok": true
+  },
+  {
+   "check": "nor by hand",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "released, in the log",
+   "expected": "[True, 1]",
+   "got": [
+    true,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "TRANSFER",
+   "expected": "COMPLETE, < 5 kg left, lock and release gone",
+   "got": [
+    5,
+    1.715,
+    false,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T12",
+ "what": "steam shut-off and control valve both stuck open",
+ "pass": true,
+ "plant_s": 983,
+ "checks": [
+  {
+   "check": "alarm",
+   "expected": "at set value + 5 K",
+   "got": [
+    70.0,
+    75.028
+   ],
+   "ok": true
+  },
+  {
+   "check": "trip",
+   "expected": "at 95 degC",
+   "got": 95.014,
+   "ok": true
+  },
+  {
+   "check": "commands",
+   "expected": "steam shut; cooling waits, heating is not proven closed",
+   "got": [
+    false,
+    0.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "shut-off comes free",
+   "expected": "cooling opens",
+   "got": [
+    100.0,
+    0.919
+   ],
+   "ok": true
+  },
+  {
+   "check": "TEMP",
+   "expected": "HELD, the trip is logged",
+   "got": [
+    3,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "RESTART while tripped",
+   "expected": "HELD again, cause 10",
+   "got": [
+    3,
+    10
+   ],
+   "ok": true
+  },
+  {
+   "check": "passes with steam and cooling water together",
+   "expected": "0",
+   "got": 0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

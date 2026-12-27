@@ -1,0 +1,39 @@
+{
+  "comment": "Cleaning in place. Times, temperatures and conductivities are worked out by FB_CIP (cip.json). nAt = the step in work, kept over a power loss: after a hold the chart goes back to it. rTime >= 0.15: in the first call of a step xDone still belongs to the step before.",
+  "pou": "SEQ_Cip",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    xGo : BOOL; // RUNNING or RESTARTING\n    xStop : BOOL; // HOLDING or HELD\n    xOff : BOOL; // neither\n    xRoute : BOOL; // the route is ours\n    xDone : BOOL; // time and conductivity of the step are met\n    xAcid : BOOL; // with the acid step\n    nAt : INT; // step in work, 1..6, 0 none yet\n    TS : REAL;\nEND_VAR\nVAR_OUTPUT\n    nStep : INT; // 0 idle, 1 wait for the route, 2 pre-rinse, 3 caustic, 4 rinse, 5 acid, 6 final rinse, 7 drain, 8 done, 9 held\n    rTime : REAL; // s in the step\nEND_VAR",
+  "steps": [
+    {"name": "Idle", "initial": true, "entry": "nStep := 0; rTime := 0.0;"},
+    {"name": "WaitRoute", "entry": "nStep := 1; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "PreRinse", "entry": "nStep := 2; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Caustic", "entry": "nStep := 3; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Rinse", "entry": "nStep := 4; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Acid", "entry": "nStep := 5; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "FinalRinse", "entry": "nStep := 6; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Drain", "entry": "nStep := 7; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Finished", "entry": "nStep := 8; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Holding", "entry": "nStep := 9; rTime := 0.0;", "main": "rTime := rTime + TS;"}
+  ],
+  "body": [
+    {"step": "Idle"},
+    {"alternative": [[{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xGo"}]]},
+    {"step": "WaitRoute"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xGo AND xRoute AND nAt = 2"}, {"jump": "Caustic"}], [{"transition": "xGo AND xRoute AND nAt = 3"}, {"jump": "Rinse"}], [{"transition": "xGo AND xRoute AND nAt = 4"}, {"jump": "Acid"}], [{"transition": "xGo AND xRoute AND nAt = 5"}, {"jump": "FinalRinse"}], [{"transition": "xGo AND xRoute AND nAt = 6"}, {"jump": "Drain"}], [{"transition": "xGo AND xRoute AND nAt < 2"}]]},
+    {"step": "PreRinse"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "rTime >= 0.15 AND xDone"}]]},
+    {"step": "Caustic"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "rTime >= 0.15 AND xDone"}]]},
+    {"step": "Rinse"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "rTime >= 0.15 AND xDone AND NOT xAcid"}, {"jump": "FinalRinse"}], [{"transition": "rTime >= 0.15 AND xDone AND xAcid"}]]},
+    {"step": "Acid"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "rTime >= 0.15 AND xDone"}]]},
+    {"step": "FinalRinse"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "rTime >= 0.15 AND xDone"}]]},
+    {"step": "Drain"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "rTime >= 0.15 AND xDone"}, {"step": "Finished"}, {"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}]]},
+    {"step": "Holding"},
+    {"alternative": [[{"transition": "xGo"}, {"jump": "WaitRoute"}], [{"transition": "xOff"}]]},
+    {"jump": "Idle"}
+  ]
+}

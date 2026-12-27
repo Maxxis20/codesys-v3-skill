@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "A4c2",
+ "what": "no number in a parameter of the other phases",
+ "pass": true,
+ "plant_s": 103,
+ "checks": [
+  {
+   "check": "22 pins x NaN, infinity, 3E38",
+   "expected": "all numbers again, the controller runs",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the unit is still called",
+   "expected": "10 more passes",
+   "got": 10,
+   "ok": true
+  },
+  {
+   "check": "22 pins x NaN, infinity, 3E38",
+   "expected": "all numbers again, the controller runs",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the unit is still called",
+   "expected": "10 more passes",
+   "got": 10,
+   "ok": true
+  },
+  {
+   "check": "TEMP and AGITATE meanwhile",
+   "expected": "RUNNING",
+   "got": [
+    1,
+    1
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-27 11:44",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "P4",
+ "what": "power loss in the caustic step of a cleaning; the controller is off for 700 s; set values",
+ "pass": true,
+ "plant_s": 2959,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "CIP HELD in its step",
+   "expected": "[3, 2]",
+   "got": [
+    3,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "its time kept",
+   "expected": "204.5 +- 1",
+   "got": 204.5,
+   "ok": true
+  },
+  {
+   "check": "set values and modes",
+   "expected": "[512.0, 7.5, 'Test', 44.0, 12.5, 0.77, 1]",
+   "got": [
+    512.0,
+    7.5,
+    "Test",
+    44.0,
+    12.5,
+    0.77,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "time without the controller counts for the cleaning and for the contact",
+   "expected": "> 700 s",
+   "got": [
+    -10000745.0,
+    745.2
+   ],
+   "ok": true
+  },
+  {
+   "check": "more than 10 min without flow: the step from its start",
+   "expected": "< 16 s",
+   "got": [
+    2,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "clean",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

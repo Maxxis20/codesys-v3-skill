@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-27 11:35",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "A4c1",
+ "what": "no number in what an operator can set at a dose",
+ "pass": true,
+ "plant_s": 115,
+ "checks": [
+  {
+   "check": "IDLE: pins that stayed wrong",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "START with target nan",
+   "expected": "refused",
+   "got": [
+    0,
+    113
+   ],
+   "ok": true
+  },
+  {
+   "check": "START with target inf",
+   "expected": "refused",
+   "got": [
+    0,
+    113
+   ],
+   "ok": true
+  },
+  {
+   "check": "START with target 3e+38",
+   "expected": "refused",
+   "got": [
+    0,
+    113
+   ],
+   "ok": true
+  },
+  {
+   "check": "START with target -5.0",
+   "expected": "refused",
+   "got": [
+    0,
+    113
+   ],
+   "ok": true
+  },
+  {
+   "check": "START with target 0.0",
+   "expected": "refused",
+   "got": [
+    0,
+    113
+   ],
+   "ok": true
+  },
+  {
+   "check": "RUNNING: pins that stayed wrong",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the dose that was at work: true content",
+   "expected": "300 +- 1.8",
+   "got": 300.748,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

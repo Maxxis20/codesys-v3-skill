@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X3",
+ "what": "transfer: whole, with a hold, dry run, no room",
+ "pass": true,
+ "plant_s": 240,
+ "checks": [
+  {
+   "check": "HOLD",
+   "expected": "pump off first, then the outlet; HELD",
+   "got": [
+    0.1,
+    0.7,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "COMPLETE, < 5 kg left, all in P1",
+   "got": [
+    5,
+    1.8,
+    298.2
+   ],
+   "ok": true
+  },
+  {
+   "check": "nothing flows",
+   "expected": "HELD, cause 9, pump off",
+   "got": [
+    3,
+    9,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "no room",
+   "expected": "refused 106",
+   "got": [
+    0,
+    106
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

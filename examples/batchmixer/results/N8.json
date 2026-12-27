@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-27 11:38",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "N8",
+ "what": "the level of the raw tank is bad and a valve really does not shut: the leak is booked from the weight",
+ "pass": true,
+ "plant_s": 125,
+ "checks": [
+  {
+   "check": "STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "used by the total, 115.0 kg have left the tank",
+   "expected": "115.002 +- 6",
+   "got": 115.034,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

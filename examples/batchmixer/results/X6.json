@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X6",
+ "what": "TEMP: a trip while HELD, set value typed while it works, never warm; AGITATE never at its speed",
+ "pass": true,
+ "plant_s": 4940,
+ "checks": [
+  {
+   "check": "97 degC while HELD by the operator",
+   "expected": "trip, cause 10, to be acknowledged",
+   "got": [
+    true,
+    10,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "cold again",
+   "expected": "the trip stays, no steam, HELD",
+   "got": [
+    true,
+    false,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "ACK, RESTART",
+   "expected": "RUNNING",
+   "got": [
+    false,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "99 degC typed",
+   "expected": "85",
+   "got": 85.0,
+   "ok": true
+  },
+  {
+   "check": "65 instead of 60 degC typed in the soak",
+   "expected": "a new ramp, the soak from 0, COMPLETE at 65",
+   "got": [
+    [
+     1,
+     0.0
+    ],
+    940.0,
+    64.335
+   ],
+   "ok": true
+  },
+  {
+   "check": "it never gets warm",
+   "expected": "HELD, cause 1, after 1800 s + twice the ramp",
+   "got": [
+    3020.0,
+    3,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "agitator at 30 instead of 60 %",
+   "expected": "HELD, cause 1 or 3",
+   "got": [
+    61.0,
+    3,
+    1
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

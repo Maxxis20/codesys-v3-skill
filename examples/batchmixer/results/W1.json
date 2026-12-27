@@ -1,0 +1,265 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W1",
+ "what": "the scale makes a step during the hold, up and down, inside and outside the band of 0.5 kg; it goes back, RESTART",
+ "pass": true,
+ "plant_s": 1157,
+ "checks": [
+  {
+   "check": "step +0.25 kg: taken",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "step +0.25 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step +0.25 kg: kg by the block",
+   "expected": "300 +- 1.8",
+   "got": 300.776,
+   "ok": true
+  },
+  {
+   "check": "step +0.25 kg: true kg",
+   "expected": "300 +- 2.1",
+   "got": 300.554,
+   "ok": true
+  },
+  {
+   "check": "step -0.25 kg: taken",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "step -0.25 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step -0.25 kg: kg by the block",
+   "expected": "300 +- 1.8",
+   "got": 300.776,
+   "ok": true
+  },
+  {
+   "check": "step -0.25 kg: true kg",
+   "expected": "300 +- 2.1",
+   "got": 301.072,
+   "ok": true
+  },
+  {
+   "check": "step +1.2 kg: refused, question",
+   "expected": "[3, 5, 3, 317]",
+   "got": [
+    3,
+    5,
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "step +1.2 kg: the difference of the two weights shown",
+   "expected": "1.2 +- 0.4",
+   "got": 1.18,
+   "ok": true
+  },
+  {
+   "check": "step +1.2 kg: weight of the hold",
+   "expected": "92.8562 +- 0.6",
+   "got": 92.878,
+   "ok": true
+  },
+  {
+   "check": "step +1.2 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step +1.2 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.8,
+   "ok": true
+  },
+  {
+   "check": "step +1.2 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.82,
+   "ok": true
+  },
+  {
+   "check": "step -1.2 kg: refused, question",
+   "expected": "[3, 5, 3, 317]",
+   "got": [
+    3,
+    5,
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "step -1.2 kg: the difference of the two weights shown",
+   "expected": "-1.2 +- 0.4",
+   "got": -1.172,
+   "ok": true
+  },
+  {
+   "check": "step -1.2 kg: weight of the hold",
+   "expected": "93.1636 +- 0.6",
+   "got": 93.147,
+   "ok": true
+  },
+  {
+   "check": "step -1.2 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step -1.2 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.749,
+   "ok": true
+  },
+  {
+   "check": "step -1.2 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.797,
+   "ok": true
+  },
+  {
+   "check": "step +14 kg: refused, question",
+   "expected": "[3, 5, 3, 317]",
+   "got": [
+    3,
+    5,
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "step +14 kg: the difference of the two weights shown",
+   "expected": "14 +- 0.4",
+   "got": 14.012,
+   "ok": true
+  },
+  {
+   "check": "step +14 kg: weight of the hold",
+   "expected": "92.9458 +- 0.6",
+   "got": 92.938,
+   "ok": true
+  },
+  {
+   "check": "step +14 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step +14 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.78,
+   "ok": true
+  },
+  {
+   "check": "step +14 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.799,
+   "ok": true
+  },
+  {
+   "check": "step -14 kg: refused, question",
+   "expected": "[3, 5, 3, 317]",
+   "got": [
+    3,
+    5,
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "step -14 kg: the difference of the two weights shown",
+   "expected": "-14 +- 0.4",
+   "got": -13.992,
+   "ok": true
+  },
+  {
+   "check": "step -14 kg: weight of the hold",
+   "expected": "93.0068 +- 0.6",
+   "got": 92.987,
+   "ok": true
+  },
+  {
+   "check": "step -14 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step -14 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.701,
+   "ok": true
+  },
+  {
+   "check": "step -14 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.795,
+   "ok": true
+  },
+  {
+   "check": "step +60 kg: refused, question",
+   "expected": "[3, 5, 3, 317]",
+   "got": [
+    3,
+    5,
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "step +60 kg: the difference of the two weights shown",
+   "expected": "60 +- 0.4",
+   "got": 60.002,
+   "ok": true
+  },
+  {
+   "check": "step +60 kg: weight of the hold",
+   "expected": "93.0976 +- 0.6",
+   "got": 93.106,
+   "ok": true
+  },
+  {
+   "check": "step +60 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step +60 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.791,
+   "ok": true
+  },
+  {
+   "check": "step +60 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.848,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

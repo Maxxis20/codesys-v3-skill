@@ -75,8 +75,9 @@ class Dev:
         return max([abs(b[1] - a[1]) for a, b in zip(rows, rows[1:])] or [9e9])
 
 
-def case(tag, what):
-    """a test function(d) becomes test(p); prints its record as one line for results.py; fails when a check failed"""
+def case(tag, what, known=None):
+    """a test function(d) becomes test(p); prints its record as one line for results.py; fails when a check failed. known: a fault of the library
+    that is written down and not repaired yet; the test must fail for it, results.py names it, and when it does not fail any more the mark must go"""
     def wrap(f):
         def test(p):
             d = Dev(p, tag, what)
@@ -85,8 +86,11 @@ def case(tag, what):
             finally:
                 bad = [c for c in d.rec["checks"] if not c["ok"]]
                 d.rec["verdict"] = "pass" if d.rec["checks"] and not bad else "fail"
+                if known and bad:
+                    d.rec["verdict"], d.rec["known_fault"] = "known fault", f"{known}; {len(bad)} of {len(d.rec['checks'])} checks fail"
                 print("@" + f.__name__[5:] + " " + json.dumps(d.rec), flush=True)
-            assert not bad, "; ".join(json.dumps(c) for c in bad)
+            assert not known or bad, f"the known fault is gone, take the mark away: {known}"
+            assert known or not bad, "; ".join(json.dumps(c) for c in bad)
         return test
     return wrap
 
@@ -487,6 +491,68 @@ def test_TP1_A4n(d):
         for err in 5.0, -5.0:
             for ti, td in (120.0, 10.0), (0.0, 10.0), (120.0, 0.0):
                 side(d, f"jump {jump:+.0f} %, error {err:+.0f} %, Ti {ti:.0f}, Td {td:.0f}: off by {45 if td else 0.2} % at most", 1, 45.0 if td else 0.2, Err=err, Kase=7, Kp=2.0, Ti=ti, Td=td, Jump=jump)
+
+
+TWIN = [(1.0, 0.0, 120.0, 10.0), (-1.0, 0.0, 120.0, 10.0), (10.0, 0.0, 120.0, 10.0), (-10.0, 0.0, 120.0, 10.0), (10.0, 0.0, 0.0, 10.0), (-10.0, 0.0, 0.0, 10.0),
+        (40.0, 0.0, 120.0, 0.0), (-40.0, 0.0, 120.0, 0.0), (40.0, -39.0, 120.0, 0.0), (-40.0, 39.0, 120.0, 0.0)]
+KIND = "NaN", "infinite", "-infinite", "2E12", "-2E12"
+
+
+def twins(d, place, name, hits, most):
+    """FB_TWIN: five values at the same time into one place, for each jump of TWIN; the second controller has no write"""
+    p = d.p
+    for jump, jump2, ti, td in TWIN:
+        for i in range(1, 6):
+            for n, v in ("Place", place), ("Kind", i), ("Jump", jump), ("Jump2", jump2), ("Ti", ti), ("Td", td), ("Go", True):
+                p.write(f"Twins.T[{i}].{n}", v)
+        end = time.time() + 30
+        while any(p.get(f"Twins.T[{i}].{n}") for i in range(1, 6) for n in ("Go", "Busy")) and time.time() < end:
+            time.sleep(0.02)
+        for i, kind in enumerate(KIND, 1):
+            r = {n: round(p.get(f"Twins.T[{i}].{n}"), 3) for n in ("Diff", "OffTime", "OutBefore", "OutRight", "OutLib", "nHit", "nBad")}
+            run = not p.get(f"Twins.T[{i}].Go") and not p.get(f"Twins.T[{i}].Busy")
+            d.rec["checks"].append({"check": f"{kind} into {name}, jump {jump:+.0f} %" + (f", {jump2:+.0f} % in the pass of the write" if jump2 else "") + f", Ti {ti:.0f}, Td {td:.0f}",
+                                    "ok": run and r["Diff"] <= most and r["nHit"] == hits and r["nBad"] == 0, "seen": r})
+
+
+@case("TP1", "NaN, infinite and beyond 1.1E12 written into each single copy of the integral, into the remembered output and into the pin Out, in Auto, 0.2 s after a jump of the measurement, beside a twin without the write: as if nobody had written")
+def test_TP1_A4o(d):
+    for place, name in (1, "copy 1"), (2, "copy 2"), (3, "copy 3"), (4, "the remembered output"), (5, "the pin Out"):
+        twins(d, place, name, 1, 0.0)
+
+
+@case("TP1", "the same into two copies of the integral in the same call: the third one is still a number and should be taken",
+      known="LibPid 1.0.7 throws the last good copy away, repaired in 1.0.8")
+def test_TP1_A4p(d):
+    for place, name in (6, "copies 1 and 2"), (7, "copies 1 and 3"), (8, "copies 2 and 3"):
+        twins(d, place, name, 2, 0.0)
+
+
+@case("TP1", "the same into all three copies in the same call: nothing is left, the integral starts from the output; what that costs")
+def test_TP1_A4q(d):
+    twins(d, 9, "all three copies", 3, 100.0)
+    worst = max(c["seen"]["Diff"] for c in d.rec["checks"])
+    d.rec["checks"].append({"check": "the test sees a lost integral", "ok": worst > 5.0, "seen": worst})
+
+
+@case("TP2", "level loop of the demo: the open limit switch of the outlet valve is wrong for one call and 2 s, beside a twin: nothing; for 10 s: the valve trips; and both valves shut for 10 min, then open")
+def test_TP2_TRK(d):
+    p, runs = d.p, ((1, False), (20, False), (100, False), (0, True))
+    for i, (n, shut) in enumerate(runs, 1):
+        for k, v in ("nWrong", n), ("Shut", shut), ("Go", True):
+            p.write(f"Trk.T[{i}].{k}", v)
+    end = time.time() + 90
+    while any(p.get(f"Trk.T[{i}].{n}") for i in range(1, 5) for n in ("Go", "Busy")) and time.time() < end:
+        time.sleep(0.2)
+    for i, (n, shut) in enumerate(runs, 1):
+        r = {k: round(p.get(f"Trk.T[{i}].{k}"), 3) for k in ("OutBefore", "LvlBefore", "Diff", "LvlDiff", "OffTime", "OutShut", "LvlMax", "Fault")}
+        run = not p.get(f"Trk.T[{i}].Go") and not p.get(f"Trk.T[{i}].Busy") and abs(r["LvlBefore"] - 50.0) < 1.0 and r["OutBefore"] > 60.0
+        if shut:
+            d.rec["checks"].append({"check": "shut for 10 min, then open: the control valve stays shut, the integral does not wind up", "ok": run and r["OutShut"] == 0.0 and r["LvlMax"] < 70.0 and not r["Fault"], "seen": r})
+        elif n == 100:
+            d.rec["checks"].append({"check": "open limit switch wrong for 10 s: the valve block trips and shuts the valve, the control valve with it", "ok": run and r["Fault"] and r["Diff"] == r["OutBefore"], "seen": r})
+        else:
+            d.rec["checks"].append({"check": f"open limit switch wrong for {n / 10:g} s: the controller goes on as its twin", "ok": run and r["Diff"] <= 0.1 and not r["Fault"], "seen": r})
 
 
 @case("TA1", "1E11 and -1E11 into the filter, FiltT 60 s, with a good and with a bad signal")

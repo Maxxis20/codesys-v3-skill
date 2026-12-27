@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q5",
+ "what": "product in the vessel, CIP return by hand, TRANSFER; cleaning supply by hand with the product route open",
+ "pass": true,
+ "plant_s": 77,
+ "checks": [
+  {
+   "check": "return by hand over product: stays shut",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "empty vessel: it opens",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "TRANSFER with the return open",
+   "expected": "[0, 108]",
+   "got": [
+    0,
+    108
+   ],
+   "ok": true
+  },
+  {
+   "check": "P1 open, supply by hand: stays shut",
+   "expected": "[True, False]",
+   "got": [
+    true,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

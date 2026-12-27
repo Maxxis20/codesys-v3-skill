@@ -4,7 +4,7 @@ Motor, valve, measurement and PID controller as a **real CODESYS library** (`Dev
 the library. A small tank plant uses them. Pin names and behaviour follow a written specification that sister versions for PLCnext, TIA Portal and TwinCAT share; the specification
 is not published, and nothing here needs it.
 
-**Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 54 of 54 tests (`results.txt`, one record a test in
+**Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 57 of 58 tests; the one that fails, A4p, is the known fault of the library below (`results.txt`, one record a test in
 `results/`), a rig that writes NaN while the blocks work (`results-gap.txt`), a restart test (`results-restart.txt`), and both page styles operated with the mouse by script (`results-page.txt`).
 **Not a safety function**: a real overfill or emergency stop is hardwired or in a safety controller. `SafIlk` is only its image here.
 
@@ -113,6 +113,13 @@ The pins are declared at the head of each file in `lib/`. More than the common s
   gives a wrong output when the error turns (test A4k: the library beside the plain law of a PID). 1.0.5 and 1.0.6 had such limits and were never published. **The derivative starts at 0 when the controller takes over**, from Man, tracking or a held output (test A4l): up to 1.0.6 a jump of the measurement
   just before went into the integral with the wrong sign and stayed for the time of `Ti`. What remains, as with any controller of this kind: a wrong sample in the very call that takes over. The largest rightful integral is far below (run hours in seconds: 3E9 in 100 years; the
   integral at a gain of a million: 8E7, tested).
+- **`LibPid` starts from ONE measured value.** It starts without a bump: in the call in which it takes over (end of tracking, Man to Auto, a bad signal that is good again) it works out its integral from the present output and
+  the present error. If exactly that value is wrong, the integral is wrong and goes back only in the time of `Ti`. Size, worked out in a model of a heated room (20 % per K, `Ti` 400 s, not in the PLC): one value 10 K wrong in that
+  call: the output more than 5 % off for 40 to 42 min, the room up to 3.9 K. The same value 5 s later: 10 s at most. On the soft PLC, in a heated vessel: 7 K (lab run, no record here). Known and open; until the library does it itself, let the controller go only when the
+  measurement stands, as `src/34_temp.st` of [batchmixer](../batchmixer/README.md) does.
+- **The last value before a sensor fails is often wild**, and with `BadAct` 0 the answer to it is held. The same model: 10 K wrong in the last call before the fault: 1.1 K after 5 s, 2.9 K after 10 min. `LibAnalog` with `SubstMode` 0 holds
+  its last filtered value in the same way; with `FiltT` 0 that is one sample.
+- **`LibMotor` counts a start in `Starts` and `StartsSvc` when the running feedback comes back**, also after it was only missing for a moment while the motor ran. The start limit is not touched: it counts commands.
 - **`LibPid` with `BadAct` 0 (hold the output)**: if the measurement jumps just before it is reported bad, the held output contains the jump times `Kp`, and with `Td` above 0 the kick of the derivative as well; it can stand
   at 0 or 100 % (measured once on the soft PLC, this and the next number; no shipped test records them: with `Td` 10 and a jump of 10 %, 100 % held instead of 40 %, and still there 15 s after healing). After healing the controller goes on from there without a step, and only the integral brings it back, in the time of `Ti`; with `Ti` 0 nothing does. Not repaired. The default, `BadAct` 1 (`SafeOut`), holds nothing;
   after healing it goes on from `SafeOut`. `Td` 0 makes it smaller and does not cure it: measured with `Kp` 2, 60 % held instead of 40 %; in a model
@@ -152,7 +159,7 @@ A client that can write the outputs and the memory of a block can do this (found
 | Value | Starts again from | Lost |
 |---|---|---|
 | `LibPid`: output | the last output that `OpOut` followed (in 1.0.1 from `SafeOut`, and with `BadAct` 0 it stayed there) | nothing in Auto; in Man it is the operator's value |
-| `LibPid`: integral, any number written into one of its three copies, also a possible one | the two that agree | nothing. No two agree (three different numbers, or two that are none): the present output, as when Auto is switched on. At rest that costs nothing; 0.2 s after a jump of the measurement with `Td` 10 the output was up to 42 % off, for the time of `Ti`, with `Ti` 0 until the mode is switched to Man and back (test A4n). **Known fault of 1.0.7: when two copies are written in the same call with a value that is no number (NaN, infinite, beyond 1.1E12), the third one is still good, but the block throws it away** and starts from the output as well: in the PLC up to 59 % off beside a twin without the write, and still more than 0.05 % off when the run ended, 275 s after the write. One such value, in any copy, in the remembered output or in the pin `Out`, changes nothing (250 runs, output at its limit and not; these are lab runs, no record of them is shipped). The next version of the library uses the copy that is left. The same number in two copies is not recognised, see above |
+| `LibPid`: integral, any number written into one of its three copies, also a possible one | the two that agree | nothing. No two agree (three different numbers, or two that are none): the present output, as when Auto is switched on. At rest that costs nothing; 0.2 s after a jump of the measurement with `Td` 10 the output was up to 42 % off, for the time of `Ti`, with `Ti` 0 until the mode is switched to Man and back (test A4n). **Known fault of 1.0.7: when two copies are written in the same call with a value that is no number (NaN, infinite, beyond 1.1E12), the third one is still good, but the block throws it away** and starts from the output as well: in the PLC up to 59 % off beside a twin without the write, and still more than 0.05 % off when the run ended, 275 s after the write. One such value, in any copy, in the remembered output or in the pin `Out`, changes nothing (250 runs, output at its limit and not; tests A4o and A4p). The next version of the library uses the copy that is left. The same number in two copies is not recognised, see above |
 | `LibPid`: derivative | 0 | one derivative kick is missing |
 | `LibPid`: set value in force, ramp | no number: `OpSp`, or the external one in the same call; more than one span outside of the span: the same, also with `SpLo` and `SpHi` parked at 1E30 | the rest of a set value ramp. A number nearer than that is not recognised: from there it ramps back with `SpRate` |
 | `LibPid`: simulated process | the present output | the simulated value jumps |
@@ -181,6 +188,10 @@ A client that can write the outputs and the memory of a block can do this (found
 | A4l (`LibPid`) | the measurement jumps by 40 % 0.3 s before the controller takes over, from Man and from tracking: 24 runs beside the plain law; the derivative starts at 0 there. Before the repair up to 98 % apart | pass |
 | A4m (`LibPid`) | 4000 written in the PLC into each of the three copies of the integral, one per call, 0.2 s after a jump of the measurement of 1 % and of 10 % (output at its limit): 24 runs beside the plain law, as if nobody had written. With two copies and a start from the output instead: 16 % apart after 1 %, 42 % after 10 %, where the output stands at its limit | pass |
 | A4n (`LibPid`) | three different numbers in the three copies, in the same call: 24 runs; the integral starts again from the output. The record says what it costs: up to 42 % with `Td` 10, at most 0.2 % with `Td` 0 and jumps of up to 10 % | pass |
+| A4o (`LibPid`) | NaN, both infinities, 2E12 and -2E12 into one copy of the integral, the remembered output or the pin `Out`, 0.2 s after a jump, beside a twin: 250 runs without a difference | pass |
+| A4p (`LibPid`) | the same into two copies in the same call: 150 runs, all off | **known fault**, see the table above |
+| A4q (`LibPid`) | the same into all three: starts again from the output, what it costs | pass |
+| TRK (demo) | level loop beside a twin: open limit switch of the outlet valve wrong for one call, 2 s and 10 s; both valves shut for 10 min, then open. Fails with the old tracking | pass |
 | A4e (`LibPid`, `LibAnalog`) | what the guards themselves may break: a held output spoiled, external values that are no number, an integral of 8E7; on 1.0.1 these and the new check in A4c failed | pass |
 | A4f (`LibMotor`, `LibAnalog`) | 100 years of run hours stay; limits parked at 1E30 stay out of reach; a parameter spoiled together with its copy gets its start value; on 1.0.2 both failed; a parked `StartWin` lets the motor start: failed on 1.0.3 | pass |
 | A4g (`FB_ALARMS`) | the length of the demo's alarm list written by a client: it stays inside its 64 lines | pass |
@@ -207,10 +218,9 @@ The first restart test failed: see point 3 above.
 
 ## Choices and limits
 
-**Known fault of the demo plant (not of the library): one wrong feedback takes the integral of LIC01 away.** LIC01 tracks to 0 while the open limit switch of XV01
-is missing (`TrkOn := NOT XV01.Opened`). Measured in the PLC beside a twin: the switch missing for one call of 0.1 s put the output 71 % off, more than 1 % off for
-522 s, and the level 19 % off; 2 s cost the same. Missing for 10 s, the valve block trips and shuts the valve, with its alarm; that is right. Do not copy this line: with the command
-in place of the feedback, `TrkOn := NOT XV01.Out`, the same two cases changed nothing (0.0 %). The next version of the demo has that line.
+**LIC01 tracks on the command of the outlet valve, not on its limit switch** (`TrkOn := NOT XV01.Out`, in `devices.json`). Until December 2026 it was
+`NOT XV01.Opened`: the open limit switch missing for one call of 0.1 s put the output 71 % off, more than 1 % off for 522 s, and the level 19 % off, beside a twin in the
+PLC. Now it changes nothing (test TRK). A switch that is missing longer is the business of the valve block: it trips and shuts the valve, with its alarm, and then LIC01 tracks.
 
 1. The trend is one page for level, set value and output, opened by a button beside LIC01, not a tab of the faceplate: a trend needs a recorder
    of the project and cannot live in the library. LT01 has no trend of its own.

@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "R4",
+ "what": "STOP while a good dose by hand still runs: booked with its tail; STOP with 20 kg poured in and nobody asked: in the record",
+ "pass": true,
+ "plant_s": 272,
+ "checks": [
+  {
+   "check": "booked with what was still falling",
+   "expected": "122.739 +- 1",
+   "got": 122.777,
+   "ok": true
+  },
+  {
+   "check": "by hand",
+   "expected": "30 +- 3",
+   "got": 29.788,
+   "ok": true
+  },
+  {
+   "check": "both weights in the log",
+   "expected": "scale - held = 20 +- 0.5",
+   "got": [
+    [
+     147.3,
+     1,
+     22,
+     93.292,
+     113.276
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "booked is what the dose had",
+   "expected": "93.2627 +- 0.8",
+   "got": 93.316,
+   "ok": true
+  },
+  {
+   "check": "the next dose knows nothing of it",
+   "expected": "300.867 +- 0.5",
+   "got": 300.863,
+   "ok": true
+  },
+  {
+   "check": "its record",
+   "expected": "[5, 0.0, 0.0, 0.0]",
+   "got": [
+    5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

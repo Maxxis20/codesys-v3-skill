@@ -1,0 +1,132 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "R1",
+ "what": "the scale fails while a dosing valve is open by hand, in a hold and in IDLE: the valve shuts",
+ "pass": true,
+ "plant_s": 413,
+ "checks": [
+  {
+   "check": "WtBreak, hold: open",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, hold: shut within 1 s",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "WtBreak: a question, for nobody has weighed it",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "WtBreak: by hand + added = what came",
+   "expected": "109.207 +- 1",
+   "got": 109.184,
+   "ok": true
+  },
+  {
+   "check": "WtBreak: weight that the dose has",
+   "expected": "109.207 +- 0.5",
+   "got": 109.184,
+   "ok": true
+  },
+  {
+   "check": "WtBreak: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "WtBreak: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.736,
+   "ok": true
+  },
+  {
+   "check": "WtBreak: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.802,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, IDLE: open",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, IDLE: shut within 1 s",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, hold: open",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, hold: shut within 1 s",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "WtNaN: a question, for nobody has weighed it",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "WtNaN: by hand + added = what came",
+   "expected": "109.631 +- 1",
+   "got": 109.652,
+   "ok": true
+  },
+  {
+   "check": "WtNaN: weight that the dose has",
+   "expected": "109.631 +- 0.5",
+   "got": 109.652,
+   "ok": true
+  },
+  {
+   "check": "WtNaN: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "WtNaN: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.768,
+   "ok": true
+  },
+  {
+   "check": "WtNaN: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.785,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, IDLE: open",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, IDLE: shut within 1 s",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

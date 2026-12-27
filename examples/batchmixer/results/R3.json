@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "R3",
+ "what": "STOP and ABORT after a dose by hand that never came: nothing is booked, both weights in the record",
+ "pass": true,
+ "plant_s": 312,
+ "checks": [
+  {
+   "check": "command 4, valve shut: booked = in the vessel",
+   "expected": "92.7404 +- 1",
+   "got": 92.718,
+   "ok": true
+  },
+  {
+   "check": "command 4, valve shut: by hand 0, logged as not answered",
+   "expected": "[0.0, 1]",
+   "got": [
+    0.0,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "command 5, valve shut: booked = in the vessel",
+   "expected": "92.8977 +- 1",
+   "got": 92.972,
+   "ok": true
+  },
+  {
+   "check": "command 5, valve shut: by hand 0, logged as not answered",
+   "expected": "[0.0, 1]",
+   "got": [
+    0.0,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "command 4, valve open: booked = in the vessel",
+   "expected": "93.2344 +- 1",
+   "got": 93.226,
+   "ok": true
+  },
+  {
+   "check": "command 4, valve open: by hand 0, logged as not answered",
+   "expected": "[0.0, 1]",
+   "got": [
+    0.0,
+    1
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

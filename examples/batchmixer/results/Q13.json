@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q13",
+ "what": "a batch HELD in TEMP: valves of the other phases by hand",
+ "pass": true,
+ "plant_s": 3873,
+ "checks": [
+  {
+   "check": "back in Auto, nothing in or out",
+   "expected": "2, the same weight",
+   "got": [
+    {
+     "DoseB.XvC": 2,
+     "XvOut": 2,
+     "Trf.XvP1": 2,
+     "Cip.XvR": 2
+    },
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "a device of the HELD phase",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

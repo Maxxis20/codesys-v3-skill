@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-27 11:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "S10",
+ "what": "pages: ABORT and at once another key, HOLD and at once ACK, between two passes of the unit: the ABORT and the HOLD come through",
+ "pass": true,
+ "plant_s": 3,
+ "checks": [
+  {
+   "check": "the dose runs",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "command 5, then 7",
+   "expected": "state in (8, 9)",
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "the dose runs",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "command 5, then 2",
+   "expected": "state in (8, 9)",
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "the dose runs",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "command 2, then 7",
+   "expected": "state in (2, 3)",
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "the dose runs",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "command 4, then 8",
+   "expected": "state in (6, 7)",
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "32000 and -32000 into AskPh and OpEnd: the PLC runs",
+   "expected": "more cycles",
+   "got": 49,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

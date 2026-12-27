@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X14",
+ "what": "AGITATE: another speed typed is another time",
+ "pass": true,
+ "plant_s": 519,
+ "checks": [
+  {
+   "check": "80 instead of 60 % typed after 200 s",
+   "expected": "5 min at 80 %",
+   "got": [
+    200.2,
+    1.1,
+    299.0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

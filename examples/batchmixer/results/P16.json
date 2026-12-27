@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-27 11:44",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "P16",
+ "what": "power loss in a dose of 100 kg: in the pass in which it judges the weight",
+ "pass": true,
+ "plant_s": 73,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "HELD, power loss",
+   "expected": "[3, 7]",
+   "got": [
+    3,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "check": "no question",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "booked = in the vessel",
+   "expected": "100.749 +- 0.6",
+   "got": 100.797,
+   "ok": true
+  },
+  {
+   "check": "in the vessel",
+   "expected": "not less than before, not more than 101.8 kg, or what was too much before",
+   "got": [
+    100.749,
+    100.749
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

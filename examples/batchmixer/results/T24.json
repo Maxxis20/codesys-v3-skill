@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T24",
+ "what": "a hold of the batch and a phase that holds itself; the operator's hands off the phases",
+ "pass": true,
+ "plant_s": 827,
+ "checks": [
+  {
+   "check": "HOLD of the batch",
+   "expected": "batch, dose and agitator HELD; the agitator turns",
+   "got": [
+    3,
+    3,
+    3,
+    30.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "RESTART of the dose by the operator",
+   "expected": "refused 310",
+   "got": [
+    3,
+    310
+   ],
+   "ok": true
+  },
+  {
+   "check": "RESTART of the batch",
+   "expected": "all RUNNING",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "another speed typed into the panel of AGITATE",
+   "expected": "the recipe's stays: 30 %",
+   "got": 30.0,
+   "ok": true
+  },
+  {
+   "check": "trip of the agitator",
+   "expected": "AGITATE HELD, the batch too",
+   "got": [
+    3,
+    3,
+    12
+   ],
+   "ok": true
+  },
+  {
+   "check": "the rest",
+   "expected": "COMPLETE; the report counts the holds of the steps",
+   "got": [
+    5,
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "operator actions in the report",
+   "expected": "HOLD and RESTART of the batch at step 3, RESTART at step 5, none elsewhere",
+   "got": [
+    0,
+    0,
+    2,
+    0,
+    1,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

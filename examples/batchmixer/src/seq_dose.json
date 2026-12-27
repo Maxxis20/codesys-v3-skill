@@ -1,0 +1,40 @@
+{
+  "comment": "Dosing by weight. The conditions are worked out by FB_DOSE; rTime there still belongs to the call before. A step runs its entry, main and transition in one call: Verify waits one call more, or it would judge the weight of the dose before. xStop = HOLDING or HELD, xOff = the phase is not running any more. After a hold or a power loss the way goes through Resettle, never through Tare: the tare is there as soon as the hold has settled.",
+  "pou": "SEQ_Dose",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    xGo : BOOL; // RUNNING or RESTARTING\n    xStop : BOOL; // HOLDING or HELD\n    xOff : BOOL; // neither: complete, stopped, aborted, idle\n    xTared : BOOL; // this dose has its tare\n    xStable : BOOL; // the weight stands still\n    rRest : REAL; // s of settling\n    xCoarseDone : BOOL; // what is missing is less than the pre-act\n    xFineDone : BOOL; // what is missing is less than the in-flight\n    xShut : BOOL; // nothing can flow\n    xLow : BOOL; // final weight below tolerance\n    xHigh : BOOL; // above tolerance\n    xPulseLeft : BOOL; // another fine pulse is allowed\n    TS : REAL;\nEND_VAR\nVAR_OUTPUT\n    nStep : INT; // 0 idle, 1 tare, 2 coarse, 3 fine, 4 settle, 5 verify, 6 pulse, 7 operator decides, 8 held, 9 settle after a hold, 10 done\n    rTime : REAL; // s in the step\nEND_VAR",
+  "steps": [
+    {"name": "Idle", "initial": true, "entry": "nStep := 0; rTime := 0.0;"},
+    {"name": "Tare", "entry": "nStep := 1; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Coarse", "entry": "nStep := 2; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Fine", "entry": "nStep := 3; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Settle", "entry": "nStep := 4; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Verify", "entry": "nStep := 5; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Pulse", "entry": "nStep := 6; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Decide", "entry": "nStep := 7; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Holding", "entry": "nStep := 8; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Resettle", "entry": "nStep := 9; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Finished", "entry": "nStep := 10; rTime := 0.0;"}
+  ],
+  "body": [
+    {"step": "Idle"},
+    {"alternative": [[{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xGo"}]]},
+    {"step": "Tare"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xGo AND xStable AND rTime >= 3.0 AND NOT xCoarseDone"}], [{"transition": "xGo AND xStable AND rTime >= 3.0 AND xCoarseDone"}, {"jump": "Fine"}]]},
+    {"step": "Coarse"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xCoarseDone"}]]},
+    {"step": "Fine"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xFineDone"}]]},
+    {"step": "Settle"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "rTime >= rRest AND xShut"}]]},
+    {"step": "Verify"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "rTime >= 0.15 AND (xLow AND xPulseLeft)"}], [{"transition": "rTime >= 0.15 AND (xHigh OR (xLow AND NOT xPulseLeft))"}, {"step": "Decide"}, {"transition": "xStop OR xOff"}, {"jump": "Idle"}], [{"transition": "rTime >= 0.15 AND (NOT xLow AND NOT xHigh)"}, {"step": "Finished"}, {"transition": "xOff OR xStop"}, {"jump": "Idle"}]]},
+    {"step": "Pulse"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}], [{"transition": "rTime >= 0.95"}, {"jump": "Settle"}]]},
+    {"step": "Holding"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xGo AND NOT xTared"}, {"jump": "Tare"}], [{"transition": "xGo AND xTared"}]]},
+    {"step": "Resettle"},
+    {"alternative": [[{"transition": "xOff"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "rTime >= rRest AND NOT xCoarseDone"}, {"jump": "Coarse"}], [{"transition": "rTime >= rRest AND xCoarseDone AND NOT xFineDone"}, {"jump": "Fine"}], [{"transition": "rTime >= rRest AND xFineDone"}, {"jump": "Verify"}]]},
+    {"jump": "Idle"}
+  ]
+}

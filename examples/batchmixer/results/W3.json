@@ -1,0 +1,162 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W3",
+ "what": "the scale is off by +14, -14 and +60 kg from the hold on: 'the scale is wrong'",
+ "pass": true,
+ "plant_s": 467,
+ "checks": [
+  {
+   "check": "+14 kg: question",
+   "expected": "[3, 5, 3]",
+   "got": [
+    3,
+    5,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "+14 kg: answered",
+   "expected": "[3, 5, 2]",
+   "got": [
+    3,
+    5,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "+14 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "+14 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.844,
+   "ok": true
+  },
+  {
+   "check": "+14 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.888,
+   "ok": true
+  },
+  {
+   "check": "+14 kg: in the record, not in the dose",
+   "expected": "14 +- 0.4",
+   "got": 14.042,
+   "ok": true
+  },
+  {
+   "check": "+14 kg: nothing added",
+   "expected": "0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "-14 kg: question",
+   "expected": "[3, 5, 3]",
+   "got": [
+    3,
+    5,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "-14 kg: answered",
+   "expected": "[3, 5, 2]",
+   "got": [
+    3,
+    5,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "-14 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "-14 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.791,
+   "ok": true
+  },
+  {
+   "check": "-14 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.828,
+   "ok": true
+  },
+  {
+   "check": "-14 kg: in the record, not in the dose",
+   "expected": "-14 +- 0.4",
+   "got": -13.981,
+   "ok": true
+  },
+  {
+   "check": "-14 kg: nothing added",
+   "expected": "0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "+60 kg: question",
+   "expected": "[3, 5, 3]",
+   "got": [
+    3,
+    5,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "+60 kg: answered",
+   "expected": "[3, 5, 2]",
+   "got": [
+    3,
+    5,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "+60 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "+60 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.683,
+   "ok": true
+  },
+  {
+   "check": "+60 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.808,
+   "ok": true
+  },
+  {
+   "check": "+60 kg: in the record, not in the dose",
+   "expected": "60 +- 0.4",
+   "got": 59.998,
+   "ok": true
+  },
+  {
+   "check": "+60 kg: nothing added",
+   "expected": "0.0",
+   "got": 0.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

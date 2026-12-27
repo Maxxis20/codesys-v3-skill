@@ -1,0 +1,39 @@
+{
+  "comment": "Transfer to a product tank. Every condition is worked out by FB_TRANSFER. A hold stops the pump, then closes the valves; it goes on through Open.",
+  "pou": "SEQ_Transfer",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    xGo : BOOL; // RUNNING or RESTARTING\n    xStop : BOOL; // HOLDING or HELD\n    xOff : BOOL; // neither\n    xRoute : BOOL; // the route is ours\n    xOpened : BOOL; // outlet and route valve are open\n    xEmpty : BOOL; // less than 5 kg\n    xPmpOff : BOOL; // the pump stands\n    xShut : BOOL; // outlet and route are closed\n    TS : REAL;\nEND_VAR\nVAR_OUTPUT\n    nStep : INT; // 0 idle, 1 wait for the route, 2 open the valves, 3 5 s to the pump, 4 pumping, 5 20 s run-on, 6 close, 7 hold: pump off, 8 held, valves closed, 9 done\n    rTime : REAL; // s in the step\nEND_VAR",
+  "steps": [
+    {"name": "Idle", "initial": true, "entry": "nStep := 0; rTime := 0.0;"},
+    {"name": "WaitRoute", "entry": "nStep := 1; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Open", "entry": "nStep := 2; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "PumpDelay", "entry": "nStep := 3; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Pumping", "entry": "nStep := 4; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "RunOn", "entry": "nStep := 5; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Shutting", "entry": "nStep := 6; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "PumpOff", "entry": "nStep := 7; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Holding", "entry": "nStep := 8; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Finished", "entry": "nStep := 9; rTime := 0.0;", "main": "rTime := rTime + TS;"}
+  ],
+  "body": [
+    {"step": "Idle"},
+    {"alternative": [[{"transition": "xStop"}, {"jump": "PumpOff"}], [{"transition": "xGo"}]]},
+    {"step": "WaitRoute"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "PumpOff"}], [{"transition": "xGo AND xRoute"}]]},
+    {"step": "Open"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "PumpOff"}], [{"transition": "xOpened"}]]},
+    {"step": "PumpDelay"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "PumpOff"}], [{"transition": "rTime >= 5.0"}]]},
+    {"step": "Pumping"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "PumpOff"}], [{"transition": "xEmpty"}]]},
+    {"step": "RunOn"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "PumpOff"}], [{"transition": "rTime >= 20.0"}]]},
+    {"step": "Shutting"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xPmpOff AND xShut AND NOT xStop"}, {"step": "Finished"}, {"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}]]},
+    {"step": "PumpOff"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xPmpOff"}]]},
+    {"step": "Holding"},
+    {"alternative": [[{"transition": "xGo"}, {"jump": "WaitRoute"}], [{"transition": "xOff"}]]},
+    {"jump": "Idle"}
+  ]
+}

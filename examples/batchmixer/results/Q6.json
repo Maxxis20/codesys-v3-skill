@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q6",
+ "what": "CIP: return blocked at the end of the final rinse; a step that ran into its limit starts again",
+ "pass": true,
+ "plant_s": 2876,
+ "checks": [
+  {
+   "check": "liquid inside after the drain time",
+   "expected": "not COMPLETE, not clean",
+   "got": [
+    30.379,
+    1,
+    false,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "the limit of the step holds it",
+   "expected": "[3, 1]",
+   "got": [
+    3,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "RESTART after a time-out",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "then it ends",
+   "expected": "COMPLETE, clean, < 5 kg",
+   "got": [
+    5,
+    true,
+    0.469
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

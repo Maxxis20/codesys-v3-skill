@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T11",
+ "what": "agitator: 150 and 130 kg; its trip while heating",
+ "pass": true,
+ "plant_s": 248,
+ "checks": [
+  {
+   "check": "START at 100 kg",
+   "expected": "refused 105",
+   "got": [
+    0,
+    105
+   ],
+   "ok": true
+  },
+  {
+   "check": "new speed while it runs",
+   "expected": "60, then 30 %",
+   "got": [
+    60.0,
+    30.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "agitator trip: heating",
+   "expected": "shut within 1 s",
+   "got": [
+    false,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "AGITATE and TEMP",
+   "expected": "both HELD, causes 4 and 8",
+   "got": [
+    3,
+    4,
+    3,
+    8
+   ],
+   "ok": true
+  },
+  {
+   "check": "trip gone, reset, RESTART of both",
+   "expected": "both RUNNING",
+   "got": [
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "weight falls",
+   "expected": "stops between 131 and 120 kg",
+   "got": [
+    125,
+    7,
+    0.0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

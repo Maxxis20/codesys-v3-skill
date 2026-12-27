@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-27 11:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "S12",
+ "what": "TEMP: what a hold with the heating off for a minute costs: the agitator's feedback missing for 0.5, 0.9, 1.5 s; one reading of 96 degC",
+ "pass": true,
+ "plant_s": 3149,
+ "checks": [
+  {
+   "check": "feedback missing 0.5 s: state",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "feedback missing 0.5 s: beside the twin",
+   "expected": "<= 1 % and 0.3 K",
+   "got": [
+    0.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "feedback missing 0.9 s: state",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "feedback missing 0.9 s: beside the twin",
+   "expected": "<= 1 % and 0.3 K",
+   "got": [
+    0.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "feedback missing 1.5 s: state",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "feedback missing 1.5 s, restarted after 60 s: output, s with more than 1 %, vessel beside the twin",
+   "expected": "measured; it works again, less than 6 K behind",
+   "got": [
+    57.701,
+    2070,
+    4.443
+   ],
+   "ok": true
+  },
+  {
+   "check": "one reading of 96 degC: state",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "one reading of 96 degC, restarted after 60 s: output, s with more than 1 %, vessel beside the twin",
+   "expected": "measured; it works again, less than 6 K behind",
+   "got": [
+    56.88,
+    1940,
+    4.137
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

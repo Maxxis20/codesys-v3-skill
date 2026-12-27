@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "R10",
+ "what": "four holds with feeding between them; and another change between the answer and the RESTART",
+ "pass": true,
+ "plant_s": 222,
+ "checks": [
+  {
+   "check": "hold at 40 kg: weight",
+   "expected": "52.3023 +- 0.5",
+   "got": 52.313,
+   "ok": true
+  },
+  {
+   "check": "hold at 40 kg: no question",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "hold at 90 kg: weight",
+   "expected": "102.42 +- 0.5",
+   "got": 102.4,
+   "ok": true
+  },
+  {
+   "check": "hold at 90 kg: no question",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "hold at 140 kg: weight",
+   "expected": "152.616 +- 0.5",
+   "got": 152.592,
+   "ok": true
+  },
+  {
+   "check": "hold at 140 kg: no question",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "hold at 190 kg: weight",
+   "expected": "202.98 +- 0.5",
+   "got": 202.984,
+   "ok": true
+  },
+  {
+   "check": "hold at 190 kg: no question",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "changed again after the answer: asked again",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "end: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "end: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.75,
+   "ok": true
+  },
+  {
+   "check": "end: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.711,
+   "ok": true
+  },
+  {
+   "check": "added twice",
+   "expected": "30 +- 0.8",
+   "got": 29.999,
+   "ok": true
+  },
+  {
+   "check": "total = drop of the raw tank",
+   "expected": "270.711 +- 1.2",
+   "got": 270.751,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

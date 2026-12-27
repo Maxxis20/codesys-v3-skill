@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q8",
+ "what": "CIP HELD with liquid inside: power loss; the same with a clock that is not known",
+ "pass": true,
+ "plant_s": 974,
+ "checks": [
+  {
+   "check": "outlet, return valve and pump",
+   "expected": "off, the liquid stays",
+   "got": [
+    false,
+    false,
+    false,
+    16.49
+   ],
+   "ok": true
+  },
+  {
+   "check": "short, clock known: the contact counts on",
+   "expected": ">= before",
+   "got": [
+    111.5,
+    114.2
+   ],
+   "ok": true
+  },
+  {
+   "check": "clock not known: the step from its start",
+   "expected": "< 10 s",
+   "got": [
+    false,
+    2,
+    2.7
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

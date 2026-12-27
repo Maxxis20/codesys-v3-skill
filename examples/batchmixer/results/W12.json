@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W12",
+ "what": "the wire of the scale breaks in the coarse feed and is repaired",
+ "pass": true,
+ "plant_s": 141,
+ "checks": [
+  {
+   "check": "weighing fault; the weight cannot settle",
+   "expected": "[3, 3, 1]",
+   "got": [
+    3,
+    3,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "RESTART refused: scale bad",
+   "expected": "319",
+   "got": 319,
+   "ok": true
+  },
+  {
+   "check": "repaired: the weight that the dose has",
+   "expected": "96.3374 +- 0.8",
+   "got": 96.311,
+   "ok": true
+  },
+  {
+   "check": "no question",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "end: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "end: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.814,
+   "ok": true
+  },
+  {
+   "check": "end: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.814,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

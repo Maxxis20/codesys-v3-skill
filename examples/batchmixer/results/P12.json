@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-27 11:44",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "P12",
+ "what": "power loss while a STOP waits for a dosing valve that does not shut",
+ "pass": true,
+ "plant_s": 69,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "used from the raw tank",
+   "expected": "106.01 +- 6",
+   "got": 105.985,
+   "ok": true
+  },
+  {
+   "check": "by the level of the tank; the valve is in the record",
+   "expected": "[1, True]",
+   "got": [
+    1,
+    true
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

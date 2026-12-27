@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-27 11:44",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "P5",
+ "what": "power loss in the coarse feed; while the power is off 20 kg are poured in",
+ "pass": true,
+ "plant_s": 128,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "HELD, power loss",
+   "expected": "[3, 7]",
+   "got": [
+    3,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "check": "question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.814,
+   "ok": true
+  },
+  {
+   "check": "added in the hold",
+   "expected": "20 +- 1.5",
+   "got": 19.914,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

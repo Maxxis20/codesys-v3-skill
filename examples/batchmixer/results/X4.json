@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X4",
+ "what": "CIP: acid step, a short and a long hold, return blocked",
+ "pass": true,
+ "plant_s": 4546,
+ "checks": [
+  {
+   "check": "1 min HELD",
+   "expected": "supply off, vessel empty, the time goes on",
+   "got": [
+    false,
+    true,
+    104.7,
+    111.4
+   ],
+   "ok": true
+  },
+  {
+   "check": "more than 10 min HELD",
+   "expected": "the step starts again",
+   "got": [
+    1,
+    6.7
+   ],
+   "ok": true
+  },
+  {
+   "check": "return blocked",
+   "expected": "HELD, cause 11, supply off",
+   "got": [
+    3,
+    11,
+    false,
+    52.929
+   ],
+   "ok": true
+  },
+  {
+   "check": "the rest, with acid",
+   "expected": "2 3 4 5 6, COMPLETE",
+   "got": [
+    [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    5
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

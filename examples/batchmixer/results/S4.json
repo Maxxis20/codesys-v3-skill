@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-27 11:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "S4",
+ "what": "LocRem of the four motors written FALSE while they run: interlock and ABORT still stop them",
+ "pass": true,
+ "plant_s": 351,
+ "checks": [
+  {
+   "check": "transfer done; the agitator in the empty vessel",
+   "expected": "[5, 0, False]",
+   "got": [
+    5,
+    0,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT of Agi: off after",
+   "expected": "at most 1 s",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "ABORT of Trf: off after",
+   "expected": "at most 1 s",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "ABORT of Cip: both pumps off after",
+   "expected": "at most 1 s",
+   "got": 0.1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

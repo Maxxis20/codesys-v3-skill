@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T10",
+ "what": "HOLD in minute 4 of the soak, 2 min, RESTART",
+ "pass": true,
+ "plant_s": 1011,
+ "checks": [
+  {
+   "check": "HELD for 2 min",
+   "expected": "soak and set value stand",
+   "got": [
+    3,
+    0.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "the controller keeps the temperature",
+   "expected": "75 +- 1 degC",
+   "got": 74.574,
+   "ok": true
+  },
+  {
+   "check": "soak ends after RESTART",
+   "expected": "360 +- 10 s",
+   "got": 359.6,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

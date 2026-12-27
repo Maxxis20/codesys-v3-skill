@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T19",
+ "what": "the outlet told to open while a dose runs",
+ "pass": true,
+ "plant_s": 108,
+ "checks": [
+  {
+   "check": "by hand",
+   "expected": "it stays shut, refused in the log",
+   "got": [
+    false,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "by TRANSFER",
+   "expected": "START refused: another dose",
+   "got": [
+    0,
+    104
+   ],
+   "ok": true
+  },
+  {
+   "check": "the dose",
+   "expected": "300 +- 1.5 kg",
+   "got": 300.683,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

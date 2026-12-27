@@ -1,0 +1,135 @@
+{
+ "date": "2026-12-27 11:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "S8",
+ "what": "one wrong reading of the scale: while a dose settles, in the feed, and while the agitator works at 140 kg",
+ "pass": true,
+ "plant_s": 38,
+ "checks": [
+  {
+   "check": "DoseA, +9 kg, 1.8 s into the settling: booked",
+   "expected": "100.749 +- 0.45",
+   "got": 100.758,
+   "ok": true
+  },
+  {
+   "check": "DoseA, +9 kg, 2.4 s into the settling: booked",
+   "expected": "100.749 +- 0.45",
+   "got": 100.787,
+   "ok": true
+  },
+  {
+   "check": "DoseA, +9 kg, 2.8 s into the settling: booked",
+   "expected": "100.749 +- 0.45",
+   "got": 100.767,
+   "ok": true
+  },
+  {
+   "check": "DoseA, -9 kg, 1.8 s into the settling: booked",
+   "expected": "100.749 +- 0.45",
+   "got": 100.735,
+   "ok": true
+  },
+  {
+   "check": "DoseA, -9 kg, 2.4 s into the settling: booked",
+   "expected": "100.749 +- 0.45",
+   "got": 100.748,
+   "ok": true
+  },
+  {
+   "check": "DoseA, -9 kg, 2.8 s into the settling: booked",
+   "expected": "100.749 +- 0.45",
+   "got": 100.742,
+   "ok": true
+  },
+  {
+   "check": "DoseC, +9 kg, 3.5 s into the settling: booked",
+   "expected": "5.01626 +- 0.12",
+   "got": 5.052,
+   "ok": true
+  },
+  {
+   "check": "DoseC, +9 kg, 4.5 s into the settling: booked",
+   "expected": "5.01626 +- 0.12",
+   "got": 5.048,
+   "ok": true
+  },
+  {
+   "check": "DoseC, +9 kg, 5.5 s into the settling: booked",
+   "expected": "5.01626 +- 0.12",
+   "got": 5.055,
+   "ok": true
+  },
+  {
+   "check": "DoseC, -9 kg, 3.5 s into the settling: booked",
+   "expected": "5.01626 +- 0.12",
+   "got": 5.045,
+   "ok": true
+  },
+  {
+   "check": "DoseC, -9 kg, 4.5 s into the settling: booked",
+   "expected": "5.01626 +- 0.12",
+   "got": 5.042,
+   "ok": true
+  },
+  {
+   "check": "DoseC, -9 kg, 5.5 s into the settling: booked",
+   "expected": "5.01626 +- 0.12",
+   "got": 5.043,
+   "ok": true
+  },
+  {
+   "check": "in the coarse feed +50 kg: COMPLETE, never held",
+   "expected": "[5, 0]",
+   "got": [
+    5,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "in the coarse feed +50 kg: true content",
+   "expected": "300 +- 1.8",
+   "got": 300.717,
+   "ok": true
+  },
+  {
+   "check": "in the coarse feed -50 kg: COMPLETE, never held",
+   "expected": "[5, 0]",
+   "got": [
+    5,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "in the coarse feed -50 kg: true content",
+   "expected": "300 +- 1.8",
+   "got": 300.717,
+   "ok": true
+  },
+  {
+   "check": "in the coarse feed +600 kg: COMPLETE, never held",
+   "expected": "[5, 0]",
+   "got": [
+    5,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "in the coarse feed +600 kg: true content",
+   "expected": "300 +- 1.8",
+   "got": 300.717,
+   "ok": true
+  },
+  {
+   "check": "the agitator at 134 kg, one reading of 0: it works on",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

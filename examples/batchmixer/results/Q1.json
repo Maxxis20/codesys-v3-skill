@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q1",
+ "what": "STOP 3 s after a blocked valve was opened by hand; STOP while a good dose by hand runs on top of 20 kg poured in",
+ "pass": true,
+ "plant_s": 163,
+ "checks": [
+  {
+   "check": "blocked: booked is what is there",
+   "expected": "92.9499 +- 0.8",
+   "got": 92.989,
+   "ok": true
+  },
+  {
+   "check": "blocked: recorded once as not answered",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "blocked: no question any more",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "poured and by hand: nothing booked by hand",
+   "expected": "0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "poured and by hand: recorded once as not answered",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "poured and by hand: no question any more",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

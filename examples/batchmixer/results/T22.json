@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T22",
+ "what": "CIP with 20 kg in the vessel; TRANSFER while CIP owns the outlet",
+ "pass": true,
+ "plant_s": 2582,
+ "checks": [
+  {
+   "check": "CIP at 20 kg",
+   "expected": "refused 107",
+   "got": [
+    0,
+    107
+   ],
+   "ok": true
+  },
+  {
+   "check": "TRANSFER",
+   "expected": "RUNNING, waits, route is CIP's, its valves shut",
+   "got": [
+    1,
+    true,
+    2,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "a dose during CIP",
+   "expected": "refused 108",
+   "got": [
+    0,
+    108
+   ],
+   "ok": true
+  },
+  {
+   "check": "CIP aborted, its liquid still inside",
+   "expected": "TRANSFER goes on waiting, no way to a product tank",
+   "got": [
+    9,
+    1,
+    true,
+    0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "CIP again with the rest inside",
+   "expected": "RUNNING",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "CIP at its end",
+   "expected": "COMPLETE, clean; the route goes to TRANSFER, which finishes",
+   "got": [
+    5,
+    false,
+    5
+   ],
+   "ok": true
+  },
+  {
+   "check": "TRANSFER after an aborted CIP",
+   "expected": "refused 108",
+   "got": [
+    0,
+    108
+   ],
+   "ok": true
+  },
+  {
+   "check": "route valve by hand",
+   "expected": "stays shut",
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

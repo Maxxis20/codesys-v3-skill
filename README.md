@@ -17,6 +17,12 @@ A library with a motor, a valve, a measurement and a PID controller, each with i
 
 ![Tank plant with the faceplate of the tripped pump P01](examples/devlib/img/style1-trip-interlocks.png)
 
+A tuner that finds the parameters of a controller with a relay test and proposes them; the operator applies them or not: [examples/pidtune](examples/pidtune/README.md)
+
+![The tuner page with the result of a relay test](examples/pidtune/img/dark-result.png)
+
+A batch mixer with recipes, dosing by weight, step charts, cleaning and a batch report; when the weight changes during a hold, the operator must say what is true: [examples/batchmixer](examples/batchmixer/README.md)
+
 ## Install
 
 Clone it into your skills folder as `codesys-v3`:

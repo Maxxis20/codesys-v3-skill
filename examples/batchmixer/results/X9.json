@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X9",
+ "what": "cleaning liquid by hand into a clean vessel; DOSE into a vessel with cleaning liquid",
+ "pass": true,
+ "plant_s": 85,
+ "checks": [
+  {
+   "check": "a little cleaning liquid by hand into the clean vessel",
+   "expected": "not clean any more",
+   "got": [
+    true,
+    true,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "CIP at 300 kg behind it",
+   "expected": "refused 107",
+   "got": [
+    0,
+    107
+   ],
+   "ok": true
+  },
+  {
+   "check": "DOSE alone into the soiled vessel",
+   "expected": "[0, 108]",
+   "got": [
+    0,
+    108
+   ],
+   "ok": true
+  },
+  {
+   "check": "its valve by hand",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

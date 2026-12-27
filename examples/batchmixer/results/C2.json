@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-27 11:31",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "C2",
+ "what": "chart of the temperature control: the ramp cleared, then the end set beside the soak; the soak time is not cut short",
+ "pass": true,
+ "plant_s": 729,
+ "checks": [
+  {
+   "check": "ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "active step cleared: HELD, cause 15",
+   "expected": "[3, 15, True]",
+   "got": [
+    3,
+    15,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "RESTART",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "second step set in the soak: HELD, cause 15",
+   "expected": "[3, 15, True]",
+   "got": [
+    3,
+    15,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "COMPLETE after the whole soak of 300 s",
+   "got": [
+    5,
+    300.1
+   ],
+   "ok": true
+  },
+  {
+   "check": "at rest: no steam, IDLE",
+   "expected": "[False, 0]",
+   "got": [
+    false,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

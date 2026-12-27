@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-27 11:31",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "C3",
+ "what": "chart of the transfer: pumping cleared, then the opening set beside it; at rest pumping set",
+ "pass": true,
+ "plant_s": 256,
+ "checks": [
+  {
+   "check": "active step cleared: HELD, cause 15, acknowledgement wanted",
+   "expected": "[3, 15, True]",
+   "got": [
+    3,
+    15,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "active step cleared: outputs",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "active step cleared: off after",
+   "expected": "at most 12 s",
+   "got": 0.7,
+   "ok": true
+  },
+  {
+   "check": "active step cleared: RESTART, it works on",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "second step set: HELD, cause 15, acknowledgement wanted",
+   "expected": "[3, 15, True]",
+   "got": [
+    3,
+    15,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "second step set: outputs",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "second step set: off after",
+   "expected": "at most 12 s",
+   "got": 0.7,
+   "ok": true
+  },
+  {
+   "check": "second step set: RESTART, it works on",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "COMPLETE, < 5 kg left",
+   "got": [
+    5,
+    1.9
+   ],
+   "ok": true
+  },
+  {
+   "check": "at rest: nothing opened, IDLE",
+   "expected": "[False, 0]",
+   "got": [
+    false,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

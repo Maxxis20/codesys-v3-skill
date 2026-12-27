@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W2",
+ "what": "20 kg poured in during the hold: 'the material is in the vessel'",
+ "pass": true,
+ "plant_s": 136,
+ "checks": [
+  {
+   "check": "the answer before the question: refused",
+   "expected": "1001",
+   "got": 1001,
+   "ok": true
+  },
+  {
+   "check": "question",
+   "expected": "[3, 5, 3, 317]",
+   "got": [
+    3,
+    5,
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "ACCEPT is not offered",
+   "expected": "[3, 801, 0]",
+   "got": [
+    3,
+    801,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "answered: still HELD, no question",
+   "expected": "[3, 5, 2]",
+   "got": [
+    3,
+    5,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "logged once with both weights",
+   "expected": "scale - held = 20 +- 0.5",
+   "got": [
+    [
+     64.1,
+     1,
+     20,
+     92.967,
+     112.951
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "booked as added in the hold",
+   "expected": "20 +- 0.5",
+   "got": 19.984,
+   "ok": true
+  },
+  {
+   "check": "end: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "end: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.74,
+   "ok": true
+  },
+  {
+   "check": "end: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.795,
+   "ok": true
+  },
+  {
+   "check": "the valve gave",
+   "expected": "280 +- 2",
+   "got": 280.756,
+   "ok": true
+  },
+  {
+   "check": "total of the raw material = drop of the raw tank",
+   "expected": "280.795 +- 1",
+   "got": 280.756,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

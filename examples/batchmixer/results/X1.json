@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X1",
+ "what": "one scale, one dose; outlet shut while a dose runs, an open outlet blocks a dose",
+ "pass": true,
+ "plant_s": 30,
+ "checks": [
+  {
+   "check": "a second dose refused",
+   "expected": "[0, 104]",
+   "got": [
+    0,
+    104
+   ],
+   "ok": true
+  },
+  {
+   "check": "outlet by hand: stays shut, logged",
+   "expected": "[False, 1]",
+   "got": [
+    false,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "valve of a running dose to Man: back in Auto, logged",
+   "expected": "[2, 1]",
+   "got": [
+    2,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "outlet opens without a dose",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "outlet open: the dose is refused",
+   "expected": "[0, 103]",
+   "got": [
+    0,
+    103
+   ],
+   "ok": true
+  },
+  {
+   "check": "dosing valve by hand with the outlet open: stays shut",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

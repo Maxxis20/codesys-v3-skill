@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "R9",
+ "what": "opened by hand three times in one hold, and not again while the question is open",
+ "pass": true,
+ "plant_s": 192,
+ "checks": [
+  {
+   "check": "all of it by hand",
+   "expected": "35.8161 +- 1",
+   "got": 35.822,
+   "ok": true
+  },
+  {
+   "check": "weight that the dose has",
+   "expected": "128.766 +- 0.5",
+   "got": 128.789,
+   "ok": true
+  },
+  {
+   "check": "question open: the valve stays shut",
+   "expected": "148.766 +- 0.1",
+   "got": 148.766,
+   "ok": true
+  },
+  {
+   "check": "end: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "end: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.747,
+   "ok": true
+  },
+  {
+   "check": "end: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.719,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T21",
+ "what": "cleaning of the empty vessel; the clean flag runs out",
+ "pass": true,
+ "plant_s": 2463,
+ "checks": [
+  {
+   "check": "steps",
+   "expected": "1 2 3 5 6, no acid",
+   "got": {
+    "1": 10,
+    "2": 310,
+    "3": 1690,
+    "5": 1970,
+    "6": 2150
+   },
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "COMPLETE and clean",
+   "got": [
+    5,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "conductivity and rest",
+   "expected": "< 0.2 mS/cm, < 5 kg",
+   "got": [
+    0.11,
+    0.44
+   ],
+   "ok": true
+  },
+  {
+   "check": "clean for 0.05 h",
+   "expected": "still, then expired",
+   "got": [
+    true,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

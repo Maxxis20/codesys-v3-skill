@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T1",
+ "what": "dose 300 kg of A",
+ "pass": true,
+ "plant_s": 109,
+ "checks": [
+  {
+   "check": "final weight",
+   "expected": "300 +- 1.5",
+   "got": 300.683,
+   "ok": true
+  },
+  {
+   "check": "true content",
+   "expected": "300 +- 1.7",
+   "got": 300.717,
+   "ok": true
+  },
+  {
+   "check": "COMPLETE",
+   "expected": "within 150 s",
+   "got": 105.2,
+   "ok": true
+  },
+  {
+   "check": "alarms, holds",
+   "expected": "[0, 0]",
+   "got": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "fine feed alone",
+   "expected": "10 to 30 s",
+   "got": 11.1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

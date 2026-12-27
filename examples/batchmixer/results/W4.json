@@ -1,0 +1,276 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W4",
+ "what": "a step of the scale while the material is still falling, 0.1 to 4 s after the HOLD in the coarse feed",
+ "pass": true,
+ "plant_s": 1172,
+ "checks": [
+  {
+   "check": "-8 kg after 0.1 s: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "-8 kg after 0.1 s: weight that the dose has",
+   "expected": "92.7803 +- 1",
+   "got": 92.781,
+   "ok": true
+  },
+  {
+   "check": "-8 kg after 0.1 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "-8 kg after 0.1 s: kg by the block",
+   "expected": "300 +- 2",
+   "got": 300.804,
+   "ok": true
+  },
+  {
+   "check": "-8 kg after 0.1 s: true kg",
+   "expected": "300 +- 2.3",
+   "got": 300.812,
+   "ok": true
+  },
+  {
+   "check": "+8 kg after 0.1 s: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "+8 kg after 0.1 s: weight that the dose has",
+   "expected": "92.9286 +- 1",
+   "got": 93.019,
+   "ok": true
+  },
+  {
+   "check": "+8 kg after 0.1 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "+8 kg after 0.1 s: kg by the block",
+   "expected": "300 +- 2",
+   "got": 300.744,
+   "ok": true
+  },
+  {
+   "check": "+8 kg after 0.1 s: true kg",
+   "expected": "300 +- 2.3",
+   "got": 300.656,
+   "ok": true
+  },
+  {
+   "check": "-12 kg after 1 s: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "-12 kg after 1 s: weight that the dose has",
+   "expected": "93.1105 +- 1",
+   "got": 93.227,
+   "ok": true
+  },
+  {
+   "check": "-12 kg after 1 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "-12 kg after 1 s: kg by the block",
+   "expected": "300 +- 2",
+   "got": 300.803,
+   "ok": true
+  },
+  {
+   "check": "-12 kg after 1 s: true kg",
+   "expected": "300 +- 2.3",
+   "got": 300.748,
+   "ok": true
+  },
+  {
+   "check": "+12 kg after 1 s: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "+12 kg after 1 s: weight that the dose has",
+   "expected": "93.2763 +- 1",
+   "got": 93.28,
+   "ok": true
+  },
+  {
+   "check": "+12 kg after 1 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "+12 kg after 1 s: kg by the block",
+   "expected": "300 +- 2",
+   "got": 300.777,
+   "ok": true
+  },
+  {
+   "check": "+12 kg after 1 s: true kg",
+   "expected": "300 +- 2.3",
+   "got": 300.822,
+   "ok": true
+  },
+  {
+   "check": "-5 kg after 2 s: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "-5 kg after 2 s: weight that the dose has",
+   "expected": "93.1084 +- 1",
+   "got": 93.19,
+   "ok": true
+  },
+  {
+   "check": "-5 kg after 2 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "-5 kg after 2 s: kg by the block",
+   "expected": "300 +- 2",
+   "got": 300.778,
+   "ok": true
+  },
+  {
+   "check": "-5 kg after 2 s: true kg",
+   "expected": "300 +- 2.3",
+   "got": 300.773,
+   "ok": true
+  },
+  {
+   "check": "+5 kg after 2 s: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "+5 kg after 2 s: weight that the dose has",
+   "expected": "93.0338 +- 1",
+   "got": 93.024,
+   "ok": true
+  },
+  {
+   "check": "+5 kg after 2 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "+5 kg after 2 s: kg by the block",
+   "expected": "300 +- 2",
+   "got": 300.744,
+   "ok": true
+  },
+  {
+   "check": "+5 kg after 2 s: true kg",
+   "expected": "300 +- 2.3",
+   "got": 300.811,
+   "ok": true
+  },
+  {
+   "check": "-2.5 kg after 4 s: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "-2.5 kg after 4 s: weight that the dose has",
+   "expected": "93.0167 +- 1",
+   "got": 93.044,
+   "ok": true
+  },
+  {
+   "check": "-2.5 kg after 4 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "-2.5 kg after 4 s: kg by the block",
+   "expected": "300 +- 2",
+   "got": 300.813,
+   "ok": true
+  },
+  {
+   "check": "-2.5 kg after 4 s: true kg",
+   "expected": "300 +- 2.3",
+   "got": 300.778,
+   "ok": true
+  },
+  {
+   "check": "+2.5 kg after 4 s: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "+2.5 kg after 4 s: weight that the dose has",
+   "expected": "93.0942 +- 1",
+   "got": 93.203,
+   "ok": true
+  },
+  {
+   "check": "+2.5 kg after 4 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "+2.5 kg after 4 s: kg by the block",
+   "expected": "300 +- 2",
+   "got": 300.781,
+   "ok": true
+  },
+  {
+   "check": "+2.5 kg after 4 s: true kg",
+   "expected": "300 +- 2.3",
+   "got": 300.718,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

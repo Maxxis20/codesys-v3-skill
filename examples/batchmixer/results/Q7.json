@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q7",
+ "what": "over-temperature trip in the same pass as HOLD, as ACK; the cooling behind it ends by itself; bad sensor",
+ "pass": true,
+ "plant_s": 270,
+ "checks": [
+  {
+   "check": "command 2: running",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "command 2: the trip stays, to be acknowledged, no steam",
+   "expected": "[True, True, False]",
+   "got": [
+    true,
+    true,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "command 2: below 90 degC the cooling is shut",
+   "expected": "0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "command 2: IDLE again",
+   "expected": "[0, False]",
+   "got": [
+    0,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "command 7: running",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "command 7: the trip stays, to be acknowledged, no steam",
+   "expected": "[True, True, False]",
+   "got": [
+    true,
+    true,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "command 7: below 90 degC the cooling is shut",
+   "expected": "0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "command 7: IDLE again",
+   "expected": "[0, False]",
+   "got": [
+    0,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

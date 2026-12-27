@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X11",
+ "what": "batch: every device belongs to it, other recipes downloaded meanwhile, the clock set back while off, batch numbers when the clock jumps",
+ "pass": true,
+ "plant_s": 230,
+ "checks": [
+  {
+   "check": "every device to Man while the batch doses",
+   "expected": "all back in Auto",
+   "got": {
+    "Agi.Ag.M": 2,
+    "Temp.TcvC": 2,
+    "Temp.TcvH": 2,
+    "Temp.XvSt": 2,
+    "Trf.XvP1": 2,
+    "Trf.XvP2": 2,
+    "Trf.Pmp": 2,
+    "XvOut": 2,
+    "Cip.XvS": 2,
+    "Cip.XvR": 2,
+    "Cip.PmpS": 2,
+    "Cip.PmpR": 2
+   },
+   "ok": true
+  },
+  {
+   "check": "the same in HELD, then RESTART",
+   "expected": "only the device of the HELD phase to Man, then Auto again",
+   "got": [
+    [
+     3,
+     2,
+     2,
+     2,
+     1
+    ],
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "other recipes under a batch",
+   "expected": "HELD, cause 13, RESTART brings it back there",
+   "got": [
+    [
+     3,
+     13
+    ],
+    3,
+    13
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT, RESET",
+   "expected": "ABORTED, IDLE",
+   "got": [
+    9,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "batch numbers",
+   "expected": "five different ones",
+   "got": [
+    "B20261227-001",
+    "B20261227-002",
+    "B20261227-003",
+    "B20261227-004",
+    "B20261227-005"
+   ],
+   "ok": true
+  },
+  {
+   "check": "clock set back while the controller was off",
+   "expected": "nobody knows how long: not clean",
+   "got": [
+    true,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -188,6 +188,15 @@ TM5(AutoCmd := TRUE, RunFb := TM5.Out, PrcIlk1 := NOT TA3.Bad, FbTime := F_NAN()
 TP3(Kp := F_NAN(), Pv := 50.0);
 TV2(TravTime := F_NAN());
 Bench.Side(); // idle until a test starts it
+Twins.T[1](); // these too
+Twins.T[2]();
+Twins.T[3]();
+Twins.T[4]();
+Twins.T[5]();
+Trk.T[1]();
+Trk.T[2]();
+Trk.T[3]();
+Trk.T[4]();
 TrendPv := LIC01.PvUsed;
 TrendSp := LIC01.Sp;
 TrendOut := LIC01.Out;
@@ -215,6 +224,14 @@ LT01(Raw := T01.LtMa, TS := SEL(SPEED > 1, 0.0, rTs));
 XV01(AutoCmd := RUN, ZSO := T01.Zso, ZSC := T01.Zsc, Ilk1 := NOT LT01.LL, TS := SEL(SPEED > 1, 0.0, rTs));
 P01(AutoCmd := RUN, RunFb := T01.RunFb, OvlOk := T01.OvlOk, SafIlk1 := T01.LshhOk, PrcIlk1 := NOT LT01.HH, PrcIlk2 := NOT LT01.Bad, Perm1 := SupplyOk, TS := SEL(SPEED > 1, 0.0, rTs));
 P02(TS := SEL(SPEED > 1, 0.0, rTs));
-LIC01(Pv := LT01.Pv, PvBad := LT01.Bad, TrkOn := NOT XV01.Opened, TrkVal := 0.0, TS := SEL(SPEED > 1, 0.0, rTs));
+LIC01(Pv := LT01.Pv, PvBad := LT01.Bad, TrkOn := NOT XV01.Out, TrkVal := 0.0, TS := SEL(SPEED > 1, 0.0, rTs));
 END_ACTION
 END_PROGRAM
+
+// what tracks LIC01, for the test bench FB_TRKLOOP: the expression of the call above
+FUNCTION LicTrk : BOOL
+VAR_IN_OUT
+    XV01 : LibValve;
+END_VAR
+LicTrk := NOT XV01.Out;
+END_FUNCTION

@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X7",
+ "what": "batch: recipes that a phase would refuse, holds at awkward moments, what the report says of doses not run or accepted",
+ "pass": true,
+ "plant_s": 514,
+ "checks": [
+  {
+   "check": "start checks",
+   "expected": "Rcp missing each time",
+   "got": {
+    "B 3 kg, below 5 x the least tolerance": [
+     "Rcp"
+    ],
+    "tolerance of C above its target": [
+     "Rcp"
+    ],
+    "100 kg at AGITATE": [
+     "Rcp"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "check": "an idle line to Man during the batch",
+   "expected": "back in Auto",
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "batch HELD while a phase still runs",
+   "expected": "the dose HELD, valves shut",
+   "got": [
+    3,
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "HOLD in the pass in which the finished dose became IDLE",
+   "expected": "A is not dosed a second time",
+   "got": [
+    [
+     1,
+     1,
+     4,
+     0
+    ],
+    3,
+    0,
+    570.981
+   ],
+   "ok": true
+  },
+  {
+   "check": "B accepted short with reason 2",
+   "expected": "marked in the report, A not",
+   "got": [
+    0,
+    2,
+    33.685
+   ],
+   "ok": true
+  },
+  {
+   "check": "batch number after the clock was set back",
+   "expected": "not the same again",
+   "got": [
+    "B20261227-001",
+    "B20261227-002"
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT while B is refused its START",
+   "expected": "0 kg of B in the report, not the dose of the last batch",
+   "got": [
+    [
+     3,
+     102,
+     0
+    ],
+    0.0,
+    0.0,
+    33.685
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

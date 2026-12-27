@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X2",
+ "what": "too much in-flight learned: three pulses, then the operator decides; 5 kg too much: the operator decides",
+ "pass": true,
+ "plant_s": 230,
+ "checks": [
+  {
+   "check": "3 pulses, still under: step, decision, pulses",
+   "expected": "[7, 1, 3]",
+   "got": [
+    7,
+    1,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "it waits",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "ACCEPT",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "5 kg too much: decision",
+   "expected": "2",
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "the other choice",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

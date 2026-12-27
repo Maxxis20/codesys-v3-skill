@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W7",
+ "what": "HOLD 0.5 and 2 s after START, before the tare; then by hand, or poured in",
+ "pass": true,
+ "plant_s": 549,
+ "checks": [
+  {
+   "check": "0.5 s, hand: booked",
+   "expected": "23.889 +- 0.6",
+   "got": 23.865,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, hand: end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, hand: true kg of the dose",
+   "expected": "300 +- 1.8",
+   "got": 300.878,
+   "ok": true
+  },
+  {
+   "check": "2 s, hand: booked",
+   "expected": "24.0409 +- 0.6",
+   "got": 24.054,
+   "ok": true
+  },
+  {
+   "check": "2 s, hand: end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "2 s, hand: true kg of the dose",
+   "expected": "300 +- 1.8",
+   "got": 300.823,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, pour: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.5 s, pour: booked as added",
+   "expected": "30 +- 0.6",
+   "got": 29.992,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, pour: end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, pour: true kg of the dose",
+   "expected": "300 +- 1.8",
+   "got": 300.849,
+   "ok": true
+  },
+  {
+   "check": "2 s, pour: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "2 s, pour: booked as added",
+   "expected": "30 +- 0.6",
+   "got": 30.018,
+   "ok": true
+  },
+  {
+   "check": "2 s, pour: end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "2 s, pour: true kg of the dose",
+   "expected": "300 +- 1.8",
+   "got": 300.795,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

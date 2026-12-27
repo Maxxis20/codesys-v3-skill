@@ -1,0 +1,3261 @@
+{
+ "date": "2026-12-27 07:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "4e62edd6a3",
+ "lib_sources_sha256": "89c2cb5692c55364",
+ "stimulus": "NaN, infinite and beyond 1.1E12 written into each single copy of the integral, into the remembered output and into the pin Out, in Auto, 0.2 s after a jump of the measurement, beside a twin without the write: as if nobody had written",
+ "samples": [],
+ "checks": [
+  {
+   "check": "NaN into copy 1, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 1, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 1, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 1, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 1, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 1, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 2, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 2, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 2, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 2, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 2, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copy 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copy 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copy 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copy 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copy 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the remembered output, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the remembered output, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the remembered output, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the remembered output, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the remembered output, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the remembered output, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the remembered output, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the remembered output, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the remembered output, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the remembered output, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the remembered output, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the remembered output, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the remembered output, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the remembered output, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the remembered output, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the remembered output, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the remembered output, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the remembered output, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the remembered output, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the remembered output, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the remembered output, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the remembered output, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the remembered output, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the remembered output, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the remembered output, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the remembered output, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the remembered output, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the remembered output, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the remembered output, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the remembered output, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the remembered output, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the remembered output, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the remembered output, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the remembered output, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the remembered output, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the remembered output, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the remembered output, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the remembered output, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the remembered output, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the remembered output, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the remembered output, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the remembered output, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the remembered output, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the remembered output, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the remembered output, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the remembered output, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the remembered output, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the remembered output, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the remembered output, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the remembered output, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the pin Out, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the pin Out, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the pin Out, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the pin Out, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the pin Out, jump +1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 25.366,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the pin Out, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the pin Out, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the pin Out, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the pin Out, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the pin Out, jump -1 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 54.634,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the pin Out, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the pin Out, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the pin Out, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the pin Out, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the pin Out, jump +10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the pin Out, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the pin Out, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the pin Out, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the pin Out, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the pin Out, jump -10 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the pin Out, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the pin Out, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the pin Out, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the pin Out, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the pin Out, jump +10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the pin Out, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the pin Out, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the pin Out, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the pin Out, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the pin Out, jump -10 %, Ti 0, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the pin Out, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the pin Out, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the pin Out, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the pin Out, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the pin Out, jump +40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the pin Out, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the pin Out, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the pin Out, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the pin Out, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the pin Out, jump -40 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the pin Out, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the pin Out, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the pin Out, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the pin Out, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the pin Out, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 38.466,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into the pin Out, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into the pin Out, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into the pin Out, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into the pin Out, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into the pin Out, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 0.0,
+    "OffTime": 0.0,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 41.268,
+    "nHit": 1,
+    "nBad": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

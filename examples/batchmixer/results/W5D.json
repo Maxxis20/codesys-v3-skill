@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W5D",
+ "what": "the same for 3 kg of C: its tolerance of 0.1 kg is as large as the noise of the scale",
+ "pass": true,
+ "plant_s": 316,
+ "checks": [
+  {
+   "check": "DoseC 3 kg, step 2 + 3 s",
+   "expected": "COMPLETE, true 3 +- 0.25",
+   "got": [
+    5,
+    2.992
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseC 3 kg, step 3 + 1 s",
+   "expected": "COMPLETE, true 3 +- 0.25",
+   "got": [
+    5,
+    2.966
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseC 3 kg, step 3 + 8 s",
+   "expected": "COMPLETE, true 3 +- 0.25",
+   "got": [
+    5,
+    2.903
+   ],
+   "ok": true
+  },
+  {
+   "check": "questions without a reason",
+   "expected": "at most 1 of 3",
+   "got": 0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

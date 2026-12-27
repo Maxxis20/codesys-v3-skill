@@ -1,0 +1,306 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T14",
+ "what": "a whole batch LIGHT-BLEND, 600 kg; numbers and the ring of reports",
+ "pass": true,
+ "plant_s": 1620,
+ "checks": [
+  {
+   "check": "start checks",
+   "expected": "all ticked",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "START",
+   "expected": "RUNNING, clean is used up by the first dose",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "COMPLETE",
+   "got": [
+    5,
+    0,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "check": "every dose",
+   "expected": "scaled target, in tolerance",
+   "got": [
+    [
+     540.0,
+     540.738
+    ],
+    [
+     57.0,
+     57.451
+    ],
+    [
+     3.0,
+     3.041
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "temperature steps end",
+   "expected": "within 1 K of the set value",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "left in the vessel",
+   "expected": "< 5 kg",
+   "got": 1.873,
+   "ok": true
+  },
+  {
+   "check": "report",
+   "expected": "every step done, number, start and end, no hold",
+   "got": [
+    "B20261227-001",
+    "LIGHT-BLEND",
+    5,
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "duration",
+   "expected": "at most 1.3 x the sum of the step times",
+   "got": [
+    795.3,
+    1124.5
+   ],
+   "ok": true
+  },
+  {
+   "check": "consumption = totals = drop of the raw tanks",
+   "expected": "1 % or 0.3 kg",
+   "got": [
+    {
+     "1": 540.7381591796875,
+     "2": 57.4510498046875,
+     "3": 3.041259765625
+    },
+    {
+     "1": 540.7381591796875,
+     "2": 57.4510498046875,
+     "3": 3.041259765625
+    },
+    {
+     "1": 540.7725825817906,
+     "2": 57.46698036720045,
+     "3": 3.033052548766136
+    }
+   ],
+   "ok": true
+  },
+  {
+   "check": "mass before the transfer = sum of the doses",
+   "expected": "+- 2 kg",
+   "got": [
+    601.278,
+    601.23
+   ],
+   "ok": true
+  },
+  {
+   "check": "heating and cooling together",
+   "expected": "0 passes",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "RESET",
+   "expected": "every phase IDLE",
+   "got": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "START again",
+   "expected": "refused: the vessel is not clean any more",
+   "got": [
+    "Clean"
+   ],
+   "ok": true
+  },
+  {
+   "check": "start checks",
+   "expected": "all ticked",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "START",
+   "expected": "RUNNING, clean is used up by the first dose",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "COMPLETE",
+   "got": [
+    5,
+    0,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "check": "every dose",
+   "expected": "scaled target, in tolerance",
+   "got": [
+    [
+     540.0,
+     540.457
+    ],
+    [
+     57.0,
+     57.205
+    ],
+    [
+     3.0,
+     3.02
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "temperature steps end",
+   "expected": "within 1 K of the set value",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "left in the vessel",
+   "expected": "< 5 kg",
+   "got": 1.979,
+   "ok": true
+  },
+  {
+   "check": "report",
+   "expected": "every step done, number, start and end, no hold",
+   "got": [
+    "B20261227-002",
+    "LIGHT-BLEND",
+    5,
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "duration",
+   "expected": "at most 1.3 x the sum of the step times",
+   "got": [
+    793.5,
+    1124.5
+   ],
+   "ok": true
+  },
+  {
+   "check": "consumption = totals = drop of the raw tanks",
+   "expected": "1 % or 0.3 kg",
+   "got": [
+    {
+     "1": 540.4566650390625,
+     "2": 57.20458984375,
+     "3": 3.02032470703125
+    },
+    {
+     "1": 540.4566650390625,
+     "2": 57.20458984375,
+     "3": 3.02032470703125
+    },
+    {
+     "1": 540.5096948131104,
+     "2": 57.28773579088738,
+     "3": 2.981361773563549
+    }
+   ],
+   "ok": true
+  },
+  {
+   "check": "mass before the transfer = sum of the doses",
+   "expected": "+- 2 kg",
+   "got": [
+    600.755,
+    600.682
+   ],
+   "ok": true
+  },
+  {
+   "check": "heating and cooling together",
+   "expected": "0 passes",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "RESET",
+   "expected": "every phase IDLE",
+   "got": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "START again",
+   "expected": "refused: the vessel is not clean any more",
+   "got": [
+    "Clean"
+   ],
+   "ok": true
+  },
+  {
+   "check": "batch numbers",
+   "expected": "one after the other",
+   "got": [
+    "B20261227-001",
+    "B20261227-002"
+   ],
+   "ok": true
+  },
+  {
+   "check": "the ring of the last ten",
+   "expected": "both",
+   "got": [
+    "B20261227-001",
+    "B20261227-002"
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

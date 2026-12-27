@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "A4c3",
+ "what": "no number in a parameter of recipes and procedure",
+ "pass": true,
+ "plant_s": 279,
+ "checks": [
+  {
+   "check": "7 pins x NaN, infinity, 3E38",
+   "expected": "all numbers again, the controller runs",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the unit is still called",
+   "expected": "10 more passes",
+   "got": 10,
+   "ok": true
+  },
+  {
+   "check": "in the editor and in the control recipe",
+   "expected": "refused, or no START",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the parameters given to the phases",
+   "expected": "the controller runs",
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-27 11:44",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "P3",
+ "what": "power loss in the transfer of a batch",
+ "pass": true,
+ "plant_s": 831,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "batch and TRANSFER",
+   "expected": "[3, 3]",
+   "got": [
+    3,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "COMPLETE, vessel empty",
+   "expected": "5, < 5 kg",
+   "got": [
+    5,
+    1.734
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

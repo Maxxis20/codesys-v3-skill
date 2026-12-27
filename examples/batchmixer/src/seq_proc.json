@@ -1,0 +1,33 @@
+{
+  "comment": "The procedure of a batch: every step of the recipe goes once round Prepare, Begin, Work, Book. The conditions are worked out by FB_PROC, each only for the step it belongs to. nAt = where it was, kept over a hold and a power loss.",
+  "pou": "SEQ_Proc",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    xGo : BOOL; // RUNNING\n    xStop : BOOL; // HOLDING, HELD or RESTARTING\n    xOff : BOOL; // neither\n    xReady : BOOL; // the phase may be started\n    xBegun : BOOL; // it runs with the parameters of this step\n    xWorked : BOOL; // its work is done, or the step does not wait\n    xBooked : BOOL; // recorded, and a finished phase is back in IDLE\n    xLast : BOOL; // that was the last step\n    xAllOff : BOOL; // no phase belongs to the batch any more\n    nAt : INT; // 1 to 5: the step to go on with\nEND_VAR\nVAR_OUTPUT\n    nStep : INT; // 0 idle, 1 prepare, 2 begin, 3 work, 4 book, 5 ending, 6 done, 7 held\nEND_VAR",
+  "steps": [
+    {"name": "Idle", "initial": true, "entry": "nStep := 0;"},
+    {"name": "Prepare", "entry": "nStep := 1;"},
+    {"name": "Starting", "entry": "nStep := 2;"},
+    {"name": "Work", "entry": "nStep := 3;"},
+    {"name": "Book", "entry": "nStep := 4;"},
+    {"name": "Ending", "entry": "nStep := 5;"},
+    {"name": "Finished", "entry": "nStep := 6;"},
+    {"name": "Holding", "entry": "nStep := 7;"}
+  ],
+  "body": [
+    {"step": "Idle"},
+    {"alternative": [[{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xGo"}]]},
+    {"step": "Prepare"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xReady"}]]},
+    {"step": "Starting"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xBegun"}]]},
+    {"step": "Work"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xWorked"}]]},
+    {"step": "Book"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xBooked AND NOT xLast"}, {"jump": "Prepare"}], [{"transition": "xBooked AND xLast"}]]},
+    {"step": "Ending"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xAllOff"}, {"step": "Finished"}, {"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}]]},
+    {"step": "Holding"},
+    {"alternative": [[{"transition": "xGo AND nAt = 1"}, {"jump": "Prepare"}], [{"transition": "xGo AND nAt = 2"}, {"jump": "Starting"}], [{"transition": "xGo AND nAt = 3"}, {"jump": "Work"}], [{"transition": "xGo AND nAt = 4"}, {"jump": "Book"}], [{"transition": "xGo AND nAt = 5"}, {"jump": "Ending"}], [{"transition": "xOff"}]]},
+    {"jump": "Idle"}
+  ]
+}

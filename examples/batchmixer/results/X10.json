@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X10",
+ "what": "TEMP: soak and ramp changed while it works, a set value typed after a power loss, a trip while IDLE",
+ "pass": true,
+ "plant_s": 809,
+ "checks": [
+  {
+   "check": "120 instead of 10 min typed in the soak",
+   "expected": "allowed time 1800 + 2 x 7200 s",
+   "got": 16200.0,
+   "ok": true
+  },
+  {
+   "check": "0.2 instead of 2 K/min typed in the ramp",
+   "expected": "allowed time for the way that is left",
+   "got": [
+    13307.096,
+    60.823
+   ],
+   "ok": true
+  },
+  {
+   "check": "70 instead of 60 degC typed after a power loss, RESTART",
+   "expected": "HELD, cause 7, soak kept; then the soak from 0",
+   "got": [
+    [
+     3,
+     7,
+     true
+    ],
+    1,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "97 degC while IDLE, cold again",
+   "expected": "the trip stays until it is acknowledged",
+   "got": [
+    [
+     0,
+     true,
+     true
+    ],
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "ACK",
+   "expected": "the trip is gone",
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

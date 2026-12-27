@@ -1,0 +1,264 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W5b",
+ "what": "the same in the fine feed and while it settles",
+ "pass": true,
+ "plant_s": 801,
+ "checks": [
+  {
+   "check": "step 3 + 0.3 s: weight of the hold",
+   "expected": "196.558 +- 0.4",
+   "got": 196.523,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 0.3 s: expected 10.1 kg more, came",
+   "expected": "10.0533 +- 0.8",
+   "got": 9.968,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 0.3 s: RESTART taken",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 0.3 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 0.3 s: kg by the block",
+   "expected": "200 +- 1.5",
+   "got": 200.781,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 0.3 s: true kg",
+   "expected": "200 +- 1.8",
+   "got": 200.829,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 1 s: weight of the hold",
+   "expected": "196.538 +- 0.4",
+   "got": 196.531,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 1 s: expected 7.9 kg more, came",
+   "expected": "7.93923 +- 0.8",
+   "got": 7.767,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 1 s: RESTART taken",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 1 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 1 s: kg by the block",
+   "expected": "200 +- 1.5",
+   "got": 200.744,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 1 s: true kg",
+   "expected": "200 +- 1.8",
+   "got": 200.785,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 2 s: weight of the hold",
+   "expected": "197.102 +- 0.4",
+   "got": 197.113,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 2 s: expected 5.1 kg more, came",
+   "expected": "5.05455 +- 0.8",
+   "got": 4.956,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 2 s: RESTART taken",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 2 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 2 s: kg by the block",
+   "expected": "200 +- 1.5",
+   "got": 200.772,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 2 s: true kg",
+   "expected": "200 +- 1.8",
+   "got": 200.766,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 4 s: weight of the hold",
+   "expected": "197.981 +- 0.4",
+   "got": 197.995,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 4 s: expected 2.1 kg more, came",
+   "expected": "2.06871 +- 0.8",
+   "got": 2.006,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 4 s: RESTART taken",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 4 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 4 s: kg by the block",
+   "expected": "200 +- 1.5",
+   "got": 200.732,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 4 s: true kg",
+   "expected": "200 +- 1.8",
+   "got": 200.751,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 12 s: weight of the hold",
+   "expected": "200.823 +- 0.4",
+   "got": 200.833,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 12 s: expected 0.9 kg more, came",
+   "expected": "0.850749 +- 0.8",
+   "got": 0.882,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 12 s: RESTART taken",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 12 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 12 s: kg by the block",
+   "expected": "200 +- 1.5",
+   "got": 200.815,
+   "ok": true
+  },
+  {
+   "check": "step 3 + 12 s: true kg",
+   "expected": "200 +- 1.8",
+   "got": 200.823,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 0.5 s: weight of the hold",
+   "expected": "200.739 +- 0.4",
+   "got": 200.753,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 0.5 s: expected 0.9 kg more, came",
+   "expected": "0.890724 +- 0.8",
+   "got": 0.867,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 0.5 s: RESTART taken",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 0.5 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 0.5 s: kg by the block",
+   "expected": "200 +- 1.5",
+   "got": 200.72,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 0.5 s: true kg",
+   "expected": "200 +- 1.8",
+   "got": 200.739,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 2 s: weight of the hold",
+   "expected": "200.709 +- 0.4",
+   "got": 200.735,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 2 s: expected 0.3 kg more, came",
+   "expected": "0.327895 +- 0.8",
+   "got": 0.321,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 2 s: RESTART taken",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 2 s: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 2 s: kg by the block",
+   "expected": "200 +- 1.5",
+   "got": 200.748,
+   "ok": true
+  },
+  {
+   "check": "step 4 + 2 s: true kg",
+   "expected": "200 +- 1.8",
+   "got": 200.709,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T2",
+ "what": "three doses of 300 kg of A, learning from in-flight 0",
+ "pass": true,
+ "plant_s": 320,
+ "checks": [
+  {
+   "check": "error of the three doses",
+   "expected": "|3rd| < |1st| and <= 0.5 kg",
+   "got": [
+    0.683,
+    0.475,
+    0.271
+   ],
+   "ok": true
+  },
+  {
+   "check": "learned in-flight after each",
+   "expected": "last 0.4 to 1.0 kg",
+   "got": [
+    0.3,
+    0.537,
+    0.673
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

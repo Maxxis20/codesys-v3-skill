@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-27 11:31",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "C4",
+ "what": "chart of the cleaning: the caustic step cleared, then the drain set beside it: no step may be skipped, the vessel is clean only after all of them",
+ "pass": true,
+ "plant_s": 2327,
+ "checks": [
+  {
+   "check": "active step cleared: HELD, cause 15, acknowledgement wanted",
+   "expected": "[3, 15, True]",
+   "got": [
+    3,
+    15,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "active step cleared: outputs",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "active step cleared: off after",
+   "expected": "at most 12 s",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "active step cleared: RESTART, it works on",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "still not clean, in the caustic step",
+   "expected": "[False, 2]",
+   "got": [
+    false,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "second step set: HELD, cause 15, in the caustic step",
+   "expected": "[3, 15, 2]",
+   "got": [
+    3,
+    15,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "COMPLETE through 3, 4, 6, 7; clean",
+   "got": [
+    5,
+    [
+     3,
+     4,
+     6,
+     7,
+     9
+    ],
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "at rest: nothing opened, IDLE",
+   "expected": "[False, 0]",
+   "got": [
+    false,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

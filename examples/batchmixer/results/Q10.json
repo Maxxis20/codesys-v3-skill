@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q10",
+ "what": "device fault while HOLDING and in the pass of the HOLD, then reset: nothing starts by itself",
+ "pass": true,
+ "plant_s": 166,
+ "checks": [
+  {
+   "check": "pump fault that comes in the hold: HELD, cause 4",
+   "expected": "[3, 4]",
+   "got": [
+    3,
+    4
+   ],
+   "ok": true
+  },
+  {
+   "check": "reset: fault gone, the pump stays off",
+   "expected": "[False, False]",
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "agitator: overload in the pass of the HOLD or behind it, reset",
+   "expected": "[[3, 4], False]",
+   "got": [
+    [
+     3,
+     4
+    ],
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": [
+  "fault [1.1999999999999318] s after the trip, HELD at 80.09999999999972"
+ ]
+}

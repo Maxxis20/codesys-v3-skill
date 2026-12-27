@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T23",
+ "what": "ABORT and STOP in the middle of a batch",
+ "pass": true,
+ "plant_s": 306,
+ "checks": [
+  {
+   "check": "every output",
+   "expected": "safe within 1 s",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "report",
+   "expected": "aborted by the operator, B as far as it came, not done",
+   "got": [
+    9,
+    5,
+    {
+     "Phase": 2,
+     "Done": false,
+     "Target": 260.0,
+     "Actual": 70.05364990234375,
+     "Dur": 33.900001525878906,
+     "Holds": 0,
+     "HoldSec": 0.0,
+     "Alarms": 0,
+     "Acts": 1
+    }
+   ],
+   "ok": true
+  },
+  {
+   "check": "RESET before the acknowledgement",
+   "expected": "refused 611",
+   "got": 611,
+   "ok": true
+  },
+  {
+   "check": "after ACK and RESET",
+   "expected": "all IDLE",
+   "got": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "START",
+   "expected": "refused: vessel not empty, not clean",
+   "got": [
+    "Empty",
+    "Clean"
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP",
+   "expected": "STOPPED, report closed, all off",
+   "got": [
+    7,
+    7
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

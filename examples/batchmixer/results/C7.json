@@ -1,0 +1,297 @@
+{
+ "date": "2026-12-27 11:31",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "C7",
+ "what": "a transfer of 90 kg: HOLD and RESTART, STOP, ABORT from each of its steps",
+ "pass": true,
+ "plant_s": 101,
+ "checks": [
+  {
+   "check": "step 2, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 2: RESTART to its end",
+   "expected": "COMPLETE, less than 5 kg left",
+   "got": [
+    5,
+    1.8
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 2, command 2: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 2, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 2, command 4: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 2, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 2, command 5: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 3, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 3: RESTART to its end",
+   "expected": "COMPLETE, less than 5 kg left",
+   "got": [
+    5,
+    1.8
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 3, command 2: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 3, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 3, command 4: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 3, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 3, command 5: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 4, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 4: RESTART to its end",
+   "expected": "COMPLETE, less than 5 kg left",
+   "got": [
+    5,
+    1.8
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 4, command 2: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 4, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 4, command 4: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 4, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 4, command 5: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 5, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.7,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 5: RESTART to its end",
+   "expected": "COMPLETE, less than 5 kg left",
+   "got": [
+    5,
+    1.8
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 5, command 2: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 5, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 5, command 4: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 5, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 5, command 5: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 6, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.6,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 6: RESTART to its end",
+   "expected": "COMPLETE, less than 5 kg left",
+   "got": [
+    5,
+    1.8
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 6, command 2: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 6, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 6, command 4: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  },
+  {
+   "check": "step 6, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 6, command 5: vessel and tank together",
+   "expected": "90 +- 0.5",
+   "got": 90.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

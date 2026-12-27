@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-27 11:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "S6",
+ "what": "Ct.Sim and Tr.Sim written TRUE in a cleaning: the steps take as long as without",
+ "pass": true,
+ "plant_s": 2269,
+ "checks": [
+  {
+   "check": "COMPLETE",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "the same steps",
+   "expected": "[1, 2, 3, 5, 6, 'end']",
+   "got": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    "end"
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 1: begins at",
+   "expected": "5.1 +- 10",
+   "got": 5.1,
+   "ok": true
+  },
+  {
+   "check": "step 2: begins at",
+   "expected": "309.1 +- 10",
+   "got": 309.1,
+   "ok": true
+  },
+  {
+   "check": "step 3: begins at",
+   "expected": "1691.1 +- 10",
+   "got": 1691.1,
+   "ok": true
+  },
+  {
+   "check": "step 5: begins at",
+   "expected": "1969.1 +- 10",
+   "got": 1969.1,
+   "ok": true
+  },
+  {
+   "check": "step 6: begins at",
+   "expected": "2149.1 +- 10",
+   "got": 2149.1,
+   "ok": true
+  },
+  {
+   "check": "step end: begins at",
+   "expected": "2269.1 +- 10",
+   "got": 2269.1,
+   "ok": true
+  },
+  {
+   "check": "conductivity in the return at the end",
+   "expected": "< 1 mS/cm",
+   "got": 0.11,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

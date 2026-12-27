@@ -1,0 +1,85 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T3",
+ "what": "HOLD in the coarse feed, 60 s, RESTART",
+ "pass": true,
+ "plant_s": 172,
+ "checks": [
+  {
+   "check": "valves commanded shut",
+   "expected": "within 1 s",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "landed after HOLD in 5 s, 60 s",
+   "expected": "only what was falling: <= 12 kg, still from 5 s on",
+   "got": [
+    8.175,
+    8.195
+   ],
+   "ok": true
+  },
+  {
+   "check": "HELD by the operator, weight fixed",
+   "expected": "[3, 5, 2]",
+   "got": [
+    3,
+    5,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "weight that the dose has",
+   "expected": "94.6509 +- 0.5",
+   "got": 94.644,
+   "ok": true
+  },
+  {
+   "check": "no question",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "end: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "end: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.832,
+   "ok": true
+  },
+  {
+   "check": "end: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.759,
+   "ok": true
+  },
+  {
+   "check": "hold recorded, s",
+   "expected": "60 +- 1",
+   "got": 60.0,
+   "ok": true
+  },
+  {
+   "check": "number of holds",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "nothing learned from a held dose",
+   "expected": "0.0",
+   "got": 0.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

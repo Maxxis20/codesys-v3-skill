@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27 11:44",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "P11",
+ "what": "power loss 0.3 s after a STOP with the weight question open, in a batch",
+ "pass": true,
+ "plant_s": 92,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "batch and dose",
+   "expected": "[7, 7]",
+   "got": [
+    7,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "check": "Actual is the weight that the dose had",
+   "expected": "93.8766 +- 0.5",
+   "got": 93.869,
+   "ok": true
+  },
+  {
+   "check": "the kept report says that nobody has answered",
+   "expected": "[1, 4]",
+   "got": [
+    1,
+    4
+   ],
+   "ok": true
+  },
+  {
+   "check": "with both weights",
+   "expected": "20 +- 1",
+   "got": 19.993,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

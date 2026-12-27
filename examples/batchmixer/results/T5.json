@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T5",
+ "what": "coarse valve of A stuck closed; partly blocked; stuck at 30 %",
+ "pass": true,
+ "plant_s": 360,
+ "checks": [
+  {
+   "check": "stuck closed",
+   "expected": "cause 2 no flow within 10 s, then HELD",
+   "got": [
+    2,
+    7.7,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "partly blocked, limit switch says open",
+   "expected": "cause 1 time-out at 219 +- 2 s of feeding",
+   "got": [
+    1,
+    219.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "weight that the dose has: the flow was a third, so less was falling",
+   "expected": "284.672 +- 0.5",
+   "got": 284.657,
+   "ok": true
+  },
+  {
+   "check": "RESTART asks nothing",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "after the repair: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "after the repair: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.927,
+   "ok": true
+  },
+  {
+   "check": "after the repair: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.931,
+   "ok": true
+  },
+  {
+   "check": "stuck at 30 %, no limit switch: device",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

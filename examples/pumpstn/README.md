@@ -179,6 +179,8 @@ Other agents read the blocks three times, and the faults found in another build 
 
 ## Known limits
 
+- **A running feedback that is missing for a moment counts as one more start** of that pump in the display (`LibMotor`); the level control goes on: missing for 0.5 and 2 s, the speed stayed within 0.25 % of a station without the fault (lab run, no record here).
+- The level controller takes its integral from one measured value when it takes over: "`LibPid` starts from ONE measured value" in [devlib](../devlib/README.md).
 - **A transmitter that reads too little** is found only when a float or the weir contradicts it: at 1.0 m too little the pumps start at a true 2.2 m, and
   nothing reports it until the high float lifts at 2.3 m.
 - A broken wire of the low float locks the pumps at once, but is reported as such only when the reading has moved 0.1 m (87 s at 10 l/s, longer at night).

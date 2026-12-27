@@ -1,0 +1,8 @@
+{
+  "comment": "One entry = one dosing line: raw tank, valves or pump, DOSE phase. rates kg/s, masses kg. kind valve: coarse + fine valve; kind pump: one pump at 100 % and at 20 %. window: s over which the weight must rise (no-flow check), for the coarse and the fine feed. settle: s of rest before the final weight, which is the mean over its second half; also the length of the mean that is compared after a hold. pipe: s from the valve to the vessel; close: s, time constant of the coarse and the fine valve: from these the block knows how much is still falling at a HOLD. band: kg that the weight may differ at RESTART (noise of the scale), never more than the tolerance.",
+  "materials": [
+    {"id": "A", "name": "Liquid A", "kind": "valve", "density": 1.0, "tank": 5000, "start": 4000, "heel": 50, "rate_coarse": 3.0, "rate_fine": 0.4, "preact": 12.0, "inflight_max": 3.0, "tol_pct": 0.5, "tol_min": 1.0, "window": [5, 5], "settle": 3, "pipe": 1.5, "close": [1.0, 0.5], "band": 0.5},
+    {"id": "B", "name": "Liquid B", "kind": "valve", "density": 1.1, "tank": 5000, "start": 4000, "heel": 50, "rate_coarse": 2.0, "rate_fine": 0.3, "preact": 9.0, "inflight_max": 3.0, "tol_pct": 0.5, "tol_min": 1.0, "window": [5, 5], "settle": 3, "pipe": 1.5, "close": [1.0, 0.5], "band": 0.5},
+    {"id": "C", "name": "Minor ingredient C", "kind": "pump", "density": 0.95, "tank": 200, "start": 150, "heel": 5, "rate_coarse": 0.2, "rate_fine": 0.04, "preact": 1.0, "inflight_max": 0.3, "tol_pct": 2.0, "tol_min": 0.1, "window": [5, 10], "settle": 6, "pipe": 1.5, "close": [0.1, 0.1], "band": 0.15}
+  ]
+}

@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-27 11:35",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "A4d2",
+ "what": "NaN, infinity and 3E38 into every number that the unit remembers, part 2 of 4",
+ "pass": true,
+ "plant_s": 560,
+ "checks": [
+  {
+   "check": "a dose was at work",
+   "expected": "at 9 of 10 looks",
+   "got": [
+    33,
+    33
+   ],
+   "ok": true
+  },
+  {
+   "check": "numbers written",
+   "expected": "more than 50",
+   "got": 366,
+   "ok": true
+  },
+  {
+   "check": "numbers that stayed wrong, or outputs outside their limits",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the unit is still called",
+   "expected": "10",
+   "got": 10,
+   "ok": true
+  },
+  {
+   "check": "afterwards a dose of 300 kg",
+   "expected": "[5, 0]",
+   "got": [
+    5,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "true content",
+   "expected": "300 +- 3",
+   "got": 300.478,
+   "ok": true
+  }
+ ],
+ "notes": [
+  "numbers found 1465, written here 366; a dose was at work at 33 of 33 looks"
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T15",
+ "what": "a whole batch COOKED-MIX, 700 kg",
+ "pass": true,
+ "plant_s": 7827,
+ "checks": [
+  {
+   "check": "start checks",
+   "expected": "all ticked",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "START",
+   "expected": "RUNNING, clean is used up by the first dose",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "COMPLETE",
+   "got": [
+    5,
+    0,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "check": "every dose",
+   "expected": "scaled target, in tolerance",
+   "got": [
+    [
+     350.0,
+     350.541
+    ],
+    [
+     330.0,
+     330.756
+    ],
+    [
+     20.0,
+     20.084
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "temperature steps end",
+   "expected": "within 1 K of the set value",
+   "got": [
+    [
+     85.0,
+     84.985
+    ],
+    [
+     40.0,
+     40.105
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "hottest",
+   "expected": "set value + 2 K at most",
+   "got": 85.902,
+   "ok": true
+  },
+  {
+   "check": "left in the vessel",
+   "expected": "< 5 kg",
+   "got": 1.902,
+   "ok": true
+  },
+  {
+   "check": "report",
+   "expected": "every step done, number, start and end, no hold",
+   "got": [
+    "B20261227-001",
+    "COOKED-MIX",
+    5,
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "duration",
+   "expected": "at most 1.3 x the sum of the step times",
+   "got": [
+    7813.5,
+    14637.783
+   ],
+   "ok": true
+  },
+  {
+   "check": "consumption = totals = drop of the raw tanks",
+   "expected": "1 % or 0.3 kg",
+   "got": [
+    {
+     "1": 330.7563781738281,
+     "2": 350.5406799316406,
+     "3": 20.08367919921875
+    },
+    {
+     "1": 330.7563781738281,
+     "2": 350.5406799316406,
+     "3": 20.08367919921875
+    },
+    {
+     "1": 330.9602296340163,
+     "2": 350.5259601131547,
+     "3": 20.015772618586197
+    }
+   ],
+   "ok": true
+  },
+  {
+   "check": "mass before the transfer = sum of the doses",
+   "expected": "+- 2 kg",
+   "got": [
+    701.489,
+    701.381
+   ],
+   "ok": true
+  },
+  {
+   "check": "heating and cooling together",
+   "expected": "0 passes",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "RESET",
+   "expected": "every phase IDLE",
+   "got": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "START again",
+   "expected": "refused: the vessel is not clean any more",
+   "got": [
+    "Clean"
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

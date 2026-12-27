@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q12",
+ "what": "a batch HELD by the operator in the soak: power loss, and an overload of the agitator that is reset",
+ "pass": true,
+ "plant_s": 3962,
+ "checks": [
+  {
+   "check": "a hold keeps the agitator",
+   "expected": "[3, True]",
+   "got": [
+    3,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "overload in the hold, reset: it stays off",
+   "expected": "[4, False, False, 0.0]",
+   "got": [
+    4,
+    false,
+    false,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "RESTART",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "power loss in HELD: agitator, steam, heating, cooling off",
+   "expected": "[False, False, 0.0, 0.0]",
+   "got": [
+    false,
+    false,
+    0.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "and it is in the log",
+   "expected": "at least the batch",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "RESTART: all of it again",
+   "expected": "[1, 1, True]",
+   "got": [
+    1,
+    1,
+    true
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

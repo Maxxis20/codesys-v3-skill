@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-27 11:38",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "N1",
+ "what": "by hand 30 s from a line that gives nothing: the dose follows the operator's answer, the raw tank its own level; the same with STOP",
+ "pass": true,
+ "plant_s": 364,
+ "checks": [
+  {
+   "check": "the scale is wrong: question",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "the scale is wrong: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "the scale is wrong: used by the total, 210.8 kg have left the tank",
+   "expected": "210.804 +- 6",
+   "got": 210.63,
+   "ok": true
+  },
+  {
+   "check": "the scale is wrong: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "STOP: question",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "STOP: state",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "STOP: used by the total, 93.3 kg have left the tank",
+   "expected": "93.2578 +- 6",
+   "got": 93.249,
+   "ok": true
+  },
+  {
+   "check": "STOP: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

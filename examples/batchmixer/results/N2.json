@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27 11:38",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "N2",
+ "what": "the same in doubt, and the level of the raw tank is bad, or the tank was filled meanwhile: the time of the valves",
+ "pass": true,
+ "plant_s": 209,
+ "checks": [
+  {
+   "check": "level bad: STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "level bad: used by the total, 92.9 kg have left the tank",
+   "expected": "92.9036 +- 6",
+   "got": 93.16,
+   "ok": true
+  },
+  {
+   "check": "level bad: the number says where it comes from",
+   "expected": "2",
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "filled: STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "filled: used by the total, 93.1 kg have left the tank",
+   "expected": "93.0662 +- 6",
+   "got": 93.16,
+   "ok": true
+  },
+  {
+   "check": "filled: the number says where it comes from",
+   "expected": "2",
+   "got": 2,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

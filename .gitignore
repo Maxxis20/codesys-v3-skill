@@ -22,6 +22,10 @@ __pycache__/
 !examples/pidtune/img/light-relay.png
 !examples/pidtune/img/T6.png
 !examples/pidtune/img/T13.png
+!examples/batchmixer/img/process-hold-dark.png
+!examples/batchmixer/img/question-dark.png
+!examples/batchmixer/img/recipe-light.png
+!examples/batchmixer/img/report-light.png
 !examples/dh-ex2/shot-normal.png
 !examples/dh-ex2/shot-fbd.png
 !examples/dh-ex2/shot-ld.png

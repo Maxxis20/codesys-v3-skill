@@ -1,0 +1,1962 @@
+{
+ "date": "2026-12-27 07:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "4e62edd6a3",
+ "lib_sources_sha256": "89c2cb5692c55364",
+ "stimulus": "the same into two copies of the integral in the same call: the third one is still a number and should be taken",
+ "samples": [],
+ "checks": [
+  {
+   "check": "NaN into copies 1 and 2, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 2, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 2, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 2, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 2, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 2, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 2, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 2, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 2, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 2, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 2, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 2, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 2, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 2, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 2, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 2, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 2, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 2, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 2, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 2, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 2, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 2, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 2, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 2, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 2, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 2, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 2, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 2, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 2, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 2, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 2, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 2, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 2, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 2, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 2, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 2, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 2, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 2, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 2, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 2, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 2, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 2, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 2, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 2, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 2, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 2, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 2, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 2, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 2, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 2, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 3, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 3, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 3, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 3, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 3, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 3, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 3, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 3, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 3, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 3, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 3, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 3, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 3, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 3, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 3, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 3, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 3, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 3, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 3, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 3, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 3, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 3, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 3, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 3, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 3, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 3, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 3, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 3, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 3, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 3, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 3, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 3, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 3, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 3, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 3, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 3, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 3, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 3, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 3, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 3, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 1 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 1 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 1 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 1 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 1 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 2 and 3, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 2 and 3, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 2 and 3, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 2 and 3, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 2 and 3, jump +1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 22.826,
+    "OutRight": 25.366,
+    "OutLib": 22.826,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 2 and 3, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 2 and 3, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 2 and 3, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 2 and 3, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 2 and 3, jump -1 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 15.418,
+    "OffTime": 274.908,
+    "OutBefore": 57.174,
+    "OutRight": 54.634,
+    "OutLib": 57.174,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 2 and 3, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 2 and 3, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 2 and 3, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 2 and 3, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 2 and 3, jump +10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.497,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 2 and 3, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 2 and 3, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 2 and 3, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 2 and 3, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 2 and 3, jump -10 %, Ti 120, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.896,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 2 and 3, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 2 and 3, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 2 and 3, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 2 and 3, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 2 and 3, jump +10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 21.655,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 2 and 3, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 2 and 3, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 2 and 3, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 2 and 3, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 2 and 3, jump -10 %, Ti 0, Td 10",
+   "ok": false,
+   "seen": {
+    "Diff": 40.799,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 2 and 3, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 2 and 3, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 2 and 3, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 2 and 3, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 2 and 3, jump +40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 29.74,
+    "OffTime": 274.808,
+    "OutBefore": 0.0,
+    "OutRight": 0.0,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 2 and 3, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 2 and 3, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 2 and 3, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 2 and 3, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 2 and 3, jump -40 %, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 16.283,
+    "OffTime": 274.808,
+    "OutBefore": 100.0,
+    "OutRight": 100.0,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 2 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 2 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 2 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 2 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 2 and 3, jump +40 %, -39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 38.466,
+    "OffTime": 274.908,
+    "OutBefore": 0.0,
+    "OutRight": 38.466,
+    "OutLib": 0.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "NaN into copies 2 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "infinite into copies 2 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-infinite into copies 2 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "2E12 into copies 2 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  },
+  {
+   "check": "-2E12 into copies 2 and 3, jump -40 %, +39 % in the pass of the write, Ti 120, Td 0",
+   "ok": false,
+   "seen": {
+    "Diff": 58.732,
+    "OffTime": 274.908,
+    "OutBefore": 100.0,
+    "OutRight": 41.268,
+    "OutLib": 100.0,
+    "nHit": 2,
+    "nBad": 0
+   }
+  }
+ ],
+ "verdict": "known fault",
+ "known_fault": "LibPid 1.0.7 throws the last good copy away, repaired in 1.0.8; 150 of 150 checks fail"
+}

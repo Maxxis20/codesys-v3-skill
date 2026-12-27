@@ -1,0 +1,5 @@
+.loaded
+.pages
+__pycache__
+.memory_names.json
+.library

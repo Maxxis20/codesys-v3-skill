@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-27 07:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "4e62edd6a3",
+ "lib_sources_sha256": "89c2cb5692c55364",
+ "stimulus": "level loop of the demo: the open limit switch of the outlet valve is wrong for one call and 2 s, beside a twin: nothing; for 10 s: the valve trips; and both valves shut for 10 min, then open",
+ "samples": [],
+ "checks": [
+  {
+   "check": "open limit switch wrong for 0.1 s: the controller goes on as its twin",
+   "ok": true,
+   "seen": {
+    "OutBefore": 70.711,
+    "LvlBefore": 50.0,
+    "Diff": 0.0,
+    "LvlDiff": 0.0,
+    "OffTime": 0.0,
+    "OutShut": 0.0,
+    "LvlMax": 0.0,
+    "Fault": 0
+   }
+  },
+  {
+   "check": "open limit switch wrong for 2 s: the controller goes on as its twin",
+   "ok": true,
+   "seen": {
+    "OutBefore": 70.711,
+    "LvlBefore": 50.0,
+    "Diff": 0.0,
+    "LvlDiff": 0.0,
+    "OffTime": 0.0,
+    "OutShut": 0.0,
+    "LvlMax": 0.0,
+    "Fault": 0
+   }
+  },
+  {
+   "check": "open limit switch wrong for 10 s: the valve block trips and shuts the valve, the control valve with it",
+   "ok": true,
+   "seen": {
+    "OutBefore": 70.711,
+    "LvlBefore": 50.0,
+    "Diff": 70.711,
+    "LvlDiff": 50.0,
+    "OffTime": 1797.708,
+    "OutShut": 0.0,
+    "LvlMax": 0.0,
+    "Fault": 1
+   }
+  },
+  {
+   "check": "shut for 10 min, then open: the control valve stays shut, the integral does not wind up",
+   "ok": true,
+   "seen": {
+    "OutBefore": 70.711,
+    "LvlBefore": 50.0,
+    "Diff": 0.0,
+    "LvlDiff": 0.0,
+    "OffTime": 0.0,
+    "OutShut": 0.0,
+    "LvlMax": 68.285,
+    "Fault": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

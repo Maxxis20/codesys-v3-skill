@@ -1,0 +1,312 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W8",
+ "what": "the scale makes a step while material is dosed by hand; and one that hides under it",
+ "pass": true,
+ "plant_s": 1030,
+ "checks": [
+  {
+   "check": "+30 kg: nothing booked, logged",
+   "expected": "[0.0, 1]",
+   "got": [
+    0.0,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "+30 kg: the weight of the hold stays",
+   "expected": "92.7436 +- 0.001",
+   "got": 92.744,
+   "ok": true
+  },
+  {
+   "check": "+30 kg: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "+30 kg: by hand",
+   "expected": "29 +- 2.5",
+   "got": 30.0,
+   "ok": true
+  },
+  {
+   "check": "+30 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "+30 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.762,
+   "ok": true
+  },
+  {
+   "check": "+30 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.792,
+   "ok": true
+  },
+  {
+   "check": "-30 kg: nothing booked, logged",
+   "expected": "[0.0, 2]",
+   "got": [
+    0.0,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "-30 kg: the weight of the hold stays",
+   "expected": "93.0377 +- 0.001",
+   "got": 93.038,
+   "ok": true
+  },
+  {
+   "check": "-30 kg: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "-30 kg: by hand",
+   "expected": "29 +- 2.5",
+   "got": 29.947,
+   "ok": true
+  },
+  {
+   "check": "-30 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "-30 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.735,
+   "ok": true
+  },
+  {
+   "check": "-30 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.775,
+   "ok": true
+  },
+  {
+   "check": "+6 kg: nothing booked, logged",
+   "expected": "[0.0, 3]",
+   "got": [
+    0.0,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "+6 kg: the weight of the hold stays",
+   "expected": "93.2055 +- 0.001",
+   "got": 93.206,
+   "ok": true
+  },
+  {
+   "check": "+6 kg: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "+6 kg: by hand",
+   "expected": "29 +- 2.5",
+   "got": 30.0,
+   "ok": true
+  },
+  {
+   "check": "+6 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "+6 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.755,
+   "ok": true
+  },
+  {
+   "check": "+6 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.784,
+   "ok": true
+  },
+  {
+   "check": "-6 kg: nothing booked, logged",
+   "expected": "[0.0, 4]",
+   "got": [
+    0.0,
+    4
+   ],
+   "ok": true
+  },
+  {
+   "check": "-6 kg: the weight of the hold stays",
+   "expected": "92.9093 +- 0.001",
+   "got": 92.909,
+   "ok": true
+  },
+  {
+   "check": "-6 kg: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "-6 kg: by hand",
+   "expected": "29 +- 2.5",
+   "got": 29.937,
+   "ok": true
+  },
+  {
+   "check": "-6 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "-6 kg: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.766,
+   "ok": true
+  },
+  {
+   "check": "-6 kg: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.791,
+   "ok": true
+  },
+  {
+   "check": "-30 kg: nothing booked, logged",
+   "expected": "[0.0, 5]",
+   "got": [
+    0.0,
+    5
+   ],
+   "ok": true
+  },
+  {
+   "check": "-30 kg: the weight of the hold stays",
+   "expected": "93.3398 +- 0.001",
+   "got": 93.34,
+   "ok": true
+  },
+  {
+   "check": "-30 kg: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "-30 kg stays: scale error in the record",
+   "expected": "-30 +- 1.5",
+   "got": -29.976,
+   "ok": true
+  },
+  {
+   "check": "-30 kg: by hand",
+   "expected": "29 +- 2.5",
+   "got": 30.0,
+   "ok": true
+  },
+  {
+   "check": "-30 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "-30 kg: kg by the block",
+   "expected": "300 +- 3",
+   "got": 300.7,
+   "ok": true
+  },
+  {
+   "check": "-30 kg: true kg",
+   "expected": "300 +- 3.3",
+   "got": 300.834,
+   "ok": true
+  },
+  {
+   "check": "+14 kg: nothing booked, logged",
+   "expected": "[0.0, 6]",
+   "got": [
+    0.0,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "check": "+14 kg: the weight of the hold stays",
+   "expected": "92.9119 +- 0.001",
+   "got": 92.912,
+   "ok": true
+  },
+  {
+   "check": "+14 kg: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "+14 kg stays: scale error in the record",
+   "expected": "14 +- 1.5",
+   "got": 14.089,
+   "ok": true
+  },
+  {
+   "check": "+14 kg: by hand",
+   "expected": "29 +- 2.5",
+   "got": 30.0,
+   "ok": true
+  },
+  {
+   "check": "+14 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "+14 kg: kg by the block",
+   "expected": "300 +- 3",
+   "got": 300.741,
+   "ok": true
+  },
+  {
+   "check": "+14 kg: true kg",
+   "expected": "300 +- 3.3",
+   "got": 300.854,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

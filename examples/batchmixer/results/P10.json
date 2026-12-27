@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-27 11:44",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "P10",
+ "what": "power loss 0.3 s after the ABORT of a batch in the coarse feed",
+ "pass": true,
+ "plant_s": 94,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "batch and dose",
+   "expected": "[9, 9, 9]",
+   "got": [
+    9,
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "check": "Actual in the kept report",
+   "expected": "212.625 +- 1.5",
+   "got": 212.62,
+   "ok": true
+  },
+  {
+   "check": "used in the kept report",
+   "expected": "212.625 +- 6",
+   "got": 212.62,
+   "ok": true
+  },
+  {
+   "check": "the report is closed after the dose",
+   "expected": "dose first",
+   "got": [
+    81.9,
+    82.0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

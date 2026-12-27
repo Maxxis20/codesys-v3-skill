@@ -1,0 +1,444 @@
+{
+ "date": "2026-12-27 11:31",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "C6",
+ "what": "a dose of 60 kg: HOLD and RESTART, STOP, ABORT from each of its steps",
+ "pass": true,
+ "plant_s": 50,
+ "checks": [
+  {
+   "check": "step 1, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 1, command 2: booked, against the vessel",
+   "expected": "60.743 +- 0.6",
+   "got": 60.713,
+   "ok": true
+  },
+  {
+   "check": "step 1: RESTART to its end",
+   "expected": "COMPLETE",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 1, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 1, command 4: booked, against the vessel",
+   "expected": "0 +- 0.3",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "step 1, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 1, command 5: booked, against the vessel",
+   "expected": "0 +- 0.3",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "step 2, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 2, command 2: booked, against the vessel",
+   "expected": "60.7998 +- 0.6",
+   "got": 60.773,
+   "ok": true
+  },
+  {
+   "check": "step 2: RESTART to its end",
+   "expected": "COMPLETE",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 2, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 2, command 4: booked, against the vessel",
+   "expected": "0.279166 +- 0.6",
+   "got": 0.28,
+   "ok": true
+  },
+  {
+   "check": "step 2, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 2, command 5: booked, against the vessel",
+   "expected": "0.279166 +- 0.6",
+   "got": 0.28,
+   "ok": true
+  },
+  {
+   "check": "step 3, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 3, command 2: booked, against the vessel",
+   "expected": "60.7869 +- 0.6",
+   "got": 60.755,
+   "ok": true
+  },
+  {
+   "check": "step 3: RESTART to its end",
+   "expected": "COMPLETE",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 3, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 3, command 4: booked, against the vessel",
+   "expected": "56.4891 +- 0.6",
+   "got": 56.521,
+   "ok": true
+  },
+  {
+   "check": "step 3, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 3, command 5: booked, against the vessel",
+   "expected": "56.4891 +- 0.6",
+   "got": 56.521,
+   "ok": true
+  },
+  {
+   "check": "step 4, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 4, command 2: booked, against the vessel",
+   "expected": "60.7871 +- 0.6",
+   "got": 60.793,
+   "ok": true
+  },
+  {
+   "check": "step 4: RESTART to its end",
+   "expected": "COMPLETE",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 4, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 4, command 4: booked, against the vessel",
+   "expected": "60.7871 +- 0.6",
+   "got": 60.827,
+   "ok": true
+  },
+  {
+   "check": "step 4, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 4, command 5: booked, against the vessel",
+   "expected": "60.7871 +- 0.6",
+   "got": 60.827,
+   "ok": true
+  },
+  {
+   "check": "step 5, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 5, command 2: booked, against the vessel",
+   "expected": "60.7871 +- 0.6",
+   "got": 60.783,
+   "ok": true
+  },
+  {
+   "check": "step 5: RESTART to its end",
+   "expected": "COMPLETE",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 5, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 5, command 4: booked, against the vessel",
+   "expected": "60.7871 +- 0.6",
+   "got": 60.827,
+   "ok": true
+  },
+  {
+   "check": "step 5, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 5, command 5: booked, against the vessel",
+   "expected": "60.7871 +- 0.6",
+   "got": 60.827,
+   "ok": true
+  },
+  {
+   "check": "step 6, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 6, command 2: booked, against the vessel",
+   "expected": "59.3459 +- 0.6",
+   "got": 59.327,
+   "ok": true
+  },
+  {
+   "check": "step 6: RESTART to its end",
+   "expected": "COMPLETE",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 6, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 6, command 4: booked, against the vessel",
+   "expected": "58.5524 +- 0.6",
+   "got": 58.579,
+   "ok": true
+  },
+  {
+   "check": "step 6, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 6, command 5: booked, against the vessel",
+   "expected": "58.5524 +- 0.6",
+   "got": 58.579,
+   "ok": true
+  },
+  {
+   "check": "step 7, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 7, command 2: booked, against the vessel",
+   "expected": "64.7871 +- 0.6",
+   "got": 64.785,
+   "ok": true
+  },
+  {
+   "check": "step 7: RESTART to its end",
+   "expected": "COMPLETE",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 7, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 7, command 4: booked, against the vessel",
+   "expected": "64.7871 +- 0.6",
+   "got": 64.827,
+   "ok": true
+  },
+  {
+   "check": "step 7, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 7, command 5: booked, against the vessel",
+   "expected": "64.7871 +- 0.6",
+   "got": 64.827,
+   "ok": true
+  },
+  {
+   "check": "step 9, command 2: state 3, all shut",
+   "expected": "within 12 s",
+   "got": [
+    3,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 9, command 2: booked, against the vessel",
+   "expected": "60.7607 +- 0.6",
+   "got": 60.784,
+   "ok": true
+  },
+  {
+   "check": "step 9: RESTART to its end",
+   "expected": "COMPLETE",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "step 9, command 4: state 7, all shut",
+   "expected": "within 12 s",
+   "got": [
+    7,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 9, command 4: booked, against the vessel",
+   "expected": "10.4663 +- 0.6",
+   "got": 10.507,
+   "ok": true
+  },
+  {
+   "check": "step 9, command 5: state 9, all shut",
+   "expected": "within 12 s",
+   "got": [
+    9,
+    0.0,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 9, command 5: booked, against the vessel",
+   "expected": "10.4663 +- 0.6",
+   "got": 10.507,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

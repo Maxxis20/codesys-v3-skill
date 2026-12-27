@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-27 11:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "S13",
+ "what": "the fine valve of A hangs open for 3 to 8 s at the end of a dose of 300 kg, then shuts: what is booked and what is in the vessel (known and open, D)",
+ "pass": true,
+ "plant_s": 129,
+ "checks": [
+  {
+   "check": "8 s: the valve's own alarm holds the dose, nothing is booked yet",
+   "expected": "[True, 0.0]",
+   "got": [
+    true,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "3 to 6 s: booked less than what is in the vessel, at most",
+   "expected": "< 0.6 kg",
+   "got": 0.463,
+   "ok": true
+  }
+ ],
+ "notes": [
+  "3 s: state 1, booked 301.50 kg, in the vessel 301.97 kg",
+  "4 s: state 1, booked 301.91 kg, in the vessel 302.37 kg",
+  "5 s: state 1, booked 302.32 kg, in the vessel 302.77 kg",
+  "6 s: state 1, booked 302.75 kg, in the vessel 303.18 kg",
+  "8 s: state 2, booked 0.00 kg, in the vessel 303.98 kg"
+ ]
+}

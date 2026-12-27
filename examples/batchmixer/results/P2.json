@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-27 11:44",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "P2",
+ "what": "power loss in the soak of a batch",
+ "pass": true,
+ "plant_s": 9624,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "batch, TEMP, AGITATE",
+   "expected": "[3, 3, 3]",
+   "got": [
+    3,
+    3,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "soak kept",
+   "expected": "241.9 +- 1",
+   "got": 241.9,
+   "ok": true
+  },
+  {
+   "check": "the time stands while HELD",
+   "expected": "241.9000036045909",
+   "got": 241.9,
+   "ok": true
+  },
+  {
+   "check": "RESTART",
+   "expected": "[1, 1, 1]",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "temperature at the end of the step",
+   "expected": "75 +- 1.05",
+   "got": 75.221,
+   "ok": true
+  },
+  {
+   "check": "batch",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

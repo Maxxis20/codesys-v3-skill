@@ -1,0 +1,111 @@
+# a whole batch by mouse, dark: model, recipe, START, HOLD, 20 kg poured in, the weight question, report. Before it: G.Cold=TRUE
+wait 2
+# Model faceplate: the vessel is clean, plant time x 5
+click 1557 75
+wait 1
+click 1246 513
+until G.U.Clean=TRUE 3
+click 1302 765
+until G.Clock.Warp=5 3
+# interlocks of the coarse valve of A; its mode by hand and back
+click 240 148
+wait 1
+click 1240 218
+until G.U.DoseA.XvC.OpMode=1 3
+click 1450 218
+until G.U.DoseA.XvC.OpMode=2 3
+shot img/valve-dark.png
+# recipe LIGHT-BLEND, 600 kg
+click 175 25
+wait 2
+click 166 168
+until G.U.Rcp.OpSel=2 3
+enter 246 271 600
+until G.U.Rcp.OpSize=600 3
+click 166 348
+until G.U.Rcp.nCtl=2 3
+until G.U.Proc.AllOk=TRUE 3
+wait 1
+shot img/recipe-dark.png
+click 1313 660
+until G.U.Proc.Ph.State=1 3
+until G.U.DoseA.Net>150 60
+click 283 25
+wait 2
+click 125 841
+until G.U.Proc.Ph.State=3 20
+wait 4
+# 20 kg poured in by the model, RESTART is refused and the question comes
+click 67 25
+wait 2
+click 1557 75
+wait 1
+click 1466 329
+until G.U.DoseA.nHold=2 5
+wait 4
+shot img/process-hold-dark.png
+click 283 25
+wait 2
+click 325 841
+until G.V.nAsk=1 5
+until G.V.PhAsk=4 5
+wait 1
+shot img/question-dark.png
+click 1297 544
+until G.V.nAsk=0 3
+# nHold 2: answered
+click 325 841
+until G.U.Proc.Ph.State=1 10
+wait 3
+shot img/sequence-dark.png
+# ABORT asks first: No
+click 724 841
+wait 1
+shot img/confirm-dark.png
+click 915 512
+wait 1
+until G.U.Proc.Ph.State=1 2
+click 67 25
+wait 2
+click 1557 75
+wait 1
+click 1522 765
+until G.Clock.Warp=50 3
+until G.U.Proc.iS=6 200
+click 1412 765
+wait 1
+shot img/transfer-dark.png
+until G.U.Proc.Ph.State=5 200
+click 391 25
+wait 3
+shot img/report-dark.png
+click 499 25
+wait 3
+# the curve starts with the empty vessel, also after its points were thinned out at 10 min
+until G.Trd.rDt=10 2
+until G.Trd.aV[1,0]<0.02 2
+until G.Trd.aV[1,40]>0.5 2
+shot img/trend-dark.png
+click 607 25
+wait 3
+shot img/log-dark.png
+until G.File.nDone=1 5
+# the same pages light
+click 1354 25
+wait 3
+shot img/log-light.png
+click 499 25
+wait 3
+shot img/trend-light.png
+click 391 25
+wait 3
+shot img/report-light.png
+click 283 25
+wait 3
+shot img/sequence-light.png
+click 175 25
+wait 3
+shot img/recipe-light.png
+click 67 25
+wait 3
+shot img/process-light.png

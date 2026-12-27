@@ -1,0 +1,273 @@
+{
+ "date": "2026-12-27 11:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "S9",
+ "what": "one limit switch or running feedback shows the opposite for one call and for 0.5 s: no hold, no pump off and on; an interlock for 3 s holds",
+ "pass": true,
+ "plant_s": 6,
+ "checks": [
+  {
+   "check": "DoseA: OutZsc for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseA: OutZsc for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseA: BcZsc for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseA: BcZsc for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseA: SupZsc for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseA: SupZsc for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseA: RetZsc for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseA: RetZsc for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Trf: OutZso for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Trf: OutZso for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Trf: R1Zso for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Trf: R1Zso for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Trf: RetZsc for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Trf: RetZsc for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Cip: OutZso for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Cip: OutZso for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Cip: RetZso for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Cip: RetZso for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Cip: SupZso for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Cip: SupZso for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Cip: RetRun for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Cip: RetRun for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Temp: CoolPos for 0.1 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "Temp: CoolPos for 0.5 s: state, outputs that went off",
+   "expected": "[1, []]",
+   "got": [
+    1,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseA: OutZsc for 3 s: HELD, interlock",
+   "expected": "[3, 8]",
+   "got": [
+    3,
+    8
+   ],
+   "ok": true
+  },
+  {
+   "check": "Trf: RetZsc for 3 s: HELD, interlock",
+   "expected": "[3, 8]",
+   "got": [
+    3,
+    8
+   ],
+   "ok": true
+  },
+  {
+   "check": "a closed limit missing for one call in a hold: RESTART is not refused, nothing is booked by hand",
+   "expected": "[4, 0.0]",
+   "got": [
+    4,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "an empty clean vessel, AcZsc for one call: clean, not soiled",
+   "expected": "[True, False]",
+   "got": [
+    true,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "an empty clean vessel, SupRun for one call: clean, not soiled",
+   "expected": "[True, False]",
+   "got": [
+    true,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

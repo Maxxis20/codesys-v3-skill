@@ -1,0 +1,354 @@
+{
+ "date": "2026-12-27 11:38",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "N10",
+ "what": "ACCEPT written in each pass around the one in which the weight is decided: accepted or refused, never both; after an ACCEPT that was taken nothing is dosed",
+ "pass": true,
+ "plant_s": 82,
+ "checks": [
+  {
+   "check": "too much, pass -3 (step 4 to 4): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too much, pass -3 (step 4 to 4): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too much, pass -2 (step 4 to 5): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too much, pass -2 (step 4 to 5): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too much, pass -1 (step 5 to 5): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too much, pass -1 (step 5 to 5): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too much, pass +0 (step 5 to 7): the pass is met",
+   "expected": "[True, True]",
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "too much, pass +0 (step 5 to 7): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too much, pass +0 (step 5 to 7): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too much, pass +1 (step 7 to 7): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    818,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too much, pass +1 (step 7 to 7): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too much, pass +2 (step 7 to 7): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    818,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too much, pass +2 (step 7 to 7): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too much, pass +3 (step 7 to 7): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    818,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too much, pass +3 (step 7 to 7): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass -3 (step 4 to 4): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass -3 (step 4 to 4): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass -2 (step 4 to 5): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass -2 (step 4 to 5): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass -1 (step 5 to 5): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass -1 (step 5 to 5): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass +0 (step 5 to 7): the pass is met",
+   "expected": "[True, True]",
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass +0 (step 5 to 7): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass +0 (step 5 to 7): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass +1 (step 7 to 7): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    818,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass +1 (step 7 to 7): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass +2 (step 7 to 7): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    818,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass +2 (step 7 to 7): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass +3 (step 7 to 7): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    818,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little after three pulses, pass +3 (step 7 to 7): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass -3 (step 4 to 4): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass -3 (step 4 to 4): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass -2 (step 4 to 5): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass -2 (step 4 to 5): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass -1 (step 5 to 5): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass -1 (step 5 to 5): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass +0 (step 5 to 6): the pass is met",
+   "expected": "[True, True]",
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass +0 (step 5 to 6): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass +0 (step 5 to 6): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass +1 (step 6 to 6): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass +1 (step 6 to 6): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass +2 (step 6 to 6): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass +2 (step 6 to 6): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass +3 (step 6 to 6): refused, in the log",
+   "expected": "801 no question, or 818 the weight has not settled",
+   "got": [
+    801,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "too little, a pulse is next, pass +3 (step 6 to 6): a second one ends it",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

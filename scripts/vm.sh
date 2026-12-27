@@ -27,15 +27,17 @@
 set -euo pipefail
 S=$(cd "$(dirname "$0")" && pwd); . "$S/config.sh"
 WORK=$CDS_WORK
+# the last line of every script of 'ps': a cmdlet that fails sets no exit code, so the call would look like a success. As with powershell -Command, the last statement counts
+LAST='if(-not $?){ if($LASTEXITCODE){ exit $LASTEXITCODE }; exit 1 }'
 
 if [ "$CDS_TRANSPORT" = local ]; then            # ---- on the CODESYS machine itself ---------------------------------
   w() { cygpath -w "$1" 2>/dev/null || printf '%s\n' "$1"; }
   u() { cygpath -u "$1" 2>/dev/null || printf '%s\n' "$1"; }
   script() { local s=${1:-}; [ "$s" = - ] && s=$(cat); printf '%s' "$s"; }
-  runps() { local t; t=$(mktemp); mv "$t" "$t.ps1"; printf '\xef\xbb\xbftry { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}\n%s\n' "$1" > "$t.ps1"   # with BOM: read as UTF-8
+  runps() { local t; t=$(mktemp); mv "$t" "$t.ps1"; printf '\xef\xbb\xbftry { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}\n%s\n%s\n' "$1" "$2" > "$t.ps1"   # with BOM: read as UTF-8
             powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(w "$t.ps1")" </dev/null | tr -d '\r'; local rc=${PIPESTATUS[0]}; rm -f "$t.ps1"; return $rc; }
   case "${1:-}" in
-    ps|ui) runps "$(script "${2:-}")" ;;
+    ps|ui) runps "$(script "${2:-}")" "$LAST" ;;
     pipe)  powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand "$(printf '%s' "$3" | iconv -f utf-8 -t utf-16le | base64 | tr -d '\n')" | tr -d '\r' ;;
     put)   mkdir -p "$(dirname "$(u "$3")")"; cp "$2" "$(u "$3")" ;;
     get)   cp "$(u "$2")" "$3" ;;
@@ -59,7 +61,8 @@ if [ "$CDS_TRANSPORT" = ssh ]; then
   # run a command line there with this call's stdin, print its stdout, return its exit code
   gx() { # gx <timeout> <command...>
     local t=$1 err rc; shift; err=$(mktemp)
-    perl -e 'alarm shift; exec @ARGV' $((t + 20)) $CDS_SSH "$*" 2>"$err" | tr -d '\r'; rc=${PIPESTATUS[0]}
+    # PowerShell as the remote shell makes every exit code but 0 of a program to 1: hand it on
+    perl -e 'alarm shift; exec @ARGV' $((t + 20)) $CDS_SSH "$*; exit \$LASTEXITCODE" 2>"$err" | LC_ALL=C tr -d '\r'; rc=${PIPESTATUS[0]}
     grep -v -e '^#< CLIXML' -e '^<Objs' "$err" >&2 || true; rm -f "$err"
     [ "$rc" = 142 ] && { echo "vm.sh: no answer from the CODESYS machine within $((t + 20)) s; the command MAY STILL RUN there" >&2; return 124; }
     [ "$rc" = 255 ] && { echo "vm.sh: ssh failed or the connection broke: the command MAY HAVE STARTED, look at the state of the machine before you send it again" >&2; return 121; }
@@ -184,7 +187,7 @@ script() { local s=${1:-}; [ "$s" = - ] && s=$(cat); printf '%s' "$s"; }
 case "${1:-}" in
   ps)  s=$(script "${2:-}")
        printf '%s' "$s" | base64 | tr -d '\n' | gx "${3:-120}" "$(pse "$(guard $(( ${3:-120} > 15 ? ${3:-120} - 10 : 5 )))"$'\n''# a script file of its own per call, named after the token: with a shared one two calls at a time ran one script twice
-$f = "$t.ps1"; try { [IO.File]::WriteAllText($f, [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())), (New-Object Text.UTF8Encoding $true)) } catch { "the script file could not be written, nothing was run: " + $_.Exception.Message; exit 125 }
+$f = "$t.ps1"; try { [IO.File]::WriteAllText($f, [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())) + "`r`n" + '"'$LAST'"', (New-Object Text.UTF8Encoding $true)) } catch { "the script file could not be written, nothing was run: " + $_.Exception.Message; exit 125 }
 $rc = 1; $o = @(); try { $global:LASTEXITCODE = 0; $o = @(& $f); $rc = $LASTEXITCODE } finally {
   Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue
   # for a second request after the agent lost contact; the exit code last: it says that the answer is whole

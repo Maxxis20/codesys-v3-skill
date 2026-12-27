@@ -1,0 +1,26 @@
+{
+  "comment": "Ramp and soak. Every condition is worked out by FB_TEMP. After a hold: Ramp again, which goes on to the soak at once when the vessel is in the band; the soak time is kept.",
+  "pou": "SEQ_Temp",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    xGo : BOOL; // RUNNING or RESTARTING\n    xStop : BOOL; // HOLDING or HELD\n    xOff : BOOL; // neither\n    xNew : BOOL; // new set values while running\n    xInBand : BOOL; // the ramp is at its end and the vessel within 1 K\n    xSoaked : BOOL; // the soak time is over\n    xWasDone : BOOL; // the work was done before the hold\n    TS : REAL;\nEND_VAR\nVAR_OUTPUT\n    nStep : INT; // 0 idle, 1 ramp, 2 soak, 3 held, 4 done, it keeps the temperature\n    rTime : REAL; // s in the step\nEND_VAR",
+  "steps": [
+    {"name": "Idle", "initial": true, "entry": "nStep := 0; rTime := 0.0;"},
+    {"name": "Ramp", "entry": "nStep := 1; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Soak", "entry": "nStep := 2; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Holding", "entry": "nStep := 3; rTime := 0.0;", "main": "rTime := rTime + TS;"},
+    {"name": "Finished", "entry": "nStep := 4; rTime := 0.0;", "main": "rTime := rTime + TS;"}
+  ],
+  "body": [
+    {"step": "Idle"},
+    {"alternative": [[{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xGo"}]]},
+    {"step": "Ramp"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xInBand AND NOT xNew"}]]},
+    {"step": "Soak"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xStop"}, {"jump": "Holding"}], [{"transition": "xNew"}, {"jump": "Ramp"}], [{"transition": "xSoaked AND NOT xNew"}]]},
+    {"step": "Finished"},
+    {"alternative": [[{"transition": "xOff"}, {"jump": "Idle"}], [{"transition": "xNew"}, {"jump": "Ramp"}], [{"transition": "xStop"}]]},
+    {"step": "Holding"},
+    {"alternative": [[{"transition": "xGo AND xWasDone"}, {"jump": "Finished"}], [{"transition": "xGo AND NOT xWasDone"}, {"jump": "Ramp"}], [{"transition": "xOff"}]]},
+    {"jump": "Idle"}
+  ]
+}

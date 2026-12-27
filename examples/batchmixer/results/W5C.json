@@ -1,0 +1,63 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W5C",
+ "what": "the same for 20 kg of C with its pump",
+ "pass": true,
+ "plant_s": 919,
+ "checks": [
+  {
+   "check": "DoseC 20 kg, step 2 + 1 s",
+   "expected": "COMPLETE, true 20 +- 0.55",
+   "got": [
+    5,
+    20.02
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseC 20 kg, step 2 + 30 s",
+   "expected": "COMPLETE, true 20 +- 0.55",
+   "got": [
+    5,
+    20.039
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseC 20 kg, step 3 + 1 s",
+   "expected": "COMPLETE, true 20 +- 0.55",
+   "got": [
+    5,
+    20.115
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseC 20 kg, step 3 + 8 s",
+   "expected": "COMPLETE, true 20 +- 0.55",
+   "got": [
+    5,
+    19.896
+   ],
+   "ok": true
+  },
+  {
+   "check": "DoseC 20 kg, step 4 + 1 s",
+   "expected": "COMPLETE, true 20 +- 0.55",
+   "got": [
+    5,
+    20.092
+   ],
+   "ok": true
+  },
+  {
+   "check": "questions without a reason",
+   "expected": "at most 1 of 5",
+   "got": 0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

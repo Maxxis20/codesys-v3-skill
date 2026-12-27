@@ -1,0 +1,126 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q3",
+ "what": "20 kg that nobody asked about, then STOP: while the operator decides, while the material falls, 2 s after they came",
+ "pass": true,
+ "plant_s": 552,
+ "checks": [
+  {
+   "check": "the operator must decide",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "decision step: recorded once as not answered",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "decision step: the two weights",
+   "expected": "20 +- 1.5",
+   "got": 20.016,
+   "ok": true
+  },
+  {
+   "check": "decision step: no question any more",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "decision step: booked",
+   "expected": "299.6 +- 0.8",
+   "got": 299.594,
+   "ok": true
+  },
+  {
+   "check": "falling: recorded once as not answered",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "falling: no question any more",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "falling: booked",
+   "expected": "94.6495 +- 1.2",
+   "got": 94.828,
+   "ok": true
+  },
+  {
+   "check": "2 s after: recorded once as not answered",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "2 s after: no question any more",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "2 s after: booked",
+   "expected": "94.8381 +- 1.2",
+   "got": 94.862,
+   "ok": true
+  },
+  {
+   "check": "HOLD, 0.5 s, STOP: nothing to record",
+   "expected": "0",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "HOLD, 0.5 s, STOP: booked",
+   "expected": "94.7917 +- 1.2",
+   "got": 94.797,
+   "ok": true
+  },
+  {
+   "check": "HOLD, 2 s, STOP: nothing to record",
+   "expected": "0",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "HOLD, 2 s, STOP: booked",
+   "expected": "94.7952 +- 1.2",
+   "got": 94.821,
+   "ok": true
+  },
+  {
+   "check": "HOLD, 6 s, STOP: nothing to record",
+   "expected": "0",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "HOLD, 6 s, STOP: booked",
+   "expected": "94.8264 +- 1.2",
+   "got": 94.805,
+   "ok": true
+  },
+  {
+   "check": "HOLD, 20 s, STOP: nothing to record",
+   "expected": "0",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "HOLD, 20 s, STOP: booked",
+   "expected": "94.6514 +- 1.2",
+   "got": 94.595,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

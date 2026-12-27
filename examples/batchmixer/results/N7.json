@@ -1,0 +1,124 @@
+{
+ "date": "2026-12-27 11:38",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "N7",
+ "what": "a closed limit lost on a shut valve in a hold, for 100 s: nothing has flowed, so nothing is booked for it; with the level of the raw tank good and bad, and with the scale bad too",
+ "pass": true,
+ "plant_s": 839,
+ "checks": [
+  {
+   "check": "coarse, level good: HELD, the valve has its alarm and is in the record",
+   "expected": "[3, True, True]",
+   "got": [
+    3,
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "coarse, level good: STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "coarse, level good: used by the total, 92.9 kg have left the tank",
+   "expected": "92.9036 +- 6",
+   "got": 92.904,
+   "ok": true
+  },
+  {
+   "check": "coarse, level good: kg of the dose",
+   "expected": "92.9036 +- 1.5",
+   "got": 92.911,
+   "ok": true
+  },
+  {
+   "check": "coarse, level bad: HELD, the valve has its alarm and is in the record",
+   "expected": "[3, True, True]",
+   "got": [
+    3,
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "coarse, level bad: STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "coarse, level bad: used by the total, 93.3 kg have left the tank",
+   "expected": "93.3091 +- 6",
+   "got": 93.364,
+   "ok": true
+  },
+  {
+   "check": "coarse, level bad: kg of the dose",
+   "expected": "93.3091 +- 1.5",
+   "got": 93.314,
+   "ok": true
+  },
+  {
+   "check": "fine, level bad: HELD, the valve has its alarm and is in the record",
+   "expected": "[3, True, True]",
+   "got": [
+    3,
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "fine, level bad: STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "fine, level bad: used by the total, 93.4 kg have left the tank",
+   "expected": "93.3984 +- 6",
+   "got": 93.376,
+   "ok": true
+  },
+  {
+   "check": "fine, level bad: kg of the dose",
+   "expected": "93.3984 +- 1.5",
+   "got": 93.407,
+   "ok": true
+  },
+  {
+   "check": "coarse, level bad, scale bad: HELD, the valve has its alarm and is in the record",
+   "expected": "[3, True, True]",
+   "got": [
+    3,
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "coarse, level bad, scale bad: STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "coarse, level bad, scale bad: used by the total, 93.0 kg have left the tank",
+   "expected": "92.9752 +- 6",
+   "got": 93.16,
+   "ok": true
+  },
+  {
+   "check": "coarse, level bad, scale bad: kg of the dose",
+   "expected": "92.9752 +- 1.5",
+   "got": 92.955,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T20",
+ "what": "heating and cooling by hand at the same time",
+ "pass": true,
+ "plant_s": 72,
+ "checks": [
+  {
+   "check": "all three opened in one pass",
+   "expected": "one side only",
+   "got": [
+    50.0,
+    0.0,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "passes with steam and cooling water together",
+   "expected": "0",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "refusals are logged",
+   "expected": ">= 1",
+   "got": 26,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

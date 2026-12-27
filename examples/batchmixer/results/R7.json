@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "R7",
+ "what": "coarse valve stuck, the fine one gives a little: no flow, but something still lands; no question for it",
+ "pass": true,
+ "plant_s": 108,
+ "checks": [
+  {
+   "check": "no flow",
+   "expected": "2",
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "weight that the dose has",
+   "expected": "3.07187 +- 0.5",
+   "got": 3.068,
+   "ok": true
+  },
+  {
+   "check": "no question",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "end: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "end: kg by the block",
+   "expected": "195 +- 1.5",
+   "got": 195.655,
+   "ok": true
+  },
+  {
+   "check": "end: true kg",
+   "expected": "195 +- 1.8",
+   "got": 195.686,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

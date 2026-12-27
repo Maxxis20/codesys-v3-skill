@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q4",
+ "what": "STOP with the question open, ABORT 0.5 s later: one record; empty tank with a tight tolerance: no question without cause",
+ "pass": true,
+ "plant_s": 144,
+ "checks": [
+  {
+   "check": "still STOPPING",
+   "expected": "6",
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "ABORTED",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "STOP, ABORT: recorded once as not answered",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "STOP, ABORT: no question any more",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "no flow",
+   "expected": "2",
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "weight that the dose has",
+   "expected": "108.891 +- 0.4",
+   "got": 108.888,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

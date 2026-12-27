@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-27 11:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "S11",
+ "what": "the number of the control recipe written 0, 3 and 32000 in a batch LIGHT-BLEND: the batch goes on with its own; its own number spoilt: held",
+ "pass": true,
+ "plant_s": 74,
+ "checks": [
+  {
+   "check": "COMPLETE, every step done, 600 kg",
+   "expected": "5, all, 600 +- 5",
+   "got": [
+    5,
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    601.278
+   ],
+   "ok": true
+  },
+  {
+   "check": "its own number spoilt: batch HELD, cause 13; the dose is held too",
+   "expected": "[3, 13, 3]",
+   "got": [
+    3,
+    13,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "it can be ended",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

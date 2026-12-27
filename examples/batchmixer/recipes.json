@@ -1,0 +1,32 @@
+{
+  "comment": "Master recipes as they are delivered; gen.py checks them. wait false: the procedure goes on as soon as the phase runs. p: value, lowest, highest for each parameter. DOSE: kg at the nominal size (scaled with the batch size), tolerance kg (0 = the rule of the material). AGITATE: speed %, minutes at speed; it turns on until the TRANSFER. TEMP: degC, K/min, soak in minutes; it keeps the temperature until the TRANSFER. TRANSFER: product tank 1 or 2. COOKED-MIX starts with 50 % of its mass, and the agitator needs 150 kg: that sets its smallest size.",
+  "recipes": [
+    {"name": "BASE-SYRUP", "version": 1, "size": 800, "size_min": 300, "size_max": 850, "steps": [
+      {"phase": "DOSE_A", "wait": true, "p": [[520, 1, 850], [0, 0, 10]]},
+      {"phase": "AGITATE", "wait": false, "p": [[30, 20, 100], [0, 0, 120]]},
+      {"phase": "DOSE_B", "wait": true, "p": [[260, 1, 850], [0, 0, 10]]},
+      {"phase": "DOSE_C", "wait": true, "p": [[20, 0.5, 50], [0, 0, 2]]},
+      {"phase": "AGITATE", "wait": true, "p": [[80, 20, 100], [0, 0, 120]]},
+      {"phase": "TEMP", "wait": true, "p": [[75, 10, 85], [1.0, 0.2, 2.0], [10, 0, 120]]},
+      {"phase": "TEMP", "wait": true, "p": [[35, 10, 85], [0.5, 0.2, 2.0], [0, 0, 120]]},
+      {"phase": "TRANSFER", "wait": true, "p": [[1, 1, 2]]}
+    ]},
+    {"name": "LIGHT-BLEND", "version": 1, "size": 600, "size_min": 300, "size_max": 850, "steps": [
+      {"phase": "DOSE_A", "wait": true, "p": [[540, 1, 850], [0, 0, 10]]},
+      {"phase": "AGITATE", "wait": false, "p": [[30, 20, 100], [0, 0, 120]]},
+      {"phase": "DOSE_B", "wait": true, "p": [[57, 1, 850], [0, 0, 10]]},
+      {"phase": "DOSE_C", "wait": true, "p": [[3, 0.5, 50], [0, 0, 2]]},
+      {"phase": "AGITATE", "wait": true, "p": [[60, 20, 100], [5, 0, 120]]},
+      {"phase": "TRANSFER", "wait": true, "p": [[2, 1, 2]]}
+    ]},
+    {"name": "COOKED-MIX", "version": 1, "size": 700, "size_min": 320, "size_max": 850, "steps": [
+      {"phase": "DOSE_B", "wait": true, "p": [[350, 1, 850], [0, 0, 10]]},
+      {"phase": "AGITATE", "wait": true, "p": [[60, 20, 100], [0, 0, 120]]},
+      {"phase": "TEMP", "wait": true, "p": [[85, 10, 85], [1.0, 0.2, 2.0], [20, 0, 120]]},
+      {"phase": "DOSE_A", "wait": true, "p": [[330, 1, 850], [0, 0, 10]]},
+      {"phase": "DOSE_C", "wait": true, "p": [[20, 0.5, 50], [0, 0, 2]]},
+      {"phase": "TEMP", "wait": true, "p": [[40, 10, 85], [0.5, 0.2, 2.0], [0, 0, 120]]},
+      {"phase": "TRANSFER", "wait": true, "p": [[1, 1, 2]]}
+    ]}
+  ]
+}

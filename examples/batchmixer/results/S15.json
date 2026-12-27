@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-27 11:26",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "S15",
+ "what": "TEMP: where the output starts, 800 kg from 45 to 75 degC: first start of all, after a phase at 15 degC, after a phase at 85 degC, after a hold with the heating off",
+ "pass": true,
+ "plant_s": 775,
+ "checks": [
+  {
+   "check": "first start of all: output 1 s later (50 = neither heating nor cooling)",
+   "expected": "50 +- 7 %",
+   "got": 50.302,
+   "ok": true
+  },
+  {
+   "check": "first start of all: the vessel falls by",
+   "expected": "< 0.3 K",
+   "got": 0.002,
+   "ok": true
+  },
+  {
+   "check": "first start of all: higher after 5 min by",
+   "expected": "> 2 K",
+   "got": 3.673,
+   "ok": true
+  },
+  {
+   "check": "after a phase at 15 degC: output 1 s later (50 = neither heating nor cooling)",
+   "expected": "50 +- 7 %",
+   "got": 50.302,
+   "ok": true
+  },
+  {
+   "check": "after a phase at 15 degC: the vessel falls by",
+   "expected": "< 0.3 K",
+   "got": 0.002,
+   "ok": true
+  },
+  {
+   "check": "after a phase at 15 degC: higher after 5 min by",
+   "expected": "> 2 K",
+   "got": 3.673,
+   "ok": true
+  },
+  {
+   "check": "after a phase at 85 degC: output 1 s later (50 = neither heating nor cooling)",
+   "expected": "50 +- 7 %",
+   "got": 50.302,
+   "ok": true
+  },
+  {
+   "check": "after a phase at 85 degC: the vessel falls by",
+   "expected": "< 0.3 K",
+   "got": 0.002,
+   "ok": true
+  },
+  {
+   "check": "after a phase at 85 degC: higher after 5 min by",
+   "expected": "> 2 K",
+   "got": 3.673,
+   "ok": true
+  },
+  {
+   "check": "after a hold with the heating off: output 1 s later (50 = neither heating nor cooling)",
+   "expected": "50 +- 7 %",
+   "got": 50.346,
+   "ok": true
+  },
+  {
+   "check": "after a hold with the heating off: the vessel falls by",
+   "expected": "< 0.3 K",
+   "got": -0.025,
+   "ok": true
+  },
+  {
+   "check": "after a hold with the heating off: higher after 5 min by",
+   "expected": "> 2 K",
+   "got": 3.609,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

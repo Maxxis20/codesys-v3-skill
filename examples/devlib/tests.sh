@@ -7,5 +7,5 @@ python3 ../../scripts/stamp.py . || exit 2
 lane() { uv run -q ../../scripts/opcua.py "$h" --bench test devlib_tests.py "test_$1_" > "$t/$1" 2>&1; echo $? > "$t/$1.rc"; }
 for l in "$@"; do lane "$l" & done; wait
 for l in "$@"; do [ "$(cat "$t/$l.rc")" != 3 ] || { echo "lane $l lost its connection: repeated once"; lane "$l" & }; done; wait
-rc=0; for l in "$@"; do echo "--- $l"; python3 results.py "$t/$l"; r=$(cat "$t/$l.rc"); [ "$r" -le $rc ] || rc=$r; done
-echo "$(cat "$t"/* | grep -c '  PASS$') tests passed, $# lanes, exit code $rc"; exit $rc
+rc=0; for l in "$@"; do echo "--- $l"; python3 results.py "$t/$l" | tee -a "$t/seen"; r=$(cat "$t/$l.rc"); [ "$r" -le $rc ] || rc=$r; done
+echo "$(grep -c '  PASS$' "$t/seen") tests passed, $(grep -c '  KNOWN FAULT ' "$t/seen") known faults, $# lanes, exit code $rc"; exit $rc

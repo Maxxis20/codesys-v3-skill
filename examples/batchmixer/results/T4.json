@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T4",
+ "what": "ABORT in the coarse feed",
+ "pass": true,
+ "plant_s": 47,
+ "checks": [
+  {
+   "check": "outputs safe",
+   "expected": "within 1 s",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "state",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "booked amount with what was still falling, against the true one",
+   "expected": "94.6509 +- 1",
+   "got": 94.666,
+   "ok": true
+  },
+  {
+   "check": "START refused",
+   "expected": "[9, 101]",
+   "got": [
+    9,
+    101
+   ],
+   "ok": true
+  },
+  {
+   "check": "RESET before the acknowledgement refused",
+   "expected": "[9, 611]",
+   "got": [
+    9,
+    611
+   ],
+   "ok": true
+  },
+  {
+   "check": "RESET after it",
+   "expected": "0",
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "START then",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X15",
+ "what": "batch: aborted under other recipes, outlet by hand behind a CIP that was not reset, batch number after a clock years ahead",
+ "pass": true,
+ "plant_s": 681,
+ "checks": [
+  {
+   "check": "ABORT",
+   "expected": "HELD 13, phase DOSE A; its kg in the report",
+   "got": [
+    [
+     3,
+     13,
+     1
+    ],
+    9,
+    114.212,
+    114.213
+   ],
+   "ok": true
+  },
+  {
+   "check": "20 batches so far, the last with a clock years ahead",
+   "expected": "number 021",
+   "got": "B20261227-021",
+   "ok": true
+  },
+  {
+   "check": "TRANSFER HELD, outlet to Man",
+   "expected": "Man",
+   "got": [
+    3,
+    3,
+    5,
+    1
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,288 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "X17",
+ "what": "TEMP: the sensor shows the set value too early, at the end of the ramp, for one call and for 2, 5 and 10 s: the integral stays, beside a twin without it",
+ "pass": true,
+ "plant_s": 1162,
+ "checks": [
+  {
+   "check": "0.1 s: the vessel is still outside of the band of 1 K",
+   "expected": "colder than 49",
+   "got": 47.005,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 0.1 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 0.1 s: integral beside the twin",
+   "expected": "64.1591 +- 1",
+   "got": 64.152,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 0.1 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.001,
+    110
+   ],
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 0.1 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 0.1 s: integral beside the twin",
+   "expected": "64.1591 +- 1",
+   "got": 64.154,
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 0.1 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.001,
+    180
+   ],
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 0.1 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 0.1 s: integral beside the twin",
+   "expected": "64.1591 +- 1",
+   "got": 64.15,
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 0.1 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.002,
+    110
+   ],
+   "ok": true
+  },
+  {
+   "check": "2 s: the vessel is still outside of the band of 1 K",
+   "expected": "colder than 49",
+   "got": 47.005,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 2 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 2 s: integral beside the twin",
+   "expected": "64.3002 +- 1",
+   "got": 64.15,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 2 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.028,
+    110
+   ],
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 2 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 2 s: integral beside the twin",
+   "expected": "64.3002 +- 1",
+   "got": 64.19,
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 2 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.021,
+    110
+   ],
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 2 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 2 s: integral beside the twin",
+   "expected": "64.3002 +- 1",
+   "got": 64.11,
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 2 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.036,
+    110
+   ],
+   "ok": true
+  },
+  {
+   "check": "5 s: the vessel is still outside of the band of 1 K",
+   "expected": "colder than 49",
+   "got": 47.005,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 5 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 5 s: integral beside the twin",
+   "expected": "64.5196 +- 1",
+   "got": 64.145,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 5 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.071,
+    110
+   ],
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 5 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 5 s: integral beside the twin",
+   "expected": "64.5196 +- 1",
+   "got": 64.245,
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 5 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.052,
+    110
+   ],
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 5 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 5 s: integral beside the twin",
+   "expected": "64.5196 +- 1",
+   "got": 64.045,
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 5 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.09,
+    110
+   ],
+   "ok": true
+  },
+  {
+   "check": "10 s: the vessel is still outside of the band of 1 K",
+   "expected": "colder than 49",
+   "got": 47.005,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 10 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 10 s: integral beside the twin",
+   "expected": "64.8758 +- 1",
+   "got": 64.127,
+   "ok": true
+  },
+  {
+   "check": "50 degC shown for 10 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.14,
+    100
+   ],
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 10 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 10 s: integral beside the twin",
+   "expected": "64.8758 +- 1",
+   "got": 64.327,
+   "ok": true
+  },
+  {
+   "check": "49.2 degC shown for 10 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.103,
+    100
+   ],
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 10 s: still the ramp",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 10 s: integral beside the twin",
+   "expected": "64.8758 +- 1",
+   "got": 63.927,
+   "ok": true
+  },
+  {
+   "check": "50.8 degC shown for 10 s: vessel beside the twin, 15 min",
+   "expected": "<= 0.3 K",
+   "got": [
+    0.178,
+    100
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

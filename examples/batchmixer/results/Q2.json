@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q2",
+ "what": "minor ingredient: its line is blocked, by hand for 10 s, STOP: nothing is booked",
+ "pass": true,
+ "plant_s": 56,
+ "checks": [
+  {
+   "check": "by hand",
+   "expected": "0 +- 0.001",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "booked is what is there",
+   "expected": "1.35578 +- 0.25",
+   "got": 1.396,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,372 @@
+{
+ "date": "2026-12-27 11:38",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "N5",
+ "what": "STOP and ABORT in the coarse feed in the moment the scale fails, and 1 s later: broken wire, no number, restless",
+ "pass": true,
+ "plant_s": 991,
+ "checks": [
+  {
+   "check": "WtBreak, command 4, 0 s: ended",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 4, 0 s: booked",
+   "expected": "94.5994 +- 3",
+   "got": 94.086,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 4, 0 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 4, 0 s: used by the total, 94.6 kg have left the tank",
+   "expected": "94.5994 +- 6",
+   "got": 94.512,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 4, 0 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 4, 1 s: ended",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 4, 1 s: booked",
+   "expected": "96.4544 +- 3",
+   "got": 96.45,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 4, 1 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 4, 1 s: used by the total, 96.5 kg have left the tank",
+   "expected": "96.4544 +- 6",
+   "got": 96.382,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 4, 1 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 5, 0 s: ended",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 5, 0 s: booked",
+   "expected": "94.8615 +- 3",
+   "got": 94.323,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 5, 0 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 5, 0 s: used by the total, 94.9 kg have left the tank",
+   "expected": "94.8615 +- 6",
+   "got": 94.77,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 5, 0 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 5, 1 s: ended",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 5, 1 s: booked",
+   "expected": "96.4584 +- 3",
+   "got": 96.386,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 5, 1 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 5, 1 s: used by the total, 96.5 kg have left the tank",
+   "expected": "96.4584 +- 6",
+   "got": 96.385,
+   "ok": true
+  },
+  {
+   "check": "WtBreak, command 5, 1 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 4, 0 s: ended",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 4, 0 s: booked",
+   "expected": "94.9276 +- 3",
+   "got": 94.423,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 4, 0 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 4, 0 s: used by the total, 94.9 kg have left the tank",
+   "expected": "94.9276 +- 6",
+   "got": 94.836,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 4, 0 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 4, 1 s: ended",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 4, 1 s: booked",
+   "expected": "96.6419 +- 3",
+   "got": 96.656,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 4, 1 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 4, 1 s: used by the total, 96.6 kg have left the tank",
+   "expected": "96.6419 +- 6",
+   "got": 96.569,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 4, 1 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 5, 0 s: ended",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 5, 0 s: booked",
+   "expected": "94.6342 +- 3",
+   "got": 94.087,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 5, 0 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 5, 0 s: used by the total, 94.6 kg have left the tank",
+   "expected": "94.6342 +- 6",
+   "got": 94.542,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 5, 0 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 5, 1 s: ended",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 5, 1 s: booked",
+   "expected": "96.6045 +- 3",
+   "got": 96.552,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 5, 1 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 5, 1 s: used by the total, 96.6 kg have left the tank",
+   "expected": "96.6045 +- 6",
+   "got": 96.532,
+   "ok": true
+  },
+  {
+   "check": "WtNaN, command 5, 1 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "restless, command 4, 0 s: ended",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "restless, command 4, 0 s: booked",
+   "expected": "94.7872 +- 3",
+   "got": 94.856,
+   "ok": true
+  },
+  {
+   "check": "restless, command 4, 0 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "restless, command 4, 0 s: used by the total, 94.8 kg have left the tank",
+   "expected": "94.7872 +- 6",
+   "got": 94.695,
+   "ok": true
+  },
+  {
+   "check": "restless, command 4, 0 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "restless, command 4, 1 s: ended",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "restless, command 4, 1 s: booked",
+   "expected": "98.3032 +- 3",
+   "got": 98.415,
+   "ok": true
+  },
+  {
+   "check": "restless, command 4, 1 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "restless, command 4, 1 s: used by the total, 98.3 kg have left the tank",
+   "expected": "98.3032 +- 6",
+   "got": 98.211,
+   "ok": true
+  },
+  {
+   "check": "restless, command 4, 1 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "restless, command 5, 0 s: ended",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "restless, command 5, 0 s: booked",
+   "expected": "94.6029 +- 3",
+   "got": 94.573,
+   "ok": true
+  },
+  {
+   "check": "restless, command 5, 0 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "restless, command 5, 0 s: used by the total, 94.6 kg have left the tank",
+   "expected": "94.6029 +- 6",
+   "got": 94.511,
+   "ok": true
+  },
+  {
+   "check": "restless, command 5, 0 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "restless, command 5, 1 s: ended",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "restless, command 5, 1 s: booked",
+   "expected": "98.4122 +- 3",
+   "got": 98.527,
+   "ok": true
+  },
+  {
+   "check": "restless, command 5, 1 s: the log says that nobody has seen that weight",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "restless, command 5, 1 s: used by the total, 98.4 kg have left the tank",
+   "expected": "98.4122 +- 6",
+   "got": 98.321,
+   "ok": true
+  },
+  {
+   "check": "restless, command 5, 1 s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "R2",
+ "what": "100 kg by hand and a step of the scale of 6 kg, up and down: it does not hide under the large amount",
+ "pass": true,
+ "plant_s": 331,
+ "checks": [
+  {
+   "check": "+6 kg: nothing booked, question",
+   "expected": "[0.0, 3]",
+   "got": [
+    0.0,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "+6 kg: shown for the question",
+   "expected": "99 +- 5",
+   "got": 99.0,
+   "ok": true
+  },
+  {
+   "check": "+6 kg: scale error",
+   "expected": "6 +- 1.5",
+   "got": 5.962,
+   "ok": true
+  },
+  {
+   "check": "+6 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "+6 kg: kg by the block",
+   "expected": "300 +- 2.5",
+   "got": 300.726,
+   "ok": true
+  },
+  {
+   "check": "+6 kg: true kg",
+   "expected": "300 +- 2.8",
+   "got": 300.777,
+   "ok": true
+  },
+  {
+   "check": "-6 kg: nothing booked, question",
+   "expected": "[0.0, 3]",
+   "got": [
+    0.0,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "-6 kg: shown for the question",
+   "expected": "99 +- 5",
+   "got": 99.0,
+   "ok": true
+  },
+  {
+   "check": "-6 kg: scale error",
+   "expected": "-6 +- 1.5",
+   "got": -5.946,
+   "ok": true
+  },
+  {
+   "check": "-6 kg: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "-6 kg: kg by the block",
+   "expected": "300 +- 2.5",
+   "got": 300.901,
+   "ok": true
+  },
+  {
+   "check": "-6 kg: true kg",
+   "expected": "300 +- 2.8",
+   "got": 300.909,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

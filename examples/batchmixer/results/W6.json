@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W6",
+ "what": "own material by hand in the hold: weighed, counts to the target",
+ "pass": true,
+ "plant_s": 145,
+ "checks": [
+  {
+   "check": "RESTART with the valve open by hand: refused",
+   "expected": "[2, 318]",
+   "got": [
+    2,
+    318
+   ],
+   "ok": true
+  },
+  {
+   "check": "ACCEPT then: refused too",
+   "expected": "801",
+   "got": 801,
+   "ok": true
+  },
+  {
+   "check": "just shut, still falling: refused",
+   "expected": "[2, 318]",
+   "got": [
+    2,
+    318
+   ],
+   "ok": true
+  },
+  {
+   "check": "booked as by hand",
+   "expected": "30.3895 +- 0.5",
+   "got": 30.391,
+   "ok": true
+  },
+  {
+   "check": "the weight of the hold moves with it",
+   "expected": "123.339 +- 0.5",
+   "got": 123.358,
+   "ok": true
+  },
+  {
+   "check": "logged",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "RESTART asks nothing",
+   "expected": "4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "end: state",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "end: kg by the block",
+   "expected": "300 +- 1.5",
+   "got": 300.793,
+   "ok": true
+  },
+  {
+   "check": "end: true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.764,
+   "ok": true
+  },
+  {
+   "check": "nothing added from elsewhere",
+   "expected": "0.0",
+   "got": 0.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

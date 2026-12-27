@@ -48,7 +48,7 @@ makes the page, imports the login and loads. `scripts/webvisu.py` operates it in
   this browser, and the page behind is dimmed. In the export this is `VisuUsageType` 1 (2 is a keypad: then the build says "Identifier 'flags' not defined"). **It works on a copy of its parameters**: a structure as VAR_IN_OUT shows values, but
   no click reaches the PLC. Give it a number and use a global array, `G.H[nLoop]`.
 - **What a page writes must be an input.** An output of a function block cannot be written from outside, by a page or by another block. So a valve
-  or motor block with operator pins is declared under `VAR_INPUT` of the block that owns it (`batchmixer` (example, not published yet)).
+  or motor block with operator pins is declared under `VAR_INPUT` of the block that owns it (`examples/batchmixer`).
 - A page must not be called `Log`, nor like a function block that the program uses. The label on its button may be anything.
 - The signed-in user: `VisuElems.CurrentUserName`, a WSTRING.
 - **Dark and light**: each page twice, the colours from a function `F_Col(number, theme)`, a button in the header to the twin page. Only this browser
@@ -73,7 +73,7 @@ makes the page, imports the login and loads. `scripts/webvisu.py` operates it in
   the corner free (at 1600 x 900: x above 1420, y below 55); `webvisu.py` signs in at the size of the page.
 - A text does not wrap and is cut at its box without a message. `scripts/textfit.py <page.py> <functions.st> [samples.json]` measures every text of a
   page script against its box, the longest text of an expression included; no PLC needed. It does not know the text of a plain variable: give a sample.
-- Look at every picture yourself: a curve with a wrong past and lamps with inverted colours both passed the click test (`batchmixer` (example, not published yet)). Then add a check
+- Look at every picture yourself: a curve with a wrong past and lamps with inverted colours both passed the click test (`examples/batchmixer`). Then add a check
   of the numbers behind it.
 - A page test may start right after a download: no wait is needed. A lost connection (exit code 3): `project-and-plc.md`, OPC UA.
 

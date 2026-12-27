@@ -1,0 +1,126 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T25",
+ "what": "recipes: limits, levels, versions; a phase that cannot start holds the batch",
+ "pass": true,
+ "plant_s": 542,
+ "checks": [
+  {
+   "check": "size 290 of 300 to 850 kg",
+   "expected": "refused, message 3",
+   "got": [
+    0,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "86 degC, limit 85",
+   "expected": "refused, message 2, the old value stays",
+   "got": [
+    2,
+    75.0,
+    75.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "no number, 3E38",
+   "expected": "refused",
+   "got": [
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "70 degC, 1.5 K/min, 5 min",
+   "expected": "taken, marked as edited",
+   "got": [
+    1,
+    70.0,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "into the master",
+   "expected": "level 1 refused with 5, level 2 taken, version 2",
+   "got": [
+    5,
+    1,
+    2,
+    70.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "masters as delivered",
+   "expected": "version 1, 75 degC",
+   "got": [
+    1,
+    75.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "each check by itself",
+   "expected": "Stock, Dest, Auto, Clean; START refused 114",
+   "got": [
+    {
+     "500 kg of A": [
+      "Stock"
+     ],
+     "700 kg room": [
+      "Dest"
+     ],
+     "pump by hand": [
+      "Auto"
+     ],
+     "not clean": [
+      "Clean"
+     ]
+    },
+    [
+     0,
+     114
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "all put right",
+   "expected": "all ticked",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "an edit while the batch runs",
+   "expected": "refused, message 4",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "tank B runs dry",
+   "expected": "the batch HELD behind the dose",
+   "got": [
+    3,
+    3,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "filled up, RESTART",
+   "expected": "goes on; B in tolerance",
+   "got": [
+    1,
+    260.601
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

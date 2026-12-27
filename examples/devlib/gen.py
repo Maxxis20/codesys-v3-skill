@@ -112,6 +112,15 @@ END_IF
 // free test devices, one call in a cycle; TS = 0: they measure
 {nl.join(call(d, "") for d in test)}
 Bench.Side(); // idle until a test starts it
+Twins.T[1](); // these too
+Twins.T[2]();
+Twins.T[3]();
+Twins.T[4]();
+Twins.T[5]();
+Trk.T[1]();
+Trk.T[2]();
+Trk.T[3]();
+Trk.T[4]();
 TrendPv := LIC01.PvUsed;
 TrendSp := LIC01.Sp;
 TrendOut := LIC01.Out;
@@ -125,6 +134,14 @@ ACTION Pass:
 {nl.join(call(d, "SEL(SPEED > 1, 0.0, rTs)") for d in plant)}
 END_ACTION
 END_PROGRAM
+
+// what tracks LIC01, for the test bench FB_TRKLOOP: the expression of the call above
+FUNCTION LicTrk : BOOL
+VAR_IN_OUT
+    XV01 : LibValve;
+END_VAR
+LicTrk := {expr(next(d for d in plant if d['tag'] == 'LIC01')['bind']['TrkOn'])};
+END_FUNCTION
 """
     (HERE / "demo" / "20_main.st").write_text(text)
     # what page.py needs: it runs inside CODESYS and cannot read this folder

@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-27 11:07",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q16",
+ "what": "the clock: never known before; found again after a cleaning; TRANSFER behind an aborted CIP",
+ "pass": true,
+ "plant_s": 81,
+ "checks": [
+  {
+   "check": "no clock at the cleaning, one after the start: not believed",
+   "expected": "[True, False]",
+   "got": [
+    true,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "60 h off, cleaned since the start, then the clock comes: clean",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "CIP ABORTED, its liquid inside",
+   "expected": "[9, True]",
+   "got": [
+    9,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "TRANSFER",
+   "expected": "[0, 108]",
+   "got": [
+    0,
+    108
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

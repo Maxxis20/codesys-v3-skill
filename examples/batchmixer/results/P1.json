@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-27 11:44",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "P1",
+ "what": "power loss in the coarse feed of a batch",
+ "pass": true,
+ "plant_s": 830,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "batch and dose HELD, cause power loss",
+   "expected": "[3, 3, 7, 7]",
+   "got": [
+    3,
+    3,
+    7,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "check": "tare kept",
+   "expected": "0.00738725 +- 0.001",
+   "got": 0.007,
+   "ok": true
+  },
+  {
+   "check": "weight that the dose has = what is in the vessel",
+   "expected": "212.293 +- 1",
+   "got": 212.3,
+   "ok": true
+  },
+  {
+   "check": "batch COMPLETE, the same number, one hold in step 1",
+   "expected": "[5, 'B20261227-001', 1, 0]",
+   "got": [
+    5,
+    "B20261227-001",
+    1,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "A in tolerance",
+   "expected": "540 +- 2.7",
+   "got": 540.793,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

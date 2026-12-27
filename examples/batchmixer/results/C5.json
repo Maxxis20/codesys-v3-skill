@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-27 11:31",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "C5",
+ "what": "chart of the recipe procedure: work cleared, then the end set beside it, in a batch LIGHT-BLEND that is then run to its end",
+ "pass": true,
+ "plant_s": 865,
+ "checks": [
+  {
+   "check": "active step cleared: batch HELD, cause 15; its dose is held too",
+   "expected": "[3, 15, 3]",
+   "got": [
+    3,
+    15,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "active step cleared: outputs",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "active step cleared: RESTART",
+   "expected": "[1, 1, 1]",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "second step set: batch HELD, cause 15; its dose is held too",
+   "expected": "[3, 15, 3]",
+   "got": [
+    3,
+    15,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "second step set: outputs",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "second step set: RESTART",
+   "expected": "[1, 1, 1]",
+   "got": [
+    1,
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "COMPLETE, every step done once, 600 kg",
+   "got": [
+    5,
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    601.449
+   ],
+   "ok": true
+  },
+  {
+   "check": "at rest: no phase starts",
+   "expected": "[0, 0, 0, 0, 0, 0, 0]",
+   "got": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

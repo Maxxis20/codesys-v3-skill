@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-27 11:38",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "N4",
+ "what": "a dosing valve does not shut: after a HOLD, a STOP, at the end of a dose; nothing is final while the weight moves",
+ "pass": true,
+ "plant_s": 618,
+ "checks": [
+  {
+   "check": "coarse, STOP: after 25 s it still runs, nothing is final",
+   "expected": "STOPPING or ABORTING",
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "coarse, STOP: ended when the weight stands",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "coarse, STOP: used by the total, 115.0 kg have left the tank",
+   "expected": "115.002 +- 6",
+   "got": 114.934,
+   "ok": true
+  },
+  {
+   "check": "coarse, STOP: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "coarse, STOP: the valve is in the record",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "coarse, ABORT: after 25 s it still runs, nothing is final",
+   "expected": "STOPPING or ABORTING",
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "coarse, ABORT: ended when the weight stands",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "coarse, ABORT: used by the total, 115.0 kg have left the tank",
+   "expected": "115.04 +- 6",
+   "got": 114.968,
+   "ok": true
+  },
+  {
+   "check": "coarse, ABORT: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "coarse, ABORT: the valve is in the record",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "fine, HOLD then STOP: HELD, RESTART refused",
+   "expected": "[3, 3]",
+   "got": [
+    3,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "fine, HOLD then STOP: after 25 s it still runs, nothing is final",
+   "expected": "STOPPING or ABORTING",
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "fine, HOLD then STOP: ended when the weight stands",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "fine, HOLD then STOP: used by the total, 111.0 kg have left the tank",
+   "expected": "110.975 +- 6",
+   "got": 110.942,
+   "ok": true
+  },
+  {
+   "check": "fine, HOLD then STOP: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "fine, HOLD then STOP: the valve is in the record",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "fine at the end of a dose: HELD by the device, never COMPLETE",
+   "expected": "[3, 4, None]",
+   "got": [
+    3,
+    4,
+    null
+   ],
+   "ok": true
+  },
+  {
+   "check": "fine at the end: used by the total, 300.4 kg have left the tank",
+   "expected": "300.372 +- 6",
+   "got": 300.367,
+   "ok": true
+  },
+  {
+   "check": "fine at the end: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

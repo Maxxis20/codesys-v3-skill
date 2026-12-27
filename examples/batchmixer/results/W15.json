@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W15",
+ "what": "RESTART, HOLD at once, several times; a step of the scale in one of them; STOP and ABORT with the question open",
+ "pass": true,
+ "plant_s": 222,
+ "checks": [
+  {
+   "check": "RESTART + 1 s: it had fed",
+   "expected": false,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "RESTART + 1 s, HOLD: the weight is still right",
+   "expected": "92.9499 +- 0.6",
+   "got": 92.967,
+   "ok": true
+  },
+  {
+   "check": "RESTART + 1 s: it had fed",
+   "expected": false,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "RESTART + 1 s, HOLD: the weight is still right",
+   "expected": "92.9499 +- 0.6",
+   "got": 92.967,
+   "ok": true
+  },
+  {
+   "check": "RESTART + 5 s: it had fed",
+   "expected": true,
+   "got": 6.02,
+   "ok": true
+  },
+  {
+   "check": "RESTART + 5 s, HOLD: the weight is still right",
+   "expected": "98.974 +- 0.6",
+   "got": 98.996,
+   "ok": true
+  },
+  {
+   "check": "RESTART + 7 s: it had fed",
+   "expected": true,
+   "got": 12.95,
+   "ok": true
+  },
+  {
+   "check": "RESTART + 7 s, HOLD: the weight is still right",
+   "expected": "111.927 +- 0.6",
+   "got": 111.935,
+   "ok": true
+  },
+  {
+   "check": "step of 8 kg after it: question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP is possible",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "booked is what the dose had, not what the scale says",
+   "expected": "111.927 +- 0.8",
+   "got": 111.957,
+   "ok": true
+  },
+  {
+   "check": "ABORT is possible",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "booked",
+   "expected": "92.9647 +- 0.8",
+   "got": 92.949,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

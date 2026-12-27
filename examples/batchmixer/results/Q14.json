@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-27 11:40",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "Q14",
+ "what": "COOKED-MIX: over-temperature trip while DOSE A runs; it is in the report",
+ "pass": true,
+ "plant_s": 5466,
+ "checks": [
+  {
+   "check": "batch HELD by the trip",
+   "expected": "[3, 10]",
+   "got": [
+    3,
+    10
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 4 of the report",
+   "expected": "a hold and an alarm",
+   "got": [
+    1,
+    2
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

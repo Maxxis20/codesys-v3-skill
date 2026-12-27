@@ -1,0 +1,11 @@
+{
+  "comment": "Cleaning in place. medium 1 water, 2 caustic, 3 acid; supply: set value of the skid, degC; time_s: counts while the return is at return_min or warmer (0 = always); cond_below: the return must be below it at the end, mS/cm (0 = not asked); max_s: longer than that holds the phase.",
+  "steps": [
+    {"name": "PreRinse", "medium": 1, "supply": 20, "time_s": 300, "return_min": 0, "cond_below": 0, "max_s": 900},
+    {"name": "Caustic", "medium": 2, "supply": 75, "time_s": 900, "return_min": 72, "cond_below": 0, "max_s": 3600},
+    {"name": "Rinse", "medium": 1, "supply": 20, "time_s": 60, "return_min": 0, "cond_below": 0.5, "max_s": 1800},
+    {"name": "Acid", "medium": 3, "supply": 60, "time_s": 600, "return_min": 57, "cond_below": 0, "max_s": 3600},
+    {"name": "FinalRinse", "medium": 1, "supply": 20, "time_s": 180, "return_min": 0, "cond_below": 0.2, "max_s": 1800},
+    {"name": "Drain", "medium": 0, "supply": 0, "time_s": 120, "return_min": 0, "cond_below": 0, "max_s": 600}
+  ]
+}

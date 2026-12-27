@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "T8",
+ "what": "dose 250 kg of B, then 5 kg of C",
+ "pass": true,
+ "plant_s": 181,
+ "checks": [
+  {
+   "check": "B",
+   "expected": "COMPLETE within 180 s, 250 +- 1.25 kg",
+   "got": [
+    127.2,
+    250.556
+   ],
+   "ok": true
+  },
+  {
+   "check": "C",
+   "expected": "COMPLETE within 60 s, 5 +- 0.1 kg",
+   "got": [
+    49.9,
+    5.011
+   ],
+   "ok": true
+  }
+ ],
+ "notes": [
+  "fine pulses of C: 0"
+ ]
+}

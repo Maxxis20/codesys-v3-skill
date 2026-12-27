@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-27 11:44",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "P9",
+ "what": "power loss 0.3 s after a STOP, while a dose by hand still runs",
+ "pass": true,
+ "plant_s": 78,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "STOPPED, in the record as not verified",
+   "expected": "[7, 1]",
+   "got": [
+    7,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "used from the raw tank",
+   "expected": "118.475 +- 6",
+   "got": 118.426,
+   "ok": true
+  },
+  {
+   "check": "by the level of the tank",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-27 11:15",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "a018d7080e",
+ "test": "W13",
+ "what": "the operator is asked for a decision; meanwhile something is poured in; ACCEPT",
+ "pass": true,
+ "plant_s": 177,
+ "checks": [
+  {
+   "check": "ACCEPT refused, HELD: the weight changed",
+   "expected": "[3, 14, 3, 817]",
+   "got": [
+    3,
+    14,
+    3,
+    817
+   ],
+   "ok": true
+  },
+  {
+   "check": "the dose keeps its weight",
+   "expected": "299.594 +- 0.01",
+   "got": 299.594,
+   "ok": true
+  },
+  {
+   "check": "question",
+   "expected": "[3, 317]",
+   "got": [
+    3,
+    317
+   ],
+   "ok": true
+  },
+  {
+   "check": "5 kg more than before: too much, asked again",
+   "expected": "[1, 2]",
+   "got": [
+    1,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "accepted with what is there",
+   "expected": "304.6 +- 0.6",
+   "got": 304.637,
+   "ok": true
+  }
+ ],
+ "notes": []
+}
