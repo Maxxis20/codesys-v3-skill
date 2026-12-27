@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-27 16:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "Z5",
+ "what": "a valve that does not shut, with the level and the scale bad: nobody has measured what it lets through, and the record says that its number is a lower bound",
+ "pass": true,
+ "plant_s": 100,
+ "checks": [
+  {
+   "check": "STOPPED; the number is 'at least'",
+   "expected": "[7, 3, True]",
+   "got": [
+    7,
+    3,
+    true
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

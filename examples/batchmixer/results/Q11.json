@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:07",
+ "date": "2026-12-27 15:36",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "Q11",
  "what": "trip at 95 degC, power loss at 93: the cooling goes on, the trip can be cleared; TRANSFER whose way is lost while it pumps",
  "pass": true,
- "plant_s": 267,
+ "plant_s": 268,
  "checks": [
   {
    "check": "93 degC after a power loss: still tripped, cooling open",

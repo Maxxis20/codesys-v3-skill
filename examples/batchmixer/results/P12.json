@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:44",
+ "date": "2026-12-27 16:13",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "P12",
  "what": "power loss while a STOP waits for a dosing valve that does not shut",
  "pass": true,

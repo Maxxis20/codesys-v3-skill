@@ -1,33 +1,33 @@
 {
- "date": "2026-12-27 11:26",
+ "date": "2026-12-27 16:25",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "S5",
  "what": "Tt.Sim written TRUE in the middle of a ramp, 800 kg to 75 degC: the controller and the trip go on with the real temperature",
  "pass": true,
- "plant_s": 4314,
+ "plant_s": 4315,
  "checks": [
   {
    "check": "SimVal 0: hottest in 67 min",
    "expected": "< 76.5 degC",
-   "got": 75.975,
+   "got": 75.977,
    "ok": true
   },
   {
    "check": "SimVal 0: the block sees",
-   "expected": "74.9959 +- 1",
+   "expected": "74.9958 +- 1",
    "got": 74.996,
    "ok": true
   },
   {
    "check": "SimVal 50: hottest in 67 min",
    "expected": "< 76.5 degC",
-   "got": 75.975,
+   "got": 75.977,
    "ok": true
   },
   {
    "check": "SimVal 50: the block sees",
-   "expected": "74.9959 +- 1",
+   "expected": "74.9958 +- 1",
    "got": 74.996,
    "ok": true
   }

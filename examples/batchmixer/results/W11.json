@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "W11",
  "what": "the scale fails while the question is open: broken wire, no number",
  "pass": true,
- "plant_s": 180,
+ "plant_s": 181,
  "checks": [
   {
    "check": "question",
@@ -103,7 +103,7 @@
   {
    "check": "end: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.776,
+   "got": 300.787,
    "ok": true
   },
   {

@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "W3",
  "what": "the scale is off by +14, -14 and +60 kg from the hold on: 'the scale is wrong'",
  "pass": true,
- "plant_s": 467,
+ "plant_s": 469,
  "checks": [
   {
    "check": "+14 kg: question",
@@ -36,7 +36,7 @@
   {
    "check": "+14 kg: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.844,
+   "got": 300.852,
    "ok": true
   },
   {
@@ -86,19 +86,19 @@
   {
    "check": "-14 kg: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.791,
+   "got": 300.782,
    "ok": true
   },
   {
    "check": "-14 kg: true kg",
    "expected": "300 +- 1.8",
-   "got": 300.828,
+   "got": 300.776,
    "ok": true
   },
   {
    "check": "-14 kg: in the record, not in the dose",
    "expected": "-14 +- 0.4",
-   "got": -13.981,
+   "got": -14.008,
    "ok": true
   },
   {
@@ -136,19 +136,19 @@
   {
    "check": "+60 kg: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.683,
+   "got": 300.808,
    "ok": true
   },
   {
    "check": "+60 kg: true kg",
    "expected": "300 +- 1.8",
-   "got": 300.808,
+   "got": 300.864,
    "ok": true
   },
   {
    "check": "+60 kg: in the record, not in the dose",
    "expected": "60 +- 0.4",
-   "got": 59.998,
+   "got": 59.981,
    "ok": true
   },
   {

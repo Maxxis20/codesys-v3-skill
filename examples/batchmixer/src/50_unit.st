@@ -32,6 +32,7 @@ VAR_OUTPUT RETAIN
 END_VAR
 VAR RETAIN
     nWallOld : UDINT;
+    xProd : BOOL; // product of this batch has come into the vessel, and no TRANSFER has emptied it since
 END_VAR
 VAR_INPUT // blocks with operator pins: as inputs the pages can write them
     DoseA : FB_DOSE; // Liquid A
@@ -44,6 +45,7 @@ VAR_INPUT // blocks with operator pins: as inputs the pages can write them
     Rcp : FB_RECIPES;
     Proc : FB_PROC;
     XvOut : LibValve;
+    Late : FB_LATE;
 END_VAR
 VAR
     Evt : FB_EVTS;
@@ -135,7 +137,7 @@ IF Proc.Ph.Started THEN // the start checks have seen an empty vessel
 ELSIF Proc.Ph.Entered AND (Proc.Ph.State = 7 OR Proc.Ph.State = 9) THEN
     Reject := Sc.Wt.Bad OR Sc.Kg >= 5.0;
     FOR i := 1 TO CFG.nMat DO // whatever the scale says now
-        Reject := Reject OR Proc.Rep.aCons[i] > 0.5;
+        Reject := Reject OR (xProd AND Proc.Rep.aCons[i] > 0.5);
     END_FOR
 END_IF
 xOwned := Proc.InBatch; // the batch owns every device; by hand only those of a phase that is HELD, or something would come into the vessel or leave it unseen
@@ -167,6 +169,7 @@ Cmd.C[3] := DoseC.OutC;
 Cmd.F[3] := DoseC.OutF;
 Cmd.Spd[3] := DoseC.OutSpd;
 DoseOn := OtherBusy(0);
+xProd := xProd OR DoseOn;
 
 // the vessel's outlet and what lies behind it has one owner; who comes second waits
 IF (Route = 1 AND NOT Trf.RouteReq) OR (Route = 2 AND NOT Cip.RouteReq) THEN
@@ -191,6 +194,7 @@ Trf(F1o := F.P1Zso, F1c := F.P1Zsc, F2o := F.P2Zso, F2c := F.P2Zsc, PmpRun := F.
     OutShut := OutClosed, OutFault := XvOut.Fault, RouteMine := Route = 1, RetShut := Cip.RetShut, Soiled := Soiled, CipOn := CipOn, CipBusy := Cip.RouteReq, DoseOn := DoseOn, Reject := Reject, InBatch := Proc.InBatch, Owned := xOwned, Tm := Tm, Evt := Evt);
 IF Trf.Ph.Entered AND Trf.Ph.State = 5 AND Sc.Kg < 5.0 AND NOT Sc.Wt.Bad THEN
     Reject := FALSE;
+    xProd := FALSE;
 END_IF
 Cmd.P1 := Trf.XvP1.Out;
 Cmd.P2 := Trf.XvP2.Out;
@@ -228,6 +232,21 @@ XvOut.OpMode := OwnOut.Q;
 F_VlvPins(V := XvOut, Trav := 15.0);
 XvOut(AutoCmd := Trf.OutWant OR Cip.OutWant, ZSO := F.OutZso, ZSC := F.OutZsc, Ilk1 := NOT DoseOn, TS := Tm.TS);
 Cmd.Outlet := XvOut.Out;
+
+// what comes although nobody has ordered it: a dosing valve that leaks when its dose has long ended
+Late.aAt[1] := (DoseA.Ph.State >= 1 AND DoseA.Ph.State <= 4) OR DoseA.Ph.State = 6 OR DoseA.Ph.State = 8;
+Late.aCmd[1] := DoseA.OutC OR DoseA.OutF;
+Late.aKg[1] := DoseA.Stock;
+Late.aBad[1] := DoseA.Tk.Bad;
+Late.aAt[2] := (DoseB.Ph.State >= 1 AND DoseB.Ph.State <= 4) OR DoseB.Ph.State = 6 OR DoseB.Ph.State = 8;
+Late.aCmd[2] := DoseB.OutC OR DoseB.OutF;
+Late.aKg[2] := DoseB.Stock;
+Late.aBad[2] := DoseB.Tk.Bad;
+Late.aAt[3] := (DoseC.Ph.State >= 1 AND DoseC.Ph.State <= 4) OR DoseC.Ph.State = 6 OR DoseC.Ph.State = 8;
+Late.aCmd[3] := DoseC.OutC OR DoseC.OutF;
+Late.aKg[3] := DoseC.Stock;
+Late.aBad[3] := DoseC.Tk.Bad;
+Late(Free := Route = 0 AND OutClosed AND NOT CipOn, TS := Tm.TS, MT := Tm.MT, Sc := Sc, Evt := Evt);
 
 METHOD PRIVATE OtherBusy : BOOL // a line other than Me is busy
 VAR_INPUT

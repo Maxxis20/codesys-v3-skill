@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "W12",
  "what": "the wire of the scale breaks in the coarse feed and is repaired",
  "pass": true,
- "plant_s": 141,
+ "plant_s": 142,
  "checks": [
   {
    "check": "weighing fault; the weight cannot settle",
@@ -44,7 +44,7 @@
   {
    "check": "end: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.814,
+   "got": 300.819,
    "ok": true
   },
   {

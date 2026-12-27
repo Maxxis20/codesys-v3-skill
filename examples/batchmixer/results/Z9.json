@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-27 16:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "Z9",
+ "what": "ABORT of a batch in the pass behind its TRANSFER: the vessel is empty, there is nothing to release; ABORT in the middle of the TRANSFER: there is",
+ "pass": true,
+ "plant_s": 619,
+ "checks": [
+  {
+   "check": "behind, 2.0 kg in the vessel: ABORTED, a release is needed",
+   "expected": "[9, False]",
+   "got": [
+    9,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "in the middle, 539.0 kg in the vessel: ABORTED, a release is needed",
+   "expected": "[9, True]",
+   "got": [
+    9,
+    true
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

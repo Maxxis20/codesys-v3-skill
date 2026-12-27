@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "W14",
  "what": "poured in between START and the tare, and between RESTART and the feed",
  "pass": true,
- "plant_s": 181,
+ "plant_s": 182,
  "checks": [
   {
    "check": "before the tare: HELD, cause 14, question",

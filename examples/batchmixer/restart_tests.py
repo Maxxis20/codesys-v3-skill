@@ -60,9 +60,20 @@ class P1:
         r.run(20)
         r.near("weight that the dose has = what is in the vessel", r.g("U.DoseA.WHold"), r.g("Pl.Mass"), 1.0)
         b.pcmd(r, RESTART); r.run(1)
-        r.until(lambda: b.ps(r) not in (RUNNING, RESTARTING), 3000, 5)
+        r.until(lambda: b.ps(r) not in (RUNNING, RESTARTING) or r.g("U.DoseC.Ph.Decision") > 0, 3000, 5)
+        n = 0
+        if r.g("U.DoseC.Ph.Decision") > 0:                    # 3 kg +- 0.1 with the agitator at work: the noise of the scale alone can ask (README, "Known and open")
+            r.near("asked about C: what has really come", r.g("Pl.aDosed[3]"), 3.0, 0.1)
+            no = []
+            for _ in range(20):                               # refused while the scale is not steady: the operator presses again
+                r.cmd("DoseC", ACCEPT)
+                if r.g("U.DoseC.Ph.Decision") == 0:
+                    break
+                no.append(r.g("U.DoseC.Ph.Refused")); r.run(3)
+            r.notes.append(f"ACCEPT refused before it was taken: {no}"); n = 1
+            r.until(lambda: b.ps(r) not in (RUNNING, RESTARTING), 3000, 5)
         a = r.g("U.Proc.Rep.aS[1].Actual")
-        r.same("batch COMPLETE, the same number, one hold in step 1", [b.ps(r), r.g("U.Proc.Rep.Id"), r.g("U.Proc.Rep.aS[1].Holds"), r.g("U.Proc.Rep.nDec")], [COMPLETE, d["id"], 1, 0])
+        r.same("batch COMPLETE, the same number, one hold in step 1", [b.ps(r), r.g("U.Proc.Rep.Id"), r.g("U.Proc.Rep.aS[1].Holds"), r.g("U.Proc.Rep.nDec")], [COMPLETE, d["id"], 1, n])
         r.near("A in tolerance", a, 540, 2.7)
 
 

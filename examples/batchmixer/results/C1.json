@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:31",
+ "date": "2026-12-27 16:32",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "C1",
  "what": "chart of a dose: the coarse feed cleared, then the tare set beside it; at rest the coarse feed set",
  "pass": true,
- "plant_s": 225,
+ "plant_s": 227,
  "checks": [
   {
    "check": "active step cleared: HELD, cause 15, acknowledgement wanted",
@@ -78,7 +78,7 @@
   {
    "check": "kg by the block",
    "expected": "300.797 +- 0.6",
-   "got": 300.816,
+   "got": 300.82,
    "ok": true
   },
   {
@@ -105,7 +105,7 @@
   {
    "check": "its content",
    "expected": "100 +- 1.3",
-   "got": 100.747,
+   "got": 100.757,
    "ok": true
   }
  ],

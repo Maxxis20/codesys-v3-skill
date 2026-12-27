@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:44",
+ "date": "2026-12-27 16:13",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "P17",
  "what": "power loss in a dose of 100 kg: in a pulse",
  "pass": true,
- "plant_s": 77,
+ "plant_s": 74,
  "checks": [
   {
    "check": "outputs after the restart",
@@ -36,8 +36,8 @@
   },
   {
    "check": "booked = in the vessel",
-   "expected": "99.3889 +- 0.6",
-   "got": 99.371,
+   "expected": "98.9905 +- 0.6",
+   "got": 99.016,
    "ok": true
   },
   {
@@ -45,7 +45,7 @@
    "expected": "not less than before, not more than 101.8 kg, or what was too much before",
    "got": [
     98.44,
-    99.389
+    98.991
    ],
    "ok": true
   }

@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:40",
+ "date": "2026-12-27 16:08",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "X15",
  "what": "batch: aborted under other recipes, outlet by hand behind a CIP that was not reset, batch number after a clock years ahead",
  "pass": true,
- "plant_s": 681,
+ "plant_s": 686,
  "checks": [
   {
    "check": "ABORT",

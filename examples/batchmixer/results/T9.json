@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:07",
+ "date": "2026-12-27 15:36",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "T9",
  "what": "600 kg from 25 to 75 degC at 1 K/min, soak 10 min, a disturbance in it",
  "pass": true,
- "plant_s": 3890,
+ "plant_s": 3891,
  "checks": [
   {
    "check": "the ramp took",
@@ -16,7 +16,7 @@
   {
    "check": "largest distance to the ramp after 5 min",
    "expected": "<= 2 K",
-   "got": 1.907,
+   "got": 1.885,
    "ok": true
   },
   {
@@ -24,15 +24,15 @@
    "expected": "the soak time stands",
    "got": [
     45.0,
-    165.4,
-    165.4
+    164.3,
+    164.3
    ],
    "ok": true
   },
   {
    "check": "back in the band",
    "expected": "it goes on from there",
-   "got": 5.0,
+   "got": 5.3,
    "ok": true
   },
   {
@@ -52,6 +52,6 @@
   }
  ],
  "notes": [
-  "highest temperature 75.13"
+  "highest temperature 75.19"
  ]
 }

@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-27 16:32",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "C9",
+ "what": "a cleaning with acid: STOP and ABORT in step 2 and 7: ended, all shut, not clean",
+ "pass": true,
+ "plant_s": 3348,
+ "checks": [
+  {
+   "check": "step 2, command 4",
+   "expected": "[7, [], False, False]",
+   "got": [
+    7,
+    [],
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 2, command 5",
+   "expected": "[9, [], False, False]",
+   "got": [
+    9,
+    [],
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 7, command 4",
+   "expected": "[7, [], False, True]",
+   "got": [
+    7,
+    [],
+    false,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 7, command 5",
+   "expected": "[9, [], False, True]",
+   "got": [
+    9,
+    [],
+    false,
+    true
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

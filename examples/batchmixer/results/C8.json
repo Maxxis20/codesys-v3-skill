@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:31",
+ "date": "2026-12-27 16:32",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "C8",
- "what": "a cleaning with acid: HOLD and RESTART in each of its steps on the way to the end; STOP and ABORT in the first, the caustic and the drain",
+ "what": "a cleaning with acid: HOLD and RESTART in each of its steps on the way to the end",
  "pass": true,
- "plant_s": 2174,
+ "plant_s": 3701,
  "checks": [
   {
    "check": "step 2: HELD, supply shut",
@@ -135,66 +135,6 @@
     ],
     5,
     true
-   ],
-   "ok": true
-  },
-  {
-   "check": "step 2, command 4: ended, all shut, not clean",
-   "expected": "[7, [], False]",
-   "got": [
-    7,
-    [],
-    false
-   ],
-   "ok": true
-  },
-  {
-   "check": "step 2, command 5: ended, all shut, not clean",
-   "expected": "[9, [], False]",
-   "got": [
-    9,
-    [],
-    false
-   ],
-   "ok": true
-  },
-  {
-   "check": "step 3, command 4: ended, all shut, not clean",
-   "expected": "[7, [], False]",
-   "got": [
-    7,
-    [],
-    false
-   ],
-   "ok": true
-  },
-  {
-   "check": "step 3, command 5: ended, all shut, not clean",
-   "expected": "[9, [], False]",
-   "got": [
-    9,
-    [],
-    false
-   ],
-   "ok": true
-  },
-  {
-   "check": "step 7, command 4: ended, all shut, not clean",
-   "expected": "[7, [], False]",
-   "got": [
-    7,
-    [],
-    false
-   ],
-   "ok": true
-  },
-  {
-   "check": "step 7, command 5: ended, all shut, not clean",
-   "expected": "[9, [], False]",
-   "got": [
-    9,
-    [],
-    false
    ],
    "ok": true
   }

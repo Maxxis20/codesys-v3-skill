@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:07",
+ "date": "2026-12-27 15:36",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "X3",
  "what": "transfer: whole, with a hold, dry run, no room",
  "pass": true,
- "plant_s": 240,
+ "plant_s": 245,
  "checks": [
   {
    "check": "HOLD",

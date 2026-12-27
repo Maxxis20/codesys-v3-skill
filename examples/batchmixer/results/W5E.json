@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "W5E",
  "what": "HOLD at some moments of a dose of B, noise of the agitator at 30 %: a question without a reason?",
  "pass": true,
- "plant_s": 414,
+ "plant_s": 417,
  "checks": [
   {
    "check": "DoseB 60 kg, step 2 + 1 s",
@@ -21,7 +21,7 @@
    "expected": "COMPLETE, true 60 +- 1.15",
    "got": [
     5,
-    60.465
+    60.521
    ],
    "ok": true
   },
@@ -30,7 +30,7 @@
    "expected": "COMPLETE, true 60 +- 1.15",
    "got": [
     5,
-    60.493
+    60.57
    ],
    "ok": true
   },
@@ -39,7 +39,7 @@
    "expected": "COMPLETE, true 60 +- 1.15",
    "got": [
     5,
-    60.667
+    60.585
    ],
    "ok": true
   },

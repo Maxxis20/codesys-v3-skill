@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:44",
+ "date": "2026-12-27 16:13",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "P1",
  "what": "power loss in the coarse feed of a batch",
  "pass": true,
- "plant_s": 830,
+ "plant_s": 836,
  "checks": [
   {
    "check": "outputs after the restart",
@@ -37,22 +37,30 @@
    "ok": true
   },
   {
+   "check": "asked about C: what has really come",
+   "expected": "3 +- 0.1",
+   "got": 3.035,
+   "ok": true
+  },
+  {
    "check": "batch COMPLETE, the same number, one hold in step 1",
-   "expected": "[5, 'B20261227-001', 1, 0]",
+   "expected": "[5, 'B20261227-001', 1, 1]",
    "got": [
     5,
     "B20261227-001",
     1,
-    0
+    1
    ],
    "ok": true
   },
   {
    "check": "A in tolerance",
    "expected": "540 +- 2.7",
-   "got": 540.793,
+   "got": 540.825,
    "ok": true
   }
  ],
- "notes": []
+ "notes": [
+  "ACCEPT refused before it was taken: [818, 818]"
+ ]
 }

@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:40",
+ "date": "2026-12-27 16:08",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "Q13",
  "what": "a batch HELD in TEMP: valves of the other phases by hand",
  "pass": true,
- "plant_s": 3873,
+ "plant_s": 3878,
  "checks": [
   {
    "check": "back in Auto, nothing in or out",

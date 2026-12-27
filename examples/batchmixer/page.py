@@ -554,7 +554,7 @@ def sequence():
             asks(p, t, None, 30 + i * 200, 762, 190, 60, 8 + 100 * (t == 'STOP'), 20)
         else:
             p.key(30 + i * 200, 762, 190, 60, t, 'G.U.Proc.Ph.OpCmd := %d;' % CMD[t], 20)
-    p.key(1030, 762, 260, 60, 'Acknowledge', 'G.U.Proc.Ph.OpCmd := 7; G.V.PhCmd := 7;', 18, c=p.pick('G.U.Proc.Ph.AckNeeded', 'button', 'warn'))
+    p.key(1030, 762, 260, 60, 'Acknowledge', 'G.U.Proc.Ph.OpCmd := 7; G.U.Late.OpAck := TRUE; G.V.PhCmd := 7;', 18, c=p.pick('G.U.Proc.Ph.AckNeeded OR G.U.Late.Alarm', 'button', 'warn'))
     p.say(1310, 768, 260, 24, 'These commands act on every', size=13, c='dim')
     p.say(1310, 790, 260, 24, 'phase of the batch', size=13, c='dim')
     p.done()

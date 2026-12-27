@@ -1,4 +1,6 @@
-# a whole batch by mouse, dark: model, recipe, START, HOLD, 20 kg poured in, the weight question, report. Before it: G.Cold=TRUE
+# a whole batch by mouse, dark: model, recipe, START, HOLD, 20 kg poured in, the weight question, report. Before it: G.Cold=TRUE, 4 s later G.Pl.Quiet=TRUE
+# (the scale without noise: with it a good dose of 3 kg of C sometimes asks for a decision, and this run has no answer for that)
+until G.Pl.Quiet=TRUE 5
 wait 2
 # Model faceplate: the vessel is clean, plant time x 5
 click 1557 75
@@ -109,3 +111,13 @@ shot img/recipe-light.png
 click 67 25
 wait 3
 shot img/process-light.png
+# the batch has ended and 20 kg come that nobody has ordered: the alarm on the batch page, acknowledged by mouse
+click 1557 75
+wait 1
+click 1466 329
+until G.U.Late.Alarm=TRUE 30
+click 283 25
+wait 3
+shot img/late-light.png
+click 1160 841
+until G.U.Late.Alarm=FALSE 3

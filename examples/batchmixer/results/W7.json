@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "W7",
  "what": "HOLD 0.5 and 2 s after START, before the tare; then by hand, or poured in",
  "pass": true,
- "plant_s": 549,
+ "plant_s": 553,
  "checks": [
   {
    "check": "0.5 s, hand: booked",
@@ -27,8 +27,8 @@
   },
   {
    "check": "2 s, hand: booked",
-   "expected": "24.0409 +- 0.6",
-   "got": 24.054,
+   "expected": "24.06 +- 0.6",
+   "got": 24.05,
    "ok": true
   },
   {
@@ -40,7 +40,7 @@
   {
    "check": "2 s, hand: true kg of the dose",
    "expected": "300 +- 1.8",
-   "got": 300.823,
+   "got": 300.849,
    "ok": true
   },
   {
@@ -55,7 +55,7 @@
   {
    "check": "0.5 s, pour: booked as added",
    "expected": "30 +- 0.6",
-   "got": 29.992,
+   "got": 30.016,
    "ok": true
   },
   {
@@ -67,7 +67,7 @@
   {
    "check": "0.5 s, pour: true kg of the dose",
    "expected": "300 +- 1.8",
-   "got": 300.849,
+   "got": 300.773,
    "ok": true
   },
   {
@@ -82,7 +82,7 @@
   {
    "check": "2 s, pour: booked as added",
    "expected": "30 +- 0.6",
-   "got": 30.018,
+   "got": 30.005,
    "ok": true
   },
   {
@@ -94,7 +94,7 @@
   {
    "check": "2 s, pour: true kg of the dose",
    "expected": "300 +- 1.8",
-   "got": 300.795,
+   "got": 300.791,
    "ok": true
   }
  ],

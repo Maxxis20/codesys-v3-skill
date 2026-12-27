@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:44",
+ "date": "2026-12-27 16:13",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "P6",
  "what": "power loss with the weight question open",
  "pass": true,
- "plant_s": 158,
+ "plant_s": 159,
  "checks": [
   {
    "check": "outputs after the restart",

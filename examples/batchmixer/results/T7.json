@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "T7",
  "what": "load cells jump by +50 kg in the fine feed; the jump goes away again",
  "pass": true,
- "plant_s": 742,
+ "plant_s": 743,
  "checks": [
   {
    "check": "weighing fault, no ACCEPT",
@@ -65,7 +65,7 @@
   {
    "check": "end: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.688,
+   "got": 300.723,
    "ok": true
   },
   {

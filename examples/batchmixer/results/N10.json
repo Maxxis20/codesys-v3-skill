@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:38",
+ "date": "2026-12-27 16:06",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "N10",
  "what": "ACCEPT written in each pass around the one in which the weight is decided: accepted or refused, never both; after an ACCEPT that was taken nothing is dosed",
  "pass": true,
- "plant_s": 82,
+ "plant_s": 83,
  "checks": [
   {
    "check": "too much, pass -3 (step 4 to 4): refused, in the log",

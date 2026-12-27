@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:44",
+ "date": "2026-12-27 16:13",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "P15",
  "what": "power loss in a dose of 100 kg: while it settles",
  "pass": true,

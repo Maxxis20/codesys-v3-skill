@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:40",
+ "date": "2026-12-27 16:08",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "T19",
  "what": "the outlet told to open while a dose runs",
  "pass": true,
- "plant_s": 108,
+ "plant_s": 109,
  "checks": [
   {
    "check": "by hand",
@@ -28,7 +28,7 @@
   {
    "check": "the dose",
    "expected": "300 +- 1.5 kg",
-   "got": 300.683,
+   "got": 300.725,
    "ok": true
   }
  ],

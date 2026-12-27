@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:35",
+ "date": "2026-12-27 16:03",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "A4d2",
  "what": "NaN, infinity and 3E38 into every number that the unit remembers, part 2 of 4",
  "pass": true,
- "plant_s": 560,
+ "plant_s": 563,
  "checks": [
   {
    "check": "a dose was at work",
@@ -19,7 +19,7 @@
   {
    "check": "numbers written",
    "expected": "more than 50",
-   "got": 366,
+   "got": 370,
    "ok": true
   },
   {
@@ -46,11 +46,11 @@
   {
    "check": "true content",
    "expected": "300 +- 3",
-   "got": 300.478,
+   "got": 300.51,
    "ok": true
   }
  ],
  "notes": [
-  "numbers found 1465, written here 366; a dose was at work at 33 of 33 looks"
+  "numbers found 1481, written here 370; a dose was at work at 33 of 33 looks"
  ]
 }

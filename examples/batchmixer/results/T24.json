@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:40",
+ "date": "2026-12-27 16:08",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "T24",
  "what": "a hold of the batch and a phase that holds itself; the operator's hands off the phases",
  "pass": true,
- "plant_s": 827,
+ "plant_s": 831,
  "checks": [
   {
    "check": "HOLD of the batch",

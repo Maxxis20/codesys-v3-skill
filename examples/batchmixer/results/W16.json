@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "W16",
  "what": "weighing faults of +-50 and +-12 kg in the coarse feed, both answers",
  "pass": true,
- "plant_s": 716,
+ "plant_s": 720,
  "checks": [
   {
    "check": "+50 kg, the scale is wrong: HELD, cause 3",
@@ -41,7 +41,7 @@
   {
    "check": "+50 kg, the scale is wrong: kg by the block",
    "expected": "300 +- 2",
-   "got": 300.798,
+   "got": 300.855,
    "ok": true
   },
   {
@@ -62,8 +62,8 @@
   },
   {
    "check": "-50 kg, the scale is wrong: weight that the dose has",
-   "expected": "94.9303 +- 1",
-   "got": 95.018,
+   "expected": "94.8629 +- 1",
+   "got": 94.99,
    "ok": true
   },
   {
@@ -84,13 +84,13 @@
   {
    "check": "-50 kg, the scale is wrong: kg by the block",
    "expected": "300 +- 2",
-   "got": 300.781,
+   "got": 300.829,
    "ok": true
   },
   {
    "check": "-50 kg, the scale is wrong: true kg",
    "expected": "300 +- 2.3",
-   "got": 300.707,
+   "got": 300.681,
    "ok": true
   },
   {
@@ -105,8 +105,8 @@
   },
   {
    "check": "+12 kg, the scale is wrong: weight that the dose has",
-   "expected": "95.1286 +- 1",
-   "got": 95.338,
+   "expected": "95.1707 +- 1",
+   "got": 95.363,
    "ok": true
   },
   {
@@ -127,13 +127,13 @@
   {
    "check": "+12 kg, the scale is wrong: kg by the block",
    "expected": "300 +- 2",
-   "got": 300.822,
+   "got": 300.828,
    "ok": true
   },
   {
    "check": "+12 kg, the scale is wrong: true kg",
    "expected": "300 +- 2.3",
-   "got": 300.673,
+   "got": 300.608,
    "ok": true
   },
   {
@@ -148,8 +148,8 @@
   },
   {
    "check": "-14 kg, the scale is wrong: weight that the dose has",
-   "expected": "95.3106 +- 1",
-   "got": 95.329,
+   "expected": "95.3724 +- 1",
+   "got": 95.649,
    "ok": true
   },
   {
@@ -170,13 +170,13 @@
   {
    "check": "-14 kg, the scale is wrong: kg by the block",
    "expected": "300 +- 2",
-   "got": 300.754,
+   "got": 300.833,
    "ok": true
   },
   {
    "check": "-14 kg, the scale is wrong: true kg",
    "expected": "300 +- 2.3",
-   "got": 300.741,
+   "got": 300.549,
    "ok": true
   },
   {
@@ -191,8 +191,8 @@
   },
   {
    "check": "+30 kg, it is in the vessel: weight that the dose has",
-   "expected": "95.1182 +- 1",
-   "got": 95.222,
+   "expected": "95.1827 +- 1",
+   "got": 95.184,
    "ok": true
   },
   {
@@ -213,13 +213,13 @@
   {
    "check": "+30 kg, it is in the vessel: kg by the block",
    "expected": "300 +- 2",
-   "got": 300.752,
+   "got": 300.79,
    "ok": true
   },
   {
    "check": "+30 kg, it is in the vessel: true kg",
    "expected": "300 +- 2.3",
-   "got": 300.854,
+   "got": 300.808,
    "ok": true
   }
  ],

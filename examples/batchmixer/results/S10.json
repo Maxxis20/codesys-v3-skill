@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:26",
+ "date": "2026-12-27 16:25",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "S10",
  "what": "pages: ABORT and at once another key, HOLD and at once ACK, between two passes of the unit: the ABORT and the HOLD come through",
  "pass": true,
@@ -58,7 +58,7 @@
   {
    "check": "32000 and -32000 into AskPh and OpEnd: the PLC runs",
    "expected": "more cycles",
-   "got": 49,
+   "got": 50,
    "ok": true
   }
  ],

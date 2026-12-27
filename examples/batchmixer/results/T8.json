@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "T8",
  "what": "dose 250 kg of B, then 5 kg of C",
  "pass": true,
@@ -11,8 +11,8 @@
    "check": "B",
    "expected": "COMPLETE within 180 s, 250 +- 1.25 kg",
    "got": [
-    127.2,
-    250.556
+    128.1,
+    250.543
    ],
    "ok": true
   },

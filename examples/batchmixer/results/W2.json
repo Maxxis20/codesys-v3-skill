@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "W2",
  "what": "20 kg poured in during the hold: 'the material is in the vessel'",
  "pass": true,
- "plant_s": 136,
+ "plant_s": 137,
  "checks": [
   {
    "check": "the answer before the question: refused",
@@ -73,7 +73,7 @@
   {
    "check": "end: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.74,
+   "got": 300.753,
    "ok": true
   },
   {
@@ -85,13 +85,13 @@
   {
    "check": "the valve gave",
    "expected": "280 +- 2",
-   "got": 280.756,
+   "got": 280.769,
    "ok": true
   },
   {
    "check": "total of the raw material = drop of the raw tank",
    "expected": "280.795 +- 1",
-   "got": 280.756,
+   "got": 280.769,
    "ok": true
   }
  ],

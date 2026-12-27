@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-27 16:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "Z8",
+ "what": "STOPPING waits 5 min for a valve that does not shut: one alarm for it, not one every 100 s",
+ "pass": true,
+ "plant_s": 378,
+ "checks": [
+  {
+   "check": "STOPPING still, one entry",
+   "expected": "[6, 1]",
+   "got": [
+    6,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

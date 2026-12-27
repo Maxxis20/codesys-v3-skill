@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:31",
+ "date": "2026-12-27 16:32",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "C5",
  "what": "chart of the recipe procedure: work cleared, then the end set beside it, in a batch LIGHT-BLEND that is then run to its end",
  "pass": true,
@@ -72,7 +72,7 @@
      true,
      true
     ],
-    601.449
+    601.414
    ],
    "ok": true
   },

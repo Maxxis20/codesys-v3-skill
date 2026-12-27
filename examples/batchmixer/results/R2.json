@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "R2",
  "what": "100 kg by hand and a step of the scale of 6 kg, up and down: it does not hide under the large amount",
  "pass": true,
- "plant_s": 331,
+ "plant_s": 333,
  "checks": [
   {
    "check": "+6 kg: nothing booked, question",
@@ -37,7 +37,7 @@
   {
    "check": "+6 kg: kg by the block",
    "expected": "300 +- 2.5",
-   "got": 300.726,
+   "got": 300.801,
    "ok": true
   },
   {
@@ -64,7 +64,7 @@
   {
    "check": "-6 kg: scale error",
    "expected": "-6 +- 1.5",
-   "got": -5.946,
+   "got": -6.004,
    "ok": true
   },
   {
@@ -76,13 +76,13 @@
   {
    "check": "-6 kg: kg by the block",
    "expected": "300 +- 2.5",
-   "got": 300.901,
+   "got": 300.858,
    "ok": true
   },
   {
    "check": "-6 kg: true kg",
    "expected": "300 +- 2.8",
-   "got": 300.909,
+   "got": 300.882,
    "ok": true
   }
  ],

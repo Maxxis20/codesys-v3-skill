@@ -19,6 +19,13 @@ def rnd(v):
     return [rnd(x) for x in v] if isinstance(v, (list, tuple)) else v
 
 
+
+def beside(got, twin):
+    """[most above the twin, most below it]: a size alone does not say whether it was too hot or too cold"""
+    d = [a - b for a, b in zip(got, twin)]
+    return [max(0.0, *d), min(0.0, *d)]
+
+
 class Rig:
     def __init__(self, p, lane, name, text, cold=True):
         self.p, self.lane, self.b, self.name, self.text = p, lane, f"RIGS.X[{lane}]", name, text

@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27 16:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "Z11",
+ "what": "TEMP: the controller comes back, and for the first 4 s the reading is 10 K too high, RESTART at once: the set value starts from the vessel, not from the wrong reading",
+ "pass": true,
+ "plant_s": 376,
+ "checks": [
+  {
+   "check": "+0 K: RUNNING",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "+0 K: set value in use beside the vessel",
+   "expected": "47.8286 +- 2",
+   "got": 47.612,
+   "ok": true
+  },
+  {
+   "check": "+10 K: RUNNING",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "+10 K: set value in use beside the vessel",
+   "expected": "47.8286 +- 2",
+   "got": 47.612,
+   "ok": true
+  },
+  {
+   "check": "-10 K: RUNNING",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "-10 K: set value in use beside the vessel",
+   "expected": "47.8286 +- 2",
+   "got": 47.612,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27 16:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "Z6",
+ "what": "60 kg are filled into the raw tank during a dose, in one go and slowly, and the weight is in doubt: the time of the valves counts, not the level",
+ "pass": true,
+ "plant_s": 210,
+ "checks": [
+  {
+   "check": "600 kg/s: STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "600 kg/s: used by the total, 164.6 kg have left the tank",
+   "expected": "164.639 +- 6",
+   "got": 164.9,
+   "ok": true
+  },
+  {
+   "check": "600 kg/s: the number says where it comes from",
+   "expected": "2",
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "6 kg/s: STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "6 kg/s: used by the total, 164.2 kg have left the tank",
+   "expected": "164.18 +- 6",
+   "got": 164.56,
+   "ok": true
+  },
+  {
+   "check": "6 kg/s: the number says where it comes from",
+   "expected": "2",
+   "got": 2,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

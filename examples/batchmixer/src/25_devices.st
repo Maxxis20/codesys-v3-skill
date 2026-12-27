@@ -383,3 +383,99 @@ END_VAR
 Ago := aF[(k + 128 - LIMIT(0, REAL_TO_INT(Secs * 10.0), 120)) MOD 128];
 END_METHOD
 END_FUNCTION_BLOCK
+
+// Material that comes into the vessel although no dose is at work and no valve is told to open. A dose ends when its weight stands or, behind a slow leak, after 10 s;
+// what comes later belongs to no dose, and nobody looked. The scale tells 3 kg; when it is bad, the level of a raw tank tells 0.4 % of the tank. The alarm closes nothing: the
+// valve is told to be shut already. It stays until it is acknowledged, then the count starts again.
+FUNCTION_BLOCK FB_LATE
+VAR_INPUT
+    Free : BOOL; // the outlet is shut and nothing of a TRANSFER or a cleaning is at work
+    TS : REAL;
+    MT : LREAL;
+    aAt : ARRAY[1..CFG.nMat] OF BOOL; // the dose is at work, or held: there the weight question looks
+    aCmd : ARRAY[1..CFG.nMat] OF BOOL; // a valve or the pump is told to give
+    aKg : ARRAY[1..CFG.nMat] OF REAL; // stock of the raw tanks
+    aBad : ARRAY[1..CFG.nMat] OF BOOL;
+    OpAck : BOOL;
+END_VAR
+VAR_IN_OUT
+    Sc : FB_SCALE;
+    Evt : FB_EVTS;
+END_VAR
+VAR_OUTPUT RETAIN
+    Alarm : BOOL;
+    Kg : REAL; // that have come
+    Line : INT; // whose tank says so; 0 = the scale
+    rRef : REAL; // weight when it began to look
+    xRef : BOOL;
+    aRef : ARRAY[1..CFG.nMat] OF REAL; // the highest stock since then
+END_VAR
+VAR
+    tQuiet : REAL; // s since the last command to a valve
+    i : INT;
+    xLook : BOOL;
+    rNow : REAL;
+END_VAR
+F_Fix(ADR(tQuiet), 0.0, 1000.0, 0.0);
+F_Fix(ADR(rRef), -1.0E5, 1.0E5, 0.0);
+F_Fix(ADR(Kg), 0.0, 1.0E5, 0.0);
+tQuiet := MIN(tQuiet + TS, 1000.0);
+xLook := Free;
+FOR i := 1 TO CFG.nMat DO
+    F_Fix(ADR(aRef[i]), -1.0E5, 1.0E5, 0.0);
+    xLook := xLook AND NOT aAt[i];
+    IF aCmd[i] THEN
+        tQuiet := 0.0;
+    END_IF
+END_FOR
+xLook := xLook AND tQuiet >= 9.95; // the valve shuts and the pipe runs empty
+rNow := Sc.Mean(3.0);
+IF OpAck THEN
+    OpAck := FALSE;
+    Alarm := FALSE;
+    Kg := 0.0;
+    Line := 0;
+    xRef := FALSE;
+END_IF
+IF NOT xLook THEN
+    xRef := FALSE;
+ELSIF NOT xRef THEN
+    IF Sc.tGood > 3.0 OR Sc.Wt.Bad THEN
+        xRef := TRUE;
+        rRef := SEL(Sc.Wt.Bad, rNow, 1.0E5); // no weight yet: the first good one
+        FOR i := 1 TO CFG.nMat DO
+            aRef[i] := SEL(aBad[i], aKg[i], -1.0E5);
+        END_FOR
+    END_IF
+ELSIF NOT Sc.Wt.Bad THEN
+    IF Sc.tGood > 3.0 THEN
+        rRef := MIN(rRef, rNow);
+        Come(rNow - rRef, 3.0, 0);
+    END_IF
+END_IF
+IF xLook AND xRef THEN
+    FOR i := 1 TO CFG.nMat DO
+        IF NOT aBad[i] THEN
+            aRef[i] := MAX(aRef[i], aKg[i]); // filled meanwhile
+            IF Sc.Wt.Bad THEN
+                Come(aRef[i] - aKg[i], CFG.aMat[i].Tank * 0.004, i);
+            END_IF
+        END_IF
+    END_FOR
+END_IF
+METHOD PRIVATE Come
+VAR_INPUT
+    Got : REAL;
+    Lim : REAL;
+    From_ : INT;
+END_VAR
+IF Got > Lim AND NOT Alarm THEN
+    Alarm := TRUE;
+    Line := From_;
+    Kg := Got;
+    Evt.Put2(MT, CFG.phProcedure, 26, Got, INT_TO_REAL(From_));
+ELSIF Alarm AND Line = From_ THEN
+    Kg := MAX(Kg, Got);
+END_IF
+END_METHOD
+END_FUNCTION_BLOCK

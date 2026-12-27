@@ -1,0 +1,98 @@
+{
+ "date": "2026-12-27 16:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "Z1",
+ "what": "power loss in the pass in which a RESTART turns into RUNNING, after a weight question was answered: not asked again, booked once",
+ "pass": true,
+ "plant_s": 399,
+ "checks": [
+  {
+   "check": "in the vessel: question",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "in the vessel: the pass is met",
+   "expected": "[1, 0]",
+   "got": [
+    1,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "in the vessel: HELD, power loss, no question",
+   "expected": "[3, 7, 2]",
+   "got": [
+    3,
+    7,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "in the vessel: end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "in the vessel: booked once",
+   "expected": "20 +- 1.5",
+   "got": 19.987,
+   "ok": true
+  },
+  {
+   "check": "in the vessel: in the vessel",
+   "expected": "300 +- 2.5",
+   "got": 300.781,
+   "ok": true
+  },
+  {
+   "check": "the scale is wrong: question",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "the scale is wrong: the pass is met",
+   "expected": "[1, 0]",
+   "got": [
+    1,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "the scale is wrong: HELD, power loss, no question",
+   "expected": "[3, 7, 2]",
+   "got": [
+    3,
+    7,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "the scale is wrong: end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "the scale is wrong: booked once",
+   "expected": "20 +- 1.5",
+   "got": 19.962,
+   "ok": true
+  },
+  {
+   "check": "the scale is wrong: in the vessel",
+   "expected": "300 +- 2.5",
+   "got": 300.796,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

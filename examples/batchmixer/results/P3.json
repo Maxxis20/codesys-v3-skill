@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:44",
+ "date": "2026-12-27 16:13",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "P3",
  "what": "power loss in the transfer of a batch",
  "pass": true,
- "plant_s": 831,
+ "plant_s": 832,
  "checks": [
   {
    "check": "outputs after the restart",
@@ -27,7 +27,7 @@
    "expected": "5, < 5 kg",
    "got": [
     5,
-    1.734
+    1.751
    ],
    "ok": true
   }

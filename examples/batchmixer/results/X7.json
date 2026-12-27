@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:40",
+ "date": "2026-12-27 16:08",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "X7",
  "what": "batch: recipes that a phase would refuse, holds at awkward moments, what the report says of doses not run or accepted",
  "pass": true,
- "plant_s": 514,
+ "plant_s": 516,
  "checks": [
   {
    "check": "start checks",
@@ -51,7 +51,7 @@
     ],
     3,
     0,
-    570.981
+    571.014
    ],
    "ok": true
   },
@@ -61,7 +61,7 @@
    "got": [
     0,
     2,
-    33.685
+    33.658
    ],
    "ok": true
   },
@@ -85,7 +85,7 @@
     ],
     0.0,
     0.0,
-    33.685
+    33.658
    ],
    "ok": true
   }

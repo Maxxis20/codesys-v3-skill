@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:07",
+ "date": "2026-12-27 15:36",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "T20",
  "what": "heating and cooling by hand at the same time",
  "pass": true,
- "plant_s": 72,
+ "plant_s": 73,
  "checks": [
   {
    "check": "all three opened in one pass",

@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-27 16:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "Z7",
+ "what": "a batch, power loss in the one pass behind an answer, and behind a dose that was broken off with an open question: the batch report has the entry, once",
+ "pass": true,
+ "plant_s": 89,
+ "checks": [
+  {
+   "check": "command 10: question",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "command 10: the pass is met, nothing in the report yet",
+   "expected": "[1, 0]",
+   "got": [
+    1,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "command 10: the report",
+   "expected": "[1, 1]",
+   "got": [
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "command 10: with its weights",
+   "expected": "20 +- 1",
+   "got": 20.011,
+   "ok": true
+  },
+  {
+   "check": "command 4: question",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "command 4: the pass is met, nothing in the report yet",
+   "expected": "[True, 0]",
+   "got": [
+    true,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "command 4: the report",
+   "expected": "[1, 4]",
+   "got": [
+    1,
+    4
+   ],
+   "ok": true
+  },
+  {
+   "check": "command 4: with its weights",
+   "expected": "20 +- 1",
+   "got": 20.011,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

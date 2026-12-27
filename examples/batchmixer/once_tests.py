@@ -52,11 +52,11 @@ def ramps(r, where, *what):
         for wrong, at in ((3.0, 0), (-3.0, 0), (10.0, 0), (-10.0, 0)) + (((0.0, 1),) if where == "restart" else ()):
             got, st = begin(r, where, *what, wrong, secs, bool(at))
             t = f"{'shows the set value' if at else f'{wrong:+g} K'} for {'one call' if secs < 1 else f'{secs:g} s'}"
-            sp, tv = (max(abs(x[i] - y[i]) for x, y in zip(got, twin)) for i in (0, 1))
+            sp, tv = (beside([x[i] for x in got], [y[i] for y in twin]) for i in (0, 1))
             # after a hold the controller is at work all the time, so it answers a wrong reading for as long as it stands; and the middle one of 30 s is up to 0.5 K behind a ramp
             a, z = (1.0, 1.5) if where == "restart" and secs > 0.1 else (0.5, 0.5)
-            r.check(t + ": set value in use, beside the twin", f"<= {a:g} K", sp, sp <= a)
-            r.check(t + ": vessel beside the twin, 10 min", f"<= {z:g} K", tv, tv <= z)
+            r.check(t + ": set value in use, above and below the twin", f"<= {a:g} K", sp, max(sp[0], -sp[1]) <= a)
+            r.check(t + ": vessel above and below the twin, 10 min", f"<= {z:g} K", tv, max(tv[0], -tv[1]) <= z)
             r.same(t + ": it works on", st, RUNNING)
 
 
@@ -331,18 +331,19 @@ def test_L3_S12(p):
     for text, f, want in (("feedback missing 0.5 s", mute(0.5), RUNNING), ("feedback missing 0.9 s", mute(0.9), RUNNING), ("feedback missing 1.5 s", mute(1.5), HELD), ("one reading of 96 degC", hot, HELD)):
         got, st, end = heat(r, f)
         y = [min(twin, key=lambda z: abs(z[2] - x[2])) for x in got]
-        out, tv = max(abs(x[0] - z[0]) for x, z in zip(got, y)), max(abs(x[1] - z[1]) for x, z in zip(got, y))
+        out, (hot_, cold_) = max(abs(x[0] - z[0]) for x, z in zip(got, y)), beside([x[1] for x in got], [z[1] for z in y])
+        tv = max(hot_, -cold_)
         secs = 10 * sum(abs(x[0] - z[0]) > 1 for x, z in zip(got, y))
         r.same(f"{text}: state", st[0], want)
         if want == RUNNING:
-            r.check(f"{text}: beside the twin", "<= 1 % and 0.3 K", [out, tv], out <= 1.0 and tv <= 0.3)
+            r.check(f"{text}: output, vessel above and below the twin", "<= 1 % and 0.3 K", [out, hot_, cold_], out <= 1.0 and tv <= 0.3)
         else:
-            r.check(f"{text}, restarted after 60 s: output, s with more than 1 %, vessel beside the twin", "measured; it works again, less than 6 K behind", [out, secs, tv], tv < 6.0 and end == RUNNING)
+            r.check(f"{text}, restarted after 60 s: output, s with more than 1 %, vessel above and below the twin", "measured; it works again, less than 6 K off", [out, secs, hot_, cold_], tv < 6.0 and end == RUNNING)
     r.done()
 
 
 def test_L4_S13(p):
-    r = Rig(p, 4, "S13", "the fine valve of A hangs open for 3 to 8 s at the end of a dose of 300 kg, then shuts: what is booked and what is in the vessel (known and open, D)")
+    r = Rig(p, 4, "S13", "the fine valve of A hangs open for 3 to 8 s at the end of a dose of 300 kg, then shuts: the weight is taken when it has come to rest, what is booked is in the vessel")
     worst = 0.0
     for secs in (3.0, 4.0, 5.0, 6.0, 8.0):
         cold(r); r.start("DoseA", 300, 0); r.until(lambda: r.g("U.DoseA.Seq.nStep") == 3, 200, 0.2); r.run(1)
@@ -352,9 +353,9 @@ def test_L4_S13(p):
         if secs == 8.0:
             r.same("8 s: the valve's own alarm holds the dose, nothing is booked yet", [st in (HOLDING, HELD), e], [True, 0.0])
         else:
-            worst = max(worst, r.g("Pl.Mass") - e)
+            worst = max(worst, abs(r.g("Pl.Mass") - e))
         r.notes.append(f"{secs:g} s: state {st}, booked {e:.2f} kg, in the vessel {r.g('Pl.Mass'):.2f} kg")
-    r.check("3 to 6 s: booked less than what is in the vessel, at most", "< 0.6 kg", worst, worst < 0.6)
+    r.check("3 to 6 s: booked beside what is in the vessel, at most", "< 0.3 kg", worst, worst < 0.3)
     r.done()
 
 
@@ -386,9 +387,9 @@ def test_L4_S14(p):
         twin = curve(make, 0, 0.0)
         for late, wrong in ((0, 10.0), (0, -10.0), (5.0, 10.0)):
             got = curve(make, late, wrong)
-            out = max(abs(a[0] - b[0]) for a, b in zip(got, twin)); tv = max(abs(a[1] - b[1]) for a, b in zip(got, twin))
+            out = max(abs(a[0] - b[0]) for a, b in zip(got, twin)); v = beside([a[1] for a in got], [b[1] for b in twin]); tv = max(v[0], -v[1])
             secs = 10 * sum(abs(a[0] - b[0]) > 5 for a, b in zip(got, twin))
-            r.check(f"{text}, {wrong:+g} K {'in that call' if not late else f'{late:g} s later'}: output, s with more than 5 %, vessel beside the twin", "<= 60 s, 0.5 K", [out, secs, tv], secs <= 60 and tv <= 0.5)
+            r.check(f"{text}, {wrong:+g} K {'in that call' if not late else f'{late:g} s later'}: output, s with more than 5 %, vessel above and below the twin", "<= 60 s, 0.5 K", [out, secs] + v, secs <= 60 and tv <= 0.5)
     r.done()
 
 

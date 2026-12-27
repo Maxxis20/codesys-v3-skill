@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:26",
+ "date": "2026-12-27 16:25",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "S15",
  "what": "TEMP: where the output starts, 800 kg from 45 to 75 degC: first start of all, after a phase at 15 degC, after a phase at 85 degC, after a hold with the heating off",
  "pass": true,
- "plant_s": 775,
+ "plant_s": 776,
  "checks": [
   {
    "check": "first start of all: output 1 s later (50 = neither heating nor cooling)",

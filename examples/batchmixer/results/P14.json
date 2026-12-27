@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:44",
+ "date": "2026-12-27 16:13",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "P14",
  "what": "power loss in a dose of 100 kg: in the fine feed",
  "pass": true,
- "plant_s": 73,
+ "plant_s": 74,
  "checks": [
   {
    "check": "outputs after the restart",
@@ -37,7 +37,7 @@
   {
    "check": "booked = in the vessel",
    "expected": "100.788 +- 0.6",
-   "got": 100.764,
+   "got": 100.804,
    "ok": true
   },
   {

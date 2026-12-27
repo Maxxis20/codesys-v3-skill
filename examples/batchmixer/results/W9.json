@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "W9",
  "what": "the valve of another material in the hold: by hand it stays shut; opened on the spot, its flow brings the question",
  "pass": true,
- "plant_s": 300,
+ "plant_s": 301,
  "checks": [
   {
    "check": "by hand: shut",
@@ -49,7 +49,7 @@
   {
    "check": "end: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.744,
+   "got": 300.758,
    "ok": true
   },
   {
@@ -78,20 +78,20 @@
   },
   {
    "check": "the scale shown is what is in the vessel",
-   "expected": "129.685 +- 0.6",
-   "got": 129.685,
+   "expected": "129.673 +- 0.6",
+   "got": 129.669,
    "ok": true
   },
   {
    "check": "part of B came after the hold",
    "expected": "> 1 kg",
-   "got": 31.73,
+   "got": 31.71,
    "ok": true
   },
   {
    "check": "booked as added",
-   "expected": "31.7312 +- 0.5",
-   "got": 31.733,
+   "expected": "31.7112 +- 0.5",
+   "got": 31.709,
    "ok": true
   },
   {
@@ -103,7 +103,7 @@
   {
    "check": "the vessel holds the target",
    "expected": "300 +- 1.8",
-   "got": 300.802,
+   "got": 300.814,
    "ok": true
   }
  ],

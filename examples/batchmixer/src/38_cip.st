@@ -132,7 +132,7 @@ ELSIF Ph.P1 <> 0.0 AND Ph.P1 <> 1.0 THEN
     nWhy := 13;
 END_IF
 nAt := LIMIT(0, nAt, 6);
-Par := CFG.aCip[MAX(nAt, 1)];
+Par := CFG.aCip[LIMIT(1, nAt, 6)];
 nFault := 0;
 IF xChart THEN
     nFault := 15;

@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:07",
+ "date": "2026-12-27 15:36",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "X6",
  "what": "TEMP: a trip while HELD, set value typed while it works, never warm; AGITATE never at its speed",
  "pass": true,
- "plant_s": 4940,
+ "plant_s": 4921,
  "checks": [
   {
    "check": "97 degC while HELD by the operator",
@@ -59,7 +59,7 @@
    "check": "it never gets warm",
    "expected": "HELD, cause 1, after 1800 s + twice the ramp",
    "got": [
-    3020.0,
+    3000.0,
     3,
     1
    ],

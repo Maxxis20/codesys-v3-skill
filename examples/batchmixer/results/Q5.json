@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:07",
+ "date": "2026-12-27 15:36",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "Q5",
  "what": "product in the vessel, CIP return by hand, TRANSFER; cleaning supply by hand with the product route open",
  "pass": true,
- "plant_s": 77,
+ "plant_s": 82,
  "checks": [
   {
    "check": "return by hand over product: stays shut",

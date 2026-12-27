@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "T3",
  "what": "HOLD in the coarse feed, 60 s, RESTART",
  "pass": true,
- "plant_s": 172,
+ "plant_s": 173,
  "checks": [
   {
    "check": "valves commanded shut",
@@ -53,7 +53,7 @@
   {
    "check": "end: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.832,
+   "got": 300.827,
    "ok": true
   },
   {

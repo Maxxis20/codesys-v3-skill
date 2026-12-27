@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:38",
+ "date": "2026-12-27 16:06",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "N9",
  "what": "HOLD while the tolerance question waits, then RESTART: the question is dropped, the dose is weighed again and the question comes again; ACCEPT ends it. A phase alone, then in a batch",
  "pass": true,
- "plant_s": 649,
+ "plant_s": 655,
  "checks": [
   {
    "check": "too much: asked",
@@ -44,7 +44,7 @@
   {
    "check": "too much: kg of the record",
    "expected": "100.782 +- 0.6",
-   "got": 100.865,
+   "got": 100.839,
    "ok": true
   },
   {
@@ -83,8 +83,8 @@
   },
   {
    "check": "too little: kg of the record",
-   "expected": "99.5208 +- 0.6",
-   "got": 99.586,
+   "expected": "99.5245 +- 0.6",
+   "got": 99.583,
    "ok": true
   },
   {

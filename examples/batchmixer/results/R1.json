@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "R1",
  "what": "the scale fails while a dosing valve is open by hand, in a hold and in IDLE: the valve shuts",
  "pass": true,
- "plant_s": 413,
+ "plant_s": 414,
  "checks": [
   {
    "check": "WtBreak, hold: open",
@@ -46,7 +46,7 @@
   {
    "check": "WtBreak: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.736,
+   "got": 300.777,
    "ok": true
   },
   {
@@ -87,14 +87,14 @@
   },
   {
    "check": "WtNaN: by hand + added = what came",
-   "expected": "109.631 +- 1",
-   "got": 109.652,
+   "expected": "109.612 +- 1",
+   "got": 109.622,
    "ok": true
   },
   {
    "check": "WtNaN: weight that the dose has",
-   "expected": "109.631 +- 0.5",
-   "got": 109.652,
+   "expected": "109.612 +- 0.5",
+   "got": 109.622,
    "ok": true
   },
   {
@@ -106,13 +106,13 @@
   {
    "check": "WtNaN: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.768,
+   "got": 300.815,
    "ok": true
   },
   {
    "check": "WtNaN: true kg",
    "expected": "300 +- 1.8",
-   "got": 300.785,
+   "got": 300.777,
    "ok": true
   },
   {

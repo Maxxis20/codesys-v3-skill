@@ -54,6 +54,7 @@ def filled(r, kg, temp, speed=None):
     if speed:
         r.start("Agi", speed, 0)
         r.until(lambda: r.g("U.Agi.Spd") > speed - 1, 30)
+    r.until(lambda: r.g("U.Temp.nT") >= 16, 20)               # TEMP takes no START before that
 
 
 def watch(r, secs, step=10):
@@ -586,11 +587,11 @@ def test_L3_X17(p):
         r.check(f"{secs:g} s: the vessel is still outside of the band of 1 K", "colder than 49", t0, t0 < 49.0)
         for wrong in (0.0, -0.8, 0.8):
             step, i, tv, _ = ramp_end(r, wrong, secs)
-            far = max((abs(a - b), 10 * k) for k, (a, b) in enumerate(zip(tv, tv0)))
+            far = beside(tv, tv0)
             what = f"{50 + wrong:g} degC shown for {secs:g} s"
             r.same(what + ": still the ramp", step, 1)
             r.near(what + ": integral beside the twin", i, i0, 1.0)
-            r.check(what + ": vessel beside the twin, 15 min", "<= 0.3 K", far, far[0] <= 0.3)
+            r.check(what + ": vessel above and below the twin, 15 min", "<= 0.3 K", far, max(far[0], -far[1]) <= 0.3)
     r.done()
 
 
@@ -599,9 +600,9 @@ def test_L4_X18(p):
     for secs in (0.1, 0.5):
         _, i0, tv0, _ = ramp_end(r, None, secs)
         _, i, tv, _ = ramp_end(r, None, secs, True)
-        far = max(abs(a - b) for a, b in zip(tv, tv0))
+        far = beside(tv, tv0)
         r.near(f"missing for {secs:g} s: integral beside the twin", i, i0, 1.0)
-        r.check(f"missing for {secs:g} s: vessel beside the twin, 15 min", "<= 0.3 K", far, far <= 0.3)
+        r.check(f"missing for {secs:g} s: vessel above and below the twin, 15 min", "<= 0.3 K", far, max(far[0], -far[1]) <= 0.3)
         r.same(f"missing for {secs:g} s: the phase went on", r.state("Temp") in (RUNNING, 5), True)
     r.same("missing for 5 s: HELD, cause 8, steam shut", list(ramp_end(r, None, 5.0, "state")), [HELD, 8, False])
     r.done()

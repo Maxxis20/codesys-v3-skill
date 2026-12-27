@@ -186,6 +186,8 @@ VAR RETAIN
     xTank0 : BOOL; // that was a good signal
     rValve : LREAL; // kg since START by the numbers of the valves, while they were told to be open
     xDoubt : BOOL; // the weight does not say what came from the raw tank
+    xFill : BOOL; // somebody has filled the raw tank since START: its level says nothing about this dose
+    rLate : REAL; // kg that a valve can have let through because it shut late in this hold
     xLeak : BOOL; // a dosing valve did not follow its command to shut, or its closed limit was lost: the weight says whether something flowed, not the time
 END_VAR
 VAR_INPUT // blocks with operator pins: as inputs the pages can write them
@@ -236,6 +238,9 @@ VAR
     tFall : REAL;
     rFall : REAL; // stock 5 s ago
     xFall : BOOL; // the stock falls
+    xFallOk : BOOL; // the stock of 5 s ago was a good signal
+    tLateC : REAL; // s that a valve does not show shut without a command
+    tLateF : REAL;
 END_VAR
 VAR_TEMP
     rErr : REAL;
@@ -256,6 +261,11 @@ END_IF
 F_AnaPins(A := Tk, Hi_ := Mat.Tank * 1.1, Filt := 2.0, HH := Mat.Tank * 1.06, H := Mat.Tank, L := Mat.Tank * 0.06, LL := Mat.Heel, Hy := Mat.Tank * 0.004);
 Tk(Raw := F.LtMa, TS := Tm.TS);
 Stock := Tk.Pv;
+IF xFirst THEN // looked at from now on: with a 0 in it the first window after a power loss said "it does not fall", and STOPPING ended beside an open valve
+    tFall := 0.0;
+    rFall := Stock;
+    xFallOk := NOT Tk.Bad;
+END_IF
 // what is kept must be a number
 Keep(ADR(InFl), 1, 0.0, Mat.InMax);
 Keep(ADR(InFlUsed), 2, 0.0, Mat.InMax);
@@ -282,6 +292,9 @@ F_FixL(ADR(rOutOld), 0.0, 1.0E9, 0.0);
 F_Fix(ADR(tLeak), 0.0, 1000.0, 0.0);
 F_Fix(ADR(tFall), 0.0, 5.0, 0.0);
 F_Fix(ADR(rFall), -1.0E5, 1.0E5, Stock);
+F_Fix(ADR(rLate), 0.0, 1000.0, 0.0);
+F_Fix(ADR(tLateC), 0.0, 1000.0, 0.0);
+F_Fix(ADR(tLateF), 0.0, 1000.0, 0.0);
 IF nHand < 0 OR nHand > 2 THEN
     nHand := 0;
 END_IF
@@ -434,6 +447,8 @@ IF Ph.Started THEN
     rValve := 0.0;
     xDoubt := FALSE;
     xLeak := FALSE;
+    xFill := FALSE;
+    rLate := 0.0;
 END_IF
 IF Ph.State = 4 AND Ph.Entered AND Ph.HoldCause = 1 THEN
     rFeed := 0.0; // the operator has seen to it: a whole new time-out, or it would be held again at once
@@ -443,7 +458,13 @@ IF Ph.LastNo = 817 THEN
 END_IF
 // the weight over the hold
 IF Ph.State = 1 THEN
+    IF nHold = 2 THEN // the weight that the hold ended with counts, answer included: after a power loss in this pass the old one asked again, and it was booked twice
+        rRef := WHold;
+        rExp := 0.0;
+        xStill := TRUE;
+    END_IF
     nHold := 0;
+    rLate := 0.0;
 ELSIF (Ph.PowerBack OR (Ph.State = 2 AND Ph.Entered)) AND nHold = 0 THEN
     nHold := 1;
 ELSIF Ph.WeightDec > 0 THEN // before the RESTART: both can come in one pass
@@ -452,7 +473,11 @@ ELSIF Ph.WeightDec > 0 THEN // before the RESTART: both can come in one pass
     Evt.Put2(Tm.MT, No, 19 + Ph.WeightDec, WHold, rNow);
     IF Ph.WeightDec = 1 THEN // the material is in the vessel: the scale counts; of the difference by hand is at most what the valve can have given
         rGot := LIMIT(0.0, rNow - WHold, rOpen);
-        Ph.WgAdd := Ph.WgAdd + rNow - WHold - rGot;
+        rErr := LIMIT(0.0, rNow - WHold - rGot, rLate); // through a valve that shut late: from the raw tank, not added
+        IF rErr > 0.0 THEN
+            Evt.Put(Tm.MT, No, 27, rErr);
+        END_IF
+        Ph.WgAdd := Ph.WgAdd + rNow - WHold - rGot - rErr;
     ELSE // the scale is wrong: new tare, the dose goes on by difference; a dose by hand counts by the numbers of the valve
         rGot := rOpen;
         Ph.WgOff := Ph.WgOff + rNow - WHold - rGot;
@@ -461,6 +486,7 @@ ELSIF Ph.WeightDec > 0 THEN // before the RESTART: both can come in one pass
     Ph.WgHand := Ph.WgHand + rGot;
     xDoubt := xDoubt OR rOpen > 0.0;
     rOpen := 0.0;
+    rLate := 0.0;
     WHold := rNow;
     nHold := 2;
 ELSIF Ph.State = 4 AND Ph.Entered THEN
@@ -509,6 +535,7 @@ IF xPend THEN // the phase stays STOPPING or ABORTING until the weight stands; w
             Ph.WgHeld := WHold;
             Ph.WgScale := SEL(Settled, Sc.Kg, rNow);
             Ph.Undecided := TRUE;
+            Ph.DecOpen := 4;
             Evt.Put2(Tm.MT, No, 22, WHold, Ph.WgScale);
         END_IF
         rOpen := 0.0;
@@ -531,7 +558,8 @@ rMiss := Ph.P1 - rCtl;
 
 Seq(xGo := Ph.Going, xStop := Ph.State = 2 OR Ph.State = 3, xOff := NOT Ph.Going AND Ph.State <> 2 AND Ph.State <> 3, xTared := xTared,
     xStable := Sc.Spread(3.0) < 0.5, rRest := Mat.Settle, xCoarseDone := rMiss <= Mat.PreAct, xFineDone := rMiss <= InFlUsed,
-    xShut := Shut, xLow := KgEnd < Ph.P1 - Tol, xHigh := KgEnd > Ph.P1 + Tol, xPulseLeft := nPulse < 3, TS := Tm.TS);
+    xShut := Shut AND tShut >= SEL(Mat.Pump, Mat.Pipe + Mat.Settle / 2.0 - 0.5, 0.0), // from the closing, not from the start of the step: a fine valve that shut 3 s late was weighed too early. The mean goes over Settle / 2; what lands in its first 0.5 s is the last 5 % of the flow
+    xLow := KgEnd < Ph.P1 - Tol, xHigh := KgEnd > Ph.P1 + Tol, xPulseLeft := nPulse < 3, TS := Tm.TS);
 nSteps := Steps();
 Ph.StepNo := Seq.nStep;
 
@@ -610,13 +638,13 @@ IF Ph.Entered AND (Ph.State = 5 OR Ph.State = 7 OR Ph.State = 9) THEN
     Ph.UsedBy := 0;
     Ph.Used := MAX(KgEnd - Ph.WgAdd, 0.0);
     IF xDoubt OR xLeak THEN
-        IF xTank0 AND NOT Tk.Bad AND rTank0 - Stock > -3.0 THEN // it rose: somebody has filled it
+        IF xTank0 AND NOT Tk.Bad AND NOT xFill AND rTank0 - Stock > -3.0 THEN // it rose: somebody has filled it
             Ph.UsedBy := 1;
             Ph.Used := MAX(rTank0 - Stock, 0.0);
         ELSIF NOT xDoubt THEN // a leak or a lost limit, and the scale is good: all that came since the tare, also what an operator has booked as added
             Ph.Used := SEL(Settled AND xTared, Ph.Used, MAX(rNow - rTare, 0.0));
         ELSE // what a valve let through that was told to be shut is not in it, nobody has measured it: NoShut is in the record
-            Ph.UsedBy := 2;
+            Ph.UsedBy := SEL(xLeak, 2, 3);
             Ph.Used := LREAL_TO_REAL(rValve);
         END_IF
         Evt.Put2(Tm.MT, No, 25, Ph.Used, INT_TO_REAL(Ph.UsedBy));
@@ -660,8 +688,19 @@ END_IF
 tFall := tFall + Tm.TS;
 IF tFall >= 4.95 THEN
     xFall := NOT Tk.Bad AND rFall - Stock > 1.0;
+    xFill := xFill OR (xFallOk AND NOT Tk.Bad AND Stock - rFall > MAX(Mat.Tank * 0.001, 1.0));
+    xFallOk := NOT Tk.Bad;
     rFall := Stock;
     tFall := 0.0;
+END_IF
+IF Tk.Bad THEN
+    xFallOk := FALSE;
+END_IF
+// a valve that shuts, but late: what it can have let through longer than a good one, which takes three times its time constant
+tLateC := SEL(xC, 0.0, MIN(tLateC + Tm.TS, 1000.0));
+tLateF := SEL(xF, 0.0, MIN(tLateF + Tm.TS, 1000.0));
+IF (Ph.State = 2 OR Ph.State = 3) AND NOT Mat.Pump THEN
+    rLate := MIN(rLate + SEL(tLateC > 3.0 * Mat.TauC, 0.0, Mat.RateC * Tm.TS) + SEL(tLateF > 3.0 * Mat.TauF, 0.0, Mat.RateF * Tm.TS), 1000.0);
 END_IF
 END_METHOD
 

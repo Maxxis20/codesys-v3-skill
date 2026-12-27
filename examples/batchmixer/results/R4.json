@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "R4",
  "what": "STOP while a good dose by hand still runs: booked with its tail; STOP with 20 kg poured in and nobody asked: in the record",
  "pass": true,
- "plant_s": 272,
+ "plant_s": 273,
  "checks": [
   {
    "check": "booked with what was still falling",
@@ -42,7 +42,7 @@
   {
    "check": "the next dose knows nothing of it",
    "expected": "300.867 +- 0.5",
-   "got": 300.863,
+   "got": 300.912,
    "ok": true
   },
   {

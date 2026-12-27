@@ -1,7 +1,7 @@
 Soft PLC Control Win V3 x64. Made from the records in results/ (each has the values, the date and the build).
-Build: DevLib, 1.0.7.0 (Examples), sources a018d7080e
+Build: DevLib, 1.0.7.0 (Examples), sources dc07b04b4a
 
-144 of 144
+160 of 160
   A4c1 pass  8 checks  no number in what an operator can set at a dose
   A4c2 pass  5 checks  no number in a parameter of the other phases
   A4c3 pass  4 checks  no number in a parameter of recipes and procedure
@@ -17,7 +17,10 @@ Build: DevLib, 1.0.7.0 (Examples), sources a018d7080e
   C5   pass  8 checks  chart of the recipe procedure: work cleared, then the end set beside it, in a batch LIGHT-BLEND that is then run to its end
   C6   pass  56 checks  a dose of 60 kg: HOLD and RESTART, STOP, ABORT from each of its steps
   C7   pass  35 checks  a transfer of 90 kg: HOLD and RESTART, STOP, ABORT from each of its steps
-  C8   pass  19 checks  a cleaning with acid: HOLD and RESTART in each of its steps on the way to the end; STOP and ABORT in the first, the caustic and the drain
+  C8   pass  13 checks  a cleaning with acid: HOLD and RESTART in each of its steps on the way to the end
+  C9   pass  4 checks  a cleaning with acid: STOP and ABORT in step 2 and 7: ended, all shut, not clean
+  C10  pass  4 checks  a cleaning with acid: STOP and ABORT in step 3 and 6: ended, all shut, not clean
+  C11  pass  4 checks  a cleaning with acid: STOP and ABORT in step 4 and 5: ended, all shut, not clean
   N1   pass  8 checks  by hand 30 s from a line that gives nothing: the dose follows the operator's answer, the raw tank its own level; the same with STOP
   N2   pass  6 checks  the same in doubt, and the level of the raw tank is bad, or the tank was filled meanwhile: the time of the valves
   N3   pass  9 checks  15 kg by hand, meanwhile a step of the scale by -14, -9 or +9 kg: always the question
@@ -28,7 +31,7 @@ Build: DevLib, 1.0.7.0 (Examples), sources a018d7080e
   N8   pass  2 checks  the level of the raw tank is bad and a valve really does not shut: the leak is booked from the weight
   N9   pass  14 checks  HOLD while the tolerance question waits, then RESTART: the question is dropped, the dose is weighed again and the question comes again; ACCEPT ends it. A phase alone, then in a batch
   N10  pass  45 checks  ACCEPT written in each pass around the one in which the weight is decided: accepted or refused, never both; after an ACCEPT that was taken nothing is dosed
-  P1   pass  6 checks  power loss in the coarse feed of a batch
+  P1   pass  7 checks  power loss in the coarse feed of a batch
   P2   pass  7 checks  power loss in the soak of a batch
   P3   pass  3 checks  power loss in the transfer of a batch
   P4   pass  7 checks  power loss in the caustic step of a cleaning; the controller is off for 700 s; set values
@@ -86,7 +89,7 @@ Build: DevLib, 1.0.7.0 (Examples), sources a018d7080e
   S10  pass  9 checks  pages: ABORT and at once another key, HOLD and at once ACK, between two passes of the unit: the ABORT and the HOLD come through
   S11  pass  3 checks  the number of the control recipe written 0, 3 and 32000 in a batch LIGHT-BLEND: the batch goes on with its own; its own number spoilt: held
   S12  pass  8 checks  TEMP: what a hold with the heating off for a minute costs: the agitator's feedback missing for 0.5, 0.9, 1.5 s; one reading of 96 degC
-  S13  pass  2 checks  the fine valve of A hangs open for 3 to 8 s at the end of a dose of 300 kg, then shuts: what is booked and what is in the vessel (known and open, D)
+  S13  pass  2 checks  the fine valve of A hangs open for 3 to 8 s at the end of a dose of 300 kg, then shuts: the weight is taken when it has come to rest, what is booked is in the vessel
   S14  pass  10 checks  TEMP: the sensor 10 K wrong in the very call in which the controller is let go, after a hold with the heating off and at the start of the soak; 5 s later for comparison
   S15  pass  12 checks  TEMP: where the output starts, 800 kg from 45 to 75 degC: first start of all, after a phase at 15 degC, after a phase at 85 degC, after a hold with the heating off
   T1   pass  5 checks  dose 300 kg of A
@@ -146,3 +149,16 @@ Build: DevLib, 1.0.7.0 (Examples), sources a018d7080e
   X15  pass  3 checks  batch: aborted under other recipes, outlet by hand behind a CIP that was not reset, batch number after a clock years ahead
   X17  pass  40 checks  TEMP: the sensor shows the set value too early, at the end of the ramp, for one call and for 2, 5 and 10 s: the integral stays, beside a twin without it
   X18  pass  7 checks  TEMP: running and speed feedback of the agitator missing for one call and for 0.5 s, beside a twin; for 5 s the phase holds
+  Z1   pass  12 checks  power loss in the pass in which a RESTART turns into RUNNING, after a weight question was answered: not asked again, booked once
+  Z2   pass  10 checks  a slow leak after STOP: the coarse valve shows shut (0.12 and 0.07 kg/s), and does not (0.07 kg/s); then the same with nothing ordered since long, and none without a leak
+  Z3   pass  7 checks  the scale is broken and the coarse valve hangs open at a third: STOPPING goes on through a power loss; then a slow leak behind STOPPED, which only the level of the raw tank can tell
+  Z4   pass  8 checks  the coarse valve shuts 2 and 3 s late at a HOLD, then 'the material is in the vessel': it came from the raw tank, and is not booked as added
+  Z5   pass  1 checks  a valve that does not shut, with the level and the scale bad: nobody has measured what it lets through, and the record says that its number is a lower bound
+  Z6   pass  6 checks  60 kg are filled into the raw tank during a dose, in one go and slowly, and the weight is in doubt: the time of the valves counts, not the level
+  Z7   pass  8 checks  a batch, power loss in the one pass behind an answer, and behind a dose that was broken off with an open question: the batch report has the entry, once
+  Z8   pass  2 checks  STOPPING waits 5 min for a valve that does not shut: one alarm for it, not one every 100 s
+  Z9   pass  2 checks  ABORT of a batch in the pass behind its TRANSFER: the vessel is empty, there is nothing to release; ABORT in the middle of the TRANSFER: there is
+  Z10  pass  2 checks  TEMP: the reading runs away by 15 K a minute when a ramp starts, so it never stands: held with a cause of its own after about a minute, and not by a wait without an end
+  Z11  pass  6 checks  TEMP: the controller comes back, and for the first 4 s the reading is 10 K too high, RESTART at once: the set value starts from the vessel, not from the wrong reading
+  Z12  pass  3 checks  TEMP: another set value in the same pass as a HOLD of the batch: after the RESTART it is a new ramp, not the old soak
+  Z13  pass  21 checks  KNOWN FAULT, shown and not repaired: the coarse valve of A sticks fully open at 200 kg, then ABORT, STOP or HOLD. Nothing in the program can stop the flow

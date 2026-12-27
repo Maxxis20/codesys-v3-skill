@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:38",
+ "date": "2026-12-27 16:06",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "N6",
  "what": "a batch aborted in the coarse feed: the report is closed after the dose has stopped and has its weight; TRANSFER of the rest needs a release of its own",
  "pass": true,

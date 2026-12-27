@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "W6",
  "what": "own material by hand in the hold: weighed, counts to the target",
  "pass": true,
- "plant_s": 145,
+ "plant_s": 146,
  "checks": [
   {
    "check": "RESTART with the valve open by hand: refused",
@@ -64,7 +64,7 @@
   {
    "check": "end: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.793,
+   "got": 300.783,
    "ok": true
   },
   {

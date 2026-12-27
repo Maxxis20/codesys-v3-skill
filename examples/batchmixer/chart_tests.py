@@ -175,7 +175,7 @@ def test_L3_C7(p):
 
 
 def test_L4_C8(p):
-    r = Rig(p, 4, "C8", "a cleaning with acid: HOLD and RESTART in each of its steps on the way to the end; STOP and ABORT in the first, the caustic and the drain")
+    r = Rig(p, 4, "C8", "a cleaning with acid: HOLD and RESTART in each of its steps on the way to the end")
     r.w("U.Clean", False); r.start("Cip", 1); seen = []
     while r.state("Cip") in (RUNNING, RESTARTING) and r.t < 12000:
         n = r.g("U.Cip.Seq.nStep")
@@ -187,10 +187,26 @@ def test_L4_C8(p):
             r.check(f"step {n}: RESTART goes on in it", f"step {a}, its time kept", [r.g("U.Cip.nAt"), cnt, r.g("U.Cip.rCnt")], r.g("U.Cip.nAt") == a and r.g("U.Cip.rCnt") >= cnt - 0.2)
         r.run(2)
     r.same("every step seen; COMPLETE and clean", [seen, r.state("Cip"), r.g("U.Clean")], [[2, 3, 4, 5, 6, 7], COMPLETE, True])
-    for n in (2, 3, 7):
-        for c, want in ((STOP, STOPPED), (ABORT, ABORTED)):
-            r.w("Cold", True); p.wait(r.b + ".Cold", False, 10); r.run(3); r.w("U.Clean", False); r.start("Cip", 0)
-            r.until(lambda: r.g("U.Cip.Seq.nStep") == n, 6000, 1); t0 = r.t; r.cmd("Cip", c); r.run(25)
-            all_ = {"Sup", "SupPump", "Ret", "RetPump", "Out"}
-            r.same(f"step {n}, command {c}: ended, all shut, not clean", [r.state("Cip"), sorted(r.rec()[-1][1] & all_), r.g("U.Clean")], [want, [], False])
     r.done()
+
+
+def broken(p, lane, name, *steps):
+    r = Rig(p, lane, name, f"a cleaning with acid: STOP and ABORT in step {' and '.join(map(str, steps))}: ended, all shut, not clean")
+    for n in steps:
+        for c, want in ((STOP, STOPPED), (ABORT, ABORTED)):
+            r.w("Cold", True); p.wait(r.b + ".Cold", False, 10); r.run(3); r.w("U.Clean", False); r.start("Cip", 1)
+            r.until(lambda: r.g("U.Cip.Seq.nStep") == n, 12000, 2); r.cmd("Cip", c); r.run(25)
+            r.same(f"step {n}, command {c}", [r.state("Cip"), sorted(r.rec()[-1][1] & {"Sup", "SupPump", "Ret", "RetPump", "Out"}), r.g("U.Clean"), r.g("U.Soiled")], [want, [], False, n > 2])   # step 2 opens the way, liquid comes from 3 on
+    r.done()
+
+
+def test_L1_C9(p):
+    broken(p, 1, "C9", 2, 7)
+
+
+def test_L2_C10(p):
+    broken(p, 2, "C10", 3, 6)
+
+
+def test_L3_C11(p):
+    broken(p, 3, "C11", 4, 5)

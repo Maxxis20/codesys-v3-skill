@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:38",
+ "date": "2026-12-27 16:06",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "N3",
  "what": "15 kg by hand, meanwhile a step of the scale by -14, -9 or +9 kg: always the question",
  "pass": true,
- "plant_s": 533,
+ "plant_s": 536,
  "checks": [
   {
    "check": "-14 kg: question, nothing booked by hand",
@@ -48,7 +48,7 @@
   {
    "check": "-9 kg: true content",
    "expected": "300 +- 2.5",
-   "got": 300.734,
+   "got": 300.792,
    "ok": true
   },
   {
@@ -70,7 +70,7 @@
   {
    "check": "9 kg: true content",
    "expected": "300 +- 2.5",
-   "got": 300.848,
+   "got": 300.887,
    "ok": true
   }
  ],

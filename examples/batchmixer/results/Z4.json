@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-27 16:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "Z4",
+ "what": "the coarse valve shuts 2 and 3 s late at a HOLD, then 'the material is in the vessel': it came from the raw tank, and is not booked as added",
+ "pass": true,
+ "plant_s": 362,
+ "checks": [
+  {
+   "check": "2 s: end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "2 s: used by the total, 300.8 kg have left the tank",
+   "expected": "300.798 +- 2",
+   "got": 300.272,
+   "ok": true
+  },
+  {
+   "check": "2 s: booked as added",
+   "expected": "0 +- 2",
+   "got": 0.574,
+   "ok": true
+  },
+  {
+   "check": "2 s: in the vessel",
+   "expected": "300 +- 2.5",
+   "got": 300.798,
+   "ok": true
+  },
+  {
+   "check": "3 s: end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "3 s: used by the total, 300.8 kg have left the tank",
+   "expected": "300.815 +- 2",
+   "got": 300.227,
+   "ok": true
+  },
+  {
+   "check": "3 s: booked as added",
+   "expected": "0 +- 2",
+   "got": 0.53,
+   "ok": true
+  },
+  {
+   "check": "3 s: in the vessel",
+   "expected": "300 +- 2.5",
+   "got": 300.815,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

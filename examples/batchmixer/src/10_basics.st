@@ -163,7 +163,8 @@ END_FUNCTION_BLOCK
 // refused, 8 operator decision (1 accept x 10 + reason), 9 alarm, 10 edit refused, 11 edit taken, 12 batch start, 13 batch end (result),
 // 14 clean, 15 clean expired or used, 16 power back: phase HELD, 17 dosed by hand and booked (kg), 18 dosed by hand, not booked: the weight does
 // not fit (kg on the scale, kg by the valve), 19 the weight changed during the hold: question (kg at the hold, kg now), 20 "the material is in the
-// vessel" (the same two), 21 "the scale is wrong" (the same two)
+// vessel" (the same two), 21 "the scale is wrong" (the same two), 22 broken off without an answer, 23 product released, 24 a dosing valve does not shut,
+// 25 kg used and where the number comes from, 26 material that nobody has ordered (kg, line; line 0: by the scale), 27 kg through a valve that shut late
 FUNCTION_BLOCK FB_EVTS
 VAR_OUTPUT RETAIN
     aMT : ARRAY[0..199] OF LREAL; // s, model time

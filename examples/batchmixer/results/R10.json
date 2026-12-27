@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "R10",
  "what": "four holds with feeding between them; and another change between the answer and the RESTART",
  "pass": true,
- "plant_s": 222,
+ "plant_s": 223,
  "checks": [
   {
    "check": "hold at 40 kg: weight",
@@ -73,7 +73,7 @@
   {
    "check": "end: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.75,
+   "got": 300.755,
    "ok": true
   },
   {
@@ -91,7 +91,7 @@
   {
    "check": "total = drop of the raw tank",
    "expected": "270.711 +- 1.2",
-   "got": 270.751,
+   "got": 270.756,
    "ok": true
   }
  ],

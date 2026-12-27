@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-27 16:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "Z10",
+ "what": "TEMP: the reading runs away by 15 K a minute when a ramp starts, so it never stands: held with a cause of its own after about a minute, and not by a wait without an end",
+ "pass": true,
+ "plant_s": 255,
+ "checks": [
+  {
+   "check": "held for just that",
+   "expected": "HELD, cause 16, after 50 to 75 s",
+   "got": [
+    2,
+    16,
+    60.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "the reading stands: RESTART goes on, the controller works",
+   "expected": "[1, True]",
+   "got": [
+    1,
+    true
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

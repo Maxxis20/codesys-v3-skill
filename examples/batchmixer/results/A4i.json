@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:35",
+ "date": "2026-12-27 16:03",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "A4i",
  "what": "numbers that end in an array index: -7, 32000 and -32000 into each",
  "pass": true,

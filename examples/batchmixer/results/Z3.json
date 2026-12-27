@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-27 16:09",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "Z3",
+ "what": "the scale is broken and the coarse valve hangs open at a third: STOPPING goes on through a power loss; then a slow leak behind STOPPED, which only the level of the raw tank can tell",
+ "pass": true,
+ "plant_s": 388,
+ "checks": [
+  {
+   "check": "0.9 kg/s, a minute after the power loss: nothing is final",
+   "expected": "6",
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "the valve shuts: STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "0.9 kg/s: used by the total, 160.1 kg have left the tank",
+   "expected": "160.052 +- 6",
+   "got": 160.043,
+   "ok": true
+  },
+  {
+   "check": "0.9 kg/s: the number says where it comes from",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "0.18 kg/s, scale broken: it says so",
+   "expected": "one entry, before 200 s are over",
+   "got": [
+    1,
+    111
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.18 kg/s, scale broken: kg, 20.2 came",
+   "expected": "20.1516 +- 6",
+   "got": 20.206,
+   "ok": true
+  },
+  {
+   "check": "whose tank says so",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

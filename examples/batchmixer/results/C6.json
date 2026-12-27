@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:31",
+ "date": "2026-12-27 16:32",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "C6",
  "what": "a dose of 60 kg: HOLD and RESTART, STOP, ABORT from each of its steps",
  "pass": true,
@@ -20,7 +20,7 @@
   {
    "check": "step 1, command 2: booked, against the vessel",
    "expected": "60.743 +- 0.6",
-   "got": 60.713,
+   "got": 60.792,
    "ok": true
   },
   {
@@ -74,7 +74,7 @@
   {
    "check": "step 2, command 2: booked, against the vessel",
    "expected": "60.7998 +- 0.6",
-   "got": 60.773,
+   "got": 60.819,
    "ok": true
   },
   {
@@ -128,7 +128,7 @@
   {
    "check": "step 3, command 2: booked, against the vessel",
    "expected": "60.7869 +- 0.6",
-   "got": 60.755,
+   "got": 60.788,
    "ok": true
   },
   {
@@ -236,7 +236,7 @@
   {
    "check": "step 5, command 2: booked, against the vessel",
    "expected": "60.7871 +- 0.6",
-   "got": 60.783,
+   "got": 60.79,
    "ok": true
   },
   {
@@ -289,8 +289,8 @@
   },
   {
    "check": "step 6, command 2: booked, against the vessel",
-   "expected": "59.3459 +- 0.6",
-   "got": 59.327,
+   "expected": "59.3449 +- 0.6",
+   "got": 59.381,
    "ok": true
   },
   {
@@ -311,8 +311,8 @@
   },
   {
    "check": "step 6, command 4: booked, against the vessel",
-   "expected": "58.5524 +- 0.6",
-   "got": 58.579,
+   "expected": "58.5522 +- 0.6",
+   "got": 58.592,
    "ok": true
   },
   {
@@ -327,8 +327,8 @@
   },
   {
    "check": "step 6, command 5: booked, against the vessel",
-   "expected": "58.5524 +- 0.6",
-   "got": 58.579,
+   "expected": "58.5522 +- 0.6",
+   "got": 58.592,
    "ok": true
   },
   {
@@ -344,7 +344,7 @@
   {
    "check": "step 7, command 2: booked, against the vessel",
    "expected": "64.7871 +- 0.6",
-   "got": 64.785,
+   "got": 64.792,
    "ok": true
   },
   {
@@ -398,7 +398,7 @@
   {
    "check": "step 9, command 2: booked, against the vessel",
    "expected": "60.7607 +- 0.6",
-   "got": 60.784,
+   "got": 60.786,
    "ok": true
   },
   {

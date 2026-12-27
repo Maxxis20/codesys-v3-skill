@@ -122,6 +122,7 @@ CASE Cause OF
     13: F_CauseText := 'other recipes were loaded';
     14: F_CauseText := 'the weight changed';
     15: F_CauseText := 'a step was changed from outside';
+    16: F_CauseText := 'the temperature reading does not stand';
 ELSE
     F_CauseText := '';
 END_CASE
@@ -171,6 +172,7 @@ CASE Why OF
     18: F_WhyText := 'weight not settled, or a valve is open';
     19: F_WhyText := 'the scale is bad';
     20: F_WhyText := 'product of an aborted batch: release it';
+    21: F_WhyText := 'the first 16 s after a start: wait';
 ELSE
     F_WhyText := '';
 END_CASE
@@ -238,13 +240,14 @@ END_IF
 END_FUNCTION
 
 // Where the number of the used raw material comes from
-FUNCTION F_ByText : STRING(40)
+FUNCTION F_ByText : STRING(50)
 VAR_INPUT
     Origin : INT;
 END_VAR
 CASE Origin OF
     1: F_ByText := 'estimated from the tank level';
     2: F_ByText := 'estimated from the valve time';
+    3: F_ByText := 'at least, a valve did not shut';
 ELSE
     F_ByText := 'by the scale';
 END_CASE
@@ -297,7 +300,9 @@ CASE Code OF
     22: sBuf := CONCAT('broken off, the weight is not verified. ', sTwo);
     23: sBuf := CONCAT(CONCAT('product of an aborted batch released for a product tank, ', F_R(Val, 0)), ' kg');
     24: sBuf := 'a dosing valve does not shut';
-    25: sBuf := CONCAT(CONCAT(F_R(Val, 1), ' kg used, '), F_ByText(REAL_TO_INT(LIMIT(0.0, F_Num(Val2, 0.0), 2.0))));
+    25: sBuf := CONCAT(CONCAT(F_R(Val, 1), ' kg used, '), F_ByText(REAL_TO_INT(LIMIT(0.0, F_Num(Val2, 0.0), 3.0))));
+    26: sBuf := CONCAT(CONCAT('alarm: material comes that nobody has ordered, ', F_R(Val, 1)), SEL(Val2 > 0.0, ' kg by the scale', ' kg by the level of its tank'));
+    27: sBuf := CONCAT(F_R(Val, 1), ' kg came through a valve that shut late: not booked as added');
 ELSE
     sBuf := '';
 END_CASE
@@ -598,6 +603,9 @@ sScale := '';
 sDiff := '';
 IF U.Proc.Ph.State = 3 AND U.Proc.Ph.HoldCause <> 12 THEN // 12: a phase holds it, and says why itself
     sCause := CONCAT('Batch: ', F_CauseText(U.Proc.Ph.HoldCause));
+END_IF
+IF sCause = '' AND U.Late.Alarm THEN
+    sCause := CONCAT(CONCAT('Material comes that nobody has ordered: ', F_R(U.Late.Kg, 1)), ' kg');
 END_IF
 sRef := F_RefText(U.Proc.Ph.Refused);
 IF PhAct > 0 THEN

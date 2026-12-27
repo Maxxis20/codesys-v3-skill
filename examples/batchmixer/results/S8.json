@@ -1,46 +1,46 @@
 {
- "date": "2026-12-27 11:26",
+ "date": "2026-12-27 16:25",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "S8",
  "what": "one wrong reading of the scale: while a dose settles, in the feed, and while the agitator works at 140 kg",
  "pass": true,
- "plant_s": 38,
+ "plant_s": 40,
  "checks": [
   {
    "check": "DoseA, +9 kg, 1.8 s into the settling: booked",
    "expected": "100.749 +- 0.45",
-   "got": 100.758,
+   "got": 100.769,
    "ok": true
   },
   {
    "check": "DoseA, +9 kg, 2.4 s into the settling: booked",
    "expected": "100.749 +- 0.45",
-   "got": 100.787,
+   "got": 100.806,
    "ok": true
   },
   {
    "check": "DoseA, +9 kg, 2.8 s into the settling: booked",
    "expected": "100.749 +- 0.45",
-   "got": 100.767,
+   "got": 100.787,
    "ok": true
   },
   {
    "check": "DoseA, -9 kg, 1.8 s into the settling: booked",
    "expected": "100.749 +- 0.45",
-   "got": 100.735,
+   "got": 100.769,
    "ok": true
   },
   {
    "check": "DoseA, -9 kg, 2.4 s into the settling: booked",
    "expected": "100.749 +- 0.45",
-   "got": 100.748,
+   "got": 100.769,
    "ok": true
   },
   {
    "check": "DoseA, -9 kg, 2.8 s into the settling: booked",
    "expected": "100.749 +- 0.45",
-   "got": 100.742,
+   "got": 100.763,
    "ok": true
   },
   {

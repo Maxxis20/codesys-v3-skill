@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:26",
+ "date": "2026-12-27 16:25",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "S11",
  "what": "the number of the control recipe written 0, 3 and 32000 in a batch LIGHT-BLEND: the batch goes on with its own; its own number spoilt: held",
  "pass": true,
@@ -20,7 +20,7 @@
      true,
      true
     ],
-    601.278
+    601.367
    ],
    "ok": true
   },

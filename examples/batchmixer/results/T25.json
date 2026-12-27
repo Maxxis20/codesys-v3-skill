@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:40",
+ "date": "2026-12-27 16:08",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "T25",
  "what": "recipes: limits, levels, versions; a phase that cannot start holds the batch",
  "pass": true,
@@ -117,7 +117,7 @@
    "expected": "goes on; B in tolerance",
    "got": [
     1,
-    260.601
+    260.542
    ],
    "ok": true
   }

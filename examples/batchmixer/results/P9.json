@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:44",
+ "date": "2026-12-27 16:13",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "P9",
  "what": "power loss 0.3 s after a STOP, while a dose by hand still runs",
  "pass": true,

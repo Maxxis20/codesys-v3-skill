@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "X1",
  "what": "one scale, one dose; outlet shut while a dose runs, an open outlet blocks a dose",
  "pass": true,

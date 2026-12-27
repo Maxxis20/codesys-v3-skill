@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "R8",
  "what": "a RESTART of the operator and the answer from the page in the same pass: the answer counts",
  "pass": true,
- "plant_s": 136,
+ "plant_s": 137,
  "checks": [
   {
    "check": "answered",
@@ -28,7 +28,7 @@
   {
    "check": "end: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.741,
+   "got": 300.712,
    "ok": true
   },
   {

@@ -58,7 +58,8 @@ VAR
     aHist : ARRAY[0..30] OF REAL; // the vessel temperature of the last 30 s, one each second; the first 3 s after a start in every pass
     kT : INT;
     nT : INT;
-    tLook : LREAL;
+    tLook : LREAL := 1.0;
+    tFree : LREAL; // s that the controller waits for a reading that stands
     fbHShut : FB_DLY; // heating closed for 1 s: the plug has reached its seat
     fbHOff : FB_DLY; // for 5 s: change-over
     fbCOff : FB_DLY;
@@ -84,6 +85,7 @@ VAR
     rP3Old : REAL;
     tStep : LREAL; // s in the ramp or in the soak
     tMax : LREAL; // allowed for it
+    xNew : BOOL; // the time begins again
 END_VAR
 VAR RETAIN
     xSet : BOOL; // the first values of retained pins are set
@@ -122,7 +124,9 @@ IF Ph.State = 1 THEN // another set value is a new ramp and a new soak, also wit
     IF Ph.P1 <> rP1Old AND rP1Old > 0.0 AND Ph.PrCmd = 0 THEN // PrCmd: a HOLD or an ABORT of the operator stays where it is
         Ph.PrCmd := 9;
     END_IF
-    rP1Old := Ph.P1;
+    IF Ph.PrCmd = 9 OR rP1Old <= 0.0 THEN // only when it was taken: together with a HOLD of the batch the new one was forgotten
+        rP1Old := Ph.P1;
+    END_IF
 ELSIF Ph.State = 0 THEN // not Active: that is FALSE in the first pass after a power loss
     rP1Old := 0.0;
 END_IF
@@ -136,7 +140,8 @@ FOR n := 0 TO 30 DO // spoiled from outside
 END_FOR
 F_FixL(ADR(tLook), 0.0, 10.0, 0.0);
 tLook := tLook + Tm.TS;
-IF F_InLim(TtMa, 3.6, 21.0) AND (nT < 31 OR tLook >= 0.95) THEN
+F_FixL(ADR(tFree), 0.0, 1000.0, 0.0);
+IF F_InLim(TtMa, 3.6, 21.0) AND tLook >= 0.95 THEN // one a second from the start on: 31 in the first 3 s all came from the same wrong reading
     tLook := 0.0;
     kT := (LIMIT(0, kT, 30) + 1) MOD 31;
     aHist[kT] := T0;
@@ -153,7 +158,9 @@ Ready := NOT xDev AND NOT Trip AND TcvC.OpMode = 2 AND TcvH.OpMode = 2 AND XvSt.
 nWhy := 0;
 IF Ph.P1 < 10.0 OR Ph.P1 > 85.0 OR Ph.P2 < 0.2 OR Ph.P2 > 2.0 OR Ph.P3 < 0.0 OR Ph.P3 > 120.0 THEN
     nWhy := 13;
-ELSIF NOT Ready OR nT < 10 THEN // nT: the first second after a start of the controller
+ELSIF nT < 16 THEN // the first 16 s after a start of the controller: nobody knows yet whether the reading is right
+    nWhy := 21;
+ELSIF NOT Ready THEN
     nWhy := 12;
 ELSIF NOT AgOk THEN
     nWhy := 16;
@@ -169,10 +176,12 @@ ELSIF NOT AgOk AND Ph.State = 1 THEN
     nFault := 8;
 ELSIF tStep > tMax AND Ph.State = 1 THEN
     nFault := 1;
+ELSIF tFree > 60.0 THEN
+    nFault := 16;
 END_IF
 Ph(Src := CFG.phTemp, InBatch := InBatch, StartOk := nWhy = 0, StartWhy := nWhy, FaultReq := nFault, WorkDone := Seq.nStep = 4 AND xWasDone,
-    HoldDone := TRUE, RestartDone := AgOk AND nT >= 10 AND Seq.nStep <> 3 AND Seq.nStep <> 0, StopDone := NOT HeatOpen AND NOT CoolOpen, AbortDone := NOT HeatOpen AND (NOT CoolOpen OR Trip),
-    SelfStop := FALSE, Stay := FALSE, Ask := 0, CanAccept := FALSE, AcceptWhy := 0, RestartWhy := 0, AskWeight := FALSE, WeightWhy := 0, Live := TRUE, Keep := InBatch, Tm := Tm, Evt := Evt);
+    HoldDone := TRUE, RestartDone := AgOk AND Seq.nStep <> 3 AND Seq.nStep <> 0, StopDone := NOT HeatOpen AND NOT CoolOpen, AbortDone := NOT HeatOpen AND (NOT CoolOpen OR Trip),
+    SelfStop := FALSE, Stay := FALSE, Ask := 0, CanAccept := FALSE, AcceptWhy := 0, RestartWhy := SEL(nT < 16, 0, 21), AskWeight := FALSE, WeightWhy := 0, Live := TRUE, Keep := InBatch, Tm := Tm, Evt := Evt);
 IF xDev AND NOT xDevOld AND (Ph.State = 2 OR Ph.State = 3) AND Ph.HoldCause <> 4 AND NOT Trip THEN // a fault in a hold: when it is gone the controller must not go on by itself
     Ph.Raise(4);
     Evt.Put(Tm.MT, CFG.phTemp, 3, 4.0);
@@ -190,7 +199,7 @@ IF Ph.Started OR Ph.NewSet THEN
     rSoak := 0.0;
     xWasDone := FALSE;
 END_IF
-IF Ph.Started OR Ph.NewSet OR Ph.State = 4 OR (Ph.State = 1 AND NOT xFree AND Seq.nStep <> 2) THEN // the last: until the reading stands, 15 s at the most
+IF Ph.Started OR Ph.NewSet OR Ph.State = 4 OR (Ph.State = 1 AND NOT xFree AND Seq.nStep <> 2) THEN // the last: until the reading stands, 15 s after one jump; one that never stands holds the phase after 60 s
     SpU := Stands(); // not from one reading: 10 K too high at the start of a cooling step heated the vessel
     SpU := SEL(ABS(SpU - Ph.P1) <= 1.0, LIMIT(10.0, SpU, 85.0), Ph.P1); // and never from outside of what a step may ask for
 ELSIF Ph.State = 1 AND (Seq.nStep = 1 OR Seq.nStep = 4) THEN // 4: it keeps the temperature, and after a hold it has to get back there
@@ -210,12 +219,11 @@ Seq(xGo := Ph.Going, xStop := Ph.State = 2 OR Ph.State = 3, xOff := NOT Ph.Going
     xSoaked := rSoak >= Ph.P3 * 60.0, xWasDone := xWasDone, TS := Tm.TS);
 nSteps := Steps();
 xUnload := Seq.nStep = 2 AND nStepOld = 1 AND rSoak = 0.0; // the integral part has carried the ramp: without this the soak starts 2 K too high
-IF Seq.nStep <> nStepOld OR Ph.NewSet OR Ph.State <> 1 OR Seq.nStep = 4 OR (Seq.nStep = 1 AND NOT xFree) OR Ph.P2 <> rP2Old OR Ph.P3 <> rP3Old THEN // twice the time that the numbers ask for, and half an hour
-    tStep := 0.0;
+xNew := Seq.nStep <> nStepOld OR Ph.NewSet OR Ph.State <> 1 OR Seq.nStep = 4 OR Ph.P2 <> rP2Old OR Ph.P3 <> rP3Old;
+IF xNew OR (Seq.nStep = 1 AND NOT xFree) THEN // twice the time that the numbers ask for, and half an hour; until the reading stands the start of the ramp still moves
     tMax := 1800.0 + SEL(Seq.nStep = 2, ABS(Ph.P1 - SpU) / MAX(Ph.P2, 0.2), Ph.P3) * 120.0;
-ELSE
-    tStep := tStep + Tm.TS;
 END_IF
+tStep := SEL(xNew, tStep + Tm.TS, 0.0); // the wait for a reading that stands counts
 rP2Old := Ph.P2;
 rP3Old := Ph.P3;
 nStepOld := Seq.nStep;
@@ -245,11 +253,12 @@ Tic.SafeOut := 50.0;
 Tic.DevLim := 10.0;
 Tic.DevDly := 600.0;
 // The controller works out its integral from the one reading of the pass in which it is let go. So it is let go only when the reading stands: one that is 10 K wrong in that
-// pass left the vessel 13 K behind. Until then, 15 s at the most, the output follows the middle one of the last 30 s
+// pass left the vessel 7 K off at the start of the soak. Until then the output follows the middle one of the last 30 s
 rStand := Stands();
 // and not before it has tracked for one pass with the set value of THIS start or restart: with the one before, a cold start began with full cooling
 xFree := Ctl AND NOT xUnload AND (xFree OR (xAim AND ABS(T0 - rStand) < 0.001));
 xAim := Ctl AND (Ph.State = 1 OR Ph.State = 4);
+tFree := SEL(Ctl AND Ph.State = 1 AND NOT xFree, 0.0, MIN(tFree + Tm.TS, 1000.0));
 Tic(Pv := T0, PvBad := Tt.Bad, SpExt := SpU, TrkOn := NOT xFree, TrkVal := SEL(Seq.nStep = 2, 50.0 + LIMIT(-40.0, F_Num(Tic.Kp, 0.0) * (SpU - rStand), 40.0), 50.0), TS := Tm.TS); // soak: from 50, no heating and no cooling
 U := (Tic.Out - 50.0) * 2.0;
 rHeat := LIMIT(0.0, (U - 5.0) / 0.95, 100.0);
@@ -304,6 +313,10 @@ VAR
     j : INT;
     tX : REAL;
 END_VAR
+IF nT < 1 THEN // no reading yet
+    Stands := T0;
+    RETURN;
+END_IF
 n := LIMIT(1, nT, 31);
 FOR i := 0 TO n - 1 DO // sorted while it is copied
     tX := aHist[(LIMIT(0, kT, 30) + 31 - i) MOD 31];

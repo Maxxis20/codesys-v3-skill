@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:31",
+ "date": "2026-12-27 16:32",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "C2",
  "what": "chart of the temperature control: the ramp cleared, then the end set beside the soak; the soak time is not cut short",
  "pass": true,
- "plant_s": 729,
+ "plant_s": 720,
  "checks": [
   {
    "check": "ramp",

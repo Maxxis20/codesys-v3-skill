@@ -1,0 +1,177 @@
+{
+ "date": "2026-12-27 16:35",
+ "library": "DevLib, 1.0.7.0 (Examples)",
+ "sources": "dc07b04b4a",
+ "test": "Z13",
+ "what": "KNOWN FAULT, shown and not repaired: the coarse valve of A sticks fully open at 200 kg, then ABORT, STOP or HOLD. Nothing in the program can stop the flow",
+ "pass": true,
+ "plant_s": 2094,
+ "checks": [
+  {
+   "check": "ABORT: 'a dosing valve does not shut', s after the command",
+   "expected": "one entry within 7 s",
+   "got": [
+    6.2
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT: fault of the valve, s after the command",
+   "expected": "one entry within 15 s",
+   "got": [
+    10.1
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT: 1000 kg in the vessel, s after the command",
+   "expected": "a number",
+   "got": 265.1,
+   "ok": true
+  },
+  {
+   "check": "ABORT: the scale is above its highest limit, and the log says nothing",
+   "expected": "[True, 0]",
+   "got": [
+    true,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT: still waiting, every output is off",
+   "expected": "[8, []]",
+   "got": [
+    8,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT: kg in the end, and s after the command",
+   "expected": "far beyond full",
+   "got": [
+    1900,
+    565
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT: the valve shuts by itself: the state ends",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "STOP: 'a dosing valve does not shut', s after the command",
+   "expected": "one entry within 7 s",
+   "got": [
+    6.2
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP: fault of the valve, s after the command",
+   "expected": "one entry within 15 s",
+   "got": [
+    10.1
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP: 1000 kg in the vessel, s after the command",
+   "expected": "a number",
+   "got": 265.1,
+   "ok": true
+  },
+  {
+   "check": "STOP: the scale is above its highest limit, and the log says nothing",
+   "expected": "[True, 0]",
+   "got": [
+    true,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP: still waiting, every output is off",
+   "expected": "[6, []]",
+   "got": [
+    6,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP: kg in the end, and s after the command",
+   "expected": "far beyond full",
+   "got": [
+    1902,
+    565
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP: the valve shuts by itself: the state ends",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "HOLD: 'a dosing valve does not shut', s after the command",
+   "expected": "one entry within 7 s",
+   "got": [
+    6.2
+   ],
+   "ok": true
+  },
+  {
+   "check": "HOLD: fault of the valve, s after the command",
+   "expected": "one entry within 15 s",
+   "got": [
+    10.1
+   ],
+   "ok": true
+  },
+  {
+   "check": "HOLD: 1000 kg in the vessel, s after the command",
+   "expected": "a number",
+   "got": 265.1,
+   "ok": true
+  },
+  {
+   "check": "HOLD: the scale is above its highest limit, and the log says nothing",
+   "expected": "[True, 0]",
+   "got": [
+    true,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "HOLD: still waiting, every output is off",
+   "expected": "[3, []]",
+   "got": [
+    3,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "HOLD: kg in the end, and s after the command",
+   "expected": "far beyond full",
+   "got": [
+    1901,
+    565
+   ],
+   "ok": true
+  },
+  {
+   "check": "HOLD: the valve shuts by itself: the state ends",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

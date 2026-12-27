@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "X2",
  "what": "too much in-flight learned: three pulses, then the operator decides; 5 kg too much: the operator decides",
  "pass": true,
- "plant_s": 230,
+ "plant_s": 234,
  "checks": [
   {
    "check": "3 pulses, still under: step, decision, pulses",

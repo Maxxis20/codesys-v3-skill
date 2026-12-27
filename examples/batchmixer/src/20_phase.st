@@ -50,9 +50,10 @@ VAR_INPUT RETAIN
     WgScale : REAL;
     WgOpen : REAL; // dosed by hand by the numbers of the valve, but the scale says otherwise: part of the question
     Used : REAL; // DOSE, kg that this dose took from the raw tank, set at its end
-    UsedBy : INT; // where that number comes from: 0 the scale, 1 estimated from the level of the raw tank, 2 estimated from the time that the valves were open
+    UsedBy : INT; // where that number comes from: 0 the scale, 1 estimated from the level of the raw tank, 2 estimated from the time that the valves were open, 3 the same, and more has come through a valve that did not shut
     Actual : REAL; // kept, for the batch may close its report in the first pass after a power loss
     NoShut : BOOL; // DOSE: a dosing valve did not shut
+    DecOpen : INT; // an entry that the batch report has not taken yet: 1, 2 the answer to the weight question, 3 ACCEPT, 4 broken off without an answer. Kept: a power loss in this very pass lost it
     Reason : INT := 1; // operator's reason for ACCEPT: 1 within customer's limits, 2 corrected by hand, 3 test, 4 other
 END_VAR
 VAR_IN_OUT
@@ -185,6 +186,7 @@ FOR k := 1 TO 2 DO
                         Used := 0.0;
                         UsedBy := 0;
                         NoShut := FALSE;
+                        DecOpen := 0;
                         IngAlarm := FALSE;
                         Holds := 0;
                         HoldSec := 0.0;
@@ -244,6 +246,7 @@ FOR k := 1 TO 2 DO
                     ELSE
                         State := 5;
                         Accepted := TRUE;
+                        DecOpen := 3;
                         AccBy := MAX(Reason, 1);
                         AckNeeded := FALSE;
                         DoneFlag := TRUE;
@@ -263,6 +266,7 @@ FOR k := 1 TO 2 DO
                         nWhy := WeightWhy;
                     ELSE
                         WeightDec := nCmd - 9;
+                        DecOpen := WeightDec;
                     END_IF
             ELSE
                 nWhy := 1;
@@ -301,7 +305,7 @@ END_IF
 
 // the -ing states end when their action is done, or after 10 s with an alarm
 IF State = nOld AND (State = 2 OR State = 4 OR State = 6 OR State = 8) THEN
-    tIng := tIng + Tm.TS;
+    tIng := MIN(tIng + Tm.TS, 50.0); // it stays there: started again, its alarm came every 100 s
     IF tIng >= 9.9995 AND tIng < 9.9995 + Tm.TS THEN // once
         IngAlarm := TRUE;
         Alarms := Alarms + 1;
@@ -386,6 +390,9 @@ F_Fix(ADR(WgHeld), -1.0E5, 1.0E5, 0.0);
 F_Fix(ADR(WgScale), -1.0E5, 1.0E5, 0.0);
 F_Fix(ADR(WgOpen), -1.0E5, 1.0E5, 0.0);
 F_Fix(ADR(Used), 0.0, 1.0E5, 0.0);
+IF DecOpen < 0 OR DecOpen > 4 THEN
+    DecOpen := 0;
+END_IF
 P1 := aOk[1];
 P2 := aOk[2];
 P3 := aOk[3];

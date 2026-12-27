@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:40",
+ "date": "2026-12-27 15:36",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "X10",
  "what": "TEMP: soak and ramp changed while it works, a set value typed after a power loss, a trip while IDLE",
  "pass": true,
- "plant_s": 809,
+ "plant_s": 810,
  "checks": [
   {
    "check": "120 instead of 10 min typed in the soak",
@@ -17,8 +17,8 @@
    "check": "0.2 instead of 2 K/min typed in the ramp",
    "expected": "allowed time for the way that is left",
    "got": [
-    13307.096,
-    60.823
+    13312.776,
+    60.813
    ],
    "ok": true
   },

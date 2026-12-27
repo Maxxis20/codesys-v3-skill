@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "R6",
  "what": "1 kg poured in while the operator thinks about a dose out of tolerance: outside the band, a question",
  "pass": true,
- "plant_s": 156,
+ "plant_s": 159,
  "checks": [
   {
    "check": "HELD, question",
@@ -20,7 +20,7 @@
   {
    "check": "added",
    "expected": "1.2 +- 0.4",
-   "got": 1.235,
+   "got": 1.219,
    "ok": true
   }
  ],

@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:07",
+ "date": "2026-12-27 15:36",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "T22",
  "what": "CIP with 20 kg in the vessel; TRANSFER while CIP owns the outlet",
  "pass": true,
- "plant_s": 2582,
+ "plant_s": 2587,
  "checks": [
   {
    "check": "CIP at 20 kg",

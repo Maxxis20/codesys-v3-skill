@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:26",
+ "date": "2026-12-27 16:25",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "S14",
  "what": "TEMP: the sensor 10 K wrong in the very call in which the controller is let go, after a hold with the heating off and at the start of the soak; 5 s later for comparison",
  "pass": true,
- "plant_s": 1612,
+ "plant_s": 1613,
  "checks": [
   {
    "check": "held, the controller is off",
@@ -26,11 +26,12 @@
    "ok": true
   },
   {
-   "check": "after a hold, +10 K in that call: output, s with more than 5 %, vessel beside the twin",
+   "check": "after a hold, +10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
     0.0,
     0,
+    0.0,
     0.0
    ],
    "ok": true
@@ -45,11 +46,12 @@
    "ok": true
   },
   {
-   "check": "after a hold, -10 K in that call: output, s with more than 5 %, vessel beside the twin",
+   "check": "after a hold, -10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
     0.0,
     0,
+    0.0,
     0.0
    ],
    "ok": true
@@ -64,42 +66,46 @@
    "ok": true
   },
   {
-   "check": "after a hold, +10 K 5 s later: output, s with more than 5 %, vessel beside the twin",
+   "check": "after a hold, +10 K 5 s later: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
     0.802,
     0,
-    0.105
+    0.105,
+    0.0
    ],
    "ok": true
   },
   {
-   "check": "start of the soak, +10 K in that call: output, s with more than 5 %, vessel beside the twin",
+   "check": "start of the soak, +10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
     0.016,
     0,
-    0.001
+    0.001,
+    -0.0
    ],
    "ok": true
   },
   {
-   "check": "start of the soak, -10 K in that call: output, s with more than 5 %, vessel beside the twin",
+   "check": "start of the soak, -10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
     0.016,
     0,
-    0.001
+    0.001,
+    -0.0
    ],
    "ok": true
   },
   {
-   "check": "start of the soak, +10 K 5 s later: output, s with more than 5 %, vessel beside the twin",
+   "check": "start of the soak, +10 K 5 s later: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
     0.761,
     0,
-    0.067
+    0.067,
+    -0.015
    ],
    "ok": true
   }

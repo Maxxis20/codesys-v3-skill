@@ -30,7 +30,7 @@ STRUCT
     ByHand : REAL; // kg dosed by hand in a hold, part of Actual
     Added : REAL; // kg added in a hold, by the operator's word; part of Actual, not from the raw tank
     Used : REAL; // kg from the raw tank
-    UsedBy : INT; // 0 by the scale, 1 estimated from the level of the tank, 2 from the time that the valves were open
+    UsedBy : INT; // 0 by the scale, 1 estimated from the level of the tank, 2 from the time that the valves were open, 3 the same, and more has come through a valve that did not shut
     NoShut : BOOL; // a dosing valve did not shut
     ScaleOff : REAL; // kg by which the scale was wrong, by the operator's word; not part of Actual
 END_STRUCT
@@ -198,13 +198,12 @@ FOR k := 1 TO CFG.phTransfer DO
         xBusy := xBusy OR p^.State = 1 OR p^.State = 2 OR p^.State = 4 OR p^.State = 6 OR p^.State = 8;
         xIng := xIng OR p^.State = 6 OR p^.State = 8;
         xNo := xNo OR (Ph.State = 4 AND aSent[k] AND p^.State = 3); // the weight question: the operator answers it, then RESTART again
-        IF p^.Undecided THEN
-            BookDec(4, p^.WgHeld, p^.WgScale);
-        ELSIF p^.WeightDec > 0 THEN
-            BookDec(p^.WeightDec, p^.WgHeld, p^.WgScale);
-        ELSIF p^.Accepted THEN
+        IF p^.DecOpen = 3 THEN
             BookDec(3, p^.P1, p^.Actual);
+        ELSIF p^.DecOpen > 0 THEN
+            BookDec(p^.DecOpen, p^.WgHeld, p^.WgScale);
         END_IF
+        p^.DecOpen := 0; // in the pass in which it is booked: neither lost nor twice
         xAbort := xAbort OR p^.State = 8 OR p^.State = 9;
         // stopped by itself, or not there after a power loss; the one that is just being started or put away is not lost
         xLost := xLost OR ((p^.State = 0 OR p^.State = 6 OR p^.State = 7) AND Seq.nStep = 3 AND k = kNow)
@@ -259,13 +258,13 @@ IF Seq.nStep = 4 AND kNow > 0 THEN
     xBooked := NOT aOn[kNow] OR pPh[kNow]^.State = 1; // a keeper goes on
 END_IF
 Seq(xGo := Ph.State = 1, xStop := Ph.State >= 2 AND Ph.State <= 4, xOff := Ph.State = 0 OR Ph.State > 4, xReady := Seq.nStep = 1 AND IsReady(), xBegun := xBegun,
-    xWorked := Seq.nStep = 3 AND IsWorked(), xBooked := xBooked, xLast := iS >= CFG.aRcp[MAX(nRc, 1)].nStep, xAllOff := Seq.nStep = 5 AND NOT xAny, nAt := nAt);
+    xWorked := Seq.nStep = 3 AND IsWorked(), xBooked := xBooked, xLast := iS >= CFG.aRcp[LIMIT(1, nRc, CFG.nRcp)].nStep, xAllOff := Seq.nStep = 5 AND NOT xAny, nAt := nAt);
 nSteps := Steps();
 IF Seq.nStep <> nOldStep THEN
     IF Seq.nStep = 1 AND nOldStep = 4 THEN // the next step of the recipe
         iS := MIN(iS + 1, 12);
-        kNow := CFG.aRcp[MAX(nRc, 1)].aS[iS].Phase;
-        xWait := CFG.aRcp[MAX(nRc, 1)].aS[iS].Wait;
+        kNow := CFG.aRcp[LIMIT(1, nRc, CFG.nRcp)].aS[iS].Phase;
+        xWait := CFG.aRcp[LIMIT(1, nRc, CFG.nRcp)].aS[iS].Wait;
         NewStep();
     ELSIF Seq.nStep = 4 AND nOldStep = 3 THEN
         BookStep(TRUE);

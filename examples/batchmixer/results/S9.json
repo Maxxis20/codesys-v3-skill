@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:26",
+ "date": "2026-12-27 16:25",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "S9",
  "what": "one limit switch or running feedback shows the opposite for one call and for 0.5 s: no hold, no pump off and on; an interlock for 3 s holds",
  "pass": true,

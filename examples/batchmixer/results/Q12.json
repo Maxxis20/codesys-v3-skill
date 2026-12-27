@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:40",
+ "date": "2026-12-27 16:08",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "Q12",
  "what": "a batch HELD by the operator in the soak: power loss, and an overload of the agitator that is reset",
  "pass": true,
- "plant_s": 3962,
+ "plant_s": 3967,
  "checks": [
   {
    "check": "a hold keeps the agitator",

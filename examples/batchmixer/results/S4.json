@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 11:26",
+ "date": "2026-12-27 16:25",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "S4",
  "what": "LocRem of the four motors written FALSE while they run: interlock and ABORT still stop them",
  "pass": true,

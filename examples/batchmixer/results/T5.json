@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27 11:15",
+ "date": "2026-12-27 15:44",
  "library": "DevLib, 1.0.7.0 (Examples)",
- "sources": "a018d7080e",
+ "sources": "dc07b04b4a",
  "test": "T5",
  "what": "coarse valve of A stuck closed; partly blocked; stuck at 30 %",
  "pass": true,
- "plant_s": 360,
+ "plant_s": 361,
  "checks": [
   {
    "check": "stuck closed",
@@ -47,7 +47,7 @@
   {
    "check": "after the repair: kg by the block",
    "expected": "300 +- 1.5",
-   "got": 300.927,
+   "got": 300.974,
    "ok": true
   },
   {
