@@ -45,6 +45,9 @@ User and password come from the environment (`CDS_PLC_USER`, `CDS_PLC_PASSWORD`)
 
 - `SIM_SPEED` multiplies the time of controller and plant alike: 1 is real time, and anything below acts as 1, so that nobody can stop the time and with it
   every delayed alarm (test 12). The tests shorten the filter and the long delays too.
+- **Known fault: one wrong sample takes the integral away.** `TE1` or `TE2A` outside of its range for a single call is a sensor fault at once, and a sensor fault
+  puts the output to 0 and clears the integral. Measured in the PLC beside a twin, for one call of 0.1 s: hot water valve 39 % off, more than 1 % off for 62 s, 10 degrees
+  too cold; heating valve 24 % off, 141 s, 4.5 degrees. With a real sensor let the fault count only after a second or two, and work with the last good value until then (advice; not built and not tested here).
 - A fault of P1 is an alarm only: hot water flows through the exchanger without it. A fault of P2 closes TV2.
 - A loop rests anywhere inside the 0.5 degree dead band of its controller. The tests take 0.8 degrees as "at the set value".
 - The three are compared when settled (0.5 degrees, 2 %), not in the middle of a change: the test writes to them one after the other. After different

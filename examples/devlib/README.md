@@ -207,6 +207,11 @@ The first restart test failed: see point 3 above.
 
 ## Choices and limits
 
+**Known fault of the demo plant (not of the library): one wrong feedback takes the integral of LIC01 away.** LIC01 tracks to 0 while the open limit switch of XV01
+is missing (`TrkOn := NOT XV01.Opened`). Measured in the PLC beside a twin: the switch missing for one call of 0.1 s put the output 71 % off, more than 1 % off for
+522 s, and the level 19 % off; 2 s cost the same. After 10 s the valve block has tripped and shut the valve, with its alarm. Do not copy this line: with the command
+in place of the feedback, `TrkOn := NOT XV01.Out`, the same two cases changed nothing (0.0 %). The next version of the demo has that line.
+
 1. The trend is one page for level, set value and output, opened by a button beside LIC01, not a tab of the faceplate: a trend needs a recorder
    of the project and cannot live in the library. LT01 has no trend of its own.
 2. The alarm list is a block of the demo, not the CODESYS alarm configuration, which the skill cannot fill by script yet: no history, no time
