@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 22:06",
- "library": "DevLib, 1.0.9.0 (Examples)",
- "sources": "5077f0b1d8",
- "lib_sources_sha256": "073c934d952b1fc7",
+ "date": "2026-12-28 00:46",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "5a61b38e40",
+ "lib_sources_sha256": "5473608cf952a653",
  "stimulus": "the controller beside the plain law of a PID, on the same loop in the PLC: Man 40 % to Auto with an error of +45 and -45 %, then one sample 60 % off, a set value that crosses the measurement for 10 s, or noise",
  "samples": [],
  "checks": [
@@ -14,6 +14,7 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 27.282,
     "OutPlain": 27.282,
     "IntPlain": 130.0,
@@ -28,6 +29,7 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 29.814,
     "OutPlain": 29.814,
     "IntPlain": 130.0,
@@ -42,6 +44,7 @@
     "DiffUp": 0.0,
     "DiffDn": 0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 39.911,
     "OutPlain": 39.911,
     "IntPlain": 130.0,
@@ -56,6 +59,7 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 52.683,
     "OutPlain": 52.683,
     "IntPlain": -50.0,
@@ -70,6 +74,7 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 50.165,
     "OutPlain": 50.165,
     "IntPlain": -50.0,
@@ -84,6 +89,7 @@
     "DiffUp": 0.0,
     "DiffDn": 0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 40.06,
     "OutPlain": 40.06,
     "IntPlain": -50.0,
@@ -98,6 +104,7 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 7.736,
     "OutPlain": 7.736,
     "IntPlain": 130.0,
@@ -112,6 +119,7 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 23.649,
     "OutPlain": 23.649,
     "IntPlain": 130.0,
@@ -126,6 +134,7 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 19.391,
     "OutPlain": 19.391,
     "IntPlain": 130.0,
@@ -140,6 +149,7 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 65.841,
     "OutPlain": 65.841,
     "IntPlain": -50.0,
@@ -154,6 +164,7 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 55.376,
     "OutPlain": 55.376,
     "IntPlain": -50.0,
@@ -168,6 +179,7 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
+    "OffTime": 0.0,
     "OutLib": 53.739,
     "OutPlain": 53.739,
     "IntPlain": -50.0,
@@ -182,9 +194,10 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
-    "OutLib": 24.157,
-    "OutPlain": 24.157,
-    "IntPlain": 129.175,
+    "OffTime": 0.0,
+    "OutLib": 24.833,
+    "OutPlain": 24.833,
+    "IntPlain": 131.599,
     "nHit": 0
    }
   },
@@ -196,9 +209,10 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
-    "OutLib": 0.395,
-    "OutPlain": 0.395,
-    "IntPlain": 129.175,
+    "OffTime": 0.0,
+    "OutLib": 1.062,
+    "OutPlain": 1.062,
+    "IntPlain": 131.599,
     "nHit": 0
    }
   },
@@ -210,9 +224,10 @@
     "DiffUp": 0.0,
     "DiffDn": 0.0,
     "DiffLate": 0.0,
-    "OutLib": 36.72,
-    "OutPlain": 36.72,
-    "IntPlain": 129.175,
+    "OffTime": 0.0,
+    "OutLib": 37.577,
+    "OutPlain": 37.577,
+    "IntPlain": 131.599,
     "nHit": 0
    }
   },
@@ -224,9 +239,10 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
-    "OutLib": 49.442,
-    "OutPlain": 49.442,
-    "IntPlain": -50.825,
+    "OffTime": 0.0,
+    "OutLib": 50.118,
+    "OutPlain": 50.118,
+    "IntPlain": -48.401,
     "nHit": 0
    }
   },
@@ -238,9 +254,10 @@
     "DiffUp": 0.0,
     "DiffDn": -0.0,
     "DiffLate": 0.0,
-    "OutLib": 22.222,
-    "OutPlain": 22.222,
-    "IntPlain": -50.825,
+    "OffTime": 0.0,
+    "OutLib": 22.893,
+    "OutPlain": 22.893,
+    "IntPlain": -48.401,
     "nHit": 0
    }
   },
@@ -252,7 +269,98 @@
     "DiffUp": 0.0,
     "DiffDn": 0.0,
     "DiffLate": 0.0,
-    "OutLib": 36.72,
+    "OffTime": 0.0,
+    "OutLib": 37.577,
+    "OutPlain": 37.577,
+    "IntPlain": -48.401,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "shown, no limit: beside a plain law that begins from the LAST value, noise of 2 %, error +45 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 2.424,
+    "DiffUp": 2.424,
+    "DiffDn": 0.0,
+    "DiffLate": 2.424,
+    "OffTime": 294.409,
+    "OutLib": 26.581,
+    "OutPlain": 24.157,
+    "IntPlain": 129.175,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "shown, no limit: beside a plain law that begins from the LAST value, noise of 2 %, error +45 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 24.461,
+    "DiffUp": 24.461,
+    "DiffDn": 0.0,
+    "DiffLate": 24.461,
+    "OffTime": 157.0,
+    "OutLib": 2.03,
+    "OutPlain": 0.395,
+    "IntPlain": 129.175,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "shown, no limit: beside a plain law that begins from the LAST value, noise of 2 %, error +45 %, Ti 0, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 2.424,
+    "DiffUp": 2.424,
+    "DiffDn": 0.0,
+    "DiffLate": 2.424,
+    "OffTime": 294.909,
+    "OutLib": 39.145,
+    "OutPlain": 36.72,
+    "IntPlain": 129.175,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "shown, no limit: beside a plain law that begins from the LAST value, noise of 2 %, error -45 %, Ti 120, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 2.424,
+    "DiffUp": 2.424,
+    "DiffDn": 0.0,
+    "DiffLate": 2.424,
+    "OffTime": 294.909,
+    "OutLib": 51.866,
+    "OutPlain": 49.442,
+    "IntPlain": -50.825,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "shown, no limit: beside a plain law that begins from the LAST value, noise of 2 %, error -45 %, Ti 120, Td 10",
+   "ok": true,
+   "seen": {
+    "Diff": 24.461,
+    "DiffUp": 24.461,
+    "DiffDn": 0.0,
+    "DiffLate": 24.461,
+    "OffTime": 262.207,
+    "OutLib": 24.646,
+    "OutPlain": 22.222,
+    "IntPlain": -50.825,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "shown, no limit: beside a plain law that begins from the LAST value, noise of 2 %, error -45 %, Ti 0, Td 0",
+   "ok": true,
+   "seen": {
+    "Diff": 2.424,
+    "DiffUp": 2.424,
+    "DiffDn": 0.0,
+    "DiffLate": 2.424,
+    "OffTime": 294.909,
+    "OutLib": 39.145,
     "OutPlain": 36.72,
     "IntPlain": -50.825,
     "nHit": 0

@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:41",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:31",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "five dry days of the chain, all pumps healthy",
  "checks": [
   {
@@ -13,15 +13,15 @@
    "check": "Station 1: capacity 95 to 105 % of the baseline",
    "ok": true,
    "percent": [
-    100.1,
     100.0,
-    100.1
+    100.0,
+    100.0
    ]
   },
   {
    "check": "Station 1: a full day in the totals",
    "ok": true,
-   "m3": 876.504,
+   "m3": 879.192,
    "kwh_per_m3": 0.096
   },
   {
@@ -29,14 +29,14 @@
    "ok": true,
    "percent": [
     99.9,
-    100.1,
-    100.0
+    100.0,
+    100.1
    ]
   },
   {
    "check": "Station 2: a full day in the totals",
    "ok": true,
-   "m3": 1583.383,
+   "m3": 1580.951,
    "kwh_per_m3": 0.066
   },
   {
@@ -45,13 +45,13 @@
    "percent": [
     100.0,
     99.9,
-    100.2
+    100.1
    ]
   },
   {
    "check": "Station 3: a full day in the totals",
    "ok": true,
-   "m3": 2111.746,
+   "m3": 2108.548,
    "kwh_per_m3": 0.061
   }
  ],

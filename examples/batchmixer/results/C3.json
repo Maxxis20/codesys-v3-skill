@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 21:05",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:42",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "C3",
  "what": "chart of the transfer: pumping cleared, then the opening set beside it; at rest pumping set",
  "pass": true,

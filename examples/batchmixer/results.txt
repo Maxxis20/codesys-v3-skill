@@ -1,7 +1,7 @@
 Soft PLC Control Win V3 x64. Made from the records in results/ (each has the values, the date and the build).
-Build: DevLib, 1.0.8.0 (Examples), sources d4214a4cde
+Build: DevLib, 1.0.10 (Examples), sources 8fbb1b4eaa
 
-169 of 169
+178 of 178
   A4c1 pass  8 checks  no number in what an operator can set at a dose
   A4c2 pass  5 checks  no number in a parameter of the other phases
   A4c3 pass  4 checks  no number in a parameter of recipes and procedure
@@ -51,6 +51,10 @@ Build: DevLib, 1.0.8.0 (Examples), sources d4214a4cde
   P18  pass  6 checks  power loss in a dose of 100 kg: while the operator is asked
   P19  pass  6 checks  power loss in a dose of 100 kg: while it settles after a RESTART
   P20  pass  6 checks  power loss in a dose of 100 kg: in the coarse feed
+  P21  pass  9 checks  power loss in the one pass in which a RESTART turns into RUNNING, after the question was answered with 'it is in the vessel'
+  P22  pass  9 checks  power loss in the one pass in which a RESTART turns into RUNNING, after the question was answered with 'the scale is wrong'
+  P23  pass  6 checks  power loss while a STOP waits for a dosing valve that hangs open at a third, the scale is broken; both faults are still there afterwards
+  P24  pass  4 checks  a batch is stopped with an open weight question, and the power goes in the one pass before the batch report has the entry
   Q1   pass  6 checks  STOP 3 s after a blocked valve was opened by hand; STOP while a good dose by hand runs on top of 20 kg poured in
   Q2   pass  2 checks  minor ingredient: its line is blocked, by hand for 10 s, STOP: nothing is booked
   Q3   pass  19 checks  20 kg that nobody asked about, then STOP: while the operator decides, while the material falls, 2 s after they came
@@ -115,9 +119,9 @@ Build: DevLib, 1.0.8.0 (Examples), sources d4214a4cde
   T23  pass  6 checks  ABORT and STOP in the middle of a batch
   T24  pass  7 checks  a hold of the batch and a phase that holds itself; the operator's hands off the phases
   T25  pass  11 checks  recipes: limits, levels, versions; a phase that cannot start holds the batch
-  V1   pass  4 checks  coarse valve of A shows shut and lets 0.06 and 0.15 kg/s through while B doses 260 kg: B is short, and the alarm and the report say that kg came which nobody ordered
+  V1   pass  4 checks  coarse valve of A shows shut and lets 0.06 and 0.15 kg/s through while B doses 57 kg: B is short, and the alarm and the report say that kg came which nobody ordered
   V2   pass  10 checks  an ACCEPT, and a dose that was broken off with an open question, both without a batch, then RESET; the next batch has none of it in its report
-  V3   pass  6 checks  the scale fails: the agitator by hand and in a phase, and both cleaning pumps by hand, work on no old weight
+  V3   pass  6 checks  the scale fails: the agitator and the supply pump of the cleaning, both by hand, work on no old weight
   V4   pass  4 checks  by hand, no phase: the pump of line C at an empty raw tank
   V5   pass  6 checks  by hand, no phase: the transfer pump on an empty vessel and on a scale that stands still, and the return pump of the cleaning on an empty vessel
   V6   pass  12 checks  a valve that is not shown shut has its alarm 10 s after the command, in HELD, in STOPPING and in IDLE; STOPPED only when it is shut, or when the operator has seen just that alarm
@@ -158,8 +162,13 @@ Build: DevLib, 1.0.8.0 (Examples), sources d4214a4cde
   X15  pass  3 checks  batch: aborted under other recipes, outlet by hand behind a CIP that was not reset, batch number after a clock years ahead
   X17  pass  40 checks  TEMP: the sensor shows the set value too early, at the end of the ramp, for one call and for 2, 5 and 10 s: the integral stays, beside a twin without it
   X18  pass  7 checks  TEMP: running and speed feedback of the agitator missing for one call and for 0.5 s, beside a twin; for 5 s the phase holds
+  Y1   pass  14 checks  by hand, no phase: the transfer pump fills product tank 1, then 2, from 2800 kg on; at its high-high level pump and route valve stop, the other tank can still be used; the same with a broken level
+  Y2   pass  5 checks  a TRANSFER fills a tank that somebody else fills too: held at its high-high level, and it goes on when there is room; the other route opened by hand in the hold, to a full tank
+  Y3   pass  4 checks  by hand: the pump of C while the level of its raw tank is broken: it stops, for nobody knows whether the tank is empty; the level is good again: it starts
+  Y4   pass  12 checks  STOP and ABORT with a coarse valve that hangs open: the key 'Seen: valve is not shut' while 3 and 0.5 kg/s still come does not end the state; it is pressed again when nothing comes: it does
+  Y5   pass  10 checks  no material: the scale is wrong by 9 and 6 kg up and down for 1 to 5 s, and a push of 30 kg that builds up over 2 s and stays for 1 and 3 s; then 5 kg that do come, slowly and at once
   Z1   pass  12 checks  power loss in the pass in which a RESTART turns into RUNNING, after a weight question was answered: not asked again, booked once
-  Z2   pass  11 checks  a slow leak after STOP: the coarse valve shows shut (0.12 and 0.07 kg/s), and does not (0.07 kg/s); then the same with nothing ordered since long, and none without a leak
+  Z2   pass  14 checks  a slow leak after STOP: the coarse valve shows shut (0.12 and 0.07 kg/s), and does not (0.07 kg/s); then the same with nothing ordered since long, and none without a leak
   Z3   pass  8 checks  the scale is broken and the coarse valve hangs open at a third: STOPPING goes on through a power loss; then a slow leak behind STOPPED, which only the level of the raw tank can tell
   Z4   pass  8 checks  the coarse valve shuts 2 and 3 s late at a HOLD, then 'the material is in the vessel': it came from the raw tank, and is not booked as added
   Z5   pass  2 checks  a valve that does not shut, with the level and the scale bad: nobody has measured what it lets through, and the record says that its number is a lower bound

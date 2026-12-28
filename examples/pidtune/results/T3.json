@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27 17:53",
- "library": "DevLib, 1.0.8.0 (Examples)",
+ "date": "2026-12-28 00:17",
+ "library": "DevLib, 1.0.10 (Examples)",
  "sources": "0488dab8a3",
  "test": "T3",
  "what": "no jump at the start and at the end, tuning untouched",
@@ -14,7 +14,7 @@
    "ok": true
   },
   {
-   "check": "first move of the output, %",
+   "check": "size of the first move of the output, %",
    "expected": "9.9 to 10.1",
    "got": 10.0,
    "ok": true
@@ -32,9 +32,15 @@
    "ok": true
   },
   {
-   "check": "largest move from pass to pass in the 30 s after it, %",
+   "check": "largest move from pass to pass in the 30 s after it, %: up",
    "expected": "0 to 1",
-   "got": 0.032486,
+   "got": 0.064117,
+   "ok": true
+  },
+  {
+   "check": "largest move from pass to pass in the 30 s after it, %: down",
+   "expected": "-1 to 0",
+   "got": -0.012802,
    "ok": true
   },
   {
@@ -57,5 +63,8 @@
    "got": 2,
    "ok": true
   }
- ]
+ ],
+ "notes": {
+  "first move of the output, %": 10.0
+ }
 }

@@ -1,4 +1,4 @@
-2026-12-27, one build, DevLib, 1.0.8.0 (Examples), sources 0488dab8a3, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).
+2026-12-28, one build, DevLib, 1.0.10 (Examples), sources 0488dab8a3, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).
 
 68 of 68 passed
   A4c   pass   7 checks  NaN, both infinities and 3E38 into every parameter of the tuner, at rest and in the test
@@ -37,7 +37,7 @@
   M12   pass   2 checks  mode button and typed values, written while the block works all the time: each one must count
   T1    pass   7 checks  model A: relay test
   T2    pass   3 checks  model B: relay test
-  T3    pass   7 checks  no jump at the start and at the end, tuning untouched
+  T3    pass   8 checks  no jump at the start and at the end, tuning untouched
   T4    pass   5 checks  calm PI on model A, set value step of 10 %
   T5    pass   5 checks  fast PI on model A, set value step of 10 %
   T6    pass   4 checks  model B, set value step of 10 % with Kp 2.0 / Ti 120 s, and after tuning with calm PI
@@ -52,7 +52,7 @@
   T13   pass  13 checks  district heating with 3 s and 10 s of dead time: both loops tuned, 5 K steps before and after
   T13a  pass   4 checks  district heating as it is, without dead time: nothing to measure
   T14   pass   8 checks  two loops of one plant: one tuner at a time, the other loop is left alone
-  X1    pass  12 checks  Apply only from a new result and only once, without a jump; Undo; who applied
+  X1    pass  14 checks  Apply only from a new result and only once, without a jump; Undo; who applied
   X2    pass   6 checks  Man pressed in the test, no manual output given: not the last level of the relay
   X3    pass   7 checks  interlock in the test; the output driven by something else
   X4    pass  12 checks  set value, span, direction, group lock changed in the test
@@ -64,7 +64,7 @@
   X13   pass   4 checks  sensor of the hot water fails in the test: 1 s does nothing, after 2 s the valve closes
   Y1    pass  10 checks  span or direction changed while a result waits, and before Undo: neither is taken
   Y2    pass  26 checks  no number or nonsense in the kept values, then Undo and Apply: nothing of it reaches the controller
-  Y3    pass  15 checks  band and Ti of the district heating PI changed at an error of 5 K: the valve does not jump
+  Y3    pass  21 checks  band and Ti of the district heating PI changed at an error of 5 K: the valve does not jump
   Y4    pass   3 checks  the Id of the tuner changed in the test, an Id of 0: the lock is still given back
   Y5    pass   1 checks  a lock that nobody holds in the main program is freed
   Y6    pass   1 checks  Man with a manual output that is no number, in the pass after the relay switched: the output from before the test

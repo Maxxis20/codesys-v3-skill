@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-28 03:54",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
+ "test": "Y5",
+ "what": "no material: the scale is wrong by 9 and 6 kg up and down for 1 to 5 s, and a push of 30 kg that builds up over 2 s and stays for 1 and 3 s; then 5 kg that do come, slowly and at once",
+ "pass": true,
+ "plant_s": 103,
+ "checks": [
+  {
+   "check": "+9 kg for 1 s: entries, the most for the report",
+   "expected": "[0, 0.0]",
+   "got": [
+    0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "+9 kg for 2 s: entries, the most for the report",
+   "expected": "[0, 0.0]",
+   "got": [
+    0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "-9 kg for 1.2 s: entries, the most for the report",
+   "expected": "[0, 0.0]",
+   "got": [
+    0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "+6 kg for 2 s: entries, the most for the report",
+   "expected": "[0, 0.0]",
+   "got": [
+    0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "-6 kg for 5 s: entries, the most for the report",
+   "expected": "[0, 0.0]",
+   "got": [
+    0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "+9 kg for 5 s: entries, the most for the report",
+   "expected": "[0, 0.0]",
+   "got": [
+    0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "a push of 30 kg over 2 s, 1 s long: entries, the most for the report",
+   "expected": "[0, 0.0]",
+   "got": [
+    0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "a push of 30 kg over 2 s, 3 s long: entries, the most for the report",
+   "expected": "[0, 0.0]",
+   "got": [
+    0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "5 kg at 0.1 kg/s: one entry, s after the beginning, kg",
+   "expected": "one entry within 65 s, 4 to 5.2 kg",
+   "got": [
+    [
+     41.1
+    ],
+    5.012
+   ],
+   "ok": true
+  },
+  {
+   "check": "5 kg at once: one entry, s after it, kg",
+   "expected": "one entry within 30 s, 4.5 to 5.2 kg",
+   "got": [
+    [
+     12.1
+    ],
+    5.017
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

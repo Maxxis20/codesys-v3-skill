@@ -59,6 +59,8 @@ VAR
     OwnP : FB_OWN;
     nWhy : INT;
     nFault : INT;
+    xFull1 : BOOL; // the product tank is at its high-high level, or nobody knows
+    xFull2 : BOOL;
     xOpen : BOOL;
     xDev : BOOL;
     rOld : REAL;
@@ -103,6 +105,8 @@ F_AnaPins(A := L1, Hi_ := 3300.0, Filt := 2.0, HH := 2950.0, H := 2800.0, L := -
 F_AnaPins(A := L2, Hi_ := 3300.0, Filt := 2.0, HH := 2950.0, H := 2800.0, L := -10.0, LL := -20.0, Hy := 10.0);
 L1(Raw := L1Ma, TS := Tm.TS);
 L2(Raw := L2Ma, TS := Tm.TS);
+xFull1 := L1.AlmHH OR L1.Bad;
+xFull2 := L2.AlmHH OR L2.Bad;
 Room1 := 3000.0 - L1.Pv;
 Room2 := 3000.0 - L2.Pv;
 xDev := XvP1.Fault OR XvP2.Fault OR Pmp.Fault OR Pmp.Tripped OR OutFault OR KgBad OR L1.Bad OR L2.Bad;
@@ -158,6 +162,8 @@ ELSIF DoseOn THEN
     nFault := 8;
 ELSIF NOT RetShut AND Seq.nStep >= 3 AND Seq.nStep <= 5 THEN // in step 2 the return of a CIP that has just ended may still be closing
     nFault := 8;
+ELSIF Seq.nStep >= 2 AND Seq.nStep <= 5 AND SEL(Ph.P1 = 1.0, xFull2, xFull1) THEN // somebody else fills it too
+    nFault := 17;
 ELSIF tIdle >= 10.0 OR (Seq.nStep = 2 AND Seq.rTime >= 20.0) THEN // a valve does not open: 8 s of travel and a reserve
     nFault := 1;
 END_IF
@@ -172,19 +178,19 @@ Waiting := Seq.nStep = 1 AND NOT RouteMine;
 
 xOpen := RouteMine AND ((Ph.Going AND Seq.nStep >= 2 AND Seq.nStep <= 5) OR (Ph.State = 2 AND PmpRun)); // on a hold the valves wait for the pump
 OutWant := xOpen;
-Own1(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := XvP1.OpMode, Want := XvP1.OpOpen, Healthy := RetShut AND NOT Soiled AND NOT xLock, Dev := CFG.dvRoute1, MT := Tm.MT, Evt := Evt);
+Own1(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := XvP1.OpMode, Want := XvP1.OpOpen, Healthy := NOT xFull1 AND RetShut AND NOT Soiled AND NOT xLock, Dev := CFG.dvRoute1, MT := Tm.MT, Evt := Evt);
 XvP1.OpMode := Own1.Q;
-Own2(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := XvP2.OpMode, Want := XvP2.OpOpen, Healthy := RetShut AND NOT Soiled AND NOT xLock, Dev := CFG.dvRoute2, MT := Tm.MT, Evt := Evt);
+Own2(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := XvP2.OpMode, Want := XvP2.OpOpen, Healthy := NOT xFull2 AND RetShut AND NOT Soiled AND NOT xLock, Dev := CFG.dvRoute2, MT := Tm.MT, Evt := Evt);
 XvP2.OpMode := Own2.Q;
 F_VlvPins(V := XvP1, Trav := 15.0);
 F_VlvPins(V := XvP2, Trav := 15.0);
-XvP1(AutoCmd := xOpen AND Ph.P1 = 1.0, ZSO := F1o, ZSC := F1c, Ilk1 := RetShut, Ilk2 := NOT Soiled AND NOT xLock, TS := Tm.TS);
-XvP2(AutoCmd := xOpen AND Ph.P1 = 2.0, ZSO := F2o, ZSC := F2c, Ilk1 := RetShut, Ilk2 := NOT Soiled AND NOT xLock, TS := Tm.TS);
+XvP1(AutoCmd := xOpen AND Ph.P1 = 1.0, ZSO := F1o, ZSC := F1c, Ilk1 := RetShut, Ilk2 := NOT Soiled AND NOT xLock, Ilk3 := NOT xFull1, TS := Tm.TS);
+XvP2(AutoCmd := xOpen AND Ph.P1 = 2.0, ZSO := F2o, ZSC := F2c, Ilk1 := RetShut, Ilk2 := NOT Soiled AND NOT xLock, Ilk3 := NOT xFull2, TS := Tm.TS);
 Shut := fb1c.Q AND fb2c.Q AND NOT XvP1.OpenCmd AND NOT XvP2.OpenCmd;
-OwnP(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := Pmp.OpMode, Want := Pmp.OpStart, Healthy := OutOpen AND (fb1o.Q OR fb2o.Q) AND tDry <= 0.0, Dev := CFG.dvPump, MT := Tm.MT, Evt := Evt);
+OwnP(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := Pmp.OpMode, Want := Pmp.OpStart, Healthy := OutOpen AND (fb1o.Q OR fb2o.Q) AND tDry <= 0.0 AND (fb1c.Q OR NOT xFull1) AND (fb2c.Q OR NOT xFull2), Dev := CFG.dvPump, MT := Tm.MT, Evt := Evt);
 Pmp.OpMode := OwnP.Q;
 F_MotPins(M := Pmp);
-Pmp(AutoCmd := Ph.State = 1 AND (Seq.nStep = 4 OR Seq.nStep = 5), RunFb := PmpRun, OvlOk := TRUE, PrcIlk1 := OutOpen AND (fb1o.Q OR fb2o.Q), PrcIlk2 := tDry <= 0.0, TS := Tm.TS);
+Pmp(AutoCmd := Ph.State = 1 AND (Seq.nStep = 4 OR Seq.nStep = 5), RunFb := PmpRun, OvlOk := TRUE, PrcIlk1 := OutOpen AND (fb1o.Q OR fb2o.Q), PrcIlk2 := tDry <= 0.0, PrcIlk3 := (fb1c.Q OR NOT xFull1) AND (fb2c.Q OR NOT xFull2), TS := Tm.TS);
 Ph.Target := 5.0;
 Ph.Actual := Kg;
 Ph.Remain := MAX(Kg - 5.0, 0.0);

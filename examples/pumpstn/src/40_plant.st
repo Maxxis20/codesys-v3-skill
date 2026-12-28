@@ -9,6 +9,7 @@ STRUCT
     Therm : ARRAY[1..3] OF BOOL; // thermal switch open
     NoFb : ARRAY[1..3] OF BOOL; // converter or contactor does not follow
     FbHang : ARRAY[1..3] OF BOOL; // the run feedback hangs, the pump itself does as it is told
+    FbLost : ARRAY[1..3] OF BOOL; // the run feedback is gone, the pump turns on
     Weld : ARRAY[1..3] OF BOOL; // the contactor is welded: the pump turns without a command
     Seal : ARRAY[1..3] OF BOOL;
     LtMode : INT; // 0 good, 1 frozen, 2 3.0 mA, 3 the value of Odd
@@ -181,7 +182,7 @@ FOR i := 1 TO 3 DO
     Io.P[i].Kw := LREAL_TO_REAL(rP);
     Io.P[i].Cur := LREAL_TO_REAL(rP / 0.58890);
     Io.P[i].SpdFb := LREAL_TO_REAL(100.0 * aN[i]);
-    Io.P[i].Fb := Io.P[i].Fb OR Hk.FbHang[i];
+    Io.P[i].Fb := (Io.P[i].Fb OR Hk.FbHang[i]) AND NOT Hk.FbLost[i];
 END_FOR
 
 // well

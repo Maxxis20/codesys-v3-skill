@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27 17:53",
- "library": "DevLib, 1.0.8.0 (Examples)",
+ "date": "2026-12-28 00:17",
+ "library": "DevLib, 1.0.10 (Examples)",
  "sources": "0488dab8a3",
  "test": "T6",
  "what": "model B, set value step of 10 % with Kp 2.0 / Ti 120 s, and after tuning with calm PI",
@@ -2666,7 +2666,7 @@
    ],
    [
     37.0,
-    58.278,
+    58.279,
     60.0,
     29.458
    ],
@@ -3694,7 +3694,7 @@
     208.0,
     59.9,
     60.0,
-    29.969
+    29.97
    ],
    [
     209.0,

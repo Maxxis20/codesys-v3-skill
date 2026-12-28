@@ -12,7 +12,7 @@ ALM = {1: "overflow", 2: "high level", 3: "high float", 4: "no pump", 5: "low fl
 PUMP = {1: "drive", 2: "blocked", 3: "thermal lockout", 4: "thermal trip", 5: "dry run", 6: "capacity 25", 7: "capacity 15", 8: "seal"}
 HK = dict(QIn=-1.0, SetL=-1.0, Storm=False, LtMode=0, CurOdd=False, FlowOdd=False, Odd=0.0, HighFloat=0, LowWire=False, LowHang=False, Meter0=False, MeterErr=False, Mains=False,
           NoGen=False, Volt=False, KF=1.0, LtOff=0.0, DipPump=0, DipAfter=1.0, DipSeen=False)
-HK3 = dict(Rag=0.0, RagStick=False, Therm=False, NoFb=False, FbHang=False, Weld=False, Seal=False)
+HK3 = dict(Rag=0.0, RagStick=False, Therm=False, NoFb=False, FbHang=False, FbLost=False, Weld=False, Seal=False)
 SET = dict(Stop=0.6, SetL=0.9, StartD=1.2, StartA=1.5, StartA2=1.8, HighL=2.1, Kp=200.0, Ti=600.0, MaxStarts=10.0, MinRun=120.0, MinRest=180.0, PdHour=3.0, FlushH=6.0)
 H = 3600.0
 
@@ -1764,3 +1764,58 @@ def B23(r):
     r.run(3 * H)
     now = (clean() - n0, round(r.get("Hk.Rag[1]"), 2))
     r.ok("a blocked pump is cleaned as before the writes, the well stays low", now == ref and r.get("W.LMax") < 1.6, high=r.get("W.LMax"), cleanings_rag=str(now))
+
+
+@case(3, "the run feedback of a pump that turns is missing for 0.5 and 2 s: beside the same hours without it")
+def B24(r):
+    def hour(gap):
+        """one hour with a pump that holds the level; the feedback goes 90 s after the start, while the speed still comes down. Speeds, starts of the pump"""
+        r.fresh(q=20.0)
+        i = 1                                                # always Pump01, with a converter: Pump03 has none
+        for k in 2, 3:
+            r.put(f"Sta.P[{k}].OpMode", 0)
+        r.run(H, kind=1)
+        r.run(90)
+        n0, seen = r.st(f"P[{i}].Starts"), []
+        r.hk(**{f"FbLost_{i}": gap > 0})
+        r.run(gap or 0.5)
+        lost = not r.st(f"P[{i}].Io.Fb")
+        r.hk(**{f"FbLost_{i}": False})
+        for _ in range(60):
+            r.run(5)
+            seen.append(r.st("Speed"))
+        return i, lost, seen, r.st(f"P[{i}].Starts") - n0, r.st(f"P[{i}].Run"), r.alarms()
+    hour(0)                                                  # not judged: the first run of a day may be the flush, at full speed
+    _, _, ref, n, runs, alarms = hour(0)
+    r.ok("without it: one pump holds the level, its speed is on the move", runs and n == 0 and not alarms and max(ref) - min(ref) > 5.0, starts=n, slowest=min(ref), fastest=max(ref))
+    for gap in 0.5, 2.0:
+        _, lost, seen, n, runs, alarms = hour(gap)
+        up, dn = max(a - b for a, b in zip(seen, ref)), min(a - b for a, b in zip(seen, ref))
+        r.ok(f"missing for {gap} s: the station saw it, the pump runs on, no start is counted, no alarm", lost and runs and n == 0 and not alarms, saw=lost, starts=n, alarms=str(sorted(alarms)))
+        r.ok(f"missing for {gap} s: the speed within 1 % of the hour without it", up < 1.0 and dn > -1.0, above=up, below=dn)
+
+
+@case(2, "a client writes 0 into the step timer of the cleaning again and again, while it turns backwards, and while it flushes")
+def B25(r):
+    for step in "Backwards", "FlushIt":
+        r.fresh(q=20.0)
+        i = 1                                                # always Pump01, with a converter: Pump03 has none
+        for k in 2, 3:
+            r.put(f"Sta.P[{k}].OpMode", 0)
+        r.run(H, kind=1)
+        r.run(60)
+        r.hk(**{f"Rag_{i}": 1.0})
+        r.run(H, kind=3)
+        for _ in range(120):
+            r.run(1)
+            if r.st(f"P[{i}].fbClean.{step}._x"):
+                break
+        reached, busy = r.st(f"P[{i}].fbClean.{step}._x"), 0.0
+        while r.st(f"P[{i}].Busy") and busy < 400.0:         # 400 s: far over the 130 s that a cleaning may take
+            r.put(f"Sta.P[{i}].fbClean.ET", 0.0)
+            busy += r.run(2)
+        r.ok(f"held in {step}: ended by the limit of the whole cleaning", reached and 20.0 < busy < 150.0, reached=reached, busy_on=busy)
+        r.run(30)
+        r.ok(f"held in {step}: no pump turns backwards", not any(r.st(f"P[{k}].Cmd.Rev") for k in (1, 2, 3)))
+        r.run(H)
+        r.ok(f"held in {step}: an hour later the well is under control", r.st("L") < 1.6, level=r.st("L"))

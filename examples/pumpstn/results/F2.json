@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "inflow equal to the pumped flow, all pumps running, 2 h",
  "checks": [
   {
@@ -15,9 +15,9 @@
   }
  ],
  "log": [
-  "    46.0 s  1.207 m  start Pump01",
-  "   178.0 s  1.502 m  start Pump02",
-  "   493.5 s  1.801 m  start Pump03",
+  "    46.0 s  1.207 m  start Pump03",
+  "   178.0 s  1.502 m  start Pump01",
+  "   493.5 s  1.801 m  start Pump02",
   "   793.5 s  1.972 m  alarm storm"
  ],
  "verdict": "pass"

@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27 17:53",
- "library": "DevLib, 1.0.8.0 (Examples)",
+ "date": "2026-12-28 00:17",
+ "library": "DevLib, 1.0.10 (Examples)",
  "sources": "0488dab8a3",
  "test": "M6",
  "what": "the proportional band tuner: its memory and an input that nobody passes, at rest and in the relay; the valve gets a number inside 0 to 100 %",

@@ -1,28 +1,28 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "on the generator (one pump allowed) a run feedback hangs, 3 h; that pump Off; its thermal switch open; then a contactor that is really welded",
  "checks": [
   {
    "check": "feedback hangs: no overflow, one pump at a time",
    "ok": true,
    "high": 1.243,
-   "over_m3": 22.565,
+   "over_m3": 2412.842,
    "most": 1
   },
   {
    "check": "and that pump switched Off: no overflow, one pump at a time",
    "ok": true,
    "high": 1.243,
-   "over_m3": 22.565,
+   "over_m3": 2412.842,
    "most": 1
   },
   {
    "check": "and its thermal switch open: no overflow, one pump at a time",
    "ok": true,
    "high": 1.265,
-   "over_m3": 22.565,
+   "over_m3": 2412.842,
    "most": 1
   },
   {
@@ -32,9 +32,9 @@
   }
  ],
  "log": [
-  "     0.5 s  1.560 m  stop Pump01",
-  "     6.0 s  1.562 m  locked Pump01",
-  "     8.0 s  1.563 m  alarm Pump01 drive"
+  "     0.5 s  1.560 m  stop Pump03",
+  "     6.0 s  1.562 m  locked Pump03",
+  "     8.0 s  1.563 m  alarm Pump03 drive"
  ],
  "verdict": "pass"
 }

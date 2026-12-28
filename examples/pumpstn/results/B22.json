@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "a flood of 2000 l/s over the weir, level 3.76 m",
  "checks": [
   {
@@ -13,17 +13,17 @@
    "check": "the inflow is known",
    "ok": true,
    "known": true,
-   "inflow": 1999.919
+   "inflow": 2000.076
   },
   {
    "check": "spoiled: the last inflow is kept",
    "ok": true,
-   "inflow": 1999.919
+   "inflow": 2000.076
   },
   {
    "check": "and it is known again",
    "ok": true,
-   "inflow": 2000.104
+   "inflow": 2000.076
   }
  ],
  "log": [

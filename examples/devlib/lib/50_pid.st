@@ -66,6 +66,10 @@ VAR
     rLast : REAL; // the output of the last call. The pins are written at the end and never read back: a client may have written them
     rLast2 : REAL := -1.0; // its second and third copy; -1 = not written yet
     rLast3 : REAL := -1.0;
+    rOut1 : REAL := -1.0; // the outputs of the two calls before it; -1 = not written yet. An output that is held through a bad PV is the middle one of the three: the last value before a sensor fails is often wild
+    rOut2 : REAL := -1.0;
+    rPv1 : REAL := 1.0E30; // the PV of the two calls before, 1E30 = there was no good one. PID starts with the middle one of three good values in a row, and waits for them
+    rPv2 : REAL := 1.0E30;
     rSimX : LREAL;
     rI : LREAL;
     rI2 : LREAL; // three more copies
@@ -119,6 +123,13 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     rTi : REAL;
     rTgt : REAL;
     rStep : REAL;
+    xWait : BOOL; // PID is asked for, and three good values in a row are not there yet
+    xBegin : BOOL; // PID begins in this call
+    tLast : REAL; // output of the last call
+    tOut1 : REAL;
+    tPv1 : REAL;
+    tPv2 : REAL;
+    tPvErr : REAL; // the PV that the error is made of
     tErr : REAL; // the block's memory and outputs, for one call
     tOut : REAL;
     tSp : REAL;
@@ -353,7 +364,23 @@ ELSE
 END_IF
 tSp := LREAL_TO_REAL(tRamp);
 
-tErr := (tPvUsed - tSp) / rSpan * SEL(tDir, -100.0, 100.0);
+tLast := tOut;
+tPv1 := rPv1;
+tPv2 := rPv2;
+xBegin := nMode >= 2 AND NOT tTrkOn AND NOT xBad AND NOT xWas;
+xWait := xBegin AND NOT (LibNum(ADR(tPv1)) AND LibNum(ADR(tPv2)));
+xBegin := xBegin AND NOT xWait;
+tPvErr := tPvUsed;
+IF xBegin THEN
+    tPvErr := LREAL_TO_REAL(LibMid(tPvUsed, tPv1, tPv2));
+END_IF
+rPv2 := tPv1;
+rPv1 := tPvUsed;
+IF xBad THEN
+    rPv1 := 1.0E30;
+    rPv2 := 1.0E30;
+END_IF
+tErr := (tPvErr - tSp) / rSpan * SEL(tDir, -100.0, 100.0);
 // what the derivative can be at this gain. Outside of it somebody has written it, or the gain was much larger before
 rBig := REAL_TO_LREAL(rKp) * MAX(ABS(tErr), REAL#100.0);
 IF ABS(tDer) > 20.0 * rBig THEN
@@ -366,19 +393,29 @@ IF tTd > 0.0 AND NOT xBad THEN
 ELSE
     tDer := 0.0;
 END_IF
-tXOld := tPvUsed;
+tXOld := tPvErr;
 
 // output by priority
 Trk := tTrkOn;
 tForced := xBad AND nMode >= 2 AND NOT tTrkOn;
-xPid := nMode >= 2 AND NOT tTrkOn AND NOT tForced;
+xPid := nMode >= 2 AND NOT tTrkOn AND NOT tForced AND NOT xWait;
 IF tTrkOn THEN
     tU := tOut;
     IF xTrkNum THEN
         tU := LIMIT(0.0, tTrkVal, 100.0);
     END_IF
 ELSIF tForced THEN
-    tU := SEL(BadAct = 1, tOut, LIMIT(0.0, tSafeOut, 100.0));
+    tU := LIMIT(0.0, tSafeOut, 100.0);
+    IF BadAct <> 1 THEN
+        tU := tOut;
+        tOut1 := rOut1;
+        tOut2 := rOut2;
+        IF xWas AND LibNum(ADR(tOut1)) AND LibNum(ADR(tOut2)) AND_THEN tOut1 >= 0.0 AND_THEN tOut2 >= 0.0 AND_THEN tOut1 <= 100.0 AND_THEN tOut2 <= 100.0 THEN // the first call of the hold
+            tU := LibMid(tOut, tOut1, tOut2);
+        END_IF
+    END_IF
+ELSIF xWait THEN
+    tU := tOut; // two calls at most, unless the measurement is bad again and again
 ELSIF NOT xPid THEN
     IF tOpOut < 0.0 OR tOpOut > 100.0 THEN
         tOpOut := LIMIT(0.0, tOpOut, 100.0);
@@ -402,6 +439,8 @@ AtLim := xPid AND (tU >= rOutHi - 0.0001 OR tU <= rOutLo + 0.0001);
 IF LibNumL(ADR(tU)) THEN // the last look before it is the output
     tOut := LREAL_TO_REAL(tU);
 END_IF
+rOut2 := rOut1;
+rOut1 := tLast;
 rLast := tOut;
 rLast2 := tOut;
 rLast3 := tOut;

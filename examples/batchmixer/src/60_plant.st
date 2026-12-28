@@ -122,6 +122,7 @@ VAR_INPUT
     WtBreak : BOOL; // fault: wire of the load cells
     WtNaN : BOOL; // fault: the input card gives no number
     LtBreak : BOOL; // fault: wires of the levels of the raw tanks
+    LpBreak : BOOL; // fault: wires of the levels of the product tanks
     TtBreak : BOOL; // fault: wire of the vessel temperature
     TtAdd : REAL; // fault: K added to its signal
     AgMute : BOOL; // fault: running and speed feedback of the agitator are missing, it turns
@@ -306,8 +307,8 @@ END_IF
 F.TtMa := SEL(TtBreak, LREAL_TO_REAL(4.0 + 16.0 * (TSens + TtAdd) / 150.0), 0.0);
 F.CtMa := LREAL_TO_REAL(4.0 + 16.0 * Cond / 100.0);
 F.TrMa := LREAL_TO_REAL(4.0 + 16.0 * RetT / 100.0);
-F.L1Ma := LREAL_TO_REAL(4.0 + 16.0 * Tank1 / 3300.0);
-F.L2Ma := LREAL_TO_REAL(4.0 + 16.0 * Tank2 / 3300.0);
+F.L1Ma := SEL(LpBreak, LREAL_TO_REAL(4.0 + 16.0 * Tank1 / 3300.0), REAL#0.0);
+F.L2Ma := SEL(LpBreak, LREAL_TO_REAL(4.0 + 16.0 * Tank2 / 3300.0), REAL#0.0);
 F.OutZso := VOut.Zso;
 F.OutZsc := VOut.Zsc;
 F.P1Zso := VP1.Zso;

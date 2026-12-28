@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "a hold comes while a converter pump and the young fixed pump run",
  "checks": [
   {
@@ -12,16 +12,16 @@
    "check": "the fixed pump stopped, the converter pump goes on",
    "ok": true,
    "stops": [
-    371.5
+    371.0
    ],
-   "level": 1.593
+   "level": 1.592
   }
  ],
  "log": [
   "    51.0 s  1.206 m  start Pump01",
-  "   251.0 s  1.502 m  start Pump03",
-  "   286.5 s  1.521 m  alarm hold",
-  "   371.5 s  1.544 m  stop Pump03"
+  "   250.5 s  1.501 m  start Pump03",
+  "   286.0 s  1.520 m  alarm hold",
+  "   371.0 s  1.543 m  stop Pump03"
  ],
  "verdict": "pass"
 }

@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 21:09",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:24",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "N5",
  "what": "STOP and ABORT in the coarse feed in the moment the scale fails, and 1 s later: broken wire, no number, restless",
  "pass": true,
@@ -16,7 +16,7 @@
   {
    "check": "WtBreak, command 4, 0 s: booked",
    "expected": "94.5994 +- 3",
-   "got": 94.086,
+   "got": 93.521,
    "ok": true
   },
   {
@@ -76,7 +76,7 @@
   {
    "check": "WtBreak, command 5, 0 s: booked",
    "expected": "94.8615 +- 3",
-   "got": 94.323,
+   "got": 93.729,
    "ok": true
   },
   {
@@ -136,7 +136,7 @@
   {
    "check": "WtNaN, command 4, 0 s: booked",
    "expected": "94.9276 +- 3",
-   "got": 94.423,
+   "got": 93.857,
    "ok": true
   },
   {
@@ -196,7 +196,7 @@
   {
    "check": "WtNaN, command 5, 0 s: booked",
    "expected": "94.6342 +- 3",
-   "got": 94.087,
+   "got": 93.512,
    "ok": true
   },
   {

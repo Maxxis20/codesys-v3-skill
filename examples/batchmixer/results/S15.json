@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:50",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:52",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "S15",
  "what": "TEMP: where the output starts, 800 kg from 45 to 75 degC: first start of all, after a phase at 15 degC, after a phase at 85 degC, after a hold with the heating off",
  "pass": true,
@@ -64,7 +64,7 @@
   {
    "check": "after a hold with the heating off: output 1 s later (50 = neither heating nor cooling)",
    "expected": "50 +- 7 %",
-   "got": 50.346,
+   "got": 50.344,
    "ok": true
   },
   {
@@ -76,7 +76,7 @@
   {
    "check": "after a hold with the heating off: higher after 5 min by",
    "expected": "> 2 K",
-   "got": 3.609,
+   "got": 3.608,
    "ok": true
   }
  ],

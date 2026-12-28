@@ -204,6 +204,8 @@ Writes.T[4]();
 Writes.T[5]();
 Writes.T[6]();
 Writes.T[7]();
+Starts.T[1]();
+Starts.T[2]();
 TrendPv := LIC01.PvUsed;
 TrendSp := LIC01.Sp;
 TrendOut := LIC01.Out;

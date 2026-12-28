@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 22:06",
- "library": "DevLib, 1.0.9.0 (Examples)",
- "sources": "5077f0b1d8",
- "lib_sources_sha256": "073c934d952b1fc7",
+ "date": "2026-12-28 00:46",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "5a61b38e40",
+ "lib_sources_sha256": "5473608cf952a653",
  "stimulus": "output at OutHi for 300 s by a fixed error, then reversed; TS 1.0 from the test: about ten times real time",
  "samples": [],
  "checks": [
@@ -18,7 +18,7 @@
   {
    "check": "at the limit",
    "ok": true,
-   "after_s": 81.0,
+   "after_s": 2.0,
    "allowed_s": [
     0,
     120
@@ -29,7 +29,7 @@
    "ok": true,
    "seen": {
     "Out": 80.0,
-    "rI": 19.999998728434264
+    "rI": 40.50000003178914
    }
   },
   {

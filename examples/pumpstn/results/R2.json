@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "Station 2: meter reads 0 at 49 l/s, the well falls slowly; then a pump that is really blocked",
  "checks": [
   {
@@ -11,8 +11,8 @@
   {
    "check": "the volume goes on from the pressure, within 8 % with a main 10 % and pumps 5 % off",
    "ok": true,
-   "counted_m3": 373.044,
-   "true_m3": 355.683
+   "counted_m3": 373.042,
+   "true_m3": 355.681
   },
   {
    "check": "a blocked pump is still found",
@@ -21,24 +21,18 @@
   }
  ],
  "log": [
-  "   181.0 s  1.202 m  start Pump02",
-  "   242.0 s  1.204 m  stop Pump02",
-  "   242.0 s  1.204 m  cleaning Pump02",
-  "   258.0 s  1.231 m  start Pump02",
-  "   268.0 s  1.247 m  stop Pump02",
-  "   273.0 s  1.256 m  start Pump02",
-  "   364.0 s  1.249 m  stop Pump02",
-  "   364.0 s  1.249 m  cleaning Pump02",
-  "   380.0 s  1.276 m  start Pump02",
-  "   390.0 s  1.292 m  stop Pump02",
-  "   395.0 s  1.301 m  start Pump02",
-  "   486.0 s  1.292 m  stop Pump02",
-  "   486.0 s  1.292 m  cleaning Pump02",
-  "   502.0 s  1.319 m  start Pump02",
-  "   512.0 s  1.335 m  stop Pump02",
-  "   517.0 s  1.344 m  start Pump02",
-  "   607.5 s  1.334 m  stop Pump02",
-  "   607.5 s  1.334 m  locked Pump02"
+  "   181.5 s  1.202 m  start Pump03",
+  "   242.5 s  1.205 m  stop Pump03",
+  "   242.5 s  1.205 m  cleaning Pump03",
+  "   258.5 s  1.231 m  start Pump03",
+  "   349.5 s  1.225 m  stop Pump03",
+  "   349.5 s  1.225 m  cleaning Pump03",
+  "   365.5 s  1.252 m  start Pump03",
+  "   456.5 s  1.245 m  stop Pump03",
+  "   456.5 s  1.245 m  cleaning Pump03",
+  "   472.5 s  1.272 m  start Pump03",
+  "   563.0 s  1.265 m  stop Pump03",
+  "   563.0 s  1.265 m  locked Pump03"
  ],
  "verdict": "pass"
 }

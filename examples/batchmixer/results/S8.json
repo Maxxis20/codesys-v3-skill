@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:50",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:52",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "S8",
  "what": "one wrong reading of the scale: while a dose settles, in the feed, and while the agitator works at 140 kg",
  "pass": true,

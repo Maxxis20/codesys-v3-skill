@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27 17:53",
- "library": "DevLib, 1.0.8.0 (Examples)",
+ "date": "2026-12-28 00:17",
+ "library": "DevLib, 1.0.10 (Examples)",
  "sources": "0488dab8a3",
  "test": "T12b",
  "what": "model A as cooling: direct acting controller, plant gain -1",

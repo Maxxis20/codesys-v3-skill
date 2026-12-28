@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "outputs of the step charts written once: supply, generator, cleaning",
  "checks": [
   {
@@ -35,23 +35,23 @@
  ],
  "log": [
   "   113.5 s  1.203 m  start Pump01",
-  "  1072.5 s  0.600 m  stop Pump01",
+  "  1072.5 s  0.599 m  stop Pump01",
   "  1298.5 s  1.202 m  start Pump02",
-  "  2256.0 s  0.600 m  stop Pump02",
-  "  2482.0 s  1.202 m  start Pump03",
-  "  2807.0 s  0.598 m  stop Pump03",
-  "  3033.5 s  1.202 m  start Pump01",
-  "  3990.5 s  0.600 m  stop Pump01",
-  "  4216.5 s  1.202 m  start Pump02",
-  "  4880.5 s  0.599 m  stop Pump02",
-  "  5107.0 s  1.203 m  start Pump03",
-  "  5432.5 s  0.598 m  stop Pump03",
-  "  5659.5 s  1.203 m  start Pump01",
-  "  6618.5 s  0.600 m  stop Pump01",
-  "  6844.5 s  1.203 m  start Pump02",
-  "  7438.0 s  0.780 m  stop Pump02",
-  "  7448.0 s  0.807 m  alarm mains",
-  "  7559.5 s  1.104 m  start Pump03"
+  "  2258.0 s  0.599 m  stop Pump02",
+  "  2484.0 s  1.202 m  start Pump03",
+  "  2809.0 s  0.598 m  stop Pump03",
+  "  3035.5 s  1.202 m  start Pump01",
+  "  3993.0 s  0.600 m  stop Pump01",
+  "  4219.0 s  1.202 m  start Pump02",
+  "  5178.5 s  0.599 m  stop Pump02",
+  "  5405.0 s  1.203 m  start Pump03",
+  "  5730.5 s  0.598 m  stop Pump03",
+  "  5957.0 s  1.202 m  start Pump01",
+  "  6915.5 s  0.600 m  stop Pump01",
+  "  7141.5 s  1.202 m  start Pump02",
+  "  7438.0 s  0.937 m  stop Pump02",
+  "  7448.0 s  0.963 m  alarm mains",
+  "  7559.5 s  1.261 m  start Pump03"
  ],
  "verdict": "pass"
 }

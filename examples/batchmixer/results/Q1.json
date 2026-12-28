@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:40",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:22",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "Q1",
  "what": "STOP 3 s after a blocked valve was opened by hand; STOP while a good dose by hand runs on top of 20 kg poured in",
  "pass": true,

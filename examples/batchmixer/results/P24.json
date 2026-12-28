@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-28 03:58",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
+ "test": "P24",
+ "what": "a batch is stopped with an open weight question, and the power goes in the one pass before the batch report has the entry",
+ "pass": true,
+ "plant_s": 92,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "before: asked; broken off, nothing in the report yet",
+   "expected": "[3, [True, 0]]",
+   "got": [
+    3,
+    [
+     true,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "the report has it, once",
+   "expected": "[1, 4]",
+   "got": [
+    1,
+    4
+   ],
+   "ok": true
+  },
+  {
+   "check": "with its weights",
+   "expected": "20 +- 1",
+   "got": 19.993,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

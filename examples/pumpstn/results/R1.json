@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "all thermal switches read open for one pass; then open while there is no voltage",
  "checks": [
   {
@@ -28,7 +28,7 @@
   "   308.5 s  1.796 m  gone  no voltage",
   "   369.0 s  2.038 m  start Pump03",
   "   399.0 s  2.050 m  start Pump01",
-  "   429.0 s  2.004 m  start Pump02",
+  "   429.0 s  2.005 m  start Pump02",
   "   509.0 s  1.842 m  stop Pump01",
   "   509.0 s  1.842 m  locked Pump01",
   "   511.0 s  1.839 m  alarm Pump01 thermal trip",
@@ -39,7 +39,7 @@
   "   690.0 s  2.226 m  start Pump03",
   "   768.5 s  2.200 m  stop Pump03",
   "   768.5 s  2.200 m  gone  mains",
-  "   794.0 s  2.302 m  alarm high float",
+  "   793.5 s  2.300 m  alarm high float",
   "   830.5 s  2.448 m  start Pump02",
   "   860.5 s  2.458 m  start Pump03",
   "   968.5 s  2.269 m  stop Pump02",

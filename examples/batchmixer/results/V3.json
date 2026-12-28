@@ -1,9 +1,9 @@
 {
- "date": "2026-12-27 20:19",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:54",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "V3",
- "what": "the scale fails: the agitator by hand and in a phase, and both cleaning pumps by hand, work on no old weight",
+ "what": "the scale fails: the agitator and the supply pump of the cleaning, both by hand, work on no old weight",
  "pass": true,
  "plant_s": 18,
  "checks": [

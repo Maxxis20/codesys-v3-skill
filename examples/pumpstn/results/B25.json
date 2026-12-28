@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
+ "stimulus": "a client writes 0 into the step timer of the cleaning again and again, while it turns backwards, and while it flushes",
+ "checks": [
+  {
+   "check": "held in Backwards: ended by the limit of the whole cleaning",
+   "ok": true,
+   "reached": true,
+   "busy_on": 116.0
+  },
+  {
+   "check": "held in Backwards: no pump turns backwards",
+   "ok": true
+  },
+  {
+   "check": "held in Backwards: an hour later the well is under control",
+   "ok": true,
+   "level": 1.135
+  },
+  {
+   "check": "held in FlushIt: ended by the limit of the whole cleaning",
+   "ok": true,
+   "reached": true,
+   "busy_on": 100.0
+  },
+  {
+   "check": "held in FlushIt: no pump turns backwards",
+   "ok": true
+  },
+  {
+   "check": "held in FlushIt: an hour later the well is under control",
+   "ok": true,
+   "level": 1.02
+  }
+ ],
+ "log": [
+  "   113.5 s  1.203 m  start Pump01",
+  "   204.5 s  1.149 m  stop Pump01",
+  "   204.5 s  1.149 m  cleaning Pump01",
+  "   220.5 s  1.192 m  start Pump01",
+  "   230.5 s  1.219 m  stop Pump01",
+  "   235.5 s  1.232 m  start Pump01"
+ ],
+ "verdict": "pass"
+}

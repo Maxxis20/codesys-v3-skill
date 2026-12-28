@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 22:06",
- "library": "DevLib, 1.0.9.0 (Examples)",
- "sources": "5077f0b1d8",
- "lib_sources_sha256": "073c934d952b1fc7",
+ "date": "2026-12-28 00:46",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "5a61b38e40",
+ "lib_sources_sha256": "5473608cf952a653",
  "stimulus": "1E11 and -1E11 into the filter, FiltT 60 s, with a good and with a bad signal",
  "samples": [],
  "checks": [
@@ -56,7 +56,7 @@
    "check": "while the signal is bad: inside what the transmitter can show",
    "ok": true,
    "seen": {
-    "Pv": 106.25
+    "Pv": 50.0
    }
   },
   {
@@ -116,7 +116,7 @@
    "check": "while the signal is bad: inside what the transmitter can show",
    "ok": true,
    "seen": {
-    "Pv": -2.500000476837158
+    "Pv": 50.0
    }
   },
   {

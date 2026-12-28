@@ -124,6 +124,16 @@ IF LibNumL(ADR(rOne)) THEN
 END_IF
 END_FUNCTION
 
+// the middle one of three: one wrong value among them does nothing
+FUNCTION INTERNAL LibMid : LREAL
+VAR_INPUT
+    rA : LREAL;
+    rB : LREAL;
+    rC : LREAL;
+END_VAR
+LibMid := MAX(MIN(rA, rB), MIN(MAX(rA, rB), rC));
+END_FUNCTION
+
 // Takes a parameter over for this call. The pin is read ONCE, that copy is checked, and the block calculates with nothing but the copy (pUse, a VAR_TEMP that
 // no client can reach): a client may write the pin at any moment, also between a check and the use. No number: the last good one is taken and put back
 // into the pin. xLim, for a limit or a delay: one that is only too large to calculate with, but a number, becomes 1E12 with its sign. A limit that

@@ -1,5 +1,6 @@
 """restart.sh: power loss (test 17 of the first task and the weight question over a restart). Two rounds of four lanes: round A in whole batches and a cleaning, round
-B in single doses, round C while something is being broken off, rounds D and E in each step of a dose. test_<round>_before_L<lane> brings a copy of the unit into the middle of something, then the soft PLC is stopped and started, then
+B in single doses, round C while something is being broken off, rounds D and E in each step of a dose, round F in the one pass behind an answer or a command (the copies stand still between two
+steps of a test, so the PLC stops in just that pass). test_<round>_before_L<lane> brings a copy of the unit into the middle of something, then the soft PLC is stopped and started, then
 test_<round>_after_L<lane> judges what is left and lets the operator go on."""
 import json
 import sys
@@ -30,6 +31,8 @@ def pair(rnd, lane, name, text):
             if p.get("G.nCycle") >= d["nCycle"]:
                 raise Fail("the PLC was not restarted in between")
             r = Rig(p, lane, name, text, cold=False)
+            if hasattr(c, "first"):                          # faults of the model that a restart forgets: back before its first pass
+                c.first(r)
             r.run(0.2)
             r.same("outputs after the restart", [x for x in OUTS if r.g("U.Cmd." + x)], [])
             c.after(r, d)
@@ -354,3 +357,76 @@ step_of(6, "P17", 1, "E", "in a pulse", to_step(6, 0.4, leak))
 step_of(7, "P18", 2, "E", "while the operator is asked", decide)
 step_of(9, "P19", 3, "E", "while it settles after a RESTART", resettle)
 step_of(2, "P20", 4, "E", "in the coarse feed", to_step(2, 5))
+
+
+
+def answered(answer, name, lane, text):
+    """a weight question is answered, then RESTART; the power goes in the very pass in which RESTARTING turns into RUNNING"""
+    @pair("F", lane, name, f"power loss in the one pass in which a RESTART turns into RUNNING, after the question was answered with '{text}'")
+    class _:
+        def before(r):
+            coarse(r); r.cmd("DoseA", HOLD); r.run(15)
+            if answer == INVESSEL:
+                r.w("Pl.Mass", r.g("Pl.Mass") + 20.0)
+            else:
+                r.w("Pl.WJump", 20.0)
+            r.run(15); r.cmd("DoseA", RESTART); r.run(1)
+            asked = r.g("U.DoseA.nHold")
+            r.cmd("DoseA", answer); r.w("U.DoseA.Ph.OpCmd", RESTART)
+            r.until(lambda: r.state("DoseA") == RUNNING, 10, 0.1)
+            return {"asked": asked, "met": [r.state("DoseA"), r.g("U.DoseA.nHold")]}
+
+        def first(r):
+            if answer == SCALEWRONG:
+                r.w("Pl.WJump", 20.0)
+
+        def after(r, d):
+            r.same("before: asked, answered, and the pass is met", [d["asked"], d["met"]], [3, [RUNNING, 0]])
+            r.run(20)
+            r.same("HELD, power loss, no question", [r.state("DoseA"), r.g("U.DoseA.Ph.HoldCause"), r.g("U.DoseA.nHold")], [HELD, 7, 2])
+            r.cmd("DoseA", RESTART); r.run(1)
+            r.same("RESTART: not asked again", r.g("U.DoseA.nHold") != 3, True)
+            end(r); r.same("end", r.state("DoseA"), COMPLETE)
+            r.near("booked once", r.g("U.DoseA.Ph.WgAdd" if answer == INVESSEL else "U.DoseA.Ph.WgOff"), 20, 1.5)
+            r.near("in the vessel", r.g("Pl.Mass"), 300, 2.5)
+
+
+answered(INVESSEL, "P21", 1, "it is in the vessel")
+answered(SCALEWRONG, "P22", 2, "the scale is wrong")
+
+
+@pair("F", 3, "P23", "power loss while a STOP waits for a dosing valve that hangs open at a third, the scale is broken; both faults are still there afterwards")
+class P23:
+    def before(r):
+        d = {"s": spare(r), "t": r.g("U.DoseA.Tot")}
+        coarse(r)
+        r.w("Pl.WtBreak", True); r.w("Pl.VC[1].StuckPos", 0.3); r.w("Pl.VC[1].Stuck", 3)
+        r.cmd("DoseA", STOP); r.run(15)
+        return dict(d, state=r.state("DoseA"))
+
+    def first(r):
+        r.w("Pl.WtBreak", True); r.w("Pl.VC[1].StuckPos", 0.3); r.w("Pl.VC[1].Stuck", 3)
+
+    def after(r, d):
+        r.same("before: STOPPING", d["state"], STOPPING)
+        m = r.g("Pl.Mass"); r.run(60)
+        r.check("a minute after the restart, 0.9 kg/s still come: nothing is final", f"state {STOPPING}, more than 40 kg came", [r.state("DoseA"), r.g("Pl.Mass") - m], r.state("DoseA") == STOPPING and r.g("Pl.Mass") - m > 40)
+        r.same("the alarm of the valve is there again", field(r, "U.DoseA.AlmOpen"), True)
+        r.w("Pl.VC[1].Stuck", 0); r.run(25); r.same("the valve shuts: STOPPED", r.state("DoseA"), STOPPED)
+        r.near("used from the raw tank", r.g("U.DoseA.Tot") - d["t"], d["s"] - spare(r), 6)
+
+
+@pair("F", 4, "P24", "a batch is stopped with an open weight question, and the power goes in the one pass before the batch report has the entry")
+class P24:
+    def before(r):
+        batch(r, 2); r.until(lambda: r.g("U.DoseA.Net") > 80, 60)
+        b.pcmd(r, HOLD); r.run(15); r.w("Pl.Mass", r.g("Pl.Mass") + 20.0); r.run(15); b.pcmd(r, RESTART); r.run(3)
+        asked = r.g("U.DoseA.nHold")
+        r.w("U.Proc.Ph.OpCmd", STOP); r.until(lambda: r.g("U.DoseA.Ph.Undecided"), 30, 0.1)
+        return {"asked": asked, "met": [r.g("U.DoseA.Ph.Undecided"), r.g("U.Proc.Rep.nDec")]}
+
+    def after(r, d):
+        r.same("before: asked; broken off, nothing in the report yet", [d["asked"], d["met"]], [3, [True, 0]])
+        r.run(20)
+        r.same("the report has it, once", [r.g("U.Proc.Rep.nDec"), r.g("U.Proc.Rep.aD[1].What")], [1, 4])
+        r.near("with its weights", r.g("U.Proc.Rep.aD[1].KgScale") - r.g("U.Proc.Rep.aD[1].KgHeld"), 20, 1)

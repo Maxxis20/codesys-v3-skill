@@ -123,6 +123,7 @@ CASE Cause OF
     14: F_CauseText := 'the weight changed';
     15: F_CauseText := 'a step was changed from outside';
     16: F_CauseText := 'the measured value does not come to rest';
+    17: F_CauseText := 'the product tank is full';
 ELSE
     F_CauseText := '';
 END_CASE

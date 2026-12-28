@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "converter pump beside the fixed one",
  "checks": [
   {
@@ -17,11 +17,11 @@
  ],
  "log": [
   "    60.0 s  1.204 m  start Pump02",
-  "   765.5 s  1.500 m  start Pump03",
-  "  2337.0 s  0.599 m  stop Pump02",
+  "   766.0 s  1.501 m  start Pump03",
+  "  2337.0 s  0.600 m  stop Pump02",
   "  2342.0 s  0.602 m  stop Pump03",
-  "  2461.0 s  1.204 m  start Pump01",
-  "  3166.0 s  1.501 m  start Pump02"
+  "  2461.0 s  1.205 m  start Pump01",
+  "  3164.5 s  1.500 m  start Pump02"
  ],
  "verdict": "pass"
 }

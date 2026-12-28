@@ -55,6 +55,7 @@ class Chain(s.Rig):
         self.put("RunTo", self.now())
         self.settle()
         for n in (1, 2, 3):
+            self.put(f"Watch[{n}].OnlyAlarms", False)        # a run that lost its connection may have left it on
             self.hk(n, **s.HK)
             for k, v in s.HK3.items():
                 self.hk(n, **{f"{k}_{i}": v for i in (1, 2, 3)})

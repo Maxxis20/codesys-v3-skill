@@ -89,6 +89,7 @@ END_VAR
 VAR
     M : LibMotor;
     fbClean : SEQ_Clean;
+    fbLong : FB_Dly; // the whole cleaning takes too long
     nChart : INT; // times that the chart was put back: not exactly one step active
     fbTherm : FB_Dly;
     fbThermOff : FB_Dly;
@@ -325,7 +326,9 @@ IF BOOL_TO_INT(fbClean.Idle._x) + BOOL_TO_INT(fbClean.StopIt._x) + BOOL_TO_INT(f
     fbClean := ChartStart.Clean; // a client has written its step flags
     nChart := MIN(nChart + 1, 30000);
 END_IF
-fbClean(Go := xRagGo, Abort := tOpMode <> 2 OR NOT tReq OR NOT tSupply OR NOT tLowOk OR M.Fault OR tThermLock OR tDryLock OR tBlocked, Vsd := tVsd, Still := NOT tIo.Fb, TS := tTS);
+// the time of the whole cleaning, outside of the chart: a step that is held (a client writes its timer again and again) would keep dry run and dead drive unwatched
+fbLong(X := xBusy1 OR xBusy2, DLY := INT_TO_LREAL(C.rag_stop_max + C.rag_rest + C.rag_rev_time + C.rag_flush_time) + 15.0, TS := tTS); // 5 s for the stand and 10 s in reserve
+fbClean(Go := xRagGo, Abort := fbLong.Q OR tOpMode <> 2 OR NOT tReq OR NOT tSupply OR NOT tLowOk OR M.Fault OR tThermLock OR tDryLock OR tBlocked, Vsd := tVsd, Still := NOT tIo.Fb, TS := tTS);
 tBusy := fbClean.Busy;
 xBusy1 := tBusy;
 xBusy2 := tBusy;

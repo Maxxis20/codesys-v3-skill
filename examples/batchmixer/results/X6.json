@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:31",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:28",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "X6",
  "what": "TEMP: a trip while HELD, set value typed while it works, never warm; AGITATE never at its speed",
  "pass": true,
@@ -51,7 +51,7 @@
      0.0
     ],
     940.0,
-    64.335
+    64.334
    ],
    "ok": true
   },

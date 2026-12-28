@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "the main is shut for 25 min at 10 l/s, then open again; with a good and with a dead transmitter",
  "checks": [
   {
@@ -16,7 +16,7 @@
   {
    "check": "transmitter good: pumping again after the main is open",
    "ok": true,
-   "level": 0.798
+   "level": 0.797
   },
   {
    "check": "transmitter dead: no pump locked for running dry, the well was full",

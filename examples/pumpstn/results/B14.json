@@ -1,20 +1,20 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "README, 'What a client can still do': each row that says a value comes back",
  "checks": [
   {
    "check": "L, a wrong but possible number: right again",
    "ok": true,
-   "was": 1.179,
+   "was": 1.18,
    "now": 1.177
   },
   {
    "check": "Flow, a wrong but possible number: right again",
    "ok": true,
-   "was": 34.994,
-   "now": 35.335
+   "was": 34.897,
+   "now": 35.091
   },
   {
    "check": "Press, a wrong but possible number: right again",
@@ -31,8 +31,8 @@
   {
    "check": "Inflow, a wrong but possible number: right again",
    "ok": true,
-   "was": 20.236,
-   "now": 20.236
+   "was": 20.268,
+   "now": 20.268
   },
   {
    "check": "P[1].Cur, a wrong but possible number: right again",

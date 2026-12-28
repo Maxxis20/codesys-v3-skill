@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:50",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:52",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "S14",
  "what": "TEMP: the sensor 10 K wrong in the very call in which the controller is let go, after a hold with the heating off and at the start of the soak; 5 s later for comparison",
  "pass": true,
@@ -29,10 +29,10 @@
    "check": "after a hold, +10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
-    0.0,
+    0.015,
     0,
     0.0,
-    0.0
+    -0.002
    ],
    "ok": true
   },
@@ -49,10 +49,10 @@
    "check": "after a hold, -10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
-    0.0,
+    0.015,
     0,
     0.0,
-    0.0
+    -0.002
    ],
    "ok": true
   },
@@ -69,7 +69,7 @@
    "check": "after a hold, +10 K 5 s later: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
-    0.802,
+    0.803,
     0,
     0.105,
     0.0
@@ -80,10 +80,10 @@
    "check": "start of the soak, +10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
-    0.016,
+    0.047,
     0,
-    0.001,
-    -0.0
+    0.003,
+    -0.001
    ],
    "ok": true
   },
@@ -91,10 +91,10 @@
    "check": "start of the soak, -10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
-    0.016,
+    0.047,
     0,
-    0.001,
-    -0.0
+    0.003,
+    -0.001
    ],
    "ok": true
   },

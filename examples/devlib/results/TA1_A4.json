@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 22:06",
- "library": "DevLib, 1.0.9.0 (Examples)",
- "sources": "5077f0b1d8",
- "lib_sources_sha256": "073c934d952b1fc7",
+ "date": "2026-12-28 00:46",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "5a61b38e40",
+ "lib_sources_sha256": "5473608cf952a653",
  "stimulus": "wire break 3.0 mA; substitute; low side; Sim; limits out of order",
  "samples": [],
  "checks": [
@@ -21,7 +21,7 @@
   {
    "check": "bad after 0.5 s",
    "ok": true,
-   "after_s": 0.5,
+   "after_s": 0.6,
    "allowed_s": [
     0.3,
     0.8

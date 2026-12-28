@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-28 03:54",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
+ "test": "Y2",
+ "what": "a TRANSFER fills a tank that somebody else fills too: held at its high-high level, and it goes on when there is room; the other route opened by hand in the hold, to a full tank",
+ "pass": true,
+ "plant_s": 308,
+ "checks": [
+  {
+   "check": "it pumps",
+   "expected": "[1, True]",
+   "got": [
+    1,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "held, pump off, route shut",
+   "expected": "[3, False, False]",
+   "got": [
+    3,
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "kg in the tank",
+   "expected": "at most 2990 of 3000",
+   "got": 2980.167,
+   "ok": true
+  },
+  {
+   "check": "in the hold: the route to the other tank, 2990 kg, does not open by hand",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "room again: RESTART, the vessel is emptied",
+   "expected": "COMPLETE, below 5 kg",
+   "got": [
+    5,
+    1.733,
+    462.533
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

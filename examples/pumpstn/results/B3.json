@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "the start of one pump pulls the voltage of all down for 2 s, 1 s or 8 s after it, seen by the voltage relay or not; 38 and 60 l/s, 3 h each",
  "checks": [
   {
@@ -32,7 +32,7 @@
   {
    "check": "38 l/s, 1 s after the start of Pump03, not seen by the relay: no overflow",
    "ok": true,
-   "high": 2.232
+   "high": 2.233
   },
   {
    "check": "38 l/s, 8 s: Pump03 started at least twice",

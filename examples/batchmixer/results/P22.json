@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-28 03:58",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
+ "test": "P22",
+ "what": "power loss in the one pass in which a RESTART turns into RUNNING, after the question was answered with 'the scale is wrong'",
+ "pass": true,
+ "plant_s": 168,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "before: asked, answered, and the pass is met",
+   "expected": "[3, [1, 0]]",
+   "got": [
+    3,
+    [
+     1,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "HELD, power loss, no question",
+   "expected": "[3, 7, 2]",
+   "got": [
+    3,
+    7,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "RESTART: not asked again",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "true kg",
+   "expected": "300 +- 1.8",
+   "got": 300.788,
+   "ok": true
+  },
+  {
+   "check": "end",
+   "expected": "5",
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "booked once",
+   "expected": "20 +- 1.5",
+   "got": 20.006,
+   "ok": true
+  },
+  {
+   "check": "in the vessel",
+   "expected": "300 +- 2.5",
+   "got": 300.788,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

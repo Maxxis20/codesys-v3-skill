@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-28 03:54",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
+ "test": "Y3",
+ "what": "by hand: the pump of C while the level of its raw tank is broken: it stops, for nobody knows whether the tank is empty; the level is good again: it starts",
+ "pass": true,
+ "plant_s": 39,
+ "checks": [
+  {
+   "check": "level good: it runs",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "level broken: it stops",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "and does not start",
+   "expected": "False",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "level good again: it starts",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

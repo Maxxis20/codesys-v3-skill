@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:21",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:31",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "X7",
  "what": "batch: recipes that a phase would refuse, holds at awkward moments, what the report says of doses not run or accepted",
  "pass": true,
@@ -69,8 +69,8 @@
    "check": "batch number after the clock was set back",
    "expected": "not the same again",
    "got": [
-    "B20261227-001",
-    "B20261227-002"
+    "B20261228-001",
+    "B20261228-002"
    ],
    "ok": true
   },

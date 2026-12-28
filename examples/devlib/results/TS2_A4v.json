@@ -1,0 +1,263 @@
+{
+ "date": "2026-12-28 00:46",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "5a61b38e40",
+ "lib_sources_sha256": "5473608cf952a653",
+ "stimulus": "90 or NaN written ONCE into each of the values that LibPid and LibAnalog keep for the middle one of three, just before it is used: nothing",
+ "samples": [],
+ "checks": [
+  {
+   "check": "clean: 90 into rPv1",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": 0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "clean: NaN into rPv1",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": 0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "clean: 90 into rPv2",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": 0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "clean: NaN into rPv2",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": 0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "clean: 90 into rOut1",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": 0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "clean: NaN into rOut1",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": 0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "clean: 90 into rOut2",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": 0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "clean: NaN into rOut2",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": 0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "clean: 90 into rF1 of LibAnalog",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": -0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "clean: NaN into rF1 of LibAnalog",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": -0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "clean: 90 into rF2 of LibAnalog",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": -0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "clean: NaN into rF2 of LibAnalog",
+   "ok": true,
+   "seen": {
+    "LibUp": 0.0,
+    "LibDn": 0.0,
+    "RestUp": 0.0,
+    "RestDn": 0.0,
+    "LibSecs": 0.0,
+    "LibKUp": 0.0,
+    "LibKDn": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.0,
+    "PlSecs": 0.0,
+    "PlKUp": 0.0,
+    "PlKDn": -0.0,
+    "LibStep": 0.0,
+    "nWrong": 0,
+    "nHit": 1
+   }
+  }
+ ],
+ "verdict": "pass"
+}

@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "high float hangs and the transmitter is dead, 20 l/s; the transmitter dies later; a storm with a flickering low float",
  "checks": [
   {
@@ -13,7 +13,7 @@
   {
    "check": "the transmitter dies 3 h later: no overflow",
    "ok": true,
-   "high": 0.966
+   "high": 0.97
   },
   {
    "check": "the low float flickers twice in the storm: a pump runs again within 360 s",

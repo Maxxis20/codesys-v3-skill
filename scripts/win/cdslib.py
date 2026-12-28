@@ -164,7 +164,7 @@ def make_library(folder, name, version, company='Examples', visu=None):
     pr = projects.create(p, True)
     i = pr.get_project_info()
     i.title, i.company, i.author, i.default_namespace = name, company, company, name
-    i.version = tuple(int(x) for x in version.split('.'))
+    i.version = tuple(int(x) for x in (version + '.0' * (3 - version.count('.'))).split('.'))   # four parts; missing ones are 0
     library('Standard')
     sources(folder, pr)
     if visu:

@@ -454,17 +454,20 @@ def test_TS1_A4k(d):
         for err in 45.0, -45.0:
             for ti, td in (120.0, 0.0), (120.0, 10.0), (0.0, 0.0):
                 side(d, f"{what}, error {err:+.0f} %, Ti {ti:.0f}, Td {td:.0f}: the same output", kase == 1, Err=err, Kase=kase, Kp=2.0, Ti=ti, Td=td, Jump=0.0)
+    for err in 45.0, -45.0:                                  # no verdict on the size: what the form changes
+        for ti, td in (120.0, 0.0), (120.0, 10.0), (0.0, 0.0):
+            side(d, f"shown, no limit: beside a plain law that begins from the LAST value, noise of 2 %, error {err:+.0f} %, Ti {ti:.0f}, Td {td:.0f}", 0, 101.0, Err=err, Kase=3, Kp=2.0, Ti=ti, Td=td, Jump=0.0, LastVal=True)
 
 
 def side(d, what, hits, most=0.05, **k):
     """one run of FB_SIDE: 300 s of the loop in the PLC"""
     p, x = d.p, "Bench.Side."
-    for n, v in {**k, "Go": True}.items():
+    for n, v in {"LastVal": False, **k, "Go": True}.items():
         p.write(x + n, v)
     end = time.time() + 20
     while (p.get(x + "Go") or p.get(x + "Busy")) and time.time() < end:
         time.sleep(0.02)
-    r = {n: round(p.get(x + n), 3) for n in ("Diff", "DiffUp", "DiffDn", "DiffLate", "OutLib", "OutPlain", "IntPlain", "nHit")}
+    r = {n: round(p.get(x + n), 3) for n in ("Diff", "DiffUp", "DiffDn", "DiffLate", "OffTime", "OutLib", "OutPlain", "IntPlain", "nHit")}
     d.rec["checks"].append({"check": what, "ok": not p.get(x + "Go") and not p.get(x + "Busy") and r["Diff"] < most and r["nHit"] == hits, "seen": r})
 
 
@@ -537,6 +540,81 @@ def test_TW2_A4s(d):
             r = {n: round(p.get(f"Writes.T[{i}].{n}"), 3) for n in ("DiffUp", "DiffDn", "Off1", "SpUp", "SpDn", "EndDiff", "EndSp", "OutBefore", "nHit")}
             run = not p.get(f"Writes.T[{i}].Go") and not p.get(f"Writes.T[{i}].Busy") and r["nHit"] == (0 if what == 7 else 1 if what < 4 else 2 if what < 6 or what == 8 else 3)
             d.rec["checks"].append({"check": name, "ok": run and max(r["DiffUp"], -r["DiffDn"]) <= most and r["EndSp"] == 0, "seen": r})
+
+
+START = dict(Rel=1, Away=300, From_=0, Len=1, Size=10.0, Shift=0.0, Noise=0.0, SpStep=0.0, Td=0.0, Cool=False, Start_=45.0, Again=False, Ramp=0.0, Sens=False, Fast=False, Spoil=0)
+REL = {1: "Man to Auto", 2: "end of tracking", 3: "good again, output held", 4: "good again, safe output", 5: "first call after a restart"}
+HELD = dict(Rel=3, Away=600, From_=-601)
+
+
+def start_ok(kind, k, r):
+    """clean: with one wrong value as without it, up and down. calm: nothing wrong and no bump. price: what the form costs beside the plain law. limit: not covered, no worse than the plain law"""
+    def within(up, dn, lim): return r[up] <= lim and r[dn] >= -lim
+    if r["nWrong"] != k["Len"] + k["Again"] or r["nHit"] != (1 if k["Spoil"] else 0):
+        return False
+    wrong = (max(0, min(k["Len"], k["Len"] + k["From_"])) + k["Again"]) * (0.1 if k["Fast"] else 1.0)
+    if kind == "calm":
+        return within("LibUp", "LibDn", 0.01) and (r["LibStep"] < 0.5 or k["Rel"] == 5)
+    if kind == "shown":                                      # the plain law beside it is for reading, no limit
+        return within("LibUp", "LibDn", 0.01)
+    if kind == "price":
+        return r["LibSecs"] <= 5 and within("RestUp", "RestDn", 12.0) and within("LibKUp", "LibKDn", 0.1) and within("PlKUp", "PlKDn", 1.1)
+    if kind == "limit":
+        return r["LibKUp"] <= r["PlKUp"] + 0.1 and r["LibKDn"] >= r["PlKDn"] - 0.1 and r["LibSecs"] <= r["PlSecs"] * 1.01 + 5
+    return r["LibSecs"] <= wrong + 0.01 and within("RestUp", "RestDn", 3.0) and within("LibKUp", "LibKDn", 0.5 if k["Fast"] else 0.2 if k["Len"] == 10 else 0.1)
+
+
+def starts(d, runs):
+    """FB_START, two rigs at the same time; Lib: the library beside its twin without the wrong value, Pl: the plain law beside the same twin"""
+    p = d.p
+    for a in range(0, len(runs), 2):
+        part = [(name, kind, dict(START, **k)) for name, kind, k in runs[a:a + 2]]
+        for i, (_, _, k) in enumerate(part, 1):
+            for n, v in {**k, "Go": True}.items():
+                p.write(f"Starts.T[{i}].{n}", v)
+        end = time.time() + 30
+        while any(p.get(f"Starts.T[{i}].{n}") for i in range(1, len(part) + 1) for n in ("Go", "Busy")) and time.time() < end:
+            time.sleep(0.05)
+        for i, (name, kind, k) in enumerate(part, 1):
+            r = {n: round(p.get(f"Starts.T[{i}].{n}"), 3) for n in ("LibUp", "LibDn", "RestUp", "RestDn", "LibSecs", "LibKUp", "LibKDn", "PlUp", "PlDn", "PlSecs", "PlKUp", "PlKDn", "LibStep", "nWrong", "nHit")}
+            run = not p.get(f"Starts.T[{i}].Go") and not p.get(f"Starts.T[{i}].Busy")
+            d.rec["checks"].append({"check": f"{kind}: {name}", "ok": run and start_ok(kind, k, r), "seen": r})
+
+
+@case("TP1", "a controller begins (from Man, tracking, a bad signal, a restart) while ONE measured value is 10 K wrong, beside a twin without it and the plain law: the middle one of three good values in a row counts")
+def test_TS2_A4t(d):
+    runs = []
+    for r, name in REL.items():
+        runs += [(f"{name}: nothing wrong", "calm", dict(Rel=r, Len=0))] + [(f"{name}: {s:+.0f} K for one call, in the first one", "clean", dict(Rel=r, Size=s)) for s in (10.0, -10.0)]
+    for r in 1, 3:
+        runs += [(f"{REL[r]}: +10 K in the first call, {name}", "clean", dict(k, Rel=r)) for name, k in (("cooling", dict(Cool=True)), ("noise of 0.1 K", dict(Noise=0.1)), ("Td 30", dict(Td=30.0)))]
+        runs += [(f"fast loop, {REL[r]}: {s:+.0f} for one call, in the first one", "clean", dict(Rel=r, Size=s, Fast=True)) for s in (10.0, -10.0)]
+    runs += [("Man to Auto: +10 K for 10 s from the first call on", "clean", dict(Len=10)), ("Man to Auto from 100 %: +10 K in the first call", "clean", dict(Start_=100.0)), ("Man to Auto from 0 %: +10 K in the first call", "clean", dict(Start_=0.0)),
+             ("Man to Auto, noise of 0.1 K, nothing wrong; the plain law begins from the last value: what the middle one of three changes", "shown", dict(Len=0, Noise=0.1)),
+             ("the same with Td 30", "shown", dict(Len=0, Noise=0.1, Td=30.0)),
+             ("good again, the room has moved by 2 K meanwhile", "calm", dict(Rel=3, Len=0, Shift=2.0)),
+             ("good again, a set value 1 K higher one second later acts through the integral only", "price", dict(Rel=3, Len=0, SpStep=1.0)),
+             ("Man to Auto while the room really moves by 0.5 K a second", "price", dict(Len=0, Ramp=0.5)), ("good again while the room really moves by 0.5 K a second", "price", dict(Rel=3, Len=0, Ramp=0.5)),
+             ("good again: +10 K for 2 s from the first good call on", "limit", dict(Rel=3, Len=2)), ("Man to Auto: +10 K for 3 s, from 2 s before on", "limit", dict(From_=-2, Len=3))]
+    starts(d, runs)
+
+
+@case("TP1", "ONE wild value in the last call before a sensor fails: the output that LibPid holds and the value that LibAnalog holds are the middle one of the last three")
+def test_TS2_A4u(d):
+    runs = [(f"wild ({s:+.0f} K) in the last call before a fault of {n} s, output held", "clean", dict(Rel=3, Away=n, From_=-n - 1, Size=s)) for n in (5, 600) for s in (10.0, -10.0)]
+    runs += [(f"the same, Td 30 ({s:+.0f} K)", "clean", dict(HELD, Size=s, Td=30.0)) for s in (10.0, -10.0)] + [("wild in the last call before the fault and in the first one behind it", "clean", dict(HELD, Again=True)), ("cooling", "clean", dict(HELD, Cool=True))]
+    runs += [(f"fast loop, wild ({s:+.0f})", "clean", dict(HELD, Size=s, Fast=True)) for s in (10.0, -10.0)] + [(f"LibAnalog in front, wild ({s:+.0f} K) in the last call before the signal breaks", "clean", dict(HELD, Size=s, Sens=True)) for s in (10.0, -10.0)]
+    runs += [("LibAnalog in front, +10 K in the first call with a signal again", "clean", dict(HELD, From_=0, Sens=True)), ("LibAnalog in front, nothing wrong", "calm", dict(HELD, Len=0, Sens=True)), ("wild for 3 s before the fault", "limit", dict(HELD, From_=-603, Len=3))]
+    starts(d, runs)
+
+
+@case("TP1", "90 or NaN written ONCE into each of the values that LibPid and LibAnalog keep for the middle one of three, just before it is used: nothing")
+def test_TS2_A4v(d):
+    runs = []
+    for s, name in (1, "rPv1"), (2, "rPv2"), (3, "rOut1"), (4, "rOut2"), (5, "rF1 of LibAnalog"), (6, "rF2 of LibAnalog"):
+        for x, val in (0, "90"), (10, "NaN"):
+            runs.append((f"{val} into {name}", "clean", dict(Rel=1 if s < 3 else 3, Away=300, Len=0, Sens=s > 4, Spoil=s + x)))
+    starts(d, runs)
 
 
 @case("TP1", "the same into two copies of the integral in the same call: the third one is still a number and is taken")

@@ -60,6 +60,8 @@ VAR
     fbLL : LibDelay;
     xOor : BOOL;
     rF : LREAL; // filter
+    rF1 : LREAL := 1.0E30; // its two values before, 1E30 = none. A value that is held is the middle one of the three: the last value before a sensor fails is often wild
+    rF2 : LREAL := 1.0E30;
     rMeas : REAL; // Pv and PvMeas of the last call. The pins are written at the end and never read back: a client may have written them
     rPv : REAL;
     xInit : BOOL;
@@ -99,6 +101,8 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     tMeas : REAL; // the block's memory and outputs, for one call
     tPv : REAL;
     tF : LREAL;
+    tF1 : LREAL;
+    tF2 : LREAL;
     tSim : BOOL;
     tSupp : BOOL;
     tBad : BOOL;
@@ -215,6 +219,22 @@ IF ABS(tRawHi - tRawLo) >= 1.0E-6 THEN
     END_IF
 END_IF
 
+// out of range: from the first such call on, also while BadDly runs, the middle one of the last three good values is held
+tF1 := rF1;
+tF2 := rF2;
+IF NOT xOor THEN
+    tF2 := tF1;
+    tF1 := tF;
+    IF NOT xInit THEN // nothing is behind the filter yet
+        tF1 := 1.0E30;
+        tF2 := 1.0E30;
+    END_IF
+ELSIF LibNumL(ADR(tF1)) AND LibNumL(ADR(tF2)) THEN
+    tF := LibMid(tF, tF1, tF2);
+    tF1 := tF;
+    tF2 := tF;
+END_IF
+
 // scaling; the filter takes good values only
 IF ABS(tRawHi - tRawLo) < 1.0E-6 THEN
     tMeas := tEuLo;
@@ -245,6 +265,8 @@ IF NOT LibNum(ADR(tPv)) THEN // the last look before it is an output
     tPv := tEuLo;
 END_IF
 rF := tF;
+rF1 := tF1;
+rF2 := tF2;
 rMeas := tMeas;
 rPv := tPv;
 PvMeas := tMeas;

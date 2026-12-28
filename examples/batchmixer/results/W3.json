@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:40",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:22",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "W3",
  "what": "the scale is off by +14, -14 and +60 kg from the hold on: 'the scale is wrong'",
  "pass": true,

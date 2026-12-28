@@ -1,13 +1,13 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "the main is partly shut: much pressure, little flow, the meter is right",
  "checks": [
   {
    "check": "the meter is not blamed, no pump cleaned or locked",
    "ok": true,
-   "flow": 13.65,
+   "flow": 13.499,
    "seen": []
   },
   {
@@ -17,8 +17,8 @@
   {
    "check": "and the volume follows the pump curve, within 10 %",
    "ok": true,
-   "counted_m3": 72.452,
-   "true_m3": 72.426
+   "counted_m3": 72.457,
+   "true_m3": 72.431
   },
   {
    "check": "nor blamed while the transmitter is dead",

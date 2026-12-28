@@ -416,13 +416,26 @@ VAR_OUTPUT RETAIN
 END_VAR
 VAR
     aQuiet : ARRAY[1..CFG.nMat] OF REAL; // s since the last command to a valve of the line
-    tCalm : REAL; // s since the last jump of the scale
+    tBlk : REAL; // s of the present second; below 0: it waits for a calm scale to begin with, or for a signal
+    aLo : ARRAY[0..9] OF REAL; // smallest and largest weight of each of the last ten seconds
+    aHi : ARRAY[0..9] OF REAL;
+    kSec : INT;
+    nSec : INT; // how many are filled
+    rLo : REAL; // of all ten
+    rHi : REAL;
     i : INT;
     xLook : BOOL;
     rNow : REAL;
 END_VAR
-F_Fix(ADR(tCalm), 0.0, 1000.0, 0.0);
-tCalm := SEL(Sc.Jump, MIN(tCalm + TS, 1000.0), 0.0); // two wrong readings in a row are no material: compare again when they have left the mean. What was poured in at once is still there then
+F_Fix(ADR(tBlk), -10.0, 11.0, 0.0);
+kSec := LIMIT(0, kSec, 9);
+nSec := LIMIT(0, nSec, 10);
+F_Fix(ADR(rLo), -1.0E5, 1.0E5, 1.0E5);
+F_Fix(ADR(rHi), -1.0E5, 1.0E5, -1.0E5);
+FOR i := 0 TO 9 DO // spoiled from outside: such a second counts for nothing
+    F_Fix(ADR(aLo[i]), -1.0E5, 1.0E5, 1.0E5);
+    F_Fix(ADR(aHi[i]), -1.0E5, 1.0E5, -1.0E5);
+END_FOR
 F_Fix(ADR(rRef), -1.0E5, 1.0E5, 0.0);
 F_Fix(ADR(Kg), 0.0, 1.0E5, 0.0);
 F_Fix(ADR(Sum), 0.0, 1.0E5, 0.0);
@@ -448,15 +461,44 @@ IF OpAck THEN
 END_IF
 IF NOT xLook THEN
     xRef := FALSE;
+    tBlk := 0.0;
 ELSIF NOT xRef THEN
-    IF (Sc.tGood > 3.0 AND tCalm >= 4.0) OR Sc.Wt.Bad THEN
+    IF tBlk >= 0.0 THEN
+        tBlk := -10.0;
+    END_IF
+    tBlk := MIN(tBlk + TS, -TS);
+    IF Sc.Wt.Bad OR (Sc.tGood > 3.0 AND (Sc.Spread(3.0) < 0.5 OR tBlk >= -1.5 * TS)) THEN // calm, or not calm for 10 s: much comes
         xRef := TRUE;
         rRef := SEL(Sc.Wt.Bad, rNow, 1.0E5); // no weight yet: the first good one
+        tBlk := 0.0;
+        nSec := 0;
     END_IF
-ELSIF NOT Sc.Wt.Bad THEN
-    IF Sc.tGood > 3.0 AND tCalm >= 4.0 THEN
-        rRef := MIN(rRef, rNow);
-        Come(rNow - rRef, 3.0, 0);
+ELSIF Sc.Wt.Bad OR Sc.tGood <= 3.0 THEN
+    tBlk := 0.0;
+    nSec := 0;
+ELSE
+    // wrong readings and pushes are no material: what has come is the smallest weight of the last 10 s, and the reference falls only to the largest one of them
+    IF tBlk <= 0.0 THEN
+        aLo[kSec] := rNow;
+        aHi[kSec] := rNow;
+    END_IF
+    aLo[kSec] := MIN(aLo[kSec], rNow);
+    aHi[kSec] := MAX(aHi[kSec], rNow);
+    tBlk := tBlk + TS;
+    IF tBlk >= 0.95 THEN
+        tBlk := 0.0;
+        kSec := (kSec + 1) MOD 10;
+        nSec := MIN(nSec + 1, 10);
+        IF nSec = 10 THEN
+            rLo := 1.0E5;
+            rHi := -1.0E5;
+            FOR i := 0 TO 9 DO
+                rLo := MIN(rLo, aLo[i]);
+                rHi := MAX(rHi, aHi[i]);
+            END_FOR
+            rRef := MIN(rRef, rHi);
+            Come(rLo - rRef, 3.0, 0);
+        END_IF
     END_IF
 END_IF
 FOR i := 1 TO CFG.nMat DO

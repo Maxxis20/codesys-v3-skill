@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:50",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:52",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "S12",
  "what": "TEMP: what a hold with the heating off for a minute costs: the agitator's feedback missing for 0.5, 0.9, 1.5 s; one reading of 96 degC",
  "pass": true,
@@ -49,9 +49,9 @@
    "check": "feedback missing 1.5 s, restarted after 60 s: output, s with more than 1 %, vessel above and below the twin",
    "expected": "measured; it works again, less than 6 K off",
    "got": [
-    57.702,
+    57.718,
     2070,
-    0.559,
+    0.56,
     -4.443
    ],
    "ok": true
@@ -66,10 +66,10 @@
    "check": "one reading of 96 degC, restarted after 60 s: output, s with more than 1 %, vessel above and below the twin",
    "expected": "measured; it works again, less than 6 K off",
    "got": [
-    56.881,
+    56.898,
     1940,
     0.448,
-    -4.137
+    -4.138
    ],
    "ok": true
   }

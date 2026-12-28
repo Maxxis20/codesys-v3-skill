@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:26",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:53",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "Z3",
  "what": "the scale is broken and the coarse valve hangs open at a third: STOPPING goes on through a power loss; then a slow leak behind STOPPED, which only the level of the raw tank can tell",
  "pass": true,
@@ -50,8 +50,8 @@
    "ok": true
   },
   {
-   "check": "0.18 kg/s, scale broken: kg, 21.9 came",
-   "expected": "21.9447 +- 6",
+   "check": "0.18 kg/s, scale broken: kg at the alarm, 21.9 came",
+   "expected": "15.94 to 27.94",
    "got": 20.25,
    "ok": true
   },

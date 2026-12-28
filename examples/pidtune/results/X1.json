@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27 17:53",
- "library": "DevLib, 1.0.8.0 (Examples)",
+ "date": "2026-12-28 00:17",
+ "library": "DevLib, 1.0.10 (Examples)",
  "sources": "0488dab8a3",
  "test": "X1",
  "what": "Apply only from a new result and only once, without a jump; Undo; who applied",
@@ -34,9 +34,15 @@
    "ok": true
   },
   {
-   "check": "largest move of the output in a pass, %",
+   "check": "largest move of the output in a pass, %: up",
    "expected": "0 to 0.5",
    "got": 0.16478,
+   "ok": true
+  },
+  {
+   "check": "largest move of the output in a pass, %: down",
+   "expected": "-0.5 to 0",
+   "got": -0.013962,
    "ok": true
   },
   {
@@ -80,9 +86,15 @@
    "ok": true
   },
   {
-   "check": "largest move of the output in a pass at Undo, %",
+   "check": "largest move of the output in a pass at Undo, %: up",
    "expected": "0 to 0.5",
-   "got": 0.11168,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "largest move of the output in a pass at Undo, %: down",
+   "expected": "-0.5 to 0",
+   "got": -0.18995,
    "ok": true
   },
   {

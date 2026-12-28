@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:19",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:54",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "V8",
  "what": "two wrong readings of the scale in a row, 45 kg up and down, are no material that nobody has ordered; a spike of the raw tank level is no filling",
  "pass": true,

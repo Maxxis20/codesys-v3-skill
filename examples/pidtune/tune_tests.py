@@ -221,10 +221,12 @@ def test_1_T3(p):
     t, out0 = b.trace(), b.q("Settle.Out0")
     i = next(k for k, x in enumerate(t) if x[4])
     e = max(k for k, x in enumerate(t) if x[4])
-    b.check("first move of the output, %", abs(t[i][2] - t[i - 1][2]), 9.9, 10.1)
+    first = t[i][2] - t[i - 1][2]                            # the relay begins up or down
+    b.notes["first move of the output, %"] = first
+    b.check("size of the first move of the output, %", abs(first), 9.9, 10.1)
     b.check("last driven output minus the output before the test, %", t[e][2] - out0, -0.001, 0.001)
     b.check("first output of the PID minus the same, %", t[e + 1][2] - out0, -1, 1)
-    b.check("largest move from pass to pass in the 30 s after it, %", max(abs(x[2] - y[2]) for x, y in zip(t[e + 1:], t[e + 2:])), 0, 1)
+    moved(b, "largest move from pass to pass in the 30 s after it, %", [y[2] - x[2] for x, y in zip(t[e + 1:], t[e + 2:])], 1)
     b.check("Kp, Ti, Td", b.tuning(), old)
     b.check("PID in Auto", b.c("OpMode"), 2)
     b.done()
@@ -785,9 +787,15 @@ def test_6_X7(p):
     b.done()
 
 
+def moved(b, what, d, lim):
+    """the largest move up and the largest move down from pass to pass, each with its limit"""
+    b.check(f"{what}: up", max(0.0, *d), 0, lim)
+    b.check(f"{what}: down", min(0.0, *d), -lim, 0)
+
+
 def moves(b):
     t = b.trace()
-    return max(abs(x[2] - y[2]) for x, y in zip(t, t[1:]))
+    return [y[2] - x[2] for x, y in zip(t, t[1:])]
 
 
 def test_6_X1(p):
@@ -806,7 +814,7 @@ def test_6_X1(p):
     new = b.tuning()
     b.notes["error at Apply, %"] = (lambda t: t[1][1] - t[1][0])(b.trace())
     b.check("Kp was changed", abs(new[0] - 2.0) > 0.5, True)
-    b.check("largest move of the output in a pass, %", moves(b), 0, 0.5)
+    moved(b, "largest move of the output in a pass, %", moves(b), 0.5)
     b.check("closed after Apply: step", b.h("nStep"), 0)
     b.check("who", b.h("sBy"), "somebody")
     b.press("Apply")
@@ -816,7 +824,7 @@ def test_6_X1(p):
     b.press("Undo")
     b.run(1)
     b.check("Undo", b.tuning(), [2.0, 120.0, 0.0])
-    b.check("largest move of the output in a pass at Undo, %", moves(b), 0, 0.5)
+    moved(b, "largest move of the output in a pass at Undo, %", moves(b), 0.5)
     b.setc("Kp", 1.5)
     b.press("Undo")
     b.run(1)
@@ -955,7 +963,7 @@ def test_7_Y3(p):
         b.run(1)
         t = [x[2] for x in b.trace()]
         d = [y - x for x, y in zip(t, t[1:])]
-        b.check(f"{what} at {err[1] - err[0]:.1f} K: move of the valve beyond that of the pass before, %", max(abs(x - d[2]) for x in d[3:]), 0, 0.6)
+        moved(b, f"{what} at {err[1] - err[0]:.1f} K: move of the valve beyond that of the pass before, %", [x - d[2] for x in d[3:]], 0.6)
         b.run(600)
         b.check("the loop controls: hot water minus set value, K", b.get("Dh.TE1") - b.get("Dh.DHW_SP"), -1, 1)
     b.put("Dh.DHW_SP", 58.0)
@@ -980,7 +988,7 @@ def test_7_Y3(p):
     b.run(0.1)
     b.put("Dh.DHW_PID_P", 60.0)
     b.run(0.5)
-    b.check("Ti 15 to 60, band 25 to 60 in the next pass, at 5 K: largest move of the valve in a pass, %", moves(b), 0, 0.6)
+    moved(b, "Ti 15 to 60, band 25 to 60 in the next pass, at 5 K: largest move of the valve in a pass, %", moves(b), 0.6)
     b.cold()                                                 # no number from the first call on
     for v in (NAN, 1e-38):
         b.cold()

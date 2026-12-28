@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "NaN and infinity in signals and set values",
  "checks": [
   {
@@ -17,7 +17,7 @@
   {
    "check": "nan as level: transmitter fault",
    "ok": true,
-   "level": 1.029
+   "level": 1.028
   },
   {
    "check": "nan as Stop: refused",
@@ -95,9 +95,9 @@
   {
    "check": "the totals are numbers",
    "ok": true,
-   "M3": 42.865,
-   "Kwh": 4.244,
-   "InM3": 42.596
+   "M3": 42.85,
+   "Kwh": 4.24,
+   "InM3": 42.564
   },
   {
    "check": "inf in flow and current: refused, alarm",
@@ -112,7 +112,7 @@
   {
    "check": "inf as level: transmitter fault",
    "ok": true,
-   "level": 1.03
+   "level": 1.028
   },
   {
    "check": "inf as Stop: refused",
@@ -190,9 +190,9 @@
   {
    "check": "the totals are numbers",
    "ok": true,
-   "M3": 39.671,
-   "Kwh": 3.83,
-   "InM3": 40.075
+   "M3": 39.677,
+   "Kwh": 3.828,
+   "InM3": 40.03
   },
   {
    "check": "-inf in flow and current: refused, alarm",
@@ -207,7 +207,7 @@
   {
    "check": "-inf as level: transmitter fault",
    "ok": true,
-   "level": 1.028
+   "level": 1.03
   },
   {
    "check": "-inf as Stop: refused",
@@ -285,9 +285,9 @@
   {
    "check": "the totals are numbers",
    "ok": true,
-   "M3": 39.66,
-   "Kwh": 3.829,
-   "InM3": 40.062
+   "M3": 39.665,
+   "Kwh": 3.827,
+   "InM3": 40.059
   },
   {
    "check": "3e+38 in flow and current: refused, alarm",
@@ -302,7 +302,7 @@
   {
    "check": "3e+38 as level: transmitter fault",
    "ok": true,
-   "level": 1.028
+   "level": 0.743
   },
   {
    "check": "3e+38 as Stop: refused",
@@ -380,9 +380,9 @@
   {
    "check": "the totals are numbers",
    "ok": true,
-   "M3": 39.667,
-   "Kwh": 3.83,
-   "InM3": 40.044
+   "M3": 40.193,
+   "Kwh": 4.0,
+   "InM3": 40.031
   },
   {
    "check": "set values in a wrong order: refused",
@@ -390,23 +390,23 @@
   }
  ],
  "log": [
-  "   226.0 s  1.201 m  start Pump01",
-  "   228.5 s  1.205 m  alarm no number",
-  "   511.5 s  0.597 m  stop Pump01",
-  "   964.5 s  1.201 m  start Pump02",
-  "  1249.0 s  0.599 m  stop Pump02",
-  "  1701.5 s  1.202 m  start Pump03",
-  "  1895.5 s  0.597 m  stop Pump03",
-  "  2348.5 s  1.201 m  start Pump01",
-  "  2633.0 s  0.598 m  stop Pump01",
-  "  3085.0 s  1.201 m  start Pump02",
-  "  3370.0 s  0.598 m  stop Pump02",
-  "  3822.5 s  1.201 m  start Pump03",
-  "  3886.5 s  1.023 m  gone  no number",
-  "  3896.5 s  0.990 m  alarm transmitter",
-  "  3926.5 s  0.891 m  gone  transmitter",
-  "  3943.0 s  0.837 m  stop Pump03",
-  "  3976.5 s  0.881 m  alarm set value"
+  "   225.5 s  1.201 m  start Pump01",
+  "   228.0 s  1.204 m  alarm no number",
+  "   421.0 s  0.597 m  stop Pump01",
+  "   874.0 s  1.201 m  start Pump02",
+  "  1159.0 s  0.599 m  stop Pump02",
+  "  1611.5 s  1.202 m  start Pump03",
+  "  1805.5 s  0.597 m  stop Pump03",
+  "  2259.0 s  1.202 m  start Pump01",
+  "  2545.0 s  0.597 m  stop Pump01",
+  "  2998.0 s  1.201 m  start Pump02",
+  "  3283.0 s  0.599 m  stop Pump02",
+  "  3735.0 s  1.201 m  start Pump03",
+  "  3886.0 s  0.737 m  gone  no number",
+  "  3896.0 s  0.704 m  stop Pump03",
+  "  3896.0 s  0.704 m  alarm transmitter",
+  "  3926.0 s  0.744 m  gone  transmitter",
+  "  3976.0 s  0.811 m  alarm set value"
  ],
  "verdict": "pass"
 }

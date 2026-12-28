@@ -249,7 +249,7 @@ def process():
     for n, m in zip(LINES, MAT):
         names = ('Outlet closed', 'No cleaning, no other dose', 'Vessel below 1000 kg', 'Weight settled, for a dose by hand')
         if m['pump']:
-            dev('FpVsd', n + '.Pmp', m['name'] + ': pump', *(names[:2] + ('Vessel below 1000 kg, tank not empty',)))
+            dev('FpVsd', n + '.Pmp', m['name'] + ': pump', *(names[:2] + ('Vessel below 1000 kg, tank not empty, level good',)))
         else:
             dev('FpValve', n + '.XvC', m['name'] + ': coarse', *names)
             dev('FpValve', n + '.XvF', m['name'] + ': fine', *names)
@@ -258,9 +258,9 @@ def process():
     dev('FpCtlVlv', 'Temp.TcvH', 'Heating valve', 'Heating allowed', 'No trip', '-')
     dev('FpCtlVlv', 'Temp.TcvC', 'Cooling valve', 'Heating proven closed', '-', '-')
     dev('FpValve', 'XvOut', 'Vessel outlet', 'No dose active')
-    dev('FpMotor', 'Trf.Pmp', 'Transfer pump', 'Route open', 'No dry run', '-')
-    dev('FpValve', 'Trf.XvP1', 'Route to tank P1', 'No cleaning liquid about')
-    dev('FpValve', 'Trf.XvP2', 'Route to tank P2', 'No cleaning liquid about')
+    dev('FpMotor', 'Trf.Pmp', 'Transfer pump', 'Route open', 'No dry run', 'Product tank not full')
+    dev('FpValve', 'Trf.XvP1', 'Route to tank P1', 'Cleaning return shut', 'No cleaning liquid, no rejected batch', 'Tank P1 not full')
+    dev('FpValve', 'Trf.XvP2', 'Route to tank P2', 'Cleaning return shut', 'No cleaning liquid, no rejected batch', 'Tank P2 not full')
     dev('FpValve', 'Cip.XvS', 'CIP supply valve', 'Product route closed')
     dev('FpMotor', 'Cip.PmpS', 'CIP supply pump', 'Way is open', 'Vessel below 50 kg, scale is good', '-')
     dev('FpValve', 'Cip.XvR', 'CIP return valve', 'Product route closed')

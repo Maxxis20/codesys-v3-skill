@@ -6,6 +6,6 @@ cd "$(dirname "$0")"; h=$1; shift; t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
 [ $# -gt 0 ] || set -- L1 L2 L3 L4 L5 L6 L7 L8
 lane() { uv run -q ../../scripts/opcua.py "$h" --bench test station_tests.py "_$1" > "$t/$1" 2>&1; echo $? > "$t/$1.rc"; }
 for l in "$@"; do lane "$l" & sleep 0.5; done; wait
-for l in "$@"; do [ "$(cat "$t/$l.rc")" != 3 ] || { echo "lane $l lost its connection: repeated once"; tail -1 "$t/$l"; grep "not judged" "$t/$l"; lane "$l" & }; done; wait
-rc=0; for l in "$@"; do echo "--- $l"; python3 results.py "$t/$l"; r=$(cat "$t/$l.rc"); [ "$r" -le $rc ] || rc=$r; done
-echo "$(cat "$t"/* | grep -c '  PASS$') tests passed, $# lanes, exit code $rc"; exit $rc
+for l in "$@"; do [ "$(cat "$t/$l.rc")" != 3 ] || { echo "lane $l lost its connection: repeated once"; tail -1 "$t/$l"; grep "not judged" "$t/$l"; grep -E "  (FAIL|ERROR) " "$t/$l" | grep -v "not judged" >> "$t/$l.before"; lane "$l" & }; done; wait
+rc=0; for l in "$@"; do echo "--- $l"; python3 results.py "$t/$l"; r=$(cat "$t/$l.rc"); [ "$r" -le $rc ] || rc=$r; if [ -s "$t/$l.before" ]; then echo "failed before the loss:"; cut -c1-400 "$t/$l.before"; [ $rc != 0 ] || rc=1; fi; done
+echo "$(cat "$t"/* | grep -c '  PASS$') tests passed, $(cat "$t"/*.before 2>/dev/null | grep -c .) failed before a lost connection, $# lanes, exit code $rc"; exit $rc

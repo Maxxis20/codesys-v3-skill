@@ -23,7 +23,7 @@ A tuner that finds the parameters of a controller with a relay test and proposes
 
 A batch mixer with recipes, dosing by weight, step charts, cleaning and a batch report; when the weight changes during a hold, the operator must say what is true: [examples/batchmixer](examples/batchmixer/README.md)
 
-`pumpstn`, `pidtune` and `batchmixer` use the library of `devlib`. Their test records were made on DevLib 1.0.8; they have not been built or run on 1.0.9, the version in this repository.
+`pumpstn`, `pidtune` and `batchmixer` use the library of `devlib`. All three were built and tested on 1.0.10, the version in this repository.
 
 ## Install
 

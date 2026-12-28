@@ -332,7 +332,7 @@ rOutOld := Feed.Out;
 Leaks();
 xKgOk := Sc.Kg < 1000.0 AND NOT Sc.Wt.Bad; // without a scale nothing says when the vessel is full, by hand neither
 xLow := Stock < Mat.Heel + Mat.Tank * SEL(xLow, 0.002, 0.005);
-xSrc := NOT (Mat.Pump AND xLow); // the pump runs dry on an empty tank, by hand too
+xSrc := NOT (Mat.Pump AND (xLow OR Tk.Bad)); // the pump runs dry on an empty tank, by hand too; a broken level is held at its last good value and says nothing
 xIlk := OutClosed AND NOT Cip AND NOT Other AND xKgOk AND xSrc; // Other: two materials at once cannot be told apart on one scale
 Tol := SEL(Ph.P2 > 0.0, MAX(Ph.P1 * Mat.TolPct / 100.0, Mat.TolMin), Ph.P2);
 Band := MIN(Mat.Band, Tol);

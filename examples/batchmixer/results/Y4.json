@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-28 03:54",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
+ "test": "Y4",
+ "what": "STOP and ABORT with a coarse valve that hangs open: the key 'Seen: valve is not shut' while 3 and 0.5 kg/s still come does not end the state; it is pressed again when nothing comes: it does",
+ "pass": true,
+ "plant_s": 108,
+ "checks": [
+  {
+   "check": "STOP, 3.0 kg/s: the alarm is there",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "STOP, 3.0 kg/s: 30 s after the key it still waits, kg that came meanwhile",
+   "expected": "state 6",
+   "got": [
+    6,
+    89.952
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP, 3.0 kg/s: nothing comes any more, the key again: over",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "STOP, 0.5 kg/s: the alarm is there",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "STOP, 0.5 kg/s: 30 s after the key it still waits, kg that came meanwhile",
+   "expected": "state 6",
+   "got": [
+    6,
+    15.292
+   ],
+   "ok": true
+  },
+  {
+   "check": "STOP, 0.5 kg/s: nothing comes any more, the key again: over",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "ABORT, 3.0 kg/s: the alarm is there",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "ABORT, 3.0 kg/s: 30 s after the key it still waits, kg that came meanwhile",
+   "expected": "state 8",
+   "got": [
+    8,
+    89.952
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT, 3.0 kg/s: nothing comes any more, the key again: over",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "ABORT, 0.5 kg/s: the alarm is there",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "ABORT, 0.5 kg/s: 30 s after the key it still waits, kg that came meanwhile",
+   "expected": "state 8",
+   "got": [
+    8,
+    15.292
+   ],
+   "ok": true
+  },
+  {
+   "check": "ABORT, 0.5 kg/s: nothing comes any more, the key again: over",
+   "expected": "9",
+   "got": 9,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

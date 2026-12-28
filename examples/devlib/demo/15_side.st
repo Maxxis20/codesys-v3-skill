@@ -12,6 +12,7 @@ VAR_INPUT
     Kp : REAL;
     Ti : REAL;
     Td : REAL;
+    LastVal : BOOL; // the plain law begins from the last value, as the textbook has it; else from the middle one of three, as the library does
 END_VAR
 VAR_OUTPUT
     Busy : BOOL;
@@ -19,6 +20,7 @@ VAR_OUTPUT
     DiffUp : REAL; // most that the output of the block stood above the other one, %
     DiffDn : REAL; // most below it, a negative number
     DiffLate : REAL; // the same without the time of the disturbance and five times the filter of the derivative after it
+    OffTime : REAL; // s with more than 0.5 % between them
     OutLib : REAL; // 15 s after the disturbance began
     OutPlain : REAL;
     nHit : INT; // samples that were made wrong, or jumps
@@ -32,6 +34,9 @@ VAR
     rD : LREAL;
     rOut : LREAL;
     rPvOld : LREAL;
+    rP1 : REAL; // the last three measurements
+    rP2 : REAL;
+    rP3 : REAL;
     xAuto : BOOL;
     dwRnd : DWORD;
 END_VAR
@@ -58,6 +63,7 @@ IF Go THEN
     DiffUp := 0.0;
     DiffDn := 0.0;
     DiffLate := 0.0;
+    OffTime := 0.0;
     nHit := 0;
 END_IF
 IF NOT Busy THEN
@@ -127,9 +133,16 @@ FOR k := 1 TO 300 DO
         rD := 0.0;
     END_IF
     rPvOld := rPv;
+    rP3 := rP2;
+    rP2 := rP1;
+    rP1 := rPv;
     IF nPass > 50 THEN
         IF NOT xAuto THEN
             rD := 0.0; // a jump of the measurement just before must not go into the integral
+            IF NOT LastVal THEN // from then on both are the plain law with the raw value
+                rPvOld := MAX(MIN(rP1, rP2), MIN(MAX(rP1, rP2), rP3));
+            END_IF
+            e := rSp - rPvOld;
             rI := rOut - Kp * e;
             IntPlain := LREAL_TO_REAL(rI);
         ELSIF Ti > 0.0 AND NOT (rOut >= 99.9999 AND e > 0.0) AND NOT (rOut <= 0.0001 AND e < 0.0) THEN
@@ -141,6 +154,7 @@ FOR k := 1 TO 300 DO
     IF nPass > 10 THEN // the first passes: the derivative of the library starts with its first measurement
         rAbs := ABS(Lib.Out - LREAL_TO_REAL(rOut));
         Diff := MAX(Diff, rAbs);
+        OffTime := OffTime + SEL(rAbs > 0.5, REAL#0.0, 0.1);
         DiffUp := MAX(DiffUp, Lib.Out - LREAL_TO_REAL(rOut));
         DiffDn := MIN(DiffDn, Lib.Out - LREAL_TO_REAL(rOut));
         IF nPass < 250 OR nPass >= 350 + REAL_TO_INT(5.0 * Td) THEN

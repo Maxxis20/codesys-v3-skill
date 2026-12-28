@@ -8,6 +8,7 @@ cd "$(dirname "$0")"; h=$1; f=$2; shift 2; t=$(mktemp -d); trap 'rm -rf "${t:?}"
 lane() { n=_$1; case "$1" in L?) n=_$1_ ;; esac; uv run -q ../../scripts/opcua.py "$h" --bench test "$f" "$n" > "$t/$1" 2>&1; echo $? > "$t/$1.rc"; }
 for l in "$@"; do lane "$l" & sleep 0.5; done; wait
 lost() { [ "$(cat "$t/$1.rc")" = 3 ] || grep -q 'No route to host' "$t/$1"; }
-for k in 1 2 3 4; do for l in "$@"; do ! lost "$l" || { echo "lane $l lost its connection, repeat $k. Before the loss: $(grep -c '  PASS$' "$t/$l") passed, failed: $(grep -E '^test_.* (FAIL|ERROR) ' "$t/$l" | cut -c1-300 | grep . || echo none)"; lane "$l" & }; done; wait; done
+for k in 1 2 3 4; do for l in "$@"; do ! lost "$l" || { echo "lane $l lost its connection, repeat $k. Before the loss: $(grep -c '  PASS$' "$t/$l") passed, failed: $(grep -E '^test_.* (FAIL|ERROR) ' "$t/$l" | cut -c1-300 | tee -a "$t/before" | grep . || echo none)"; lane "$l" & }; done; wait; done
 rc=0; for l in "$@"; do echo "--- $l"; python3 results.py "$t/$l"; r=$(cat "$t/$l.rc"); [ "$r" -le $rc ] || rc=$r; done
-echo "$(cat "$t"/* | grep -c '  PASS$') tests passed, $# lanes, exit code $rc"; exit $rc
+n=0; [ ! -s "$t/before" ] || { n=$(grep -c . "$t/before"); echo "failed before a lost connection:"; cat "$t/before"; [ $rc != 0 ] || rc=1; }
+echo "$(cat "$t"/* | grep -c '  PASS$') tests passed, $n failed before a lost connection, $# lanes, exit code $rc"; exit $rc

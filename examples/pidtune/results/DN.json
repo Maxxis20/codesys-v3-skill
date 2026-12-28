@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27 17:53",
- "library": "DevLib, 1.0.8.0 (Examples)",
+ "date": "2026-12-28 00:17",
+ "library": "DevLib, 1.0.10 (Examples)",
  "sources": "0488dab8a3",
  "test": "DN",
  "what": "the measured dead time against the known one of the model: 1, 2, 3 and 10 times the lag of 5 s, noise of 0, +-0.6 and +-1.2 % on the PV; Td of the PID rule",
@@ -148,7 +148,7 @@
   {
    "check": "dead time 15 s, noise 0.6: measured, s",
    "expected": "14.95 to 16.5",
-   "got": 15.3,
+   "got": 15.4,
    "ok": true
   },
   {
@@ -172,7 +172,7 @@
   {
    "check": "dead time 15 s, noise 1.2: measured, s",
    "expected": "14.95 to 16.5",
-   "got": 15.8,
+   "got": 15.9,
    "ok": true
   },
   {
@@ -269,9 +269,9 @@
   },
   "dead time 5 s, noise 0.6": {
    "measured, s": 5.5,
-   "/ Tu": 0.30784,
-   "Td": 2.836,
-   "h": 1.9484
+   "/ Tu": 0.31073,
+   "Td": 2.8095,
+   "h": 1.948
   },
   "dead time 5 s, noise 1.2": "no result: swing no wider than the hysteresis",
   "dead time 10 s, noise 0.0": {
@@ -284,13 +284,13 @@
    "measured, s": 10.4,
    "/ Tu": 0.35576,
    "Td": 0.0,
-   "h": 1.9515
+   "h": 1.9511
   },
   "dead time 10 s, noise 1.2": {
    "measured, s": 10.8,
-   "/ Tu": 0.33785,
-   "Td": 5.0741,
-   "h": 3.903
+   "/ Tu": 0.34322,
+   "Td": 0.0,
+   "h": 3.9021
   },
   "dead time 15 s, noise 0.0": {
    "measured, s": 15.1,
@@ -299,16 +299,16 @@
    "h": 0.5
   },
   "dead time 15 s, noise 0.6": {
-   "measured, s": 15.3,
-   "/ Tu": 0.39031,
+   "measured, s": 15.4,
+   "/ Tu": 0.39219,
    "Td": 0.0,
-   "h": 1.9513
+   "h": 1.95
   },
   "dead time 15 s, noise 1.2": {
-   "measured, s": 15.8,
-   "/ Tu": 0.37352,
+   "measured, s": 15.9,
+   "/ Tu": 0.37887,
    "Td": 0.0,
-   "h": 3.9027
+   "h": 3.9
   },
   "dead time 50 s, noise 0.0": {
    "measured, s": 50.1,
@@ -320,13 +320,13 @@
    "measured, s": 50.4,
    "/ Tu": 0.45957,
    "Td": 0.0,
-   "h": 1.9738
+   "h": 1.9669
   },
   "dead time 50 s, noise 1.2": {
    "measured, s": 50.9,
-   "/ Tu": 0.45285,
+   "/ Tu": 0.45419,
    "Td": 0.0,
-   "h": 3.9476
+   "h": 3.9338
   }
  }
 }

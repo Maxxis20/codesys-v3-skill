@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 21:05",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:42",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "C4",
  "what": "chart of the cleaning: the caustic step cleared, then the drain set beside it: no step may be skipped, the vessel is clean only after all of them",
  "pass": true,

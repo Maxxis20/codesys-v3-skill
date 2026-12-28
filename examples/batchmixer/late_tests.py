@@ -51,12 +51,14 @@ def seen(r):
         r.w("U.OpAlmAck", True); r.run(0.2)
 
 
-def late(r, what, m0, since, most, tol):
-    """the unit says that something comes, how much, and it says so once; m0: what was in the vessel when the dose ended"""
+def late(r, what, m0, since, most, tol, flow=0.0):
+    """the unit says that something comes, how much, and it says so once; m0: what was in the vessel when the dose ended. By the scale the amount is the smallest
+    weight of the last 10 s: while it flows it is behind by what comes in 10 s, flow in kg/s"""
     r.until(lambda: r.events(since, None, LATE), most, 2)
     e = r.events(since, None, LATE)
     r.check(what + ": it says so", f"one entry, before {most:g} s are over", [len(e)] + [round(x[0] - since) for x in e], len(e) == 1)
-    r.near(what + f": kg, {true(r) - m0:.1f} came", field(r, "U.Late.Kg") if isinstance(field(r, "U.Late.Kg"), float) else NAN, true(r) - m0, tol)
+    kg, came = field(r, "U.Late.Kg"), true(r) - m0
+    r.check(what + f": kg at the alarm, {came:.1f} came", f"{came - tol - 10 * flow:.2f} to {came + tol:.2f}", kg, isinstance(kg, float) and came - tol - 10 * flow <= kg <= came + tol)
 
 
 @mine(1, "power loss in the pass in which a RESTART turns into RUNNING, after a weight question was answered: not asked again, booked once")
@@ -90,7 +92,9 @@ def Z2(r):
         if lost:
             seen(r)
         r.until(lambda: r.state("DoseA") == STOPPED, 60); m0, t0 = true(r), r.t
-        late(r, f"{3 * pos:.2f} kg/s, {'not ' if lost else ''}shown shut", m0, t0, 200, 2.0)
+        late(r, f"{3 * pos:.2f} kg/s, {'not ' if lost else ''}shown shut", m0, t0, 200, 2.0, 3 * pos)
+        r.w("Pl.VC[1].Stuck", 0); r.run(20)
+        r.near(f"{3 * pos:.2f} kg/s: the valve shuts, 20 s later: kg, {true(r) - m0:.1f} came", field(r, "U.Late.Kg"), true(r) - m0, 2.0)
         r.w("Pl.VC[1].LostZsc", False); r.w("Pl.VC[1].Stuck", 0); ack(r); r.run(30)
         r.same("shut and acknowledged: gone", [field(r, "U.Late.Alarm"), len(r.events(t0, None, LATE))], [False, 1])
     clear(r); ack(r); r.run(300); t0 = r.t; r.run(1200)

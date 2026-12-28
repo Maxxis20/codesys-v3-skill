@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27 22:06",
- "library": "DevLib, 1.0.9.0 (Examples)",
- "sources": "5077f0b1d8",
- "lib_sources_sha256": "073c934d952b1fc7",
+ "date": "2026-12-28 00:46",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "5a61b38e40",
+ "lib_sources_sha256": "5473608cf952a653",
  "stimulus": "a client writes FALSE into the memory 'a start whose feedback has not come yet', once into each copy, between the command and the feedback; and a feedback that comes 2 s after the fault 'no feedback': the start is counted",
  "samples": [],
  "checks": [
@@ -20,7 +20,7 @@
    "check": "FALSE into xCount, then the feedback: one start",
    "ok": true,
    "seen": {
-    "Starts": 9
+    "Starts": 3
    }
   },
   {
@@ -47,7 +47,7 @@
    "check": "FALSE into xCoun2, then the feedback: one start",
    "ok": true,
    "seen": {
-    "Starts": 10
+    "Starts": 4
    }
   },
   {
@@ -74,7 +74,7 @@
    "check": "FALSE into xCoun3, then the feedback: one start",
    "ok": true,
    "seen": {
-    "Starts": 11
+    "Starts": 5
    }
   },
   {
@@ -109,14 +109,14 @@
    "check": "the contactor pulls in 2 s after the fault: one start",
    "ok": true,
    "seen": {
-    "Starts": 12
+    "Starts": 6
    }
   },
   {
    "check": "feedback 11 s later without a command: no start",
    "ok": true,
    "seen": {
-    "Starts": 12
+    "Starts": 6
    }
   },
   {

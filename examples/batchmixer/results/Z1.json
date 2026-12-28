@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:26",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:53",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "Z1",
  "what": "power loss in the pass in which a RESTART turns into RUNNING, after a weight question was answered: not asked again, booked once",
  "pass": true,

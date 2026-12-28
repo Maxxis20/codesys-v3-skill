@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:21",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:31",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "Q15",
  "what": "the wall clock is not known after a start of the controller: clean is not believed",
  "pass": true,

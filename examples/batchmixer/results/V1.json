@@ -1,9 +1,9 @@
 {
- "date": "2026-12-27 20:19",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:54",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "V1",
- "what": "coarse valve of A shows shut and lets 0.06 and 0.15 kg/s through while B doses 260 kg: B is short, and the alarm and the report say that kg came which nobody ordered",
+ "what": "coarse valve of A shows shut and lets 0.06 and 0.15 kg/s through while B doses 57 kg: B is short, and the alarm and the report say that kg came which nobody ordered",
  "pass": true,
  "plant_s": 813,
  "checks": [

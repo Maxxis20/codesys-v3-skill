@@ -1,0 +1,126 @@
+{
+ "date": "2026-12-28 03:54",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
+ "test": "Y1",
+ "what": "by hand, no phase: the transfer pump fills product tank 1, then 2, from 2800 kg on; at its high-high level pump and route valve stop, the other tank can still be used; the same with a broken level",
+ "pass": true,
+ "plant_s": 36,
+ "checks": [
+  {
+   "check": "tank 1: the pump runs",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "tank 1: the pump stops, kg in the tank",
+   "expected": "2940 to 2990 of 3000",
+   "got": [
+    2962.967,
+    53.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "tank 1: its route valve is shut, kg left in the vessel",
+   "expected": "[False, True]",
+   "got": [
+    false,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "tank 1: neither starts again",
+   "expected": "[False, False]",
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "tank 1 full: the way to tank 2 works",
+   "expected": "[True, True]",
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "tank 1 at 100 kg: the pump runs",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "tank 1: its level is broken: pump off, route valve shut",
+   "expected": "[False, False]",
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "tank 2: the pump runs",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "tank 2: the pump stops, kg in the tank",
+   "expected": "2940 to 2990 of 3000",
+   "got": [
+    2962.967,
+    53.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "tank 2: its route valve is shut, kg left in the vessel",
+   "expected": "[False, True]",
+   "got": [
+    false,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "tank 2: neither starts again",
+   "expected": "[False, False]",
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "tank 2 full: the way to tank 1 works",
+   "expected": "[True, True]",
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "tank 2 at 100 kg: the pump runs",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "tank 2: its level is broken: pump off, route valve shut",
+   "expected": "[False, False]",
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

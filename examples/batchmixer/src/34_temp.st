@@ -59,6 +59,7 @@ VAR
     kT : INT;
     nT : INT;
     tLook : LREAL := 1.0;
+    nStand : INT; // calls in a row in which the reading stood, up to 3
     tFree : LREAL; // s that the controller waits for a reading that stands
     fbHShut : FB_DLY; // heating closed for 1 s: the plug has reached its seat
     fbHOff : FB_DLY; // for 5 s: change-over
@@ -252,11 +253,12 @@ Tic.BadAct := 1;
 Tic.SafeOut := 50.0;
 Tic.DevLim := 10.0;
 Tic.DevDly := 600.0;
-// The controller works out its integral from the one reading of the pass in which it is let go. So it is let go only when the reading stands: one that is 10 K wrong in that
-// pass left the vessel 7 K off at the start of the soak. Until then the output follows the middle one of the last 30 s
+// The controller works out its integral from the middle one of the readings of three calls: the one in which it is let go and the two before it. So it is let go only when the reading has
+// stood in all three: let go in the first good one, it began with a wrong one, and the vessel was up to 13 K off. Until then the output follows the middle one of the last 30 s
 rStand := Stands();
+nStand := SEL(ABS(T0 - rStand) < 0.001, 0, LIMIT(0, nStand, 2) + 1);
 // and not before it has tracked for one pass with the set value of THIS start or restart: with the one before, a cold start began with full cooling
-xFree := Ctl AND NOT xUnload AND (xFree OR (xAim AND ABS(T0 - rStand) < 0.001));
+xFree := Ctl AND NOT xUnload AND (xFree OR (xAim AND nStand >= 3));
 xAim := Ctl AND (Ph.State = 1 OR Ph.State = 4);
 tFree := SEL(Ctl AND Ph.State = 1 AND NOT xFree, 0.0, MIN(tFree + Tm.TS, 1000.0));
 Tic(Pv := T0, PvBad := Tt.Bad, SpExt := SpU, TrkOn := NOT xFree, TrkVal := SEL(Seq.nStep = 2, 50.0 + LIMIT(-40.0, F_Num(Tic.Kp, 0.0) * (SpU - rStand), 40.0), 50.0), TS := Tm.TS); // soak: from 50, no heating and no cooling

@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "high float lifted with the transmitter at 1.0 m",
  "checks": [
   {
@@ -21,23 +21,23 @@
   }
  ],
  "log": [
-  "     0.5 s  1.001 m  start Pump01",
+  "     0.5 s  1.001 m  start Pump03",
   "     0.5 s  1.001 m  alarm high float",
   "     2.5 s  1.004 m  alarm transmitter",
-  "   120.5 s  0.642 m  start Pump02",
+  "   120.5 s  0.642 m  start Pump01",
   "   207.5 s  0.299 m  stop Pump01",
-  "   207.5 s  0.299 m  stop Pump02",
+  "   207.5 s  0.299 m  stop Pump03",
   "   207.5 s  0.299 m  gone  high float",
   "   207.5 s  0.299 m  gone  transmitter",
   "   207.5 s  0.299 m  alarm high float hangs",
-  "   884.0 s  1.201 m  start Pump03",
-  "  1078.0 s  0.596 m  stop Pump03",
-  "  1531.5 s  1.201 m  start Pump01",
-  "  1816.5 s  0.598 m  stop Pump01",
-  "  2269.5 s  1.202 m  start Pump02",
-  "  2554.0 s  0.599 m  stop Pump02",
-  "  3006.0 s  1.202 m  start Pump03",
-  "  3200.0 s  0.597 m  stop Pump03"
+  "   884.0 s  1.201 m  start Pump02",
+  "  1169.5 s  0.598 m  stop Pump02",
+  "  1622.5 s  1.202 m  start Pump03",
+  "  1816.5 s  0.597 m  stop Pump03",
+  "  2270.0 s  1.201 m  start Pump01",
+  "  2555.5 s  0.598 m  stop Pump01",
+  "  3008.0 s  1.201 m  start Pump02",
+  "  3293.0 s  0.598 m  stop Pump02"
  ],
  "verdict": "pass"
 }

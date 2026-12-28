@@ -82,3 +82,59 @@ CNT (LibMotor). The test ends its first part when a copy does not exist; the sta
   ok    no feedback for 3 s: fault 1, the command is gone: {"FaultCode": 1, "RunCmd": false}
   FAIL  the contactor pulls in 2 s after the fault: one start: {"Starts": 2}
   FAIL  feedback 11 s later without a command: no start: {"Starts": 2}
+
+2026-12-27, DevLib, 1.0.9.0 (Examples), soft PLC Control Win V3 x64: two of the three new tests of 1.0.10 on the version before (a project of its own with the rigs of `demo/19_start.st` alone). 23 of 34 and 12 of 15 lines fail. What passes there: nothing wrong ("calm", "price"), the cases that are not covered ("limit"), and a wrong value behind a signal that was gone, which LibAnalog keeps back itself.
+Beside a twin without the wrong value: up and down of the output in %, s with more than 5 % between them, of the room up and down in K (fast loop: of the flow). A4v writes into memories that 1.0.9 does not have.
+
+A4t (LibPid)
+  ok    calm: Man to Auto: nothing wrong: output +0.0 / +0.0, 0 s, room +0.00 / +0.00
+  FAIL  clean: Man to Auto: +10 K for one call, in the first one: output +55.0 / -45.0, 4929 s, room +3.48 / -0.78
+  FAIL  clean: Man to Auto: -10 K for one call, in the first one: output +55.0 / -45.0, 5655 s, room +0.95 / -3.24
+  ok    calm: end of tracking: nothing wrong: output +0.0 / +0.0, 0 s, room +0.00 / +0.00
+  FAIL  clean: end of tracking: +10 K for one call, in the first one: output +55.0 / -45.0, 4929 s, room +3.48 / -0.78
+  FAIL  clean: end of tracking: -10 K for one call, in the first one: output +55.0 / -45.0, 5655 s, room +0.95 / -3.24
+  ok    calm: good again, output held: nothing wrong: output +0.0 / +0.0, 0 s, room +0.00 / +0.00
+  FAIL  clean: good again, output held: +10 K for one call, in the first one: output +55.0 / -45.0, 4929 s, room +3.48 / -0.78
+  FAIL  clean: good again, output held: -10 K for one call, in the first one: output +55.0 / -45.0, 5655 s, room +0.95 / -3.24
+  ok    calm: good again, safe output: nothing wrong: output +0.0 / +0.0, 0 s, room +0.00 / +0.00
+  FAIL  clean: good again, safe output: +10 K for one call, in the first one: output +70.0 / -51.5, 4889 s, room +3.42 / -0.79
+  FAIL  clean: good again, safe output: -10 K for one call, in the first one: output +54.7 / -53.5, 5720 s, room +0.94 / -3.36
+  ok    calm: first call after a restart: nothing wrong: output +0.0 / +0.0, 0 s, room +0.00 / +0.00
+  FAIL  clean: first call after a restart: +10 K for one call, in the first one: output +100.0 / -63.9, 5392 s, room +3.75 / -1.01
+  FAIL  clean: first call after a restart: -10 K for one call, in the first one: output +55.0 / -64.0, 5909 s, room +0.95 / -3.51
+  FAIL  clean: Man to Auto: +10 K in the first call, cooling: output +55.0 / -45.0, 5655 s, room +3.24 / -0.95
+  FAIL  clean: Man to Auto: +10 K in the first call, noise of 0.1 K: output +57.2 / -46.3, 4926 s, room +3.47 / -0.74
+  FAIL  clean: Man to Auto: +10 K in the first call, Td 30: output +55.0 / -45.0, 5139 s, room +3.47 / -0.80
+  FAIL  clean: fast loop, Man to Auto: +10 for one call, in the first one: output +10.0 / +0.0, 4 s, room +3.84 / +0.00
+  FAIL  clean: fast loop, Man to Auto: -10 for one call, in the first one: output +0.0 / -10.0, 4 s, room +0.00 / -3.84
+  FAIL  clean: good again, output held: +10 K in the first call, cooling: output +55.0 / -45.0, 5655 s, room +3.24 / -0.95
+  FAIL  clean: good again, output held: +10 K in the first call, noise of 0.1 K: output +56.8 / -46.1, 4930 s, room +3.47 / -0.74
+  FAIL  clean: good again, output held: +10 K in the first call, Td 30: output +55.0 / -45.0, 5139 s, room +3.47 / -0.80
+  FAIL  clean: fast loop, good again, output held: +10 for one call, in the first one: output +10.0 / +0.0, 4 s, room +3.84 / +0.00
+  FAIL  clean: fast loop, good again, output held: -10 for one call, in the first one: output +0.0 / -10.0, 4 s, room +0.00 / -3.84
+  FAIL  clean: Man to Auto: +10 K for 10 s from the first call on: output +55.0 / -45.0, 4895 s, room +3.43 / -0.78
+  FAIL  clean: Man to Auto from 100 %: +10 K in the first call: output +84.7 / -50.4, 5781 s, room +3.81 / -0.87
+  FAIL  clean: Man to Auto from 0 %: +10 K in the first call: output +99.9 / -61.9, 5261 s, room +3.34 / -0.93
+  ok    calm: good again, the room has moved by 2 K meanwhile: output +0.0 / +0.0, 0 s, room +0.00 / +0.00
+  ok    price: good again, a set value 1 K higher one second later acts through the integral only: output +0.0 / +0.0, 0 s, room +0.00 / +0.00
+  ok    price: Man to Auto while the room really moves by 0.5 K a second: output +0.0 / +0.0, 0 s, room +0.00 / +0.00
+  ok    price: good again while the room really moves by 0.5 K a second: output +0.0 / +0.0, 0 s, room +0.00 / +0.00
+  ok    limit: good again: +10 K for 2 s from the first good call on: output +55.0 / -45.0, 4926 s, room +3.47 / -0.78
+  ok    limit: Man to Auto: +10 K for 3 s, from 2 s before on: output +55.0 / -45.0, 4929 s, room +3.48 / -0.78
+
+A4u (LibPid, LibAnalog)
+  FAIL  clean: wild (+10 K) in the last call before a fault of 5 s, output held: output +19.0 / -45.0, 3041 s, room +0.33 / -1.00
+  FAIL  clean: wild (-10 K) in the last call before a fault of 5 s, output held: output +55.0 / -23.3, 3374 s, room +1.22 / -0.40
+  FAIL  clean: wild (+10 K) in the last call before a fault of 600 s, output held: output +35.2 / -45.0, 3433 s, room +0.61 / -1.84
+  FAIL  clean: wild (-10 K) in the last call before a fault of 600 s, output held: output +55.0 / -43.0, 3585 s, room +2.25 / -0.74
+  FAIL  clean: the same, Td 30 (+10 K): output +34.5 / -45.0, 3481 s, room +0.61 / -1.83
+  FAIL  clean: the same, Td 30 (-10 K): output +55.0 / -42.1, 3638 s, room +2.23 / -0.75
+  FAIL  clean: wild in the last call before the fault and in the first one behind it: output +55.0 / -45.0, 4817 s, room +2.56 / -1.34
+  FAIL  clean: cooling: output +55.0 / -43.0, 3585 s, room +0.74 / -2.25
+  FAIL  clean: fast loop, wild (+10): output +0.0 / -10.2, 3 s, room +0.00 / -10.20
+  FAIL  clean: fast loop, wild (-10): output +10.2 / +0.0, 3 s, room +10.20 / +0.00
+  FAIL  clean: LibAnalog in front, wild (+10 K) in the last call before the signal breaks: output +35.2 / -45.0, 3433 s, room +0.61 / -1.84
+  FAIL  clean: LibAnalog in front, wild (-10 K) in the last call before the signal breaks: output +55.0 / -43.1, 3587 s, room +2.25 / -0.74
+  ok    clean: LibAnalog in front, +10 K in the first call with a signal again: output +0.0 / +0.0, 0 s, room +0.00 / +0.00
+  ok    calm: LibAnalog in front, nothing wrong: output +0.0 / +0.0, 0 s, room +0.00 / +0.00
+  ok    limit: wild for 3 s before the fault: output +35.3 / -45.0, 3434 s, room +0.61 / -1.84

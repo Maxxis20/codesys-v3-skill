@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-28 03:58",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
+ "test": "P23",
+ "what": "power loss while a STOP waits for a dosing valve that hangs open at a third, the scale is broken; both faults are still there afterwards",
+ "pass": true,
+ "plant_s": 134,
+ "checks": [
+  {
+   "check": "outputs after the restart",
+   "expected": "[]",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "before: STOPPING",
+   "expected": "6",
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "a minute after the restart, 0.9 kg/s still come: nothing is final",
+   "expected": "state 6, more than 40 kg came",
+   "got": [
+    6,
+    53.881
+   ],
+   "ok": true
+  },
+  {
+   "check": "the alarm of the valve is there again",
+   "expected": "True",
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "the valve shuts: STOPPED",
+   "expected": "7",
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "used from the raw tank",
+   "expected": "160.054 +- 6",
+   "got": 160.045,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

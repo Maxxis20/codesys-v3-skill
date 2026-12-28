@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 21:09",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:24",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "N8",
  "what": "the level of the raw tank is bad and a valve really does not shut: the leak is booked from the weight",
  "pass": true,

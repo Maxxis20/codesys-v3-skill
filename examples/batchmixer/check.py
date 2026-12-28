@@ -23,7 +23,7 @@ HELPER = {"F_MotPins": "M", "F_VlvPins": "V", "F_AnaPins": "A"}
 # index: (file, line that keeps it inside)
 LIMITED = {
     "k": None, "n": None, "nLook": r"nLook := \(LIMIT\(0, nLook, \d+\) \+ 1\) MOD \d+", "kP": r"kP := \(LIMIT\(0, kP, 63\) \+ 1\) MOD 64", "kT": r"kT := \(LIMIT\(0, kT, 30\) \+ 1\) MOD 31",
-    "kPipe": r"kPipe := \(LIMIT\(0, kPipe, 14\) \+ 1\) MOD 15", "kMed": r"kMed := \(LIMIT\(0, kMed, 199\) \+ 1\) MOD 200", "nAt": r"nAt := LIMIT\(0, nAt, 6\)",
+    "kPipe": r"kPipe := \(LIMIT\(0, kPipe, 14\) \+ 1\) MOD 15", "kMed": r"kMed := \(LIMIT\(0, kMed, 199\) \+ 1\) MOD 200", "nAt": r"nAt := LIMIT\(0, nAt, 6\)", "kSec": r"kSec := LIMIT\(0, kSec, 9\)",
     "OpSel": r"OpSel < 1 OR OpSel > CFG.nRcp", "nCtl": r"nCtl < 0 OR nCtl > CFG.nRcp", "EdStep": r"EdStep >= 1 AND EdStep <= CFG", "kNow": r"kNow < 0 OR kNow > CFG.phTransfer",
     "nRc": r"nRc := LIMIT\(1, Rc.nCtl, CFG.nRcp\)", "iS": r"iS < 1 OR iS > 12", "Rep.nDec": r"IF Rep.nDec <= 8 THEN", "nHist MOD 10": r"nHist < 0 OR nHist > 2000000000",
     "Phase": r"Phase >= 1 AND Phase <= CFG.nMat", "PhAct": r"AskPh > 0 AND AskPh <= CFG.phTransfer", "U.Rcp.nCtl": r"U.Rcp.nCtl >= 1 AND U.Rcp.nCtl <= CFG.nRcp",

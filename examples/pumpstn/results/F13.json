@@ -1,21 +1,21 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "the pump whose turn it is rests",
  "checks": [
   {
    "check": "the next one starts at 1.20 m",
    "ok": true,
-   "level": 1.202,
-   "pump": 2,
-   "rests": 1
+   "level": 1.203,
+   "pump": 1,
+   "rests": 3
   }
  ],
  "log": [
-  "   142.0 s  1.203 m  start Pump01",
-  "   633.0 s  0.599 m  stop Pump01",
-  "   916.0 s  1.202 m  start Pump02"
+  "   142.0 s  1.203 m  start Pump03",
+  "   398.0 s  0.598 m  stop Pump03",
+  "   681.5 s  1.203 m  start Pump01"
  ],
  "verdict": "pass"
 }

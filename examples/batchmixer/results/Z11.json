@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 20:26",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "d4214a4cde",
+ "date": "2026-12-28 03:53",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "8fbb1b4eaa",
  "test": "Z11",
  "what": "TEMP: the controller comes back, and for the first 4 s the reading is 10 K too high, RESTART at once: the set value starts from the vessel, not from the wrong reading",
  "pass": true,

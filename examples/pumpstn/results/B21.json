@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27 17:39",
- "library": "DevLib, 1.0.8.0 (Examples)",
- "sources": "190a28dab6",
+ "date": "2026-12-28 00:04",
+ "library": "DevLib, 1.0.10 (Examples)",
+ "sources": "59fe53c049",
  "stimulus": "'the chart cleans' written once into a pump that runs in Manual, and into the others",
  "checks": [
   {
@@ -34,8 +34,8 @@
   }
  ],
  "log": [
-  "     1.5 s  0.610 m  start Pump01",
-  "    46.5 s  0.849 m  stop Pump01"
+  "     1.5 s  0.609 m  start Pump01",
+  "    46.5 s  0.848 m  stop Pump01"
  ],
  "verdict": "pass"
 }
