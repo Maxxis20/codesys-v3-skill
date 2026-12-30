@@ -1,0 +1,291 @@
+{
+ "date": "2026-12-30 10:41",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "ff01bd3fde",
+ "lib_sources_sha256": "a52dd8aea9f0bf0e",
+ "stimulus": "Sim is switched off or on, the controller is let go in the same call or in the next one, and what ONE write into the memories of that switch and of the derivative does",
+ "samples": [],
+ "checks": [
+  {
+   "check": "clean: Sim switched off, Man to Auto in the same call, the other value +3.3 % beside",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: Sim switched off, Man to Auto in the same call, the other value -3.3 % beside",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.754,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.245,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.087,
+    "Moved": -3.262,
+    "nHeld": 3,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: Sim switched off, Man to Auto one call later, the other value +3.3 % beside",
+   "ok": true,
+   "seen": {
+    "Up": 0.501,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.044,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 2,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: Sim switched off, Man to Auto one call later, the other value -3.3 % beside",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.501,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.245,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.044,
+    "Moved": -3.262,
+    "nHeld": 2,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: Sim switched on, Man to Auto in the same call, the other value +3.3 % beside",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -30.99,
+    "PlSecs": 29.6,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 300,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: Sim switched on, Man to Auto in the same call, the other value -3.3 % beside",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 30.99,
+    "PlDn": 0.0,
+    "PlSecs": 29.6,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "Moved": -3.262,
+    "nHeld": 300,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: Sim switched on, Man to Auto one call later, the other value +3.3 % beside",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -30.99,
+    "PlSecs": 29.6,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 300,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: Sim switched on, Man to Auto one call later, the other value -3.3 % beside",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 30.99,
+    "PlDn": 0.0,
+    "PlSecs": 29.6,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "Moved": -3.262,
+    "nHeld": 300,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: Sim switched off, the new state written into copy 1 of its memory",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 0,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: Sim switched off, the new state written into copy 2 of its memory",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 0,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: Sim switched on, the new state written into copy 1 of its memory",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -30.99,
+    "PlSecs": 29.6,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 300,
+    "nSkip": 0,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: Sim switched on, the new state written into copy 2 of its memory",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -30.99,
+    "PlSecs": 29.6,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 300,
+    "nSkip": 0,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "auto: 5 s without a call, in Auto before and after, Td 10, TRUE into copy 1 of 'calls were missing before'",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.422,
+    "Secs": 26.5,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 1.38,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "auto: 5 s without a call, in Auto before and after, Td 10, TRUE into copy 2 of 'calls were missing before'",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.422,
+    "Secs": 26.5,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 1.38,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

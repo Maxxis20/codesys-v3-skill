@@ -1,8 +1,8 @@
 {
- "date": "2026-12-28 00:46",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "5a61b38e40",
- "lib_sources_sha256": "5473608cf952a653",
+ "date": "2026-12-30 10:41",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "ff01bd3fde",
+ "lib_sources_sha256": "a52dd8aea9f0bf0e",
  "stimulus": "Sim on and off, also while running; status bits",
  "samples": [],
  "checks": [
@@ -19,7 +19,7 @@
   {
    "check": "simulated feedback after 1 s",
    "ok": true,
-   "after_s": 1.2,
+   "after_s": 1.1,
    "allowed_s": [
     0.9,
     1.4

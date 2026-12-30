@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "transmitter 3.0 mA; frozen at 1.0 m while the well fills; frozen while a pump runs. 2 h each",
  "checks": [
   {
@@ -63,21 +63,21 @@
   }
  ],
  "log": [
-  "   243.0 s  0.300 m  stop Pump02",
+  "   243.0 s  0.300 m  stop Pump01",
   "   246.0 s  0.304 m  alarm transmitter",
-  "  1743.5 s  2.301 m  start Pump03",
+  "  1743.5 s  2.301 m  start Pump02",
   "  1743.5 s  2.301 m  alarm high float",
   "  1768.5 s  2.249 m  gone  high float",
-  "  2356.0 s  0.300 m  stop Pump03",
-  "  3856.5 s  2.301 m  start Pump01",
+  "  2356.0 s  0.300 m  stop Pump02",
+  "  3856.5 s  2.301 m  start Pump03",
   "  3856.5 s  2.301 m  alarm high float",
   "  3881.5 s  2.249 m  gone  high float",
-  "  4469.0 s  0.300 m  stop Pump01",
-  "  5969.5 s  2.301 m  start Pump02",
+  "  4469.0 s  0.300 m  stop Pump03",
+  "  5969.5 s  2.301 m  start Pump01",
   "  5969.5 s  2.301 m  alarm high float",
   "  5994.5 s  2.249 m  gone  high float",
-  "  6582.0 s  0.300 m  stop Pump02",
-  "  7260.5 s  1.205 m  start Pump03",
+  "  6582.0 s  0.300 m  stop Pump01",
+  "  7260.5 s  1.205 m  start Pump02",
   "  7260.5 s  1.205 m  gone  transmitter"
  ],
  "verdict": "pass"

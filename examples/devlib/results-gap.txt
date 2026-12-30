@@ -1,15 +1,15 @@
-2026-12-28 00:50, DevLib, 1.0.10 (Examples), soft PLC Control Win V3 x64: NaN into the inputs, wrong numbers and states into the outputs of B
-   P: 5200 writes, the calls fill 10.6 of 10 ms; calls gone wrong: none; by pin {}
+2026-12-30 10:45, DevLib, 1.0.11 (Examples), soft PLC Control Win V3 x64: NaN into the inputs, wrong numbers and states into the outputs of B
+   P: 6448 writes, the calls fill 10.0 of 10 ms; calls gone wrong: none; by pin {}
    the output stood at 40, no error; now 40.0
 test_1_controller                       46.5 s  PASS
-   A: 5504 writes, the calls fill 9.5 of 10 ms; calls gone wrong: none; by pin {}
-test_2_measurement                      47.1 s  PASS
-   B: 6776 writes, the calls fill 10.3 of 10 ms; calls gone wrong: none; by pin {}
-test_3_high_high                        47.2 s  PASS
-   M: 6168 writes, the calls fill 10.0 of 10 ms; calls gone wrong: none; by pin {}
-test_4_motor                            47.0 s  PASS
-   V: 6232 writes, the calls fill 10.0 of 10 ms; calls gone wrong: none; by pin {}
+   A: 6464 writes, the calls fill 9.8 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      46.8 s  PASS
+   B: 2112 writes, the calls fill 9.1 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        47.0 s  PASS
+   M: 7656 writes, the calls fill 9.6 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.7 s  PASS
+   V: 7640 writes, the calls fill 9.8 of 10 ms; calls gone wrong: none; by pin {}
 test_5_valve                            46.0 s  PASS
-   K, W: 3544 presses of a button, lost: 0 ; the calls fill 6.2 of 10 ms
+   K, W: 3684 presses of a button, lost: 0 ; the calls fill 6.5 of 10 ms
 test_6_buttons                          46.7 s  PASS
 6 of 6 passed

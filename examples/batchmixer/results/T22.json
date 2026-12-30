@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:28",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:38",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "T22",
  "what": "CIP with 20 kg in the vessel; TRANSFER while CIP owns the outlet",

@@ -357,6 +357,7 @@ VAR_INPUT
     DsHigh : BOOL;
     DsAge : LREAL;
     Hk : ST_Hk;
+    HoldStep : INT; // what a client can do: the flags of the steps of Pump01's cleaning written before EVERY call. 1 Backwards, 2 FlushIt; 0 = no write
 END_VAR
 VAR_OUTPUT RETAIN
     T : LREAL; // kept like the clock of the plant: the station remembers days
@@ -370,12 +371,17 @@ VAR_OUTPUT
     W : FB_Watch;
     T0 : LREAL;
     InErr : REAL; // largest error of the inflow estimate, l/s, beyond 10 %
+    tBack : LREAL; // s, Pump01 driven backwards since ClearLog
+    tFlush : LREAL; // s, Pump01 cleaning and driven forwards
+    nHold : INT; // calls with the flags of HoldStep written before them
+    nFlip : INT; // from backwards to forwards without a stop between them
 END_VAR
 VAR
     tQ : LREAL;
     rQSum : LREAL;
     iQ : INT;
     tBeg : TIME;
+    xBack : BOOL;
 END_VAR
 VAR_TEMP
     n : INT;
@@ -396,6 +402,10 @@ IF ClearLog THEN
     T0 := T;
     W.Clear := TRUE;
     InErr := 0.0;
+    tBack := 0.0;
+    tFlush := 0.0;
+    nFlip := 0;
+    nHold := 0;
     G.ClrOvf := TRUE;
 END_IF
 iCfg := LIMIT(1, nCfg, 3);
@@ -408,6 +418,9 @@ WHILE T < RunTo - 0.001 AND TIME() - tBeg < T#9MS DO
     REPEAT // the clock is asked every 20 passes only
         T := T + STEP;
         G(TS := STEP, T := T, QUp := 0.0, Cmd := Sta.Cmd, Cfg := Data.Cfg[iCfg], Hk := Hk);
+        IF HoldStep > 0 THEN
+            Hold();
+        END_IF
         Sta(TS := STEP, Price := Data.PriceF[LIMIT(0, DINT_TO_INT(TRUNC(T / 3600.0) MOD 24), 23)], T := T, Io := G.Io, DsHigh := DsHigh, DsAge := DsAge, Cfg := Data.Cfg[iCfg]);
         Look();
         n := n + 1;
@@ -415,7 +428,30 @@ WHILE T < RunTo - 0.001 AND TIME() - tBeg < T#9MS DO
     END_REPEAT
 END_WHILE
 
+ACTION Hold:
+nHold := MIN(nHold + 1, 30000);
+PutFlag(ADR(Sta.P[1].fbClean.Idle._x), FALSE);
+PutFlag(ADR(Sta.P[1].fbClean.Idle.x), FALSE);
+PutFlag(ADR(Sta.P[1].fbClean.StopIt._x), FALSE);
+PutFlag(ADR(Sta.P[1].fbClean.StopIt.x), FALSE);
+PutFlag(ADR(Sta.P[1].fbClean.Rest._x), FALSE);
+PutFlag(ADR(Sta.P[1].fbClean.Rest.x), FALSE);
+PutFlag(ADR(Sta.P[1].fbClean.Stand._x), FALSE);
+PutFlag(ADR(Sta.P[1].fbClean.Stand.x), FALSE);
+PutFlag(ADR(Sta.P[1].fbClean.Backwards._x), HoldStep = 1);
+PutFlag(ADR(Sta.P[1].fbClean.Backwards.x), HoldStep = 1);
+PutFlag(ADR(Sta.P[1].fbClean.FlushIt._x), HoldStep = 2);
+PutFlag(ADR(Sta.P[1].fbClean.FlushIt.x), HoldStep = 2);
+END_ACTION
+
 ACTION Look:
+IF Sta.P[1].Cmd.Run AND Sta.P[1].Cmd.Rev THEN
+    tBack := tBack + STEP;
+ELSIF Sta.P[1].Cmd.Run THEN
+    tFlush := tFlush + SEL(Sta.P[1].Busy, LREAL#0.0, STEP);
+    nFlip := nFlip + SEL(xBack, INT#0, INT#1);
+END_IF
+xBack := Sta.P[1].Cmd.Run AND Sta.P[1].Cmd.Rev;
 W(nSta := 0, T := T - T0, Lev := G.L, StopKind := StopKind, Sta := Sta, Rec := Rec);
 IF W.Hit THEN
     StopKind := 0;
@@ -442,3 +478,13 @@ IF G.L <= StopLo THEN
 END_IF
 END_ACTION
 END_FUNCTION_BLOCK
+
+// Writes a flag as a client does, past the compiler
+FUNCTION PutFlag : BOOL
+VAR_INPUT
+    pFlag : POINTER TO BOOL;
+    xVal : BOOL;
+END_VAR
+pFlag^ := xVal;
+PutFlag := xVal;
+END_FUNCTION

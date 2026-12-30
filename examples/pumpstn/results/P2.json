@@ -1,16 +1,16 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "impeller of the next pump blocked for good; then one that turning backwards frees",
  "checks": [
   {
    "check": "3 cleanings within 30 min",
    "ok": true,
    "times": [
-    935.0,
-    1057.0,
-    1179.0
+    934.5,
+    1056.5,
+    1178.5
    ]
   },
   {
@@ -40,13 +40,13 @@
  ],
  "log": [
   "   226.0 s  1.201 m  start Pump03",
-  "   419.5 s  0.598 m  stop Pump03",
-  "   872.0 s  1.201 m  start Pump01",
-  "   933.0 s  1.196 m  stop Pump01",
-  "   933.0 s  1.196 m  cleaning Pump01",
-  "   949.0 s  1.217 m  start Pump01",
-  "   959.0 s  1.231 m  stop Pump01",
-  "   964.0 s  1.237 m  start Pump01"
+  "   420.0 s  0.596 m  stop Pump03",
+  "   874.0 s  1.202 m  start Pump01",
+  "   935.0 s  1.196 m  stop Pump01",
+  "   935.0 s  1.196 m  cleaning Pump01",
+  "   951.0 s  1.218 m  start Pump01",
+  "   961.0 s  1.231 m  stop Pump01",
+  "   966.0 s  1.238 m  start Pump01"
  ],
  "verdict": "pass"
 }

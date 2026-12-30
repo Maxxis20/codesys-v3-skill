@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:53",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:59",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "Z2",
  "what": "a slow leak after STOP: the coarse valve shows shut (0.12 and 0.07 kg/s), and does not (0.07 kg/s); then the same with nothing ordered since long, and none without a leak",

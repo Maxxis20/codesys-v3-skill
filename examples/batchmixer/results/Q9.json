@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:22",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:32",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "Q9",
  "what": "STOP 1.5 to 5 s after the valve was opened by hand: what still falls is booked too; STOP and ABORT with the scale broken",

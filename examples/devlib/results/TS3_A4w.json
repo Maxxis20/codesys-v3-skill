@@ -1,0 +1,591 @@
+{
+ "date": "2026-12-30 10:41",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "ff01bd3fde",
+ "lib_sources_sha256": "a52dd8aea9f0bf0e",
+ "stimulus": "not called for 1, 5 and 60 s while the plant moves, then Man to Auto or the end of tracking: as a twin that is called in every cycle; and what a block does that is always called too late",
+ "samples": [],
+ "checks": [
+  {
+   "check": "clean: 60 s without a call, Man to Auto, TS measured, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.461,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.098,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.062,
+    "PvDn": 0.0,
+    "Moved": 25.322,
+    "nHeld": 3,
+    "nSkip": 600,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 60 s without a call, Man to Auto, TS measured, disturbance -40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.461,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.098,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.062,
+    "Moved": -25.322,
+    "nHeld": 3,
+    "nSkip": 600,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 60 s without a call, Man to Auto, TS 0.1, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.461,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.098,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.062,
+    "PvDn": 0.0,
+    "Moved": 25.322,
+    "nHeld": 3,
+    "nSkip": 600,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 60 s without a call, Man to Auto, TS 0.1, disturbance -40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.461,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.098,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.062,
+    "Moved": -25.322,
+    "nHeld": 3,
+    "nSkip": 600,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 60 s without a call, Man to Auto, cooling, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.461,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.098,
+    "PlSecs": 0.0,
+    "PvUp": 0.062,
+    "PvDn": 0.0,
+    "Moved": 25.322,
+    "nHeld": 3,
+    "nSkip": 600,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 5 s without a call, Man to Auto, TS measured, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 5 s without a call, Man to Auto, TS measured, disturbance -40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.754,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.245,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.087,
+    "Moved": -3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 5 s without a call, Man to Auto, TS 0.1, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 5 s without a call, Man to Auto, TS 0.1, disturbance -40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.754,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.245,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.087,
+    "Moved": -3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 5 s without a call, Man to Auto, cooling, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.754,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.245,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 1 s without a call, Man to Auto, TS measured, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.787,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.262,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.09,
+    "PvDn": 0.0,
+    "Moved": 0.727,
+    "nHeld": 3,
+    "nSkip": 10,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 1 s without a call, Man to Auto, TS measured, disturbance -40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.787,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.262,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.09,
+    "Moved": -0.727,
+    "nHeld": 3,
+    "nSkip": 10,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 1 s without a call, Man to Auto, TS 0.1, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.787,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.262,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.09,
+    "PvDn": 0.0,
+    "Moved": 0.727,
+    "nHeld": 3,
+    "nSkip": 10,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 1 s without a call, Man to Auto, TS 0.1, disturbance -40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.787,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.262,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.09,
+    "Moved": -0.727,
+    "nHeld": 3,
+    "nSkip": 10,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 1 s without a call, Man to Auto, cooling, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.787,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.262,
+    "PlSecs": 0.0,
+    "PvUp": 0.09,
+    "PvDn": 0.0,
+    "Moved": 0.727,
+    "nHeld": 3,
+    "nSkip": 10,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 5 s without a call, end of tracking, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: 5 s without a call, end of tracking, disturbance -40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.754,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.245,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.087,
+    "Moved": -3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "price: 5 s without a call, Man to Auto, Td 10, disturbance +40 %: the derivative begins two calls later",
+   "ok": true,
+   "seen": {
+    "Up": 6.698,
+    "Dn": 0.0,
+    "Secs": 1.0,
+    "PlUp": 2.476,
+    "PlDn": 0.0,
+    "PlSecs": 0.6,
+    "PvUp": 0.084,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "price: 5 s without a call, Man to Auto, Td 10, disturbance -40 %: the derivative begins two calls later",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -6.698,
+    "Secs": 1.0,
+    "PlUp": 0.0,
+    "PlDn": -2.476,
+    "PlSecs": 0.6,
+    "PvUp": 0.0,
+    "PvDn": -0.084,
+    "Moved": -3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "begins: called in every cycle, TS 0.01 where 0.1 s pass: it begins",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -2.532,
+    "PlSecs": 17.6,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "Moved": 0.067,
+    "nHeld": 3,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "begins: called once in 2 s, TS measured: it begins",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.001,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -9.63,
+    "PlSecs": 26.1,
+    "PvUp": 0.0,
+    "PvDn": -0.002,
+    "Moved": 1.289,
+    "nHeld": 3,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "held: LibAnalog, 5 s without a call, one good call, then the signal breaks, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "held: LibAnalog, 5 s without a call, one good call, then the signal breaks, disturbance -40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.754,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.245,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.087,
+    "Moved": -3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: no pause",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.267,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "Moved": 0.067,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "shown: 0.2 s without a call",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.533,
+    "Secs": 0.0,
+    "PlUp": 0.266,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.091,
+    "Moved": 0.2,
+    "nHeld": 1,
+    "nSkip": 2,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "auto: 5 s without a call, in Auto before and after, Td 0, disturbance +40 %: the first step is that of the P part",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -1.81,
+    "Secs": 7.9,
+    "PlUp": 0.0,
+    "PlDn": -1.712,
+    "PlSecs": 7.1,
+    "PvUp": 0.49,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "auto: 5 s without a call, in Auto before and after, Td 0, disturbance -40 %: the first step is that of the P part",
+   "ok": true,
+   "seen": {
+    "Up": 1.81,
+    "Dn": 0.0,
+    "Secs": 7.9,
+    "PlUp": 1.712,
+    "PlDn": 0.0,
+    "PlSecs": 7.1,
+    "PvUp": 0.0,
+    "PvDn": -0.49,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "auto: 5 s without a call, in Auto before and after, Td 10, disturbance +40 %: the first step is that of the P part",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.423,
+    "Secs": 26.6,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 4.0,
+    "PvUp": 1.38,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "auto: 5 s without a call, in Auto before and after, Td 10, disturbance -40 %: the first step is that of the P part",
+   "ok": true,
+   "seen": {
+    "Up": 2.423,
+    "Dn": -7.186,
+    "Secs": 26.6,
+    "PlUp": 29.656,
+    "PlDn": 0.0,
+    "PlSecs": 4.0,
+    "PvUp": 0.0,
+    "PvDn": -1.38,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

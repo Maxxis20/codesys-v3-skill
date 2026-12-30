@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "no number, infinity, 1E9, -1E9 and -5 written into 46 values that the station remembers, all at once, twice in each run of 3 h at 20 l/s; places in lists outside of them",
  "checks": [
   {
@@ -24,7 +24,7 @@
    "check": "inf: the station pumps on, no overflow",
    "ok": true,
    "starts": 12,
-   "high": 1.222
+   "high": 1.221
   },
   {
    "check": "inf: no pump locked, no value stays no number",
@@ -93,24 +93,24 @@
  ],
  "log": [
   "   113.5 s  1.203 m  start Pump02",
-  "  1072.5 s  0.600 m  stop Pump02",
-  "  1298.5 s  1.203 m  start Pump01",
-  "  2258.5 s  0.599 m  stop Pump01",
-  "  2485.0 s  1.203 m  start Pump02",
-  "  3445.0 s  0.600 m  stop Pump02",
-  "  3671.0 s  1.202 m  start Pump03",
-  "  3996.0 s  0.598 m  stop Pump03",
-  "  4222.5 s  1.202 m  start Pump01",
-  "  5182.0 s  0.599 m  stop Pump01",
-  "  5408.0 s  1.202 m  start Pump02",
-  "  6367.0 s  0.599 m  stop Pump02",
-  "  6593.0 s  1.202 m  start Pump03",
-  "  6918.0 s  0.598 m  stop Pump03",
-  "  7145.0 s  1.203 m  start Pump01",
+  "  1073.0 s  0.600 m  stop Pump02",
+  "  1299.0 s  1.202 m  start Pump01",
+  "  2258.0 s  0.600 m  stop Pump01",
+  "  2484.0 s  1.202 m  start Pump02",
+  "  3443.5 s  0.600 m  stop Pump02",
+  "  3670.0 s  1.204 m  start Pump03",
+  "  3996.0 s  0.597 m  stop Pump03",
+  "  4223.0 s  1.203 m  start Pump01",
+  "  5182.5 s  0.600 m  stop Pump01",
+  "  5408.5 s  1.202 m  start Pump02",
+  "  6368.0 s  0.599 m  stop Pump02",
+  "  6594.5 s  1.203 m  start Pump03",
+  "  6920.0 s  0.598 m  stop Pump03",
+  "  7146.5 s  1.202 m  start Pump01",
   "  8104.5 s  0.600 m  stop Pump01",
-  "  8331.0 s  1.204 m  start Pump02",
-  "  9292.5 s  0.599 m  stop Pump02",
-  "  9518.5 s  1.202 m  start Pump03"
+  "  8330.5 s  1.203 m  start Pump02",
+  "  9290.5 s  0.599 m  stop Pump02",
+  "  9517.0 s  1.203 m  start Pump03"
  ],
  "verdict": "pass"
 }

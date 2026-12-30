@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:31",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:40",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "X15",
  "what": "batch: aborted under other recipes, outlet by hand behind a CIP that was not reset, batch number after a clock years ahead",
@@ -25,7 +25,7 @@
   {
    "check": "20 batches so far, the last with a clock years ahead",
    "expected": "number 021",
-   "got": "B20261228-021",
+   "got": "B20261230-021",
    "ok": true
   },
   {

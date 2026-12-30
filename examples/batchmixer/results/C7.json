@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:42",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:48",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "C7",
  "what": "a transfer of 90 kg: HOLD and RESTART, STOP, ABORT from each of its steps",

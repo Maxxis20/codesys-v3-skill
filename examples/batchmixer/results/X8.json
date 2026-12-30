@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:28",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:38",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "X8",
  "what": "HOLD in the pass after the last step of TRANSFER and CIP; other recipes downloaded; the clock goes on while the controller is off",

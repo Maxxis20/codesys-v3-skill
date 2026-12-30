@@ -1,19 +1,19 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "no number in set values of the library blocks inside; one pump only",
  "checks": [
   {
    "check": "P[1].M.FbTime = nan: the pump keeps the level, all numbers",
    "ok": true,
-   "high": 1.222,
+   "high": 1.221,
    "bad": []
   },
   {
    "check": "P[1].M.FbTime = inf: the pump keeps the level, all numbers",
    "ok": true,
-   "high": 1.222,
+   "high": 1.221,
    "bad": []
   },
   {
@@ -37,7 +37,7 @@
   {
    "check": "P[1].M.StartWin = 3e+38: the pump keeps the level, all numbers",
    "ok": true,
-   "high": 1.222,
+   "high": 1.221,
    "bad": []
   },
   {
@@ -55,7 +55,7 @@
   {
    "check": "Pid.Td = 3e+38: the pump keeps the level, all numbers",
    "ok": true,
-   "high": 1.221,
+   "high": 1.222,
    "bad": []
   },
   {
@@ -67,7 +67,7 @@
   {
    "check": "Pid.SpRate = inf: the pump keeps the level, all numbers",
    "ok": true,
-   "high": 1.221,
+   "high": 1.222,
    "bad": []
   },
   {
@@ -79,17 +79,17 @@
  ],
  "log": [
   "   113.5 s  1.203 m  start Pump01",
-  "  1072.5 s  0.600 m  stop Pump01",
-  "  1298.5 s  1.202 m  start Pump01",
-  "  2256.5 s  0.600 m  stop Pump01",
-  "  2482.5 s  1.202 m  start Pump01",
-  "  3442.5 s  0.600 m  stop Pump01",
-  "  3668.5 s  1.202 m  start Pump01",
-  "  4627.5 s  0.600 m  stop Pump01",
-  "  4853.5 s  1.202 m  start Pump01",
-  "  5810.5 s  0.600 m  stop Pump01",
-  "  6036.5 s  1.203 m  start Pump01",
-  "  6998.0 s  0.599 m  stop Pump01"
+  "  1073.0 s  0.600 m  stop Pump01",
+  "  1299.0 s  1.202 m  start Pump01",
+  "  2257.5 s  0.600 m  stop Pump01",
+  "  2483.5 s  1.202 m  start Pump01",
+  "  3441.5 s  0.600 m  stop Pump01",
+  "  3667.5 s  1.202 m  start Pump01",
+  "  4627.0 s  0.599 m  stop Pump01",
+  "  4853.0 s  1.202 m  start Pump01",
+  "  5812.0 s  0.599 m  stop Pump01",
+  "  6038.5 s  1.203 m  start Pump01",
+  "  6998.5 s  0.600 m  stop Pump01"
  ],
  "verdict": "pass"
 }

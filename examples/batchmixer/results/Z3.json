@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:53",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:59",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "Z3",
  "what": "the scale is broken and the coarse valve hangs open at a third: STOPPING goes on through a power loss; then a slow leak behind STOPPED, which only the level of the raw tank can tell",

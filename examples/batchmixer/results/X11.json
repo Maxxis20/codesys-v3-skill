@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:31",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:40",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "X11",
  "what": "batch: every device belongs to it, other recipes downloaded meanwhile, the clock set back while off, batch numbers when the clock jumps",
@@ -67,11 +67,11 @@
    "check": "batch numbers",
    "expected": "five different ones",
    "got": [
-    "B20261228-001",
-    "B20261228-002",
-    "B20261228-003",
-    "B20261228-004",
-    "B20261228-005"
+    "B20261230-001",
+    "B20261230-002",
+    "B20261230-003",
+    "B20261230-004",
+    "B20261230-005"
    ],
    "ok": true
   },

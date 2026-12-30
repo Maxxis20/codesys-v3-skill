@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:52",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:58",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "S14",
  "what": "TEMP: the sensor 10 K wrong in the very call in which the controller is let go, after a hold with the heating off and at the start of the soak; 5 s later for comparison",

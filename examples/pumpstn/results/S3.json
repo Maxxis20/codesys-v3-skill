@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "start limit 1 in an hour",
  "checks": [
   {
@@ -9,16 +9,16 @@
    "ok": true,
    "starts": [
     141.5,
-    916.0,
-    1455.5
+    914.0,
+    1452.5
    ],
-   "highest": 2.001
+   "highest": 2.0
   },
   {
    "check": "the fourth at 2.10 m, or an hour after the first",
    "ok": true,
-   "level": 2.103,
-   "after_s": 2509.5
+   "level": 2.104,
+   "after_s": 2507.5
   },
   {
    "check": "alarm start limit",
@@ -32,14 +32,14 @@
  ],
  "log": [
   "   141.5 s  1.202 m  start Pump02",
-  "   633.0 s  0.598 m  stop Pump02",
-  "   916.0 s  1.202 m  start Pump03",
-  "  1172.0 s  0.597 m  stop Pump03",
-  "  1455.5 s  1.202 m  start Pump01",
-  "  1946.0 s  0.599 m  stop Pump01",
-  "  2288.5 s  1.330 m  alarm start limit",
-  "  2650.5 s  2.102 m  gone  start limit",
-  "  2651.0 s  2.103 m  start Pump02"
+  "   631.5 s  0.599 m  stop Pump02",
+  "   914.0 s  1.202 m  start Pump03",
+  "  1169.5 s  0.598 m  stop Pump03",
+  "  1452.5 s  1.202 m  start Pump01",
+  "  1943.5 s  0.599 m  stop Pump01",
+  "  2286.5 s  1.331 m  alarm start limit",
+  "  2648.5 s  2.103 m  gone  start limit",
+  "  2649.0 s  2.104 m  start Pump02"
  ],
  "verdict": "pass"
 }

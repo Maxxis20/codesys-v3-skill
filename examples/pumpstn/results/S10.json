@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "seven days of the daily curve",
  "checks": [
   {
@@ -17,7 +17,7 @@
   {
    "check": "counted volume within 1 % of the model",
    "ok": true,
-   "m3": 6149.769
+   "m3": 6149.374
   },
   {
    "check": "no alarm in seven days",

@@ -1,22 +1,23 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "one dry day without and one with the tariff; hours above 1.5 x the median of the day are dear; then a storm in a dear hour",
  "checks": [
   {
    "check": "dear hours: start at 1.40 m",
    "ok": true,
    "levels": [
-    1.402,
-    1.402,
     1.401,
+    1.402,
+    1.402,
+    1.402,
+    1.402,
     1.402,
     1.403,
-    1.404,
-    1.402,
-    1.402,
     1.401,
+    1.402,
+    1.402,
     1.402,
     1.402,
     1.402,
@@ -30,10 +31,9 @@
    "levels": [
     1.202,
     1.202,
-    1.203,
-    1.201,
     1.202,
-    1.203,
+    1.202,
+    1.202,
     1.202,
     1.202,
     1.202,
@@ -48,16 +48,16 @@
   {
    "check": "less energy in the dear hours",
    "ok": true,
-   "without_kwh": 30.255,
-   "with_kwh": 30.124
+   "without_kwh": 30.254,
+   "with_kwh": 29.605
   },
   {
    "check": "the day costs less",
    "ok": true,
-   "without_eur": 73.314,
-   "with_eur": 72.825,
-   "without_kwh": 75.953,
-   "with_kwh": 75.264
+   "without_eur": 73.196,
+   "with_eur": 72.775,
+   "without_kwh": 75.748,
+   "with_kwh": 75.456
   },
   {
    "check": "no saving in a storm: all pumps",
@@ -68,10 +68,10 @@
  "log": [
   "   101.5 s  1.407 m  start Pump01",
   "   171.5 s  1.672 m  start Pump02",
-  "   226.0 s  1.803 m  start Pump03",
+  "   225.5 s  1.802 m  start Pump03",
   "   409.5 s  2.159 m  alarm high level",
   "   484.5 s  2.300 m  alarm high float",
-  "   526.0 s  2.378 m  alarm storm",
+  "   525.5 s  2.377 m  alarm storm",
   "   712.0 s  2.716 m  alarm overflow"
  ],
  "verdict": "pass"

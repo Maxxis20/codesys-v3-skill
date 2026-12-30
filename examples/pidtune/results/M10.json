@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 00:17",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:06",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "0488dab8a3",
  "test": "M10",
  "what": "the second test of a loop, at another output: a client declares 'settled' or 'has a result'. Nothing of the first test may come back",

@@ -1,12 +1,11 @@
 # pumpstn: wastewater pumping station with three pumps, and a chain of three stations
 
 One pump type, one station type, three stations in a chain with telemetry, a plant model, and operator pages in a dark and a light style. The pump, the
-level measurement and the level controller are built on the library of [devlib](../devlib/README.md), version 1.0.10 (`LibMotor`, `LibAnalog`, `LibPid`).
+level measurement and the level controller are built on the library of [devlib](../devlib/README.md), version 1.0.11 (`LibMotor`, `LibAnalog`, `LibPid`).
 A project keeps the version it was made with: after an update of the library run `./build.sh new`. `./build.sh load` prints the version in use.
 
-**Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 81 of 81 tests of one station, 5 of 5 of the chain, a restart during an overflow (`results.txt`, one record a test in
+**Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 83 of 83 tests of one station, 5 of 5 of the chain, a restart during an overflow (`results.txt`, one record a test in
 `results/`, each with date, version of the library and checksum of the sources), and the pages operated by mouse in both styles (`results-page.txt`).
-**The version of the library in the finished records was rewritten by a script after the runs**, from four parts (1.0.10 and a fourth part 0) to three (1.0.10): 89 files, one line each, nothing else in them.
 **Bench only.** The low float locks the pumps in the program here. In a real station it is wired to the starters, and the float backup is a relay circuit.
 
 Prompt to reproduce: [PROMPT.md](PROMPT.md)
@@ -78,7 +77,7 @@ python3 results.py table                 # results.txt from the records; stops w
 | X1, R1 to R15 | faults that other readers found in this build, in three rounds | pass |
 | K1 to K14, K15 | faults that readers found in the same station on another controller, tried here; K1 is part of the restart test, K7b of the chain | pass |
 | B1 to B10 | faults of the fifth reading, see below | pass |
-| B11 to B23, B25 | what a client can write, see below | pass |
+| B11 to B23, B25 to B27 | what a client can write, see below | pass |
 | B24 | the run feedback of a pump that turns is missing for 0.5 and 2 s, while the speed still settles: no start counted, no alarm, the speed at most 0.35 % beside the same hour without it | pass |
 | `ui.steps` | mode, manual speed, set value good and refused, faults, acknowledge, link, change of style; in both styles | pass |
 
@@ -160,7 +159,13 @@ Other agents read the blocks three times, and the faults found in another build 
    - A button was read and cleared in any case: a press between the two was lost. It is now cleared only when it was seen.
 
 9. **The whole cleaning has a time limit of its own, outside of its chart** (test B25). Dry run and a dead drive are not watched while a pump cleans. Every step ends by its time, but a client that wrote 0 into
-   the timer of the step (`fbClean.ET`) again and again held the pump in `Backwards` or `FlushIt` for as long as it went on (400 s in the test, which ended there). Now the cleaning ends after 130 s at most: the sum of its steps and 10 s. It holds against the timer, not against a client that writes the flags of the steps again and again (see the table in "What a client can still do").
+   the timer of the step (`fbClean.ET`) again and again held the pump in `Backwards` or `FlushIt` for as long as it went on (400 s in the test, which ended there). Now the cleaning ends after 130 s at most: the sum of its steps and 10 s.
+
+10. **That limit acted through the chart, and it does not any more** (tests B25, B26, on DevLib 1.0.11; `results-before.txt` has them on the block before). A client that writes the flags of the steps before every call sets the chart back into the step before its transition counts: the pump turned backwards for 900 s of 900,
+    or flushed, dry too, without dry run protection. Now the pump follows the chart for 130 s, whatever the chart says after that. The limit runs on what the chart says, not on what the pump does: else it would end one call later and the cleaning would start again.
+    And when the limit ended a cleaning in `Backwards`, the pump went forwards in the next call without a stop (B25, once in the run). Now it stops, and starts after 5 s and its rest at the earliest.
+11. **The number of capacity measurements could be written** (test B27). `nCap` = 10 while the baseline was being learnt made one from what lay in the record: after "New baseline" of a repaired pump the values from before the repair, 28.2 l/s instead of 35.0, and when it wore again no warning came (99.9 % shown).
+    The block now counts the measurements that are there in each call, and "New baseline" empties the record.
 
 ## Pages
 
@@ -195,7 +200,7 @@ Other agents read the blocks three times, and the faults found in another build 
 
 ## What a client can still do
 
-OPC UA shows whole blocks here, for the tests. In a plant give clients write access to set values, modes and buttons only. With write access to everything (each row that says a value comes back is tested: B14 to B21, B25):
+OPC UA shows whole blocks here, for the tests. In a plant give clients write access to set values, modes and buttons only. With write access to everything (each row that says a value comes back is tested: B14 to B21, B25 to B27):
 
 | Written | Worst case |
 |---|---|
@@ -206,7 +211,9 @@ OPC UA shows whole blocks here, for the tests. In a plant give clients write acc
 | outputs of the step charts (`fbSupply.Ok`, `OnGen`, `fbClean.Busy`, `Run`, `Rev`) | right again in the next call, and nothing of it stays: a pump in Manual runs on (B21) |
 | the step timer of the cleaning, `fbClean.ET`, again and again | the step is held, dry run is not watched, for 130 s at most; then the cleaning ends (B25). Who writes `fbLong.ET` as well holds it for longer |
 | flags of a step (`fbSupply.MainsRun._x`), one write | no step or two are active: the chart starts again, a minute without pumps, or a cleaning that ends (B23) |
-| flags of two steps between the same two calls, the active one FALSE and another one TRUE | not recognised, one step is active as it should be: the chart goes on from there. `fbClean.Backwards`: the pump turns backwards for the time of a cleaning, also one without a converter, and is flushed. **Written again and again it turns backwards for as long as the writes go on, and dry run and a dead drive are not watched**: the time limit of the cleaning acts through a transition of the chart, and the flags are set again before it counts (found by reading, not tested; to be repaired); `fbSupply.GenRun` or `MainsRun`: the pumps start before the supply has been stable for its time |
+| `xBusy1` or `xBusy2` FALSE (one write is enough), just before the call in which the time limit ends a cleaning that is held in `Backwards` | the stop between backwards and forwards is skipped: the pump goes from backwards straight to forwards, the fault of point 10 (found by reading, not tested) |
+| flags of two steps between the same two calls, the active one FALSE and another one TRUE | not recognised, one step is active as it should be: the chart goes on from there. `fbClean.Backwards`: the pump turns backwards for the time of a cleaning, also one without a converter, and is flushed. Written again and again: for 130 s, then the pump leaves the cleaning and dry run is watched again, whatever the chart says (B26); `fbSupply.GenRun` or `MainsRun`: the pumps start before the supply has been stable for its time |
+| the number of capacity measurements, `nCap` | nothing, it is counted in each call (B27) |
 | `Fresh` of the float backup | the rest and the start limit do not count, or count, until that run of the floats ends |
 | `LtCode`, `MeterBad`, `HfBad`, `LfBad`, `nOut` | a fault that is not there, with its alarm, until the operator resets or the station finds the opposite; or a known fault is forgotten and has to be found again |
 | a time inside its range, into a delay that runs | the delay ends at once, once |

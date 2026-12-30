@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:35",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:42",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "A4d1",
  "what": "NaN, infinity and 3E38 into every number that the unit remembers, part 1 of 4",

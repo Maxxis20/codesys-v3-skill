@@ -286,4 +286,4 @@ def faceplates(pr):
     e.done()
 
 
-make_library(FILES, 'DevLib', '1.0.10', visu=faceplates)
+make_library(FILES, 'DevLib', '1.0.11', visu=faceplates)

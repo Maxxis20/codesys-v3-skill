@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "hand pump at its lowest speed beside an automatic one; then a hold",
  "checks": [
   {
@@ -36,8 +36,8 @@
  "log": [
   "     5.5 s  0.915 m  alarm hold",
   "   338.5 s  1.803 m  start Pump02",
-  "  2429.5 s  0.599 m  stop Pump02",
-  "  2881.0 s  1.803 m  start Pump01"
+  "  2429.0 s  0.600 m  stop Pump02",
+  "  2880.0 s  1.802 m  start Pump01"
  ],
  "verdict": "pass"
 }

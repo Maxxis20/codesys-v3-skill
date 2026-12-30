@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:54",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 12:00",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "Y1",
  "what": "by hand, no phase: the transfer pump fills product tank 1, then 2, from 2800 kg on; at its high-high level pump and route valve stop, the other tank can still be used; the same with a broken level",

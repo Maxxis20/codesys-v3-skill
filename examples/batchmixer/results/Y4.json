@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:54",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 12:00",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "Y4",
  "what": "STOP and ABORT with a coarse valve that hangs open: the key 'Seen: valve is not shut' while 3 and 0.5 kg/s still come does not end the state; it is pressed again when nothing comes: it does",

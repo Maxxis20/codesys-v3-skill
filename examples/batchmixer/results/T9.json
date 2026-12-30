@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:28",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:38",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "T9",
  "what": "600 kg from 25 to 75 degC at 1 K/min, soak 10 min, a disturbance in it",

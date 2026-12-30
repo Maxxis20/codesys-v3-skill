@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:58",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 12:04",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "P1",
  "what": "power loss in the coarse feed of a batch",
@@ -44,10 +44,10 @@
   },
   {
    "check": "batch COMPLETE, the same number, one hold in step 1",
-   "expected": "[5, 'B20261228-001', 1, 1]",
+   "expected": "[5, 'B20261230-001', 1, 1]",
    "got": [
     5,
-    "B20261228-001",
+    "B20261230-001",
     1,
     1
    ],

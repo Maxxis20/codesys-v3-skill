@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:24",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:34",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "N4",
  "what": "a dosing valve does not shut: after a HOLD, a STOP, at the end of a dose; nothing is final while the weight moves",

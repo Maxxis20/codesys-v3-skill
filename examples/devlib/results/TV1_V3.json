@@ -1,8 +1,8 @@
 {
- "date": "2026-12-28 00:46",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "5a61b38e40",
- "lib_sources_sha256": "5473608cf952a653",
+ "date": "2026-12-30 10:41",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "ff01bd3fde",
+ "lib_sources_sha256": "a52dd8aea9f0bf0e",
  "stimulus": "both limits; an end position lost; not closed; fail open",
  "samples": [],
  "checks": [
@@ -72,7 +72,7 @@
   {
    "check": "does not close: fault at 2 s",
    "ok": true,
-   "after_s": 2.1,
+   "after_s": 2.2,
    "allowed_s": [
     1.9,
     2.5

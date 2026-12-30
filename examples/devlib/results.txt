@@ -1,95 +1,103 @@
-2026-12-28 00:40, DevLib, 1.0.10 (Examples), sources 5a61b38e40, soft PLC Control Win V3 x64
+2026-12-30 10:36, DevLib, 1.0.11 (Examples), sources ff01bd3fde, soft PLC Control Win V3 x64
 lane TM2 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
-lane TV1 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
-lane TA1 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
-lane TW1 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TP1 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TS3 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TS4 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane PLANT lost its connection, repeat 1. Before the loss: 0 passed, failed: none
 --- TM1
-test_TM1_M1                             10.2 s  PASS
-test_TM1_M2                              3.0 s  PASS
-test_TM1_M3                              3.9 s  PASS
+test_TM1_M1                              9.7 s  PASS
+test_TM1_M2                              2.9 s  PASS
+test_TM1_M3                              3.8 s  PASS
 test_TM1_M6                             11.7 s  PASS
 test_TM1_M7                              6.9 s  PASS
-test_TM1_M8                             17.7 s  PASS
+test_TM1_M8                             17.8 s  PASS
 test_TM1_SIM                             8.4 s  PASS
-test_TM1_A4d                            14.2 s  PASS
+test_TM1_A4d                            14.0 s  PASS
 test_TM1_A4c                             7.1 s  PASS
 test_TM1_A4f                             2.8 s  PASS
 10 of 10 passed
 --- TM2
-test_TM2_M4                             26.7 s  PASS
-test_TM2_M9                             13.8 s  PASS
-test_TM2_M10                             7.5 s  PASS
+test_TM2_M4                             26.5 s  PASS
+test_TM2_M9                             12.8 s  PASS
+test_TM2_M10                             7.2 s  PASS
 3 of 3 passed
 --- TM3
 test_TM3_M5                             26.1 s  PASS
 test_TM3_FLK                             8.9 s  PASS
-test_TM3_CNT                            29.4 s  PASS
+test_TM3_CNT                            29.1 s  PASS
 3 of 3 passed
 --- TV1
-test_TV1_A4d                             9.0 s  PASS
-test_TV1_A4c                             3.7 s  PASS
-test_TV1_V1                             16.3 s  PASS
-test_TV1_V2                              3.0 s  PASS
-test_TV1_V3                              9.8 s  PASS
-test_TV1_SIM                            12.0 s  PASS
+test_TV1_A4d                             9.1 s  PASS
+test_TV1_A4c                             3.6 s  PASS
+test_TV1_V1                             16.1 s  PASS
+test_TV1_V2                              2.7 s  PASS
+test_TV1_V3                              9.0 s  PASS
+test_TV1_SIM                            11.9 s  PASS
 6 of 6 passed
 --- TA1
-test_TA1_A4d                            14.9 s  PASS
-test_TA1_A4c                            21.6 s  PASS
-test_TA1_A4f                             4.0 s  PASS
-test_TA1_A4h                            13.3 s  PASS
+test_TA1_A4d                            15.1 s  PASS
+test_TA1_A4c                            20.8 s  PASS
+test_TA1_A4f                             3.8 s  PASS
+test_TA1_A4h                            13.1 s  PASS
 test_TA1_A1                              4.7 s  PASS
 test_TA1_A2                             12.2 s  PASS
 test_TA1_A3                              6.7 s  PASS
-test_TA1_A4                              8.0 s  PASS
-test_TA1_A5                              7.5 s  PASS
+test_TA1_A4                              7.9 s  PASS
+test_TA1_A5                              7.4 s  PASS
 test_TA1_A4e                             2.8 s  PASS
 10 of 10 passed
 --- TP1
-test_TP1_A4d                            21.3 s  PASS
-test_TP1_A4c                            20.6 s  PASS
+test_TP1_A4d                            21.1 s  PASS
+test_TP1_A4c                            20.5 s  PASS
 test_TP1_A4e                             6.7 s  PASS
-test_TP1_A4h                            44.1 s  PASS
+test_TP1_A4h                            43.7 s  PASS
 test_TP1_A4i                            14.2 s  PASS
 test_TP1_A4j                             7.8 s  PASS
-test_TP1_P2                              3.7 s  PASS
-test_TP1_PC                              6.8 s  PASS
-test_TP1_P5                              5.2 s  PASS
-test_TP1_SIM                            51.4 s  PASS
+test_TP1_P2                              3.6 s  PASS
+test_TP1_PC                              6.7 s  PASS
+test_TP1_P5                              5.1 s  PASS
+test_TP1_SIM                            51.5 s  PASS
 10 of 10 passed
 --- TS1
-test_TS1_A4k                            25.3 s  PASS
-test_TS1_A4l                            25.1 s  PASS
-test_TS1_A4m                            25.1 s  PASS
+test_TS1_A4k                            24.9 s  PASS
+test_TS1_A4l                            24.9 s  PASS
+test_TS1_A4m                            24.6 s  PASS
 test_TS1_A4n                            24.8 s  PASS
 4 of 4 passed
 --- TS2
-test_TS2_A4t                            32.6 s  PASS
+test_TS2_A4t                            32.2 s  PASS
 test_TS2_A4u                            14.0 s  PASS
-test_TS2_A4v                            10.8 s  PASS
+test_TS2_A4v                            10.5 s  PASS
 3 of 3 passed
+--- TS3
+test_TS3_A4w                           136.1 s  PASS
+1 of 1 passed
+--- TS4
+test_TS4_A4x                            41.2 s  PASS
+test_TS4_A4y                            40.6 s  PASS
+2 of 2 passed
 --- TW1
-test_TW1_A4o                            70.6 s  PASS
-test_TW1_A4p                            40.9 s  PASS
-test_TW1_A4q                            13.7 s  PASS
-test_TW1_A4r                            41.0 s  PASS
+test_TW1_A4o                            67.5 s  PASS
+test_TW1_A4p                            40.3 s  PASS
+test_TW1_A4q                            13.4 s  PASS
+test_TW1_A4r                            40.4 s  PASS
 4 of 4 passed
 --- TW2
-test_TW2_A4s                             9.7 s  PASS
+test_TW2_A4s                             9.3 s  PASS
 1 of 1 passed
 --- TP2
-test_TP2_TRK                            28.6 s  PASS
+test_TP2_TRK                            28.7 s  PASS
 test_TP2_P3                             31.2 s  PASS
 test_TP2_P6                              2.1 s  PASS
-test_TP2_P4                             19.7 s  PASS
+test_TP2_P4                             19.6 s  PASS
 4 of 4 passed
 --- PLANT
 test_PLANT_A4g                           2.9 s  PASS
 test_PLANT_D1                           36.4 s  PASS
-test_PLANT_D2                            6.2 s  PASS
+test_PLANT_D2                            6.3 s  PASS
 test_PLANT_D3                            3.6 s  PASS
 test_PLANT_D4                           15.2 s  PASS
 test_PLANT_D5                            3.7 s  PASS
 test_PLANT_P02                           3.1 s  PASS
 7 of 7 passed
-65 tests passed, 0 failed before a lost connection, 0 known faults, 12 lanes, exit code 0
+68 tests passed, 0 failed before a lost connection, 0 known faults, 14 lanes, exit code 0

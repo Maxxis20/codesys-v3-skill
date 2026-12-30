@@ -617,6 +617,59 @@ def test_TS2_A4v(d):
     starts(d, runs)
 
 
+@case("TP1", "not called for 1, 5 and 60 s while the plant moves, then Man to Auto or the end of tracking: as a twin that is called in every cycle; and what a block does that is always called too late")
+def test_TS3_A4w(d):
+    runs = [(f"{s} s without a call, Man to Auto, {name}", "clean", dict(k, Pause=10 * s)) for s in (60, 5, 1)
+            for name, k in (("TS measured, disturbance +40 %", dict(Dist=40.0)), ("TS measured, disturbance -40 %", dict(Dist=-40.0)), ("TS 0.1, disturbance +40 %", dict(Dist=40.0, TsPin=0.1)),
+                            ("TS 0.1, disturbance -40 %", dict(Dist=-40.0, TsPin=0.1)), ("cooling, disturbance +40 %", dict(Dist=40.0, Cool=True)))]
+    runs += [(f"5 s without a call, end of tracking, disturbance {s:+.0f} %", "clean", dict(Pause=50, Kase=2, Dist=s)) for s in (40.0, -40.0)]
+    runs += [(f"5 s without a call, Man to Auto, Td 10, disturbance {s:+.0f} %: the derivative begins two calls later", "price", dict(Pause=50, Dist=s, Td=10.0)) for s in (40.0, -40.0)]
+    runs += [("called in every cycle, TS 0.01 where 0.1 s pass: it begins", "begins", dict(TsPin=0.01)), ("called once in 2 s, TS measured: it begins", "begins", dict(Every=20))]
+    runs += [(f"LibAnalog, 5 s without a call, one good call, then the signal breaks, disturbance {s:+.0f} %", "held", dict(Pause=50, Kase=4, Dist=s)) for s in (40.0, -40.0)]
+    runs += [("no pause", "clean", dict(Pause=0)), ("0.2 s without a call", "shown", dict(Pause=2))]
+    runs += [(f"5 s without a call, in Auto before and after, Td {t:.0f}, disturbance {s:+.0f} %: the first step is that of the P part", "auto", dict(Pause=50, Kase=3, Td=t, Dist=s)) for t in (0.0, 10.0) for s in (40.0, -40.0)]
+    pauses(d, runs, 1)
+
+
+@case("TP1", "the pause as LibPid sees it: a TS that is always too short, with and without a pause, and ONE write of a client into each memory that belongs to it, just before the release")
+def test_TS4_A4x(d):
+    runs = [(f"TS 0.01 where 0.1 s pass, 5 s without a call, disturbance {s:+.0f} %", "clean", dict(Pause=50, TsPin=0.01, Dist=s)) for s in (40.0, -40.0)]
+    for ts, name in (0.0, "TS measured"), (0.1, "TS 0.1"):
+        runs += [(f"{name}, 5 s without a call, {what}", "clean", dict(Pause=50, TsPin=ts, Spoil=n)) for n, what in ((2, "FALSE into the flag of the pause"), (3, "TRUE into copy 1 of 'it waited'"), (4, "TRUE into copy 2 of 'it waited'"), (7, "1 h into the step before"))]
+    runs += [("no pause, TRUE into the flag of the pause: nothing", "same", dict(Spoil=1)), ("no pause, 1 ms into the step before: it waits two calls", "clean", dict(Spoil=6))]
+    runs += [("5 s without a call, both copies of 'it waited' in one gap: what it costs", "shown", dict(Pause=50, Spoil=5)), ("5 s without a call, 'called just now' into the time of the last call: what it costs", "shown", dict(Pause=50, Spoil=8))]
+    pauses(d, runs, 17)
+
+
+@case("TP1", "Sim is switched off or on, the controller is let go in the same call or in the next one, and what ONE write into the memories of that switch and of the derivative does")
+def test_TS4_A4y(d):
+    runs = [(f"Sim switched {name}, Man to Auto {'in the same call' if late == 0 else 'one call later'}, the other value {s / 12.26:+.1f} % beside", "clean", dict(Pause=50, Kase=k, Late=late, Dist=s))
+            for k, name in ((5, "off"), (6, "on")) for late in (0, 1) for s in (40.0, -40.0)]
+    runs += [(f"Sim switched {name}, the new state written into copy {n - 8} of its memory", "clean", dict(Pause=50, Kase=k, Spoil=n)) for k, name in ((5, "off"), (6, "on")) for n in (9, 10)]
+    runs += [(f"5 s without a call, in Auto before and after, Td 10, TRUE into copy {n - 10} of 'calls were missing before'", "auto", dict(Pause=50, Kase=3, Td=10.0, Spoil=n)) for n in (11, 12)]
+    pauses(d, runs, 17)
+
+
+def pauses(d, runs, first):
+    """FB_PAUSE, sixteen rigs at the same time, from this one on"""
+    p, names = d.p, ("Up", "Dn", "Secs", "PlUp", "PlDn", "PlSecs", "PvUp", "PvDn", "Moved", "nHeld", "nSkip", "nHit", "StepOut", "HeldErr")
+    for a in range(0, len(runs), 16):
+        part = [(name, kind, {**dict(Pause=0, Kase=1, Dist=40.0, Cool=False, Td=0.0, TsPin=0.0, Every=1, Tail=300, Spoil=0, Late=0), **k}) for name, kind, k in runs[a:a + 16]]
+        for i, (_, _, k) in enumerate(part, first):
+            for n, v in {**k, "Go": True}.items():
+                p.write(f"Pauses.T[{i}].{n}", v)
+        end = time.time() + 150
+        while any(p.get(f"Pauses.T[{i}].{n}") for i in range(first, first + len(part)) for n in ("Go", "Busy")) and time.time() < end:
+            time.sleep(0.2)
+        for i, (name, kind, k) in enumerate(part, first):
+            r = {n: round(p.get(f"Pauses.T[{i}].{n}"), 3) for n in names}
+            run = not p.get(f"Pauses.T[{i}].Go") and not p.get(f"Pauses.T[{i}].Busy") and r["nSkip"] == (k["Pause"] if k["Kase"] < 5 else 0) and r["nHit"] == (k["Spoil"] > 0)
+            run = run and (k["Pause"] < 10 or abs(r["Moved"]) > 0.5)             # the plant has moved meanwhile
+            good = {"clean": r["Up"] <= 1.0 and r["Dn"] >= -1.0 and r["PvUp"] <= 0.2 and r["PvDn"] >= -0.2, "price": r["Up"] <= 8.0 and r["Dn"] >= -8.0 and r["Secs"] <= 3.0,
+                    "same": r["Up"] == 0 and r["Dn"] == 0, "begins": 1 <= r["nHeld"] <= 3, "held": -0.1 <= r["HeldErr"] <= 0.1, "auto": 10.0 <= abs(r["StepOut"]) <= 16.0 and (r["StepOut"] < 0) == (k["Dist"] > 0), "shown": True}[kind]
+            d.rec["checks"].append({"check": f"{kind}: {name}", "ok": run and good, "seen": r})
+
+
 @case("TP1", "the same into two copies of the integral in the same call: the third one is still a number and is taken")
 def test_TW1_A4p(d):
     for place, name in (6, "copies 1 and 2"), (7, "copies 1 and 3"), (8, "copies 2 and 3"):

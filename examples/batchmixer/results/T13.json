@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:31",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:40",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "T13",
  "what": "a whole batch BASE-SYRUP, 800 kg; its report adds up (T18)",
@@ -79,7 +79,7 @@
    "check": "report",
    "expected": "every step done, number, start and end, no hold",
    "got": [
-    "B20261228-001",
+    "B20261230-001",
     "BASE-SYRUP",
     5,
     [

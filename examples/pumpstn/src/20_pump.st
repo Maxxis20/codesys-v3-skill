@@ -120,6 +120,8 @@ VAR
     rNewI : REAL;
     xBusy1 : BOOL;
     xBusy2 : BOOL;
+    xChart1 : BOOL; // the chart says that it cleans, whether the pump follows it or not: two copies, for the time limit
+    xChart2 : BOOL;
     aSort : ARRAY[1..10] OF REAL;
 END_VAR
 VAR_TEMP
@@ -153,6 +155,7 @@ VAR_TEMP
     cRun : BOOL;
     tAvail : BOOL;
     tBusy : BOOL;
+    tFlip : BOOL;
     tFault : BOOL;
     tStartInh : BOOL;
     tWait : REAL;
@@ -175,6 +178,7 @@ VAR_TEMP
     tKwh : LREAL;
     tCapBase : REAL;
     tCapNow : REAL;
+    tnCap : INT;
 END_VAR
 // every number is read once per call; the block works on the copies and writes its outputs at the end
 tTS := MIN(F_Fix(TS, 0.0, 1.0E9, 0.0), 1.0); // a longer pass counts as 1 s
@@ -233,15 +237,17 @@ tRev := F_Fix(tRev, 0.0, 100.0, 0.0);
 tDryWait := F_Fix(tDryWait, 0.0, C.dry_retry, 0.0);
 rDryGood := F_Fix(rDryGood, 0.0, 1.0E9, 0.0);
 nDry := LIMIT(0, nDry, C.dry_faults);
-nCap := LIMIT(0, nCap, 10);
 rCapQ := F_Fix(rCapQ, -1.0E6, 1.0E6, 0.0);
 rCapI := F_Fix(rCapI, -1.0E6, 1.0E6, 0.0);
 rCapT := F_Fix(rCapT, 0.0, 1.0E3, 0.0);
 tCapNow := LREAL_TO_REAL(F_Fix(tCapNow, 0.0, 3.0 * tQNom, 0.0));
+tnCap := 0;
 FOR i := 1 TO 10 DO
     aCap[i] := LREAL_TO_REAL(F_Fix(aCap[i], 0.0, 3.0 * tQNom, tQNom));
     aCur[i] := LREAL_TO_REAL(F_Fix(aCur[i], 0.0, 3.0 * tINom, tINom));
+    tnCap := tnCap + SEL(aCap[i] > 0.0, INT#0, INT#1);
 END_FOR
+nCap := tnCap; // only shown: the measurements that are there are counted in each call. A number that a client writes makes no baseline
 IF F_Fix(tCapBase, 0.0, 2.0 * tQNom, -1.0) < 0.0 OR tCapBase > 0.0 AND F_Fix(rIBase, 0.2 * tINom, 2.0 * tINom, -1.0) < 0.0 THEN // impossible: learnt again
     OpBase := TRUE;
     tCapBase := 0.0;
@@ -327,9 +333,12 @@ IF BOOL_TO_INT(fbClean.Idle._x) + BOOL_TO_INT(fbClean.StopIt._x) + BOOL_TO_INT(f
     nChart := MIN(nChart + 1, 30000);
 END_IF
 // the time of the whole cleaning, outside of the chart: a step that is held (a client writes its timer again and again) would keep dry run and dead drive unwatched
-fbLong(X := xBusy1 OR xBusy2, DLY := INT_TO_LREAL(C.rag_stop_max + C.rag_rest + C.rag_rev_time + C.rag_flush_time) + 15.0, TS := tTS); // 5 s for the stand and 10 s in reserve
+fbLong(X := xChart1 OR xChart2, DLY := INT_TO_LREAL(C.rag_stop_max + C.rag_rest + C.rag_rev_time + C.rag_flush_time) + 15.0, TS := tTS); // 5 s for the stand and 10 s in reserve
 fbClean(Go := xRagGo, Abort := fbLong.Q OR tOpMode <> 2 OR NOT tReq OR NOT tSupply OR NOT tLowOk OR M.Fault OR tThermLock OR tDryLock OR tBlocked, Vsd := tVsd, Still := NOT tIo.Fb, TS := tTS);
-tBusy := fbClean.Busy;
+xChart1 := fbClean.Busy;
+xChart2 := fbClean.Busy;
+tBusy := fbClean.Busy AND NOT fbLong.Q; // the limit acts here, beside the chart: a client that writes the step flags before every call holds the chart, not the pump
+tFlip := tWas AND NOT tBusy AND Cmd.Rev AND Cmd.Run; // it turned backwards until now: a stop first, and Perm2 keeps it standing for 5 s
 xBusy1 := tBusy;
 xBusy2 := tBusy;
 tStop := tStop OR tOpMode <> 2 AND tWas; // LibMotor would keep it running into Manual, perhaps backwards
@@ -381,9 +390,9 @@ M.SafIlk3 := TRUE;
 M.SafIlk4 := TRUE;
 M.Perm4 := TRUE;
 M.MaxStarts := SEL(tOver OR tBusy, MaxStarts, 0);
-M(AutoCmd := SEL(tBusy, tReq, fbClean.Run) AND NOT tThermLock, RunFb := tIo.Fb AND NOT fbDead.Q, OvlOk := xTherm, ResetIn := fbTherm.Q,
+M(AutoCmd := SEL(tBusy, tReq AND NOT tFlip, fbClean.Run) AND NOT tThermLock, RunFb := tIo.Fb AND NOT fbDead.Q, OvlOk := xTherm, ResetIn := fbTherm.Q,
     PrcIlk1 := tSupply, PrcIlk2 := tLowOk, PrcIlk3 := tDryWait <= 0.0, PrcIlk4 := NOT (tBlocked OR tDryLock OR tThermLock),
-    Perm1 := StartOk, Perm2 := tRev > 5.0 OR fbClean.Run, Perm3 := tOff >= tMinRest OR tOver OR tBusy, TS := LREAL_TO_REAL(tTS));
+    Perm1 := StartOk, Perm2 := tRev > 5.0 OR (tBusy AND fbClean.Run), Perm3 := tOff >= tMinRest OR tOver OR tBusy, TS := LREAL_TO_REAL(tTS));
 IF M.OpMode <> tOpMode THEN // written back only when it was out of range: an operator's choice during this call is not lost
     tOpMode := M.OpMode;
     OpMode := tOpMode;
@@ -442,18 +451,19 @@ IF cRun AND xCap AND ttRun >= C.cap_win_start THEN
             xCap := FALSE;
             k := LIMIT(0, iCap, 10) MOD 10 + 1;
             iCap := k;
-            aCap[k] := LREAL_TO_REAL(rCapQ / rCapT);
+            tnCap := tnCap + SEL(aCap[k] > 0.0, INT#1, INT#0);
+            aCap[k] := MAX(LREAL_TO_REAL(rCapQ / rCapT), REAL#0.001); // 0 = no measurement in this place
             aCur[k] := LREAL_TO_REAL(rCapI / rCapT);
-            nCap := MIN(nCap + 1, 10);
-            IF nCap = 10 AND tCapBase <= 0.0 THEN
+            nCap := tnCap;
+            IF tnCap = 10 AND tCapBase <= 0.0 THEN
                 tCapBase := Median(aCap);
                 rIBase := Median(aCur);
             END_IF
             rTmp := 0.0;
-            FOR i := 1 TO nCap DO
+            FOR i := 1 TO 10 DO // places without a measurement hold 0
                 rTmp := rTmp + aCap[i];
             END_FOR
-            tCapNow := rTmp / nCap;
+            tCapNow := rTmp / tnCap;
         END_IF
     END_IF
 END_IF
@@ -461,6 +471,10 @@ IF OpBase THEN
     OpBase := FALSE;
     nCap := 0;
     iCap := 0;
+    FOR i := 1 TO 10 DO
+        aCap[i] := 0.0;
+        aCur[i] := 0.0;
+    END_FOR
     tCapBase := 0.0;
     tCapNow := 0.0;
 END_IF

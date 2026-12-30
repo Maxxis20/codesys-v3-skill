@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:53",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:59",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "Z8",
  "what": "STOPPING waits 5 min for a valve that does not shut: one alarm for it, not one every 100 s",

@@ -7,13 +7,16 @@ END_VAR
 VAR_OUTPUT
     TS : LREAL;
     Slow : BOOL; // the given time is less than half of the real one: every delay runs too slowly
+    Gap : BOOL; // calls are missing before this one. The real time counts, TS ends at 1 s. TRUE in every call of a block whose given time is always too short, or that is called less than once a second
 END_VAR
 VAR
     tNow : TIME;
     tOld : TIME;
+    tStep : TIME; // between the two calls before; 0 = not known
     xInit : BOOL;
 END_VAR
 VAR_TEMP // read once: a client can write the variables above at any moment
+    tDiff : TIME;
     tOvr : REAL;
     tReal : LREAL;
 END_VAR
@@ -23,10 +26,14 @@ IF NOT LibNum(ADR(tOvr)) THEN
 END_IF
 tNow := TIME();
 tReal := 0.0;
+tDiff := T#0S;
 IF xInit THEN
-    tReal := TIME_TO_LREAL(tNow - tOld) / 1000.0;
+    tDiff := tNow - tOld;
+    tReal := TIME_TO_LREAL(tDiff) / 1000.0;
 END_IF
 Slow := tOvr >= 0.001 AND tOvr < 0.5 * tReal;
+Gap := Slow OR (tOvr < 0.001 AND (tDiff > T#1S OR (tDiff > T#50MS AND tStep > T#0S AND tDiff / 3 > tStep))); // measured: more than three times the step before
+tStep := tDiff;
 IF NOT xInit THEN
     TS := 0.0;
 ELSIF tOvr >= 0.001 THEN

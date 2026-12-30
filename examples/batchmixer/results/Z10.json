@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:53",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:59",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "Z10",
  "what": "TEMP: the reading runs away by 15 K a minute when a ramp starts, so it never stands: held with a cause of its own after about a minute, and not by a wait without an end",

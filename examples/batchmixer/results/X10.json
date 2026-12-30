@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:28",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:38",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "X10",
  "what": "TEMP: soak and ramp changed while it works, a set value typed after a power loss, a trip while IDLE",

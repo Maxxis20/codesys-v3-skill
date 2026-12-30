@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:22",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:32",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "X2",
  "what": "too much in-flight learned: three pulses, then the operator decides; 5 kg too much: the operator decides",

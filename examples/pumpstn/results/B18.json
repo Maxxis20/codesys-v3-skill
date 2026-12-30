@@ -1,13 +1,13 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "the pumped volume of the flow meter check after 1E9 litres (470 days at Station 3); 'has emptied the well' written into a pump",
  "checks": [
   {
    "check": "the volume is that of the last two minutes, not of the three hours before",
    "ok": true,
-   "litres": 3375.113
+   "litres": 3371.566
   },
   {
    "check": "the meter is believed",
@@ -16,8 +16,8 @@
   {
    "check": "the inflow is known all the time",
    "ok": true,
-   "before": 28.0,
-   "lowest": 27.974
+   "before": 27.967,
+   "lowest": 27.953
   },
   {
    "check": "the transmitter is believed",

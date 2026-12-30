@@ -1,0 +1,31 @@
+2026-12-30, DevLib, 1.0.11 (Examples), soft PLC Control Win V3 x64: the new checks of B25 and the new tests B26 and B27 on the pump block before (src/20_pump.st of the version on DevLib 1.0.10, with the present test bench, a project of its own). Each of the three tests must fail there.
+In B26 the check 'the writes were there' was still made from the step flag behind the call, where the chart has already left the step; it counts the writes now, so its BAD here says nothing.
+
+ok  held in Backwards: ended by the limit of the whole cleaning {'reached': True, 'busy_on': 116.0}
+ok  held in Backwards: no pump turns backwards {}
+BAD held in Backwards: never from backwards to forwards without a stop {'times': 1}
+ok  held in Backwards: an hour later the well is under control {'level': 1.135}
+ok  held in FlushIt: ended by the limit of the whole cleaning {'reached': True, 'busy_on': 100.0}
+ok  held in FlushIt: no pump turns backwards {}
+ok  held in FlushIt: never from backwards to forwards without a stop {'times': 0}
+ok  held in FlushIt: an hour later the well is under control {'level': 1.02}
+BAD held in Backwards: the writes were there, the chart stood in the step to the end {}
+BAD held in Backwards: the pump follows for 130 s at most, once {'backwards_s': 900.0, 'flushing_s': 0.0}
+ok  held in Backwards: never from backwards to forwards without a stop {'times': 0}
+ok  held in Backwards: after the writes no cleaning and nothing backwards {}
+ok  held in Backwards: an hour later the well is under control {'level': 1.185}
+BAD held in FlushIt: the writes were there, the chart stood in the step to the end {}
+BAD held in FlushIt: the pump follows for 130 s at most, once {'backwards_s': 0.0, 'flushing_s': 807.0}
+ok  held in FlushIt: never from backwards to forwards without a stop {'times': 0}
+ok  held in FlushIt: after the writes no cleaning and nothing backwards {}
+ok  held in FlushIt: an hour later the well is under control {'level': 0.612}
+BAD held in FlushIt, dry: the writes were there, the chart stood in the step to the end {}
+BAD held in FlushIt, dry: the pump follows for 130 s at most, once {'backwards_s': 0.0, 'flushing_s': 807.0}
+ok  held in FlushIt, dry: never from backwards to forwards without a stop {'times': 0}
+BAD held in FlushIt, dry: dry run is watched again after the limit {'waits_s': 0.0}
+ok  held in FlushIt, dry: after the writes no cleaning and nothing backwards {}
+ok  held in FlushIt, dry: an hour later the well is under control {'level': 0.613}
+ok  the worn pump has learnt a lower capacity than Pump02 {'worn': 28.22, 'pump02': 34.96}
+ok  the write fell into the learning {'measurements': 3}
+BAD the new baseline is that of the repaired pump, within 5 % {'baseline': 28.221, 'pump02': 34.96}
+BAD it wears again: the warning comes {'percent': 99.927}

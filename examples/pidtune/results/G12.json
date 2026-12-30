@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 00:17",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:06",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "0488dab8a3",
  "test": "G12",
  "what": "NaN as PV in the test, NaN and infinity typed and written straight to the pins of the controller, at rest and in the test",

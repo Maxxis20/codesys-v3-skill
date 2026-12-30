@@ -1,23 +1,21 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "38 l/s, more than one pump delivers, 4 h",
  "checks": [
   {
    "check": "duty at 1.20 m",
    "ok": true,
    "levels": [
-    1.2039999961853027,
-    1.2048499584197998
+    1.2039999961853027
    ]
   },
   {
    "check": "assist at 1.50 m",
    "ok": true,
    "levels": [
-    1.5001718997955322,
-    1.5004162788391113
+    1.5003482103347778
    ]
   },
   {
@@ -36,12 +34,8 @@
   }
  ],
  "log": [
-  "    60.0 s  1.204 m  start Pump02",
-  "   765.0 s  1.500 m  start Pump03",
-  "  2335.5 s  0.600 m  stop Pump02",
-  "  2340.5 s  0.602 m  stop Pump03",
-  "  2459.5 s  1.205 m  start Pump01",
-  "  3163.0 s  1.500 m  start Pump02"
+  "    60.0 s  1.204 m  start Pump01",
+  "   765.5 s  1.500 m  start Pump02"
  ],
  "verdict": "pass"
 }

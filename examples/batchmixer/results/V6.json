@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:54",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 12:00",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "V6",
  "what": "a valve that is not shown shut has its alarm 10 s after the command, in HELD, in STOPPING and in IDLE; STOPPED only when it is shut, or when the operator has seen just that alarm",

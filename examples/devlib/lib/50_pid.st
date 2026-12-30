@@ -70,6 +70,12 @@ VAR
     rOut2 : REAL := -1.0;
     rPv1 : REAL := 1.0E30; // the PV of the two calls before, 1E30 = there was no good one. PID starts with the middle one of three good values in a row, and waits for them
     rPv2 : REAL := 1.0E30;
+    xWaitOld : BOOL; // the last call waited for them, in two copies: one written from outside does nothing
+    xWaitOl2 : BOOL;
+    xGapOld : BOOL; // calls were missing before the last call too, in two copies
+    xGapOl2 : BOOL;
+    xSimOld : BOOL; // Sim in the last call, in two copies: one written from outside hides no switch
+    xSimOl2 : BOOL;
     rSimX : LREAL;
     rI : LREAL;
     rI2 : LREAL; // three more copies
@@ -335,6 +341,11 @@ xBad := (PvBad OR NOT xNum) AND NOT tSim;
 IF xBadOld AND NOT xBad THEN // healed: the step of the value is no movement for the derivative
     tXOld := tPvUsed;
 END_IF
+IF fbTs.Gap AND NOT (xGapOld AND xGapOl2) THEN // the way since the last call, of any length, is no movement of one cycle. Not for a block that is always called too late: it would have no derivative
+    tXOld := tPvUsed;
+END_IF
+xGapOld := fbTs.Gap;
+xGapOl2 := fbTs.Gap;
 xBadOld := xBad;
 
 // set value: limits, ramp
@@ -367,9 +378,21 @@ tSp := LREAL_TO_REAL(tRamp);
 tLast := tOut;
 tPv1 := rPv1;
 tPv2 := rPv2;
+IF fbTs.Gap AND NOT (xWaitOld AND xWaitOl2) THEN // not called for a while: these two are from before the pause. Not while it waits: a block that is always called too late would never begin
+    tPv1 := 1.0E30;
+    tPv2 := 1.0E30;
+END_IF
+IF tSim <> xSimOld OR tSim <> xSimOl2 THEN // these two are from the other source
+    tPv1 := 1.0E30;
+    tPv2 := 1.0E30;
+END_IF
+xSimOld := tSim;
+xSimOl2 := tSim;
 xBegin := nMode >= 2 AND NOT tTrkOn AND NOT xBad AND NOT xWas;
 xWait := xBegin AND NOT (LibNum(ADR(tPv1)) AND LibNum(ADR(tPv2)));
 xBegin := xBegin AND NOT xWait;
+xWaitOld := xWait;
+xWaitOl2 := xWait;
 tPvErr := tPvUsed;
 IF xBegin THEN
     tPvErr := LREAL_TO_REAL(LibMid(tPvUsed, tPv1, tPv2));

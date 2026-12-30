@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:28",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:38",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "X18",
  "what": "TEMP: running and speed feedback of the agitator missing for one call and for 0.5 s, beside a twin; for 5 s the phase holds",

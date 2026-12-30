@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "no number, 1E9 and -1E9 written into the timers of the two sequences while they count: the wait for the supply, each step of the cleaning",
  "checks": [
   {
@@ -16,7 +16,7 @@
    "ok": true,
    "starts": [
     60.5,
-    699.0
+    699.5
    ]
   },
   {
@@ -24,7 +24,7 @@
    "ok": true,
    "starts": [
     60.5,
-    699.0
+    700.0
    ]
   },
   {
@@ -47,7 +47,7 @@
   "   113.5 s  1.203 m  start Pump03",
   "   204.5 s  1.149 m  stop Pump03",
   "   204.5 s  1.149 m  cleaning Pump03",
-  "   341.0 s  1.513 m  start Pump01"
+  "   340.5 s  1.512 m  start Pump01"
  ],
  "verdict": "pass"
 }

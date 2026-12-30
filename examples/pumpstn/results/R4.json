@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "low float open for 4 s at 1.0 m, then good again",
  "checks": [
   {
@@ -16,10 +16,10 @@
    "check": "normal running",
    "ok": true,
    "start": [
-    1.2013261318206787
+    1.2011287212371826
    ],
    "stop": [
-    0.5979927778244019
+    0.5984621047973633
    ]
   }
  ],
@@ -27,16 +27,16 @@
   "    79.0 s  1.005 m  alarm transmitter",
   "   214.5 s  1.186 m  gone  transmitter",
   "   226.0 s  1.201 m  start Pump01",
-  "   511.5 s  0.598 m  stop Pump01",
-  "   964.0 s  1.201 m  start Pump02",
-  "  1249.0 s  0.599 m  stop Pump02",
+  "   511.0 s  0.599 m  stop Pump01",
+  "   963.0 s  1.201 m  start Pump02",
+  "  1248.5 s  0.598 m  stop Pump02",
   "  1701.0 s  1.201 m  start Pump03",
   "  1895.0 s  0.596 m  stop Pump03",
   "  2349.0 s  1.201 m  start Pump01",
-  "  2634.5 s  0.598 m  stop Pump01",
-  "  3086.5 s  1.201 m  start Pump02",
-  "  3371.5 s  0.598 m  stop Pump02",
-  "  3824.0 s  1.201 m  start Pump03"
+  "  2634.0 s  0.599 m  stop Pump01",
+  "  3086.0 s  1.201 m  start Pump02",
+  "  3371.0 s  0.598 m  stop Pump02",
+  "  3823.0 s  1.201 m  start Pump03"
  ],
  "verdict": "pass"
 }

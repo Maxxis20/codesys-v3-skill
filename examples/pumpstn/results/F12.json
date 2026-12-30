@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "NaN and infinity in signals and set values",
  "checks": [
   {
@@ -17,7 +17,7 @@
   {
    "check": "nan as level: transmitter fault",
    "ok": true,
-   "level": 1.028
+   "level": 1.031
   },
   {
    "check": "nan as Stop: refused",
@@ -95,9 +95,9 @@
   {
    "check": "the totals are numbers",
    "ok": true,
-   "M3": 42.85,
-   "Kwh": 4.24,
-   "InM3": 42.564
+   "M3": 42.864,
+   "Kwh": 4.242,
+   "InM3": 42.58
   },
   {
    "check": "inf in flow and current: refused, alarm",
@@ -190,9 +190,9 @@
   {
    "check": "the totals are numbers",
    "ok": true,
-   "M3": 39.677,
+   "M3": 39.662,
    "Kwh": 3.828,
-   "InM3": 40.03
+   "InM3": 40.06
   },
   {
    "check": "-inf in flow and current: refused, alarm",
@@ -207,7 +207,7 @@
   {
    "check": "-inf as level: transmitter fault",
    "ok": true,
-   "level": 1.03
+   "level": 1.037
   },
   {
    "check": "-inf as Stop: refused",
@@ -285,9 +285,9 @@
   {
    "check": "the totals are numbers",
    "ok": true,
-   "M3": 39.665,
-   "Kwh": 3.827,
-   "InM3": 40.059
+   "M3": 39.687,
+   "Kwh": 3.83,
+   "InM3": 40.061
   },
   {
    "check": "3e+38 in flow and current: refused, alarm",
@@ -302,7 +302,7 @@
   {
    "check": "3e+38 as level: transmitter fault",
    "ok": true,
-   "level": 0.743
+   "level": 1.038
   },
   {
    "check": "3e+38 as Stop: refused",
@@ -380,9 +380,9 @@
   {
    "check": "the totals are numbers",
    "ok": true,
-   "M3": 40.193,
-   "Kwh": 4.0,
-   "InM3": 40.031
+   "M3": 39.685,
+   "Kwh": 3.83,
+   "InM3": 40.097
   },
   {
    "check": "set values in a wrong order: refused",
@@ -392,21 +392,21 @@
  "log": [
   "   225.5 s  1.201 m  start Pump01",
   "   228.0 s  1.204 m  alarm no number",
-  "   421.0 s  0.597 m  stop Pump01",
-  "   874.0 s  1.201 m  start Pump02",
-  "  1159.0 s  0.599 m  stop Pump02",
-  "  1611.5 s  1.202 m  start Pump03",
-  "  1805.5 s  0.597 m  stop Pump03",
-  "  2259.0 s  1.202 m  start Pump01",
-  "  2545.0 s  0.597 m  stop Pump01",
-  "  2998.0 s  1.201 m  start Pump02",
-  "  3283.0 s  0.599 m  stop Pump02",
-  "  3735.0 s  1.201 m  start Pump03",
-  "  3886.0 s  0.737 m  gone  no number",
-  "  3896.0 s  0.704 m  stop Pump03",
-  "  3896.0 s  0.704 m  alarm transmitter",
-  "  3926.0 s  0.744 m  gone  transmitter",
-  "  3976.0 s  0.811 m  alarm set value"
+  "   510.5 s  0.598 m  stop Pump01",
+  "   963.0 s  1.201 m  start Pump02",
+  "  1248.5 s  0.597 m  stop Pump02",
+  "  1701.5 s  1.201 m  start Pump03",
+  "  1895.5 s  0.596 m  stop Pump03",
+  "  2349.5 s  1.202 m  start Pump01",
+  "  2635.0 s  0.598 m  stop Pump01",
+  "  3087.0 s  1.201 m  start Pump02",
+  "  3372.0 s  0.598 m  stop Pump02",
+  "  3824.5 s  1.201 m  start Pump03",
+  "  3886.0 s  1.032 m  gone  no number",
+  "  3896.0 s  0.999 m  alarm transmitter",
+  "  3926.0 s  0.900 m  gone  transmitter",
+  "  3945.0 s  0.837 m  stop Pump03",
+  "  3976.0 s  0.878 m  alarm set value"
  ],
  "verdict": "pass"
 }

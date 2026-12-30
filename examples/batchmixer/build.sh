@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # build.sh new | check | load : the project from nothing (the library DevLib must be installed: ../devlib/build.sh lib installs the version of this
-# repository, a new project takes the newest one installed; the records here are of DevLib 1.0.10); sources and build only; full download of the sources and, if they changed, of the pages (rm .pages: pages in any case)
+# repository, a new project takes the newest one installed; the records here are of DevLib 1.0.11); sources and build only; full download of the sources and, if they changed, of the pages (rm .pages: pages in any case)
 set -euo pipefail; cd "$(dirname "$0")"; S=../../scripts
 case "${1:-}" in
   new)   $S/cds.sh new batchmixer; $S/cds.sh job project.py; rm -f .pages ;;

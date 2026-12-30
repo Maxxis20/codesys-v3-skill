@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "the reading freezes while a pump runs, then all pumps are switched off",
  "checks": [
   {
@@ -16,7 +16,7 @@
  ],
  "log": [
   "   226.0 s  1.201 m  start Pump01",
-  "   434.0 s  0.596 m  stop Pump01"
+  "   434.0 s  0.597 m  stop Pump01"
  ],
  "verdict": "pass"
 }

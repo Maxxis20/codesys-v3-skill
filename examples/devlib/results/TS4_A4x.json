@@ -1,0 +1,291 @@
+{
+ "date": "2026-12-30 10:41",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "ff01bd3fde",
+ "lib_sources_sha256": "a52dd8aea9f0bf0e",
+ "stimulus": "the pause as LibPid sees it: a TS that is always too short, with and without a pause, and ONE write of a client into each memory that belongs to it, just before the release",
+ "samples": [],
+ "checks": [
+  {
+   "check": "clean: TS 0.01 where 0.1 s pass, 5 s without a call, disturbance +40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -3.651,
+    "PlSecs": 23.2,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: TS 0.01 where 0.1 s pass, 5 s without a call, disturbance -40 %",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 3.651,
+    "PlDn": 0.0,
+    "PlSecs": 23.2,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "Moved": -3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: TS measured, 5 s without a call, FALSE into the flag of the pause",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: TS measured, 5 s without a call, TRUE into copy 1 of 'it waited'",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: TS measured, 5 s without a call, TRUE into copy 2 of 'it waited'",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: TS measured, 5 s without a call, 1 h into the step before",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: TS 0.1, 5 s without a call, FALSE into the flag of the pause",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: TS 0.1, 5 s without a call, TRUE into copy 1 of 'it waited'",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: TS 0.1, 5 s without a call, TRUE into copy 2 of 'it waited'",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: TS 0.1, 5 s without a call, 1 h into the step before",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "same: no pause, TRUE into the flag of the pause: nothing",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.267,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "Moved": 0.067,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "clean: no pause, 1 ms into the step before: it waits two calls",
+   "ok": true,
+   "seen": {
+    "Up": 0.796,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.267,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.091,
+    "PvDn": 0.0,
+    "Moved": 0.067,
+    "nHeld": 3,
+    "nSkip": 0,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "shown: 5 s without a call, both copies of 'it waited' in one gap: what it costs",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -12.803,
+    "Secs": 29.9,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -2.177,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "shown: 5 s without a call, 'called just now' into the time of the last call: what it costs",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -12.803,
+    "Secs": 29.9,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -2.177,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

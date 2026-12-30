@@ -1,0 +1,22 @@
+2026-12-30 12:16, DevLib, 1.0.11 (Examples), sources ff01bd3fde, soft PLC Control Win V3 x64: in Auto before and after 2 s without a call (a task that hiccups), beside a twin that is called in every cycle
+Made with the rigs Pauses.T[1..16] of demo/21_pause.st as they are, written over OPC UA: Kase 3, Tail 600 (60 s behind the pause). Kp 4, Ti 120, process 60 s. Nothing here is judged; it shows what a pause costs.
+dist: a disturbance of the process, %, that comes with the pause; 0 = steady. Up, Dn: most above and below the output of the twin, %. Secs: s with more than 1 % between them. PlUp, PlDn: the textbook law, called like the block, beside the twin.
+PvUp, PvDn: the process beside that of the twin, %. Moved: the way of the process in the pause, %. nHeld: calls behind the pause until the output moved (600 = it never moved, and did not have to). StepOut: first step of the output, %.
+
+pause  TS   Td   dist  cool |      Up      Dn    Secs    PlUp    PlDn    PvUp    PvDn   Moved   nHeld   nSkip StepOut
+ 2.0 s  0.0    0     +0 False |    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  600.00   20.00    0.00
+ 2.0 s  0.0    0    +40 False |    0.00   -0.35    0.00    0.00   -0.31    0.09   -0.00    1.38    0.00   20.00   -5.55
+ 2.0 s  0.0    0    -40 False |    0.35    0.00    0.00    0.31    0.00    0.00   -0.09   -1.38    0.00   20.00    5.55
+ 2.0 s  0.0   10     +0 False |    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  600.00   20.00    0.00
+ 2.0 s  0.0   10    +40 False |   12.35   -0.95    1.20    0.00  -32.10    0.53   -0.03    1.38    0.00   20.00   -5.55
+ 2.0 s  0.0   10    -40 False |    0.95  -12.34    1.20   32.11    0.00    0.03   -0.53   -1.38    0.00   20.00    5.55
+ 2.0 s  0.1    0     +0 False |    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  600.00   20.00    0.00
+ 2.0 s  0.1    0    +40 False |    0.00   -0.31    0.00    0.00   -0.31    0.09    0.00    1.38    0.00   20.00   -5.51
+ 2.0 s  0.1    0    -40 False |    0.31    0.00    0.00    0.31    0.00    0.00   -0.09   -1.38    0.00   20.00    5.51
+ 2.0 s  0.1   10     +0 False |    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00  600.00   20.00    0.00
+ 2.0 s  0.1   10    +40 False |   12.39   -0.93    1.20    0.00  -32.10    0.53   -0.02    1.38    0.00   20.00   -5.51
+ 2.0 s  0.1   10    -40 False |    0.93  -12.39    1.20   32.10    0.00    0.02   -0.53   -1.38    0.00   20.00    5.51
+ 2.0 s  0.1    0    +40  True |    0.31    0.00    0.00    0.31    0.00    0.09    0.00    1.38    0.00   20.00    5.51
+ 2.0 s  0.1   10    +40  True |    0.93  -12.39    1.20   32.10    0.00    0.53   -0.02    1.38    0.00   20.00    5.51
+ 0.0 s  0.0   10    +40 False |    0.00    0.00    0.00    0.01   -0.03    0.00    0.00    0.07    0.00    0.00   -2.69
+ 5.0 s  0.1   10    +40 False |    7.28   -2.37   25.80    0.00  -29.66    1.38   -0.04    3.26    0.00   50.00  -13.06

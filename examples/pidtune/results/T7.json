@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 00:17",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:06",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "0488dab8a3",
  "test": "T7",
  "what": "plant gain x5: a result; x8: PV guard",

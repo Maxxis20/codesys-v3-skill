@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28 03:22",
- "library": "DevLib, 1.0.10 (Examples)",
+ "date": "2026-12-30 11:32",
+ "library": "DevLib, 1.0.11 (Examples)",
  "sources": "8fbb1b4eaa",
  "test": "W1",
  "what": "the scale makes a step during the hold, up and down, inside and outside the band of 0.5 kg; it goes back, RESTART",

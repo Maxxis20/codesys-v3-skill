@@ -1,13 +1,13 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "the step flags of the two charts, which OPC UA serves: no step active, two active, on the mains and on the generator",
  "checks": [
   {
    "check": "in normal running with a cleaning the charts are never put back",
    "ok": true,
-   "times": "([6, 3, 3, 3], [6, 3, 3, 3])",
+   "times": "([0, 0, 0, 0], [0, 0, 0, 0])",
    "cleanings_rag": "(1, 0.75)"
   },
   {
@@ -113,7 +113,7 @@
   {
    "check": "cleaning, Idle written False: put back once in each pump",
    "ok": true,
-   "times": "([3, 3, 3], [4, 4, 4])"
+   "times": "([0, 0, 0], [1, 1, 1])"
   },
   {
    "check": "cleaning, Idle written False: at rest again",
@@ -122,7 +122,7 @@
   {
    "check": "cleaning, Backwards written True: put back once in each pump",
    "ok": true,
-   "times": "([4, 4, 4], [5, 5, 5])"
+   "times": "([1, 1, 1], [2, 2, 2])"
   },
   {
    "check": "cleaning, Backwards written True: at rest again",
@@ -131,7 +131,7 @@
   {
    "check": "cleaning, FlushIt written True: put back once in each pump",
    "ok": true,
-   "times": "([5, 5, 5], [6, 6, 6])"
+   "times": "([2, 2, 2], [3, 3, 3])"
   },
   {
    "check": "cleaning, FlushIt written True: at rest again",
@@ -140,22 +140,22 @@
   {
    "check": "a blocked pump is cleaned as before the writes, the well stays low",
    "ok": true,
-   "high": 1.383,
+   "high": 1.384,
    "cleanings_rag": "(1, 0.75)"
   }
  ],
  "log": [
   "   113.5 s  1.203 m  start Pump03",
-  "   439.0 s  0.597 m  stop Pump03",
-  "   666.0 s  1.203 m  start Pump01",
-  "   727.0 s  1.278 m  stop Pump01",
-  "   727.0 s  1.278 m  cleaning Pump01",
-  "   743.0 s  1.321 m  start Pump01",
-  "   753.0 s  1.347 m  stop Pump01",
-  "   758.0 s  1.361 m  start Pump01",
+  "   438.5 s  0.598 m  stop Pump03",
+  "   665.5 s  1.204 m  start Pump01",
+  "   726.5 s  1.279 m  stop Pump01",
+  "   726.5 s  1.279 m  cleaning Pump01",
+  "   742.5 s  1.321 m  start Pump01",
+  "   752.5 s  1.348 m  stop Pump01",
+  "   757.5 s  1.361 m  start Pump01",
   " 11200.5 s  0.903 m  stop Pump01",
   " 11261.0 s  1.064 m  start Pump02",
-  " 11320.5 s  0.981 m  stop Pump02",
+  " 11320.5 s  0.982 m  stop Pump02",
   " 11381.0 s  1.143 m  start Pump03",
   " 11440.5 s  1.059 m  stop Pump03",
   " 11501.0 s  1.221 m  start Pump01",
@@ -164,26 +164,26 @@
   " 11682.0 s  1.564 m  start Pump02",
   " 11960.5 s  1.242 m  stop Pump02",
   " 12021.0 s  1.403 m  start Pump03",
-  " 12080.5 s  1.317 m  stop Pump03",
+  " 12080.5 s  1.318 m  stop Pump03",
   " 12141.0 s  1.479 m  start Pump01",
   " 12200.5 s  1.494 m  stop Pump01",
   " 12261.0 s  1.655 m  start Pump02",
   " 12320.5 s  1.570 m  stop Pump02",
   " 12320.5 s  1.570 m  gone  mains",
-  " 12382.5 s  1.735 m  start Pump03",
+  " 12382.5 s  1.736 m  start Pump03",
   " 12443.5 s  1.644 m  start Pump01",
   " 12968.0 s  0.598 m  stop Pump03",
   " 12973.0 s  0.604 m  stop Pump01",
-  " 13197.5 s  1.202 m  start Pump02",
-  " 14156.5 s  0.600 m  stop Pump02",
-  " 14383.0 s  1.204 m  start Pump03",
+  " 13197.5 s  1.203 m  start Pump02",
+  " 14157.5 s  0.599 m  stop Pump02",
+  " 14383.5 s  1.202 m  start Pump03",
   " 14708.5 s  0.598 m  stop Pump03",
-  " 14935.0 s  1.202 m  start Pump01",
-  " 14996.0 s  1.277 m  stop Pump01",
-  " 14996.0 s  1.277 m  cleaning Pump01",
-  " 15012.0 s  1.320 m  start Pump01",
-  " 15022.0 s  1.347 m  stop Pump01",
-  " 15027.0 s  1.360 m  start Pump01"
+  " 14935.5 s  1.203 m  start Pump01",
+  " 14996.5 s  1.278 m  stop Pump01",
+  " 14996.5 s  1.278 m  cleaning Pump01",
+  " 15012.5 s  1.321 m  start Pump01",
+  " 15022.5 s  1.348 m  stop Pump01",
+  " 15027.5 s  1.361 m  start Pump01"
  ],
  "verdict": "pass"
 }

@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "4 h of the daily curve; then over midnight",
  "checks": [
   {
@@ -13,10 +13,10 @@
    "check": "totals of the day frozen at midnight",
    "ok": true,
    "yesterday": {
-    "M3": 59.75,
-    "Kwh": 5.89,
-    "InM3": 63.73,
-    "RunH": 0.59,
+    "M3": 60.21,
+    "Kwh": 5.84,
+    "InM3": 63.71,
+    "RunH": 0.6,
     "Starts": 9
    }
   },
@@ -27,23 +27,23 @@
  ],
  "log": [
   "   251.0 s  1.201 m  start Pump03",
-  "   437.5 s  0.596 m  stop Pump03",
-  "   941.5 s  1.201 m  start Pump01",
-  "  1208.0 s  0.598 m  stop Pump01",
-  "  1710.5 s  1.201 m  start Pump02",
-  "  1977.5 s  0.598 m  stop Pump02",
-  "  2480.5 s  1.201 m  start Pump03",
-  "  2667.0 s  0.596 m  stop Pump03",
-  "  3171.5 s  1.202 m  start Pump01",
-  "  3438.5 s  0.598 m  stop Pump01",
-  "  4009.5 s  1.201 m  start Pump02",
-  "  4185.5 s  0.597 m  stop Pump02",
-  "  4789.5 s  1.201 m  start Pump03",
-  "  4965.5 s  0.596 m  stop Pump03",
-  "  5570.5 s  1.201 m  start Pump01",
-  "  5814.0 s  0.597 m  stop Pump01",
-  "  6418.0 s  1.201 m  start Pump02",
-  "  6661.0 s  0.598 m  stop Pump02"
+  "   437.0 s  0.598 m  stop Pump03",
+  "   939.5 s  1.201 m  start Pump01",
+  "  1206.0 s  0.598 m  stop Pump01",
+  "  1708.5 s  1.201 m  start Pump02",
+  "  1975.0 s  0.598 m  stop Pump02",
+  "  2477.5 s  1.201 m  start Pump03",
+  "  2664.0 s  0.596 m  stop Pump03",
+  "  3168.5 s  1.201 m  start Pump01",
+  "  3435.5 s  0.598 m  stop Pump01",
+  "  4006.0 s  1.201 m  start Pump02",
+  "  4249.0 s  0.598 m  stop Pump02",
+  "  4852.0 s  1.201 m  start Pump03",
+  "  5028.0 s  0.597 m  stop Pump03",
+  "  5632.5 s  1.201 m  start Pump01",
+  "  5875.5 s  0.598 m  stop Pump01",
+  "  6478.5 s  1.201 m  start Pump02",
+  "  6721.5 s  0.598 m  stop Pump02"
  ],
  "verdict": "pass"
 }

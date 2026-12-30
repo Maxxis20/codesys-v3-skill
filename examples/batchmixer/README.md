@@ -4,7 +4,7 @@ A vessel of 1000 l on load cells, three materials by weight, agitator, jacket fo
 place. Phases and the batch share one state model in the spirit of ISA-88. Plant model, operator pages in a dark and a light style. The devices come from the library
 of [devlib](../devlib/README.md) (`LibMotor`, `LibValve`, `LibAnalog`, `LibPid`).
 
-**State (2026-12-28): works on a soft PLC, Control Win V3 x64, with DevLib 1.0.10.** 178 tests pass and a whole batch run by mouse, all on one build. The faults that the last readers had found are repaired, each with a test that
+**State (2026-12-30): works on a soft PLC, Control Win V3 x64, with DevLib 1.0.11.** 178 tests pass and a whole batch run by mouse, all on one build. The faults that the last readers had found are repaired, each with a test that
 failed on the blocks before (V1 to V9, `results-before-2.txt`; Y1, Y2, Y3 and Y5, `results-before-3.txt`; Y4 passed there too and shows what the blocks did already); what is left stands under "Known and open".
 
 **Bench only.** The interlocks here are program, not safety functions. The page "Model" writes faults into the plant model.

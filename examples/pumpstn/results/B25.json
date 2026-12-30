@@ -1,7 +1,7 @@
 {
- "date": "2026-12-28 00:04",
- "library": "DevLib, 1.0.10 (Examples)",
- "sources": "59fe53c049",
+ "date": "2026-12-30 10:56",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "c079d40543",
  "stimulus": "a client writes 0 into the step timer of the cleaning again and again, while it turns backwards, and while it flushes",
  "checks": [
   {
@@ -15,9 +15,14 @@
    "ok": true
   },
   {
+   "check": "held in Backwards: never from backwards to forwards without a stop",
+   "ok": true,
+   "times": 0
+  },
+  {
    "check": "held in Backwards: an hour later the well is under control",
    "ok": true,
-   "level": 1.135
+   "level": 1.371
   },
   {
    "check": "held in FlushIt: ended by the limit of the whole cleaning",
@@ -28,6 +33,11 @@
   {
    "check": "held in FlushIt: no pump turns backwards",
    "ok": true
+  },
+  {
+   "check": "held in FlushIt: never from backwards to forwards without a stop",
+   "ok": true,
+   "times": 0
   },
   {
    "check": "held in FlushIt: an hour later the well is under control",

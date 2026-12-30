@@ -4,13 +4,12 @@
 proposes: the controller keeps its tuning until somebody presses Apply, and Undo puts back the values from before the last Apply.
 
 One block, `FB_Tune`, measures a loop with a relay test (Åström and Hägglund) and works out `Kp`, `Ti` and `Td`. Five loops use it here: three plant models
-with `LibPid` of the library [devlib](../devlib/README.md) (version 1.0.10), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them.
+with `LibPid` of the library [devlib](../devlib/README.md) (version 1.0.11), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them.
 [PROMPT.md](PROMPT.md) says the task in a user's words.
 
 
 **Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 68 of 68 tests, one of them (T12) a restart of the PLC
 (`results.txt`, `results-restart.txt` and one record each in `results/`, with date, library version and a checksum of the sources), and the pages by mouse in both styles, two browsers at the same time (`results-page.txt`). No I/O, no real valve, no real plant.
-**The version of the library in the finished records was rewritten by a script after the runs**, from four parts (1.0.10 and a fourth part 0) to three (1.0.10): 71 files, one line each, nothing else in them.
 
 ![Result with the proposal](img/dark-result.png)
 
@@ -89,7 +88,7 @@ The PV stops up to 0.5 K beside the set value because the controller of that exa
 
 **A sensor of dh-ex2 out of its range**: the last good value goes on for 2 s, for controller and tuner alike, and a tuning test goes on with it. Then it is a fault: the valve shuts and the test ends (X13).
 
-**The end of a tuning test hands the output back to the controller.** `LibPid` begins with the middle one of three measured values (DevLib 1.0.10), so one wrong value there does nothing; what is not covered stands in [devlib](../devlib/README.md). **The two loops of dh-ex2 have a PI of their own, and it still begins from ONE measured value**: if exactly that one is wrong, the output is off for the time of `Ti` (found by reading, not run).
+**The end of a tuning test hands the output back to the controller.** `LibPid` begins with the middle one of three measured values (from DevLib 1.0.10 on), so one wrong value there does nothing; what is not covered stands in [devlib](../devlib/README.md). **The two loops of dh-ex2 have a PI of their own, and it still begins from ONE measured value**: if exactly that one is wrong, the output is off for the time of `Ti` (found by reading, not run).
 
 As it is, the plant model of dh-ex2 has no dead time: the swing is only as wide as the hysteresis, and both tests end with "swing no wider than the hysteresis" (T13a).
 So the copy here delays the measured value for controller and tuner alike.

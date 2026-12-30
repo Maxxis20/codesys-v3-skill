@@ -1818,4 +1818,66 @@ def B25(r):
         r.run(30)
         r.ok(f"held in {step}: no pump turns backwards", not any(r.st(f"P[{k}].Cmd.Rev") for k in (1, 2, 3)))
         r.run(H)
+        r.ok(f"held in {step}: never from backwards to forwards without a stop", r.get("nFlip") == 0, times=r.get("nFlip"))
         r.ok(f"held in {step}: an hour later the well is under control", r.st("L") < 1.6, level=r.st("L"))
+
+
+@case(2, "a client writes the flags of the steps of a cleaning before EVERY call, for 15 min: turning backwards, flushing, and flushing with a pump that runs dry")
+def B26(r):
+    for no, step, dry in (1, "Backwards", False), (2, "FlushIt", False), (2, "FlushIt", True):
+        what = f"held in {step}" + (", dry" if dry else "")
+        r.fresh(q=20.0)
+        for k in 2, 3:
+            r.put(f"Sta.P[{k}].OpMode", 0)
+        r.run(H, kind=1)
+        r.run(60)
+        r.put("ClearLog", True)
+        r.settle()
+        if dry:
+            r.hk(CurOdd=True, Odd=0.5)
+        r.put("HoldStep", no)
+        r.run(900)
+        back, flush, flip, wait = r.get("tBack"), r.get("tFlush"), r.get("nFlip"), r.st("P[1].DryWait")
+        writes = r.get("nHold")
+        r.put("HoldStep", 0)
+        r.hk(CurOdd=False, Odd=0.0)
+        r.ok(f"{what}: the flags were written before each call of these 15 min", writes == 1800, writes=writes)
+        r.ok(f"{what}: the pump follows for 130 s at most, once", 100.0 < back + flush <= 132.0, backwards_s=back, flushing_s=flush)
+        r.ok(f"{what}: never from backwards to forwards without a stop", flip == 0, times=flip)
+        if dry:
+            r.ok(f"{what}: dry run is watched again after the limit", wait > 0.0, waits_s=wait)
+        r.run(30)
+        r.ok(f"{what}: after the writes no cleaning and nothing backwards", not r.st("P[1].Busy") and not r.st("P[1].Cmd.Rev"))
+        r.run(H)
+        r.ok(f"{what}: an hour later the well is under control", r.st("L") < 1.6, level=r.st("L"))
+
+
+@case(4, "Pump01 wears, is repaired and learns its capacity again; a client writes 10 into the number of its measurements after the first ones. Then it wears again")
+def B27(r):
+    def until(good, hours=60):
+        for _ in range(hours):
+            if good():
+                return True
+            r.run(H)
+            r.put("ClearLog", True)
+        return good()
+    r.fresh(q=10.0)
+    r.par(PdHour=22.0)
+    r.hk(Rag_1=0.4, RagStick_1=True)
+    learnt = until(lambda: min(r.st(f"P[{i}].CapBase") for i in (1, 2)) > 0)
+    weak, sound = r.st("P[1].CapBase"), r.st("P[2].CapBase")   # the same type of pump
+    r.ok("the worn pump has learnt a lower capacity than Pump02", learnt and weak < 0.9 * sound, worn=weak, pump02=sound)
+    r.hk(Rag_1=0.0, RagStick_1=False)
+    r.put("Sta.P[1].OpBase", True)
+    r.run(5)
+    some = until(lambda: r.st("P[1].nCap") >= 2)
+    n = r.st("P[1].nCap")
+    r.put("Sta.P[1].nCap", 10)
+    learnt = until(lambda: r.st("P[1].CapBase") > 0)
+    base = r.st("P[1].CapBase")
+    r.ok("the write fell into the learning", some and 2 <= n < 9, measurements=n)
+    r.ok("the new baseline is that of the repaired pump, within 5 %", learnt and 0.95 * sound < base < 1.05 * sound, baseline=base, pump02=sound)
+    r.hk(Rag_1=0.4, RagStick_1=True)
+    r.put("ClearLog", True)
+    r.run(24 * H, kind=100 + pump(1, "capacity 15"))
+    r.ok("it wears again: the warning comes", pump(1, "capacity 15") in r.alarms(), percent=r.st("P[1].CapPct"))

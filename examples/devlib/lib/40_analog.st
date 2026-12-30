@@ -62,6 +62,7 @@ VAR
     rF : LREAL; // filter
     rF1 : LREAL := 1.0E30; // its two values before, 1E30 = none. A value that is held is the middle one of the three: the last value before a sensor fails is often wild
     rF2 : LREAL := 1.0E30;
+    xGapOld : BOOL; // calls were missing before the last call too
     rMeas : REAL; // Pv and PvMeas of the last call. The pins are written at the end and never read back: a client may have written them
     rPv : REAL;
     xInit : BOOL;
@@ -225,7 +226,7 @@ tF2 := rF2;
 IF NOT xOor THEN
     tF2 := tF1;
     tF1 := tF;
-    IF NOT xInit THEN // nothing is behind the filter yet
+    IF NOT xInit OR (fbTs.Gap AND NOT xGapOld) THEN // nothing is behind the filter yet, or it is from before a pause in the calls
         tF1 := 1.0E30;
         tF2 := 1.0E30;
     END_IF
@@ -234,6 +235,8 @@ ELSIF LibNumL(ADR(tF1)) AND LibNumL(ADR(tF2)) THEN
     tF1 := tF;
     tF2 := tF;
 END_IF
+
+xGapOld := fbTs.Gap;
 
 // scaling; the filter takes good values only
 IF ABS(tRawHi - tRawLo) < 1.0E-6 THEN
