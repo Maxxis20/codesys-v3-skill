@@ -47,6 +47,11 @@ User and password come from the environment (`CDS_PLC_USER`, `CDS_PLC_PASSWORD`)
    FALSE until its block has run once, so a motor called earlier would start in the first cycle on a broken signal.
    **Do not serve `TS` to clients, or leave it 0**: a client that writes 1 makes the times of a 100 ms block run ten times too fast. One that writes 0.001 makes them a hundred times too slow: a broken wire
    is reported after 50 s instead of 0.5 s. `ParLim` shows a `TS` that is less than half of the real time between two calls, below 0.001 (not taken) or above 1; it cannot show one that is too large within that.
+   - **Known fault of `LibPid` in this version, inside the range above: a task of about 1 s with `TS` 0 and `Td` above 0.** A call that comes a few milliseconds late (more than 1 s after the one before) is taken for a pause, and that step is lost for the D part.
+     With calls 1 s ± 2 ms apart this came 184 times in 600 s: on a ramp of the measured value (`Kp` 1, `Td` 60 s) the D part was -8.4 on average (-6.2 to -10.5) instead of -12.0, and the output of a loop (`Kp` 2, `Ti` 120 s, `Td` 20 s) was up to 1.0 point off.
+     Exact with `TS := 1.0` in the call, or in a task of 0.9 s or faster. Without `Td` nothing changes. (Offline port of the block's time, I and D lines, not run in the PLC.)
+   - **Do not call `LibPid` in a task slower than 1 s.** The block then calculates with 1 s, with `TS` 0 and with `TS` given: the I part is too slow and the D part too large, both by the factor of the cycle time. On the same ramp the D part is -24.0 at 2 s and -59.8 at 5 s
+     instead of -12.0. `ParLim` shows it only when the pin `TS` is above 1; with `TS` 0 nothing shows it. (Offline port of the block's time, I and D lines, not run in the PLC.)
 3. **Never give a retained pin a start value in the declaration.** `P01 : LibMotor := (OpMode := 2)` sets `OpMode` again at every restart and
    undoes what the operator chose. Set such pins once, as `gen.py` does:
 
