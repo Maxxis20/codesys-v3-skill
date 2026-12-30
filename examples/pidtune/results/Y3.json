@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:06",
+ "date": "2026-12-30 13:53",
  "library": "DevLib, 1.0.11 (Examples)",
- "sources": "0488dab8a3",
+ "sources": "f76d1cf278",
  "test": "Y3",
  "what": "band and Ti of the district heating PI changed at an error of 5 K: the valve does not jump",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
@@ -112,7 +112,7 @@
   {
    "check": "Ti 15 to 60, band 25 to 60 in the next pass, at 5 K: largest move of the valve in a pass, %: up",
    "expected": "0 to 0.6",
-   "got": 0.12011,
+   "got": 0.12012,
    "ok": true
   },
   {

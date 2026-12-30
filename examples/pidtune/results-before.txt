@@ -1,0 +1,18 @@
+X14 with src/40_bind.st of the version before, the rest as here: a new band takes the I part from one measured value
+2026-12-30 12:59, DevLib, 1.0.11 (Examples), sources 30fadf51ee, soft PLC Control Win V3 x64
+--- X14
+test_8_X14                               5.7 s  FAIL  +30 K in that call: valve 1 from the next call on, least, beside the same value one call later, %: 1.1785, expected -0.5 to 0.5; +30 K: greatest, %: 56.454, expected -0.5 to 0.5; -30 K in that call: valve 1 from the next call on, least, beside the same value one call later, %: -39.074, expected -0.5 to 0.5; -30 K: greatest, %: 1.2908, expected -0.5 to 0.5
+0 of 1 passed
+0 tests passed, 0 failed before a lost connection, 1 lanes, exit code 1
+
+T14 and X13 with src/40_bind.st, 45_dh.st and 46_dh_blocks.st of the version before (one call of the pump trip ended a tuning test; the alarm of a sensor stopped the controller)
+2026-12-30 13:56, DevLib, 1.0.11 (Examples), sources e39c6fbc2e, soft PLC Control Win V3 x64
+--- T14
+test_8_T14                               1.2 s  FAIL  pump trip of one call: the test of TC2 goes on, step: 9, expected 2
+0 of 1 passed
+0 tests passed, 0 failed before a lost connection, 1 lanes, exit code 1
+2026-12-30 13:56, DevLib, 1.0.11 (Examples), sources e39c6fbc2e, soft PLC Control Win V3 x64
+--- X13
+test_8_X13                               3.8 s  FAIL  the controller goes on: valve, %: 0.0, expected 5 to 100
+0 of 1 passed
+0 tests passed, 0 failed before a lost connection, 1 lanes, exit code 1

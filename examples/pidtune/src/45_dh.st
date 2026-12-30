@@ -26,6 +26,7 @@ VAR_INPUT
     DEAD1 : REAL := 3.0; // dead time of sensor and pipe that the plant model of dh-ex2 does not have, s
     DEAD2 : REAL := 10.0;
     BRK1 : BOOL; // test: the sensor TE1 is broken
+    ONE1 : REAL; // test: TE1 reads so much too much
 END_VAR
 VAR_INPUT // what the page or a test writes: other code may not write a plain VAR
     // set values
@@ -83,11 +84,15 @@ VAR_OUTPUT // measurements and status
 END_VAR
 VAR
     rOut : REAL;
-    rTout : REAL; // the temperatures the program works with: the last good value until the fault counts
+    rTout : REAL; // the temperatures the program works with: the last good value until it is too old
     rT1 : REAL;
     rT2 : REAL;
+    xLost0 : BOOL; // no good value of TE2B, TE1, TE2A for 2 s
+    xLost1 : BOOL;
+    xLost2 : BOOL;
     xEn1 : BOOL;
     xEn2 : BOOL;
+    xP2Off : BOOL; // P2 has been tripped for 1 s in all
     fbTe2b : FB_SENSOR;
     fbTe1 : FB_SENSOR;
     fbTe2a : FB_SENSOR;
@@ -97,6 +102,7 @@ VAR
     fbAlm1 : FB_DELAY;
     fbAlm2 : FB_DELAY;
     fbSumDly : FB_DELAY;
+    fbP2Dly : FB_STAND;
     fbSummer : RS;
     fbCurve : FB_CURVE3;
     fbPlant : FB_DH_PLANT;
@@ -105,6 +111,7 @@ VAR // the last good number of each input
     g_TS : REAL := 0.1;
     g_DEAD1 : REAL := 3.0;
     g_DEAD2 : REAL := 10.0;
+    g_ONE1 : REAL := 0.0;
     g_TOUT_FALLBACK : REAL := 0.0;
     g_TOUT_FILT_T : REAL := 900.0;
     g_DHW_SP : REAL := 58.0;
@@ -129,6 +136,7 @@ END_VAR
 F_Guard(ADR(TS), ADR(g_TS));
 F_Guard(ADR(DEAD1), ADR(g_DEAD1));
 F_Guard(ADR(DEAD2), ADR(g_DEAD2));
+F_Guard(ADR(ONE1), ADR(g_ONE1));
 F_Guard(ADR(TOUT_FALLBACK), ADR(g_TOUT_FALLBACK));
 F_Guard(ADR(TOUT_FILT_T), ADR(g_TOUT_FILT_T));
 F_Guard(ADR(DHW_SP), ADR(g_DHW_SP));
@@ -152,22 +160,22 @@ F_Guard(ADR(SIM_SPEED), ADR(g_SIM_SPEED));
 // inputs: no I/O modules, the temperatures are those of the plant model in the last cycle
 TE2B := fbPlant.TE2B;
 fbDead1(X := fbPlant.TE1, Dead := DEAD1, TS := TS);
-TE1 := SEL(BRK1, fbDead1.Y, 500.0);
+TE1 := SEL(BRK1, fbDead1.Y + ONE1, 500.0);
 fbDead2(X := fbPlant.TE2A, Dead := DEAD2, TS := TS);
 TE2A := fbDead2.Y;
 
-// A temperature out of its range, or no number: on with the last good value, a fault after 2 s
+// A temperature out of its range, or no number: on with the last good value; after 2 s without a good one LOST stops the controller. The fault is the alarm
 // outdoor temperature: range check, fallback, slow filter
-fbTe2b(X := TE2B, LOW := -45.0, HIGH := 50.0, DELAY := 2.0, TS := TS, Y => rTout, FAULT => TE2B_FAULT);
-rOut := SEL(TE2B_FAULT, rTout, TOUT_FALLBACK);
-fbOutFilt(X := rOut, TAU := TOUT_FILT_T, TS := TS, Y => TE2B_F);
+fbTe2b(X := TE2B, LOW := -45.0, HIGH := 50.0, DELAY := 2.0, TS := TS, Y => rTout, FAULT => TE2B_FAULT, LOST => xLost0);
+rOut := SEL(xLost0, rTout, TOUT_FALLBACK);
+fbOutFilt(X := rOut, TAU := TOUT_FILT_T, MEAN := TRUE, TS := TS, Y => TE2B_F);
 
 // "not inside" for the limits of the alarms too: one that is no number for a single cycle does not start the delay again
 // domestic hot water TC1. A fault of P1 is an alarm only: hot water flows through the exchanger without it
-fbTe1(X := TE1, LOW := -20.0, HIGH := 120.0, DELAY := 2.0, TS := TS, Y => rT1, FAULT => TE1_FAULT);
+fbTe1(X := TE1, LOW := -20.0, HIGH := 120.0, DELAY := 2.0, TS := TS, Y => rT1, FAULT => TE1_FAULT, LOST => xLost1);
 P1_RUN := DHW_ENABLE;
 P1_FAULT := SIM_P1_TRIP;
-xEn1 := P1_RUN AND NOT TE1_FAULT;
+xEn1 := P1_RUN AND NOT xLost1;
 T1(Pv := rT1, Bad := TE1_FAULT, Sp := DHW_SP, En := P1_RUN, U := TV1, Held := FALSE, Span := 100.0, Dz := 0.5, TS := TS, Par := Par1, PBand := DHW_PID_P, Ti := DHW_PID_I, H := H1, Keep := Keep1, Grp := Grp, Evt := Evt);
 IF T1.Pre THEN
     fbPI1.Preset(I := T1.PreI);
@@ -179,15 +187,16 @@ IF T1.Drv AND_THEN F_In(tVal, 0.0, 100.0) THEN
 END_IF
 fbAlm1(X := xEn1 AND NOT (TE1 >= DHW_LO_LIM AND TE1 <= DHW_HI_LIM), DELAY := DHW_ALM_DLY, TS := TS, Q => DHW_TEMP_ALM);
 
-// heating TC2. Summer stop: reset dominant, overlapping limits give heating. A fault of P2 closes TV2
-fbTe2a(X := TE2A, LOW := -20.0, HIGH := 120.0, DELAY := 2.0, TS := TS, Y => rT2, FAULT => TE2A_FAULT);
+// heating TC2. Summer stop: reset dominant, overlapping limits give heating. A fault of P2 closes TV2 when it has been there for 1 s in all: a single wrong call of the contact would clear the integral, and one that chatters may not keep TV2 open
+fbTe2a(X := TE2A, LOW := -20.0, HIGH := 120.0, DELAY := 2.0, TS := TS, Y => rT2, FAULT => TE2A_FAULT, LOST => xLost2);
 fbSumDly(X := NOT (TE2B_F <= SUM_STOP), DELAY := SUM_DLY, TS := TS);
 fbSummer(SET := fbSumDly.Q, RESET1 := TE2B_F < SUM_START, Q1 => SUMMER);
 P2_RUN := HEAT_ENABLE AND NOT SUMMER;
 P2_FAULT := SIM_P2_TRIP;
 fbCurve(X := TE2B_F, YN20 := CRV_N20, Y0 := CRV_0, YP20 := CRV_P20, TSMIN := TS_MIN, TSMAX := TS_MAX, Y => HEAT_SP);
-xEn2 := P2_RUN AND NOT TE2A_FAULT AND NOT P2_FAULT;
-T2(Pv := rT2, Bad := TE2A_FAULT, Sp := HEAT_SP, En := P2_RUN, U := TV2, Held := P2_FAULT, Span := 100.0, Dz := 0.5, TS := TS, Par := Par2, PBand := HEAT_PID_P, Ti := HEAT_PID_I, H := H2, Keep := Keep2, Grp := Grp, Evt := Evt);
+fbP2Dly(X := P2_FAULT, DELAY := 1.0, CLEAR := 1.0, TS := TS, Q => xP2Off);
+xEn2 := P2_RUN AND NOT xLost2 AND NOT xP2Off;
+T2(Pv := rT2, Bad := TE2A_FAULT, Sp := HEAT_SP, En := P2_RUN, U := TV2, Held := xP2Off, Span := 100.0, Dz := 0.5, TS := TS, Par := Par2, PBand := HEAT_PID_P, Ti := HEAT_PID_I, H := H2, Keep := Keep2, Grp := Grp, Evt := Evt);
 IF T2.Pre THEN
     fbPI2.Preset(I := T2.PreI);
 END_IF

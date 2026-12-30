@@ -112,15 +112,15 @@ def heating():
     BIND = [
         ("FUNCTION_BLOCK FB_DhSt\nVAR_INPUT", "FUNCTION_BLOCK FB_DhTuned\nVAR_IN_OUT\n" + inout + "    Grp : INT;\n    Evt : ST_TuneEvt;\nEND_VAR\nVAR_OUTPUT\n    T1 : FB_TuneBand;\n    T2 : FB_TuneBand;\nEND_VAR\n"
          "VAR\n    fbDead1 : FB_Dead;\n    fbDead2 : FB_Dead;\nEND_VAR\nVAR_TEMP\n    tVal : REAL;\nEND_VAR\nVAR_INPUT\n    TS : REAL := 0.1; // s since the last call\n"
-         f"    DEAD1 : REAL := {r(HEAT[1]['dead'])}; // dead time of sensor and pipe that the plant model of dh-ex2 does not have, s\n    DEAD2 : REAL := {r(HEAT[2]['dead'])};\n    BRK1 : BOOL; // test: the sensor TE1 is broken\nEND_VAR\nVAR_INPUT"),
+         f"    DEAD1 : REAL := {r(HEAT[1]['dead'])}; // dead time of sensor and pipe that the plant model of dh-ex2 does not have, s\n    DEAD2 : REAL := {r(HEAT[2]['dead'])};\n    BRK1 : BOOL; // test: the sensor TE1 is broken\n    ONE1 : REAL; // test: TE1 reads so much too much\nEND_VAR\nVAR_INPUT"),
         ("    SIM_TAP : REAL := 0.0;", "    SIM_TAP : REAL := 6.0;"),
         ("    TS : REAL; // seconds since the last cycle\n", ""),
         ("    fbCycle : FB_CYCLE;\n", ""),
         ("fbCycle(SPEED := SIM_SPEED, TS => TS);\n", ""),
-        ("TE1 := fbPlant.TE1;\n", "fbDead1(X := fbPlant.TE1, Dead := DEAD1, TS := TS);\nTE1 := SEL(BRK1, fbDead1.Y, 500.0);\n"),
+        ("TE1 := fbPlant.TE1;\n", "fbDead1(X := fbPlant.TE1, Dead := DEAD1, TS := TS);\nTE1 := SEL(BRK1, fbDead1.Y + ONE1, 500.0);\n"),
         ("TE2A := fbPlant.TE2A;\n", "fbDead2(X := fbPlant.TE2A, Dead := DEAD2, TS := TS);\nTE2A := fbDead2.Y;\n"),
         (pi[1], bound(1, "rT1", "DHW_SP", tuner(1, "rT1", "TE1_FAULT", "DHW_SP", "P1_RUN", "FALSE", "DHW_PID_P", "DHW_PID_I", "TV1"))),
-        (pi[2], bound(2, "rT2", "HEAT_SP", tuner(2, "rT2", "TE2A_FAULT", "HEAT_SP", "P2_RUN", "P2_FAULT", "HEAT_PID_P", "HEAT_PID_I", "TV2")))]
+        (pi[2], bound(2, "rT2", "HEAT_SP", tuner(2, "rT2", "TE2A_FAULT", "HEAT_SP", "P2_RUN", "xP2Off", "HEAT_PID_P", "HEAT_PID_I", "TV2")))]
     for old, new in BIND:
         t = once(t, old, new)
     # every REAL input keeps its last good number: one NaN would stay in the filters of the plant for ever. Band and Ti are guarded by the binding

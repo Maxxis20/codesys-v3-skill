@@ -8,7 +8,7 @@ with `LibPid` of the library [devlib](../devlib/README.md) (version 1.0.11), and
 [PROMPT.md](PROMPT.md) says the task in a user's words.
 
 
-**Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 68 of 68 tests, one of them (T12) a restart of the PLC
+**Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 69 of 69 tests, one of them (T12) a restart of the PLC
 (`results.txt`, `results-restart.txt` and one record each in `results/`, with date, library version and a checksum of the sources), and the pages by mouse in both styles, two browsers at the same time (`results-page.txt`). No I/O, no real valve, no real plant.
 
 ![Result with the proposal](img/dark-result.png)
@@ -86,9 +86,11 @@ heating does not keep its I part over a restart, with or without a test: it star
 **The new values are not better here.** Both loops were calm before, and the calm rule makes them slower. The test shows that the tuner measures and binds correctly.
 The PV stops up to 0.5 K beside the set value because the controller of that example has a dead band of 0.5 K.
 
-**A sensor of dh-ex2 out of its range**: the last good value goes on for 2 s, for controller and tuner alike, and a tuning test goes on with it. Then it is a fault: the valve shuts and the test ends (X13).
+**A sensor of dh-ex2 out of its range**: the last good value goes on for 2 s, for controller and tuner alike, and a tuning test goes on with it: `Ku` and `Tu` are the same with 1 s of it in the relay test as without. Then it is a fault: the valve shuts and the test ends (X13). A sensor that is bad for more than half of the time, with a good value at least every 2 s, gives the alarm and ends the test too, but the controller goes on (X13).
 
-**The end of a tuning test hands the output back to the controller.** `LibPid` begins with the middle one of three measured values (from DevLib 1.0.10 on), so one wrong value there does nothing; what is not covered stands in [devlib](../devlib/README.md). **The two loops of dh-ex2 have a PI of their own, and it still begins from ONE measured value**: if exactly that one is wrong, the output is off for the time of `Ti` (found by reading, not run).
+**A trip of the heating pump** ends a tuning test when the contact has been there for 1 s in all; a single call does nothing (T14).
+
+**The end of a tuning test hands the output back to the controller.** `LibPid` begins with the middle one of three measured values (from DevLib 1.0.10 on), so one wrong value there does nothing; what is not covered stands in [devlib](../devlib/README.md). The two loops of dh-ex2 have a PI of their own. A new band or `Ti`, from the pop-up or from Apply, gives it a new I part so that the valve does not move; that too is made from the middle one of three values now. A hot water value 30 K wrong in exactly that call: before, valve 1 was up to 56.5 % too far open or 39.1 % too far shut afterwards, beside the same wrong value one call later; now there is no difference to that (X14, `results-before.txt`).
 
 As it is, the plant model of dh-ex2 has no dead time: the swing is only as wide as the hysteresis, and both tests end with "swing no wider than the hysteresis" (T13a).
 So the copy here delays the measured value for controller and tuner alike.

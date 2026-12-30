@@ -23,10 +23,12 @@ END_FUNCTION
 
 // First-order low-pass. Its memory is LREAL: in REAL the steps of a slow filter in a fast task get smaller than the last digit, and it stops short of its
 // input (900 s at 10 ms: 0.09 degC, at 1 ms: 0.9 degC). The first call takes the input as it is, also the first one after its own memory was spoiled.
+// With MEAN the output is the mean of all values since the start until TAU is over: else a single wrong value in the first call stays in a slow filter for hours.
 FUNCTION_BLOCK FB_LAG1
 VAR_INPUT
     X : REAL;
     TAU : REAL; // time constant, s
+    MEAN : BOOL;
     TS : REAL; // time since the last call, s
 END_VAR
 VAR_OUTPUT
@@ -34,6 +36,7 @@ VAR_OUTPUT
 END_VAR
 VAR
     rY : LREAL;
+    rRun : LREAL := 1.0E6; // s since the start. A new one, after an online change, is no start
     xInit : BOOL;
 END_VAR
 VAR_TEMP
@@ -41,6 +44,8 @@ VAR_TEMP
     tTau : REAL;
     tTs : REAL;
     tY : LREAL;
+    tRun : LREAL;
+    tDiv : LREAL;
 END_VAR
 tX := X;
 tTau := TAU;
@@ -52,12 +57,25 @@ tY := rY;
 IF NOT F_NUM(tX) OR NOT F_NUM(tTau) OR NOT F_NUM(tTs) THEN
     RETURN;
 END_IF
-IF NOT xInit OR tTau <= tTs OR NOT F_FINITE(ADR(tY)) THEN
-    tY := tX;
-    xInit := TRUE;
-ELSE
-    tY := tY + (tX - tY) * tTs / tTau;
+tRun := rRun;
+IF NOT F_FINITE(ADR(tRun)) OR_ELSE tRun < 0.0 THEN
+    tRun := 1.0E6;
 END_IF
+IF NOT xInit OR NOT F_FINITE(ADR(tY)) THEN
+    tY := tX;
+    tRun := 0.0;
+    xInit := TRUE;
+ELSIF tTau <= tTs THEN
+    tY := tX;
+ELSE
+    tRun := MIN(tRun + tTs, LREAL#1.0E6);
+    tDiv := tTau;
+    IF MEAN AND tRun > 0.0 AND tRun < tDiv THEN
+        tDiv := MAX(tRun, REAL_TO_LREAL(tTs));
+    END_IF
+    tY := tY + (tX - tY) * tTs / tDiv;
+END_IF
+rRun := tRun;
 rY := tY;
 Y := LREAL_TO_REAL(tY);
 END_FUNCTION_BLOCK
@@ -91,7 +109,7 @@ tT := rT;
 IF NOT F_NUM(tDelay) OR NOT F_NUM(tTs) THEN
     RETURN;
 END_IF
-IF NOT xNow OR NOT F_FINITE(ADR(tT)) THEN
+IF NOT xNow OR (NOT F_FINITE(ADR(tT)) OR_ELSE tT < 0.0) THEN // below 0 it would never end
     tT := 0.0;
 ELSIF tT < tDelay THEN
     tT := tT + tTs;
@@ -100,9 +118,106 @@ rT := tT;
 Q := xNow AND tT >= tDelay;
 END_FUNCTION_BLOCK
 
-// A measured value with a range. Outside of it, or no number: Y is at once the middle one of the last three good values, because the last one before a sensor
-// fails is often wrong already. FAULT comes when that lasts for DELAY, and never from a single call; it goes with the first good value.
-// Without any good value since the start there is nothing to go on with: FAULT at once.
+// Q when X has been there for DELAY seconds in all. The time stands still while X is away and is forgotten only after CLEAR seconds away without a break: a contact that
+// chatters cannot hold the protection off, as it could with FB_DELAY. Q goes after these CLEAR seconds too, not at once
+FUNCTION_BLOCK FB_STAND
+VAR_INPUT
+    X : BOOL;
+    DELAY : REAL; // s
+    CLEAR : REAL; // s
+    TS : REAL;
+END_VAR
+VAR_OUTPUT
+    Q : BOOL;
+END_VAR
+VAR
+    rOn : LREAL;
+    rOff : LREAL;
+END_VAR
+VAR_TEMP
+    xNow : BOOL;
+    tDelay : REAL;
+    tClear : REAL;
+    tTs : REAL;
+    tOn : LREAL;
+    tOff : LREAL;
+END_VAR
+xNow := X;
+tDelay := DELAY;
+tClear := CLEAR;
+tTs := TS;
+IF F_NUM(tTs) THEN
+    tTs := LIMIT(0.0, tTs, 1.0); // as FB_CYCLE gives it: a wrong one ends no delay
+END_IF
+tOn := rOn;
+tOff := rOff;
+IF NOT F_NUM(tDelay) OR NOT F_NUM(tClear) OR NOT F_NUM(tTs) THEN
+    RETURN;
+END_IF
+IF NOT F_FINITE(ADR(tOn)) OR_ELSE tOn < 0.0 THEN
+    tOn := 0.0;
+END_IF
+IF NOT F_FINITE(ADR(tOff)) OR_ELSE tOff < 0.0 THEN
+    tOff := 0.0;
+END_IF
+IF xNow THEN
+    tOff := 0.0;
+    tOn := MIN(tOn + tTs, LREAL#1.0E6);
+ELSE
+    tOff := MIN(tOff + tTs, LREAL#1.0E6);
+    IF tOff >= tClear THEN
+        tOn := 0.0;
+    END_IF
+END_IF
+rOn := tOn;
+rOff := tOff;
+Q := tOn > 0.0 AND tOn >= tDelay;
+END_FUNCTION_BLOCK
+
+// The middle one of three kept values. One that a client spoiled has no say; FALSE: none of them is left
+FUNCTION F_MID3 : BOOL
+VAR_INPUT
+    A : REAL;
+    B : REAL;
+    C : REAL;
+    LOW : REAL;
+    HIGH : REAL;
+END_VAR
+VAR_OUTPUT
+    M : REAL;
+END_VAR
+VAR
+    x1 : BOOL;
+    x2 : BOOL;
+    x3 : BOOL;
+END_VAR
+x1 := F_NUM(A) AND_THEN (A >= LOW AND A <= HIGH);
+x2 := F_NUM(B) AND_THEN (B >= LOW AND B <= HIGH);
+x3 := F_NUM(C) AND_THEN (C >= LOW AND C <= HIGH);
+F_MID3 := x1 OR x2 OR x3;
+IF NOT F_MID3 THEN
+    M := LIMIT(LOW, REAL#0.0, HIGH);
+    RETURN;
+END_IF
+IF NOT x1 THEN
+    A := SEL(x2, C, B);
+END_IF
+IF NOT x2 THEN
+    B := A;
+END_IF
+IF NOT x3 THEN
+    C := B;
+END_IF
+M := MAX(MIN(A, B), MIN(MAX(A, B), C));
+END_FUNCTION
+
+// A measured value with a range. Outside of it, or no number: Y is at once the middle one of the last three good values. The last ones before a sensor fails are
+// often wrong already: when that one is more than MAX_DIFF from the middle one of three values that were taken 1 s apart, Y is the older one.
+// LOST stops the controller: no good value for DELAY. It goes with the third good value, and Y is the middle one of these three; bad calls between them do not matter, as long as
+// no two good ones are DELAY apart.
+// FAULT is the alarm: the bad time less the good time has reached DELAY. So a sensor that is dead for more than half of the time gives an alarm too, while the controller goes on with
+// the good values between. FAULT goes when the good time has made up for the bad time. Neither comes from a single call, and neither can go on and off faster than DELAY.
+// Without any good value since the start there is nothing to go on with: both at once.
 FUNCTION_BLOCK FB_SENSOR
 VAR_INPUT
     X : REAL;
@@ -113,15 +228,28 @@ VAR_INPUT
 END_VAR
 VAR_OUTPUT
     Y : REAL;
-    FAULT : BOOL;
+    FAULT : BOOL; // alarm
+    LOST : BOOL; // nothing to control with
+END_VAR
+VAR CONSTANT
+    MAX_DIFF : REAL := 10.0; // K, more than the temperatures of this plant move in 2 s (8.8 K when 30 l/min are tapped at once)
 END_VAR
 VAR
-    rG1 : REAL; // the last three good values, the newest first
+    rN1 : REAL; // the last three good values, the newest first
+    rN2 : REAL;
+    rN3 : REAL;
+    rG1 : REAL; // three good values 1 s apart, the newest first
     rG2 : REAL;
     rG3 : REAL;
-    xGood : BOOL; // there was a good one
+    rAge : LREAL; // s since rG1
+    nGood : INT; // good values since the start, a loss or a pause in the calls, up to 3
     nBad : INT;
-    rT : LREAL;
+    rT : LREAL; // bad time less good time, s
+    rOld : LREAL; // s since the newest good value
+    xFlt : BOOL;
+    xLost : BOOL;
+    tOld : TIME;
+    tStep : TIME; // real time between the last two calls
 END_VAR
 VAR_TEMP
     tX : REAL;
@@ -129,14 +257,20 @@ VAR_TEMP
     tHigh : REAL;
     tDelay : REAL;
     tTs : REAL;
-    t1 : REAL;
-    t2 : REAL;
-    t3 : REAL;
-    x1 : BOOL;
-    x2 : BOOL;
-    x3 : BOOL;
+    tMid : REAL;
+    tSlow : REAL;
+    tGood : INT;
     tN : INT;
     tT : LREAL;
+    tAge : LREAL;
+    tSince : LREAL;
+    tNow : TIME;
+    tCall : TIME;
+    tLast : TIME;
+    xGap : BOOL;
+    xF : BOOL;
+    xL : BOOL;
+    xHave : BOOL;
 END_VAR
 tX := X;
 tLow := LOW;
@@ -146,57 +280,108 @@ tTs := TS;
 IF F_NUM(tTs) THEN
     tTs := LIMIT(0.0, tTs, 1.0); // as FB_CYCLE gives it: a wrong one ends no delay
 END_IF
+// not called for a while: the kept values are from before that. A while is more than 1 s and more than three times the time between the two calls before: a slow task is no pause
+tNow := TIME();
+tCall := MIN(tNow - tOld, T#1D);
+tLast := MIN(tStep, T#1D);
+xGap := tCall > T#1S AND tCall > 3 * tLast;
+tOld := tNow;
+tStep := tCall;
 IF NOT F_NUM(tLow) OR NOT F_NUM(tHigh) OR NOT F_NUM(tDelay) OR NOT F_NUM(tTs) THEN
     RETURN;
 END_IF
-t1 := rG1;
-t2 := rG2;
-t3 := rG3;
-IF F_NUM(tX) AND_THEN (tX >= tLow AND tX <= tHigh) THEN
-    IF NOT xGood THEN
-        t1 := tX;
-        t2 := tX;
-    END_IF
-    rG3 := t2;
-    rG2 := t1;
-    rG1 := tX;
-    xGood := TRUE;
-    nBad := 0;
-    rT := 0.0;
-    Y := tX;
-    FAULT := FALSE;
-    RETURN;
-END_IF
-// a kept value that a client spoiled has no say
-x1 := F_NUM(t1) AND_THEN (t1 >= tLow AND t1 <= tHigh);
-x2 := F_NUM(t2) AND_THEN (t2 >= tLow AND t2 <= tHigh);
-x3 := F_NUM(t3) AND_THEN (t3 >= tLow AND t3 <= tHigh);
-IF NOT xGood OR NOT (x1 OR x2 OR x3) THEN
-    Y := LIMIT(tLow, REAL#0.0, tHigh);
-    FAULT := TRUE;
-    RETURN;
-END_IF
-IF NOT x1 THEN
-    t1 := SEL(x2, t3, t2);
-END_IF
-IF NOT x2 THEN
-    t2 := t1;
-END_IF
-IF NOT x3 THEN
-    t3 := t2;
-END_IF
-Y := MAX(MIN(t1, t2), MIN(MAX(t1, t2), t3));
-tN := LIMIT(0, nBad, 1) + 1;
+tGood := LIMIT(0, nGood, 3);
+xF := xFlt;
+xL := xLost;
 tT := rT;
-IF NOT F_FINITE(ADR(tT)) THEN
+IF NOT F_FINITE(ADR(tT)) OR_ELSE tT < 0.0 THEN
     tT := 0.0;
 END_IF
-IF tT < tDelay THEN
-    tT := tT + tTs;
+tT := MIN(tT, REAL_TO_LREAL(tDelay));
+tSince := rOld;
+IF NOT F_FINITE(ADR(tSince)) OR_ELSE tSince < 0.0 THEN
+    tSince := 0.0;
 END_IF
+tAge := rAge;
+IF NOT F_FINITE(ADR(tAge)) OR_ELSE tAge < 0.0 THEN
+    tAge := 1.0;
+END_IF
+tAge := MIN(tAge + tTs, LREAL#1.0E6);
+IF F_NUM(tX) AND_THEN (tX >= tLow AND tX <= tHigh) THEN
+    IF tGood = 0 OR xGap THEN
+        rN2 := tX;
+        rN3 := tX;
+        rG1 := tX;
+        rG2 := tX;
+        rG3 := tX;
+        tAge := 0.0;
+        IF NOT xL THEN // a pause does not hold up the end of a loss
+            tGood := 0;
+        END_IF
+    ELSE
+        rN3 := rN2;
+        rN2 := rN1;
+        IF tGood < 3 OR tAge >= 1.0 THEN
+            rG3 := rG2;
+            rG2 := rG1;
+            rG1 := tX;
+            tAge := 0.0;
+        END_IF
+    END_IF
+    tGood := MIN(tGood + 1, 3);
+    rN1 := tX;
+    rAge := tAge;
+    nGood := tGood;
+    nBad := 0;
+    rOld := 0.0;
+    tT := MAX(tT - tTs, LREAL#0.0);
+    rT := tT;
+    Y := tX;
+    IF xL AND tGood >= 3 THEN // whoever begins with this call does not begin with one value
+        F_MID3(A := rN1, B := rN2, C := rN3, LOW := tLow, HIGH := tHigh, M => tMid);
+        Y := tMid;
+        xL := FALSE;
+    END_IF
+    xF := xL OR (xF AND tT > 0.0);
+    xLost := xL;
+    xFlt := xF;
+    LOST := xL;
+    FAULT := xF;
+    RETURN;
+END_IF
+rAge := tAge;
+xHave := F_MID3(A := rN1, B := rN2, C := rN3, LOW := tLow, HIGH := tHigh, M => tMid);
+IF NOT xHave OR tGood = 0 THEN // also in every call of a loss
+    nGood := 0;
+    IF NOT xL THEN
+        Y := LIMIT(tLow, REAL#0.0, tHigh);
+    END_IF
+    xLost := TRUE;
+    xFlt := TRUE;
+    LOST := TRUE;
+    FAULT := TRUE;
+    rT := tDelay;
+    RETURN;
+END_IF
+IF F_MID3(A := rG1, B := rG2, C := rG3, LOW := tLow, HIGH := tHigh, M => tSlow) AND_THEN ABS(tMid - tSlow) > MAX_DIFF THEN
+    tMid := tSlow;
+END_IF
+tN := LIMIT(0, nBad, 1) + 1;
+tT := MIN(tT + tTs, REAL_TO_LREAL(tDelay));
+tSince := MIN(tSince + tTs, REAL_TO_LREAL(tDelay));
+xL := xL OR (tN >= 2 AND tSince >= tDelay);
+IF tN >= 2 AND tSince >= tDelay THEN
+    nGood := 0;
+END_IF
+xF := xF OR xL OR (tN >= 2 AND tT >= tDelay);
 nBad := tN;
 rT := tT;
-FAULT := tN >= 2 AND tT >= tDelay;
+rOld := tSince;
+xLost := xL;
+xFlt := xF;
+Y := tMid;
+LOST := xL;
+FAULT := xF;
 END_FUNCTION_BLOCK
 
 // PI controller, heating direction: the output rises when PV is below SP. Gain = 100 / proportional band.

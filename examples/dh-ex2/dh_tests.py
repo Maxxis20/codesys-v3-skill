@@ -121,7 +121,7 @@ def test_8_no_number(p):
 def test_9_memory(p):
     """a client can write the memory of the blocks too: NaN and infinite there are gone by themselves"""
     start(p)
-    inner = ("fbOutFilt.rY", "fbPI1.rI", "fbPI2.rI", "fbPlant.fbTe1.rY", "fbPlant.fbTe2.rY") + tuple(f"{s}.{m}" for s in ("fbTe2b", "fbTe1", "fbTe2a") for m in ("rG1", "rG2", "rG3", "rT"))
+    inner = ("fbOutFilt.rY", "fbPI1.rI", "fbPI2.rI", "fbPlant.fbTe1.rY", "fbPlant.fbTe2.rY") + tuple(f"{s}.{m}" for s in ("fbTe2b", "fbTe1", "fbTe2a") for m in ("rN1", "rN2", "rN3", "rG1", "rG2", "rG3", "rAge", "rT", "rOld")) + ("fbOutFilt.rRun", "fbP2Dly.rOn", "fbP2Dly.rOff")
     for bad in (float("nan"), float("inf")):
         for g in PROGS:
             for n in inner:
@@ -162,17 +162,22 @@ def test_11_one_wrong_value(p):
     the next value in the same cycle.) That a longer one is a fault, and what a sensor that fails costs: sensor.sh"""
     start(p)
     until(p, "at the set values", lambda g: settled(45.25)(g) and not g("ALARM_SUM"), 300, True)
-    put(p, "SIM_SPEED", 1.0); time.sleep(1)
-    old, wrong = {f"{g}.{v}": p.get(f"{g}.{v}") for g in PROGS for v in ("TV1", "TV2")}, []
+    put(p, "SIM_SPEED", 1.0); time.sleep(3)                  # the bad time of a sensor counts down again
+    seen, old, wrong = set(), {f"{g}.{v}": p.get(f"{g}.{v}") for g in PROGS for v in ("TV1", "TV2")}, []
     for bad in (float("nan"), float("inf"), 500.0):
         for g in PROGS:
             for n in ("TE2B", "TE1", "TE2A"):
                 for _ in range(10):                          # a write that falls into the cycle itself is lost
                     p.write(f"{g}.fbPlant.{n}", bad)
+                    if p.get(f"{g}.fb{n.capitalize()[0]}{n[1:].lower()}.rT") > 0:
+                        seen.add((g, n, str(bad)))
                     wrong += [f"{g}.{n} = {bad}: {w}" for w in (f"{n}_FAULT", "ALARM_SUM") if p.get(f"{g}.{w}")]
                     wrong += [f"{g}.{n} = {bad}: {v} {p.get(f'{g}.{v}')}, before {old[f'{g}.{v}']}" for v in ("TV1", "TV2") if not abs(p.get(f"{g}.{v}") - old[f"{g}.{v}"]) < 3]
     print("   disturbed:", *(wrong or ["nothing"]), sep="\n      ")
+    miss = [(g, n, str(b)) for g in PROGS for n in ("TE2B", "TE1", "TE2A") for b in (float("nan"), float("inf"), 500.0) if (g, n, str(b)) not in seen]
+    print(f"   writes that the sensor block saw: {len(seen)} of 27 kinds")
     assert not wrong, f"{len(wrong)} times disturbed"
+    assert not miss, f"no write arrived for {miss}"
 
 
 def test_12_speed(p):

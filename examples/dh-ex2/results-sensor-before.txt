@@ -1,0 +1,231 @@
+2026-12-30, sources 8c7ac00d5c (cat src/* | shasum), soft PLC Control Win V3 x64
+   0.02 s 500 degC: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K
+   0.10 s 500 degC: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K
+   1.50 s 500 degC: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K
+   0.02 s -200 degC: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K
+   0.10 s -200 degC: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K
+   1.50 s -200 degC: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K
+   0.02 s nan degC: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K
+   0.10 s nan degC: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K
+   1.50 s nan degC: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K
+   tapping 0 to 10 l/min, 1.5 s dead from 2 s after it: no fault; valve 1 -4.5 to +0.8 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 1.2 and 0.0 s; hot water -0.4 to +0.0 K, heating +0.0 to +0.0 K
+test_1_short                            16.2 s  PASS
+   one call +10 K, then 1.5 s dead: no fault; valve 1 -5.6 to +1.0 %, valve 2 -23.6 to +1.3 %, more than 1 % off for 0.0 and 0.5 s; hot water -0.1 to +0.1 K, heating -0.0 to +0.0 K
+   one call -10 K, then 1.5 s dead: no fault; valve 1 +0.0 to +17.5 %, valve 2 +0.0 to +26.3 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.1 K, heating +0.0 to +0.0 K
+   0.5 s -40 K, then 1.9 s dead: no fault; valve 1 -1.2 to +75.2 %, valve 2 -3.4 to +76.4 %, more than 1 % off for 2.7 and 21.7 s; hot water +0.0 to +7.5 K, heating -0.0 to +1.8 K
+      WRONG language 1: T1 +0.0 to +7.5, allowed (-1, 4)
+      WRONG language 1: T2 -0.0 to +1.8, allowed (-0.5, 1)
+      WRONG language 2: T1 +0.0 to +7.5, allowed (-1, 4)
+      WRONG language 2: T2 -0.0 to +1.8, allowed (-0.5, 1)
+      WRONG language 3: T1 +0.0 to +7.5, allowed (-1, 4)
+      WRONG language 3: T2 -0.0 to +1.8, allowed (-0.5, 1)
+   0.5 s +40 K, then 1.9 s dead: no fault; valve 1 -5.6 to +22.3 %, valve 2 -23.6 to +5.0 %, more than 1 % off for 9.8 and 20.7 s; hot water -12.8 to +1.7 K, heating -1.5 to +0.5 K
+      WRONG language 1: T1 -12.8 to +1.7, allowed (-4, 1.5)
+      WRONG language 1: T2 -1.5 to +0.5, allowed (-1, 0.5)
+      WRONG language 2: T1 -12.8 to +1.7, allowed (-4, 1.5)
+      WRONG language 2: T2 -1.5 to +0.5, allowed (-1, 0.5)
+      WRONG language 3: T1 -12.8 to +1.7, allowed (-4, 1.5)
+      WRONG language 3: T2 -1.5 to +0.5, allowed (-1, 0.5)
+   0.5 s -40 K, then 3 s dead: fault after 2.50 s, 2 changes; valve 1 -5.6 to +75.7 %, valve 2 -23.6 to +76.4 %, more than 1 % off for 5.3 and 134.7 s; hot water -2.1 to +7.7 K, heating -4.5 to +1.9 K
+      WRONG language 1: T1 -2.1 to +7.7, allowed (-5, 4)
+      WRONG language 1: T2 -4.5 to +1.9, allowed (-6, 1)
+      WRONG language 2: T1 -2.1 to +7.7, allowed (-5, 4)
+      WRONG language 2: T2 -4.5 to +1.9, allowed (-6, 1)
+      WRONG language 3: T1 -2.1 to +7.7, allowed (-5, 4)
+      WRONG language 3: T2 -4.5 to +1.9, allowed (-6, 1)
+   0.5 s +40 K, then 3 s dead: fault after 2.50 s, 2 changes; valve 1 -5.6 to +24.6 %, valve 2 -23.6 to +0.0 %, more than 1 % off for 10.3 and 129.4 s; hot water -17.6 to +0.0 K, heating -4.6 to +0.0 K
+      WRONG language 1: T1 -17.6 to +0.0, allowed (-10, 1)
+      WRONG language 2: T1 -17.6 to +0.0, allowed (-10, 1)
+      WRONG language 3: T1 -17.6 to +0.0, allowed (-10, 1)
+test_2_wrong_before_it_fails             9.6 s  ERROR AssertionError: ['0.5 s -40 K, then 1.9 s dead', '0.5 s +40 K, then 1.9 s dead', '0.5 s -40 K, then 3 s dead', '0.5 s +40 K, then 3 s dead']
+   2.2 s dead: fault after 2.00 s, 2 changes; valve 1 -5.6 to +0.8 %, valve 2 -23.6 to +0.0 %, more than 1 % off for 1.4 and 129.4 s; hot water -2.2 to +0.0 K, heating -4.5 to +0.0 K
+   3.0 s dead: fault after 2.00 s, 2 changes; valve 1 -5.6 to +5.0 %, valve 2 -23.6 to +0.0 %, more than 1 % off for 3.2 and 129.4 s; hot water -5.8 to +0.0 K, heating -4.5 to +0.0 K
+   10.0 s dead: fault after 2.00 s, 2 changes; valve 1 -5.6 to +47.5 %, valve 2 -23.6 to +0.0 %, more than 1 % off for 19.4 and 129.4 s; hot water -31.3 to +2.5 K, heating -5.0 to +0.0 K
+test_3_fault                             4.8 s  PASS
+   3 s dead, the first good value +40 K: fault after 2.00 s, 2 changes; valve 1 -5.6 to +5.2 %, valve 2 -23.6 to +0.0 %, more than 1 % off for 3.3 and 129.4 s; hot water -5.9 to +0.0 K, heating -4.5 to +0.0 K
+   3 s dead, the first good value -40 K: fault after 2.00 s, 2 changes; valve 1 -5.6 to +71.7 %, valve 2 -23.6 to +76.4 %, more than 1 % off for 3.2 and 129.4 s; hot water -5.8 to +0.0 K, heating -4.5 to +0.0 K
+      WRONG language 1: V1 -5.6 to +71.7, allowed (-7, 10)
+      WRONG language 1: V2 -23.6 to +76.4, allowed (-25, 5)
+      WRONG language 2: V1 -5.6 to +71.7, allowed (-7, 10)
+      WRONG language 2: V2 -23.6 to +76.4, allowed (-25, 5)
+      WRONG language 3: V1 -5.6 to +71.7, allowed (-7, 10)
+      WRONG language 3: V2 -23.6 to +76.4, allowed (-25, 5)
+test_4_release                           3.2 s  ERROR AssertionError: ['3 s dead, the first good value -40 K']
+   10 s of 3 s dead and one good call by turns: fault after 2.00 s, 6 changes; valve 1 -5.6 to +27.6 %, valve 2 -23.6 to +0.0 %, more than 1 % off for 13.6 and 129.8 s; hot water -19.4 to +0.0 K, heating -4.9 to +0.0 K; the valves went shut and open 6 times
+      WRONG language 1: 6 changes of the fault, not 2
+      WRONG language 1: the valves went shut and open 6 times, not 2
+      WRONG language 2: 6 changes of the fault, not 2
+      WRONG language 2: the valves went shut and open 6 times, not 2
+      WRONG language 3: 6 changes of the fault, not 2
+      WRONG language 3: the valves went shut and open 6 times, not 2
+   10 s with every second call dead: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K; the valves went shut and open 0 times
+   120 s, by turns 1 good and 94 dead: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K; the valves went shut and open 0 times
+      WRONG language 1: fault after -1.00 s, shut False
+      WRONG language 1: 0 changes of the fault, not 2
+      WRONG language 1: fault after -1.00 s, allowed (1.9, 2.2)
+      WRONG language 2: fault after -1.00 s, shut False
+      WRONG language 2: 0 changes of the fault, not 2
+      WRONG language 2: fault after -1.00 s, allowed (1.9, 2.2)
+      WRONG language 3: fault after -1.00 s, shut False
+      WRONG language 3: 0 changes of the fault, not 2
+      WRONG language 3: fault after -1.00 s, allowed (1.9, 2.2)
+   120 s, by turns 2 good and 3 dead: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K; the valves went shut and open 0 times
+      WRONG language 1: fault after -1.00 s, shut False
+      WRONG language 1: 0 changes of the fault, not 2
+      WRONG language 1: fault after -1.00 s, allowed (9, 11)
+      WRONG language 2: fault after -1.00 s, shut False
+      WRONG language 2: 0 changes of the fault, not 2
+      WRONG language 2: fault after -1.00 s, allowed (9, 11)
+      WRONG language 3: fault after -1.00 s, shut False
+      WRONG language 3: 0 changes of the fault, not 2
+      WRONG language 3: fault after -1.00 s, allowed (9, 11)
+   120 s, by turns 3 good and 4 dead: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K; the valves went shut and open 0 times
+      WRONG language 1: fault after -1.00 s, shut False
+      WRONG language 1: 0 changes of the fault, not 2
+      WRONG language 1: fault after -1.00 s, allowed (13, 15)
+      WRONG language 2: fault after -1.00 s, shut False
+      WRONG language 2: 0 changes of the fault, not 2
+      WRONG language 2: fault after -1.00 s, allowed (13, 15)
+      WRONG language 3: fault after -1.00 s, shut False
+      WRONG language 3: 0 changes of the fault, not 2
+      WRONG language 3: fault after -1.00 s, allowed (13, 15)
+   120 s, by turns 3 good and 10 dead: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K; the valves went shut and open 0 times
+      WRONG language 1: fault after -1.00 s, shut False
+      WRONG language 1: 0 changes of the fault, not 2
+      WRONG language 1: fault after -1.00 s, allowed (3, 4)
+      WRONG language 2: fault after -1.00 s, shut False
+      WRONG language 2: 0 changes of the fault, not 2
+      WRONG language 2: fault after -1.00 s, allowed (3, 4)
+      WRONG language 3: fault after -1.00 s, shut False
+      WRONG language 3: 0 changes of the fault, not 2
+      WRONG language 3: fault after -1.00 s, allowed (3, 4)
+   120 s, by turns 3 good and 47 dead: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K; the valves went shut and open 0 times
+      WRONG language 1: fault after -1.00 s, shut False
+      WRONG language 1: 0 changes of the fault, not 2
+      WRONG language 1: fault after -1.00 s, allowed (2, 2.5)
+      WRONG language 2: fault after -1.00 s, shut False
+      WRONG language 2: 0 changes of the fault, not 2
+      WRONG language 2: fault after -1.00 s, allowed (2, 2.5)
+      WRONG language 3: fault after -1.00 s, shut False
+      WRONG language 3: 0 changes of the fault, not 2
+      WRONG language 3: fault after -1.00 s, allowed (2, 2.5)
+   120 s, by turns 25 good and 75 dead: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K; the valves went shut and open 0 times
+      WRONG language 1: fault after -1.00 s, shut False
+      WRONG language 1: 0 changes of the fault, not 2
+      WRONG language 1: fault after -1.00 s, allowed (2.5, 3.5)
+      WRONG language 2: fault after -1.00 s, shut False
+      WRONG language 2: 0 changes of the fault, not 2
+      WRONG language 2: fault after -1.00 s, allowed (2.5, 3.5)
+      WRONG language 3: fault after -1.00 s, shut False
+      WRONG language 3: 0 changes of the fault, not 2
+      WRONG language 3: fault after -1.00 s, allowed (2.5, 3.5)
+   120 s, by turns 40 good and 60 dead: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K; the valves went shut and open 0 times
+      WRONG language 1: fault after -1.00 s, shut False
+      WRONG language 1: 0 changes of the fault, not 2
+      WRONG language 1: fault after -1.00 s, allowed (6, 8)
+      WRONG language 2: fault after -1.00 s, shut False
+      WRONG language 2: 0 changes of the fault, not 2
+      WRONG language 2: fault after -1.00 s, allowed (6, 8)
+      WRONG language 3: fault after -1.00 s, shut False
+      WRONG language 3: 0 changes of the fault, not 2
+      WRONG language 3: fault after -1.00 s, allowed (6, 8)
+   120 s, by turns 50 good and 51 dead: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K; the valves went shut and open 0 times
+      WRONG language 1: fault after -1.00 s, shut False
+      WRONG language 1: 0 changes of the fault, not 2
+      WRONG language 1: fault after -1.00 s, allowed (95, 108)
+      WRONG language 2: fault after -1.00 s, shut False
+      WRONG language 2: 0 changes of the fault, not 2
+      WRONG language 2: fault after -1.00 s, allowed (95, 108)
+      WRONG language 3: fault after -1.00 s, shut False
+      WRONG language 3: 0 changes of the fault, not 2
+      WRONG language 3: fault after -1.00 s, allowed (95, 108)
+   3 s dead, then 120 s by turns 3 good and 3 dead: fault after 2.00 s, 2 changes; valve 1 -5.6 to +5.5 %, valve 2 -23.6 to +0.0 %, more than 1 % off for 3.5 and 129.4 s; hot water -6.2 to +0.0 K, heating -4.5 to +0.0 K; the valves went shut and open 2 times
+   120 s, by turns 1 good and 101 dead (not covered: they stop for good): fault after 2.00 s, 116 changes; valve 1 -5.6 to +21.0 %, valve 2 -23.6 to +0.0 %, more than 1 % off for 54.9 and 178.0 s; hot water -15.4 to +2.3 K, heating -5.6 to +0.0 K; the valves went shut and open 116 times
+      WRONG language 1: 116 changes of the fault, not 2
+      WRONG language 1: the valves went shut and open 116 times, not 2
+      WRONG language 2: 116 changes of the fault, not 2
+      WRONG language 2: the valves went shut and open 116 times, not 2
+      WRONG language 3: 116 changes of the fault, not 2
+      WRONG language 3: the valves went shut and open 116 times, not 2
+   tapping 0 to 10 l/min at the start of 120 s, by turns 3 good and 47 dead: no fault; valve 1 -7.2 to +0.9 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 2.0 and 0.0 s; hot water -0.8 to +0.1 K, heating +0.0 to +0.0 K; the valves went shut and open 0 times
+      WRONG language 1: fault after -1.00 s, shut False
+      WRONG language 1: 0 changes of the fault, not 2
+      WRONG language 2: fault after -1.00 s, shut False
+      WRONG language 2: 0 changes of the fault, not 2
+      WRONG language 3: fault after -1.00 s, shut False
+      WRONG language 3: 0 changes of the fault, not 2
+   tapping 0 to 30 l/min at the start of 120 s, by turns 3 good and 47 dead: no fault; valve 1 -8.8 to +0.5 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 4.5 and 0.0 s; hot water -0.6 to +0.0 K, heating +0.0 to +0.0 K; the valves went shut and open 0 times
+      WRONG language 1: fault after -1.00 s, shut False
+      WRONG language 1: 0 changes of the fault, not 2
+      WRONG language 2: fault after -1.00 s, shut False
+      WRONG language 2: 0 changes of the fault, not 2
+      WRONG language 3: fault after -1.00 s, shut False
+      WRONG language 3: 0 changes of the fault, not 2
+test_5_bad_contact                      22.3 s  ERROR AssertionError: ['10 s of 3 s dead and one good call by turns', '120 s, by turns 1 good and 94 dead', '120 s, by turns 2 good and 3 dead', '120 s, by turns 3 good and 4 dead', '120 s, by turns 3 good and 10 dead', '120 s, by turns 3 good and 47 dead', '120 s, by turns 25 good and 75 dead', '120 s, by turns 40 good and 60 dead', '120 s, by turns 50 good and 51 dead', '120 s, by turns 1 good and 101 dead (not covered: they stop for good)', 'tapping 0 to 10 l/min at the start of 120 s, by turns 3 good and 47 dead', 'tapping 0 to 30 l/min at the start of 120 s, by turns 3 good and 47 dead']
+   start, the first call of the outdoor sensor +30 K: no fault; valve 1 +0.0 to +0.0 %, valve 2 -50.0 to +0.0 %, more than 1 % off for 0.0 and 976.5 s; hot water +0.0 to +0.0 K, heating -19.7 to +0.0 K; set value of the heating -25.2, -21.6, -10.6 K after 1, 5 and 15 min
+      WRONG language 1: set value after 300 s -21.6, allowed (-0.5, 0.5)
+      WRONG language 2: set value after 300 s -21.6, allowed (-0.5, 0.5)
+      WRONG language 3: set value after 300 s -21.6, allowed (-0.5, 0.5)
+   start, the first call of the outdoor sensor -30 K: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +29.7 %, more than 1 % off for 0.0 and 991.4 s; hot water +0.0 to +0.0 K, heating +0.0 to +12.8 K; set value of the heating +12.8, +12.8, +9.4 K after 1, 5 and 15 min
+      WRONG language 1: set value after 300 s +12.8, allowed (-0.5, 0.5)
+      WRONG language 2: set value after 300 s +12.8, allowed (-0.5, 0.5)
+      WRONG language 3: set value after 300 s +12.8, allowed (-0.5, 0.5)
+   start, the outdoor sensor dead for the first 5 calls: fault after 0.00 s, 2 changes; valve 1 +0.0 to +0.0 %, valve 2 -9.0 to +0.0 %, more than 1 % off for 0.0 and 976.5 s; hot water +0.0 to +0.0 K, heating -3.3 to +0.0 K; set value of the heating -4.0, -3.0, -1.6 K after 1, 5 and 15 min
+      WRONG language 1: set value after 300 s -3.0, allowed (-0.5, 0.5)
+      WRONG language 2: set value after 300 s -3.0, allowed (-0.5, 0.5)
+      WRONG language 3: set value after 300 s -3.0, allowed (-0.5, 0.5)
+   start, the second call of the hot water and heating sensors +30 K: no fault; valve 1 +0.0 to +0.0 %, valve 2 +0.0 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K
+   start, the second call of the hot water and heating sensors -30 K: no fault; valve 1 -0.8 to +1.8 %, valve 2 -0.0 to +16.3 %, more than 1 % off for 0.0 and 0.0 s; hot water -0.0 to +0.1 K, heating +0.0 to +0.0 K
+test_6_start                             4.6 s  ERROR AssertionError: ['start, the first call of the outdoor sensor +30 K', 'start, the first call of the outdoor sensor -30 K', 'start, the outdoor sensor dead for the first 5 calls']
+   P2 trips for one call: no fault; valve 1 +0.0 to +0.0 %, valve 2 -23.6 to +0.0 %, more than 1 % off for 0.0 and 129.4 s; hot water +0.0 to +0.0 K, heating -4.5 to +0.0 K
+      WRONG language 1: V2 -23.6 to +0.0, allowed (-1.5, 1.5)
+      WRONG language 1: T2 -4.5 to +0.0, allowed (-0.3, 0.3)
+      WRONG language 2: V2 -23.6 to +0.0, allowed (-1.5, 1.5)
+      WRONG language 2: T2 -4.5 to +0.0, allowed (-0.3, 0.3)
+      WRONG language 3: V2 -23.6 to +0.0, allowed (-1.5, 1.5)
+      WRONG language 3: T2 -4.5 to +0.0, allowed (-0.3, 0.3)
+   P2 trips for 5 s: no fault; valve 1 +0.0 to +0.0 %, valve 2 -23.6 to +0.0 %, more than 1 % off for 0.0 and 127.9 s; hot water +0.0 to +0.0 K, heating -4.8 to +0.0 K
+   P2 trips for 5 s in both, the first heating value of the controller after it +30 K: no fault; valve 1 +0.0 to +0.0 %, valve 2 -11.4 to +0.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating -0.0 to +0.0 K
+   P2 trips for 5 s in both, the first heating value of the controller after it -30 K: no fault; valve 1 +0.0 to +0.0 %, valve 2 -0.0 to +75.0 %, more than 1 % off for 0.0 and 0.0 s; hot water +0.0 to +0.0 K, heating +0.0 to +0.0 K
+   the contact of P2 chatters for 60 s, one call away every 0.5 s: no fault; valve 1 +0.0 to +0.0 %, valve 2 -23.6 to +28.4 %, more than 1 % off for 0.0 and 94.7 s; hot water +0.0 to +0.0 K, heating -20.3 to +0.0 K; valve 2 open for 2.4 s of the trip
+      WRONG language 1: valve 2 open for 2.4 s of the trip, allowed (0.9, 1.3)
+      WRONG language 2: valve 2 open for 2.4 s of the trip, allowed (0.9, 1.3)
+      WRONG language 3: valve 2 open for 2.4 s of the trip, allowed (0.9, 1.3)
+   the contact of P2 chatters for 60 s, one call away every 0.98 s: no fault; valve 1 +0.0 to +0.0 %, valve 2 -23.6 to +29.7 %, more than 1 % off for 0.0 and 96.1 s; hot water +0.0 to +0.0 K, heating -20.8 to +0.0 K; valve 2 open for 1.2 s of the trip
+   the contact of P2 chatters for 60 s, one call away every 1.04 s: no fault; valve 1 +0.0 to +0.0 %, valve 2 -23.6 to +29.8 %, more than 1 % off for 0.0 and 96.2 s; hot water +0.0 to +0.0 K, heating -20.9 to +0.0 K; valve 2 open for 1.1 s of the trip
+   the contact of P2 chatters for 60 s, every second call away: no fault; valve 1 +0.0 to +0.0 %, valve 2 -23.6 to +4.2 %, more than 1 % off for 0.0 and 156.6 s; hot water +0.0 to +0.0 K, heating -10.6 to +0.0 K; valve 2 open for 30.0 s of the trip
+      WRONG language 1: valve 2 open for 30.0 s of the trip, allowed (1.8, 2.3)
+      WRONG language 2: valve 2 open for 30.0 s of the trip, allowed (1.8, 2.3)
+      WRONG language 3: valve 2 open for 30.0 s of the trip, allowed (1.8, 2.3)
+   the contact of P2 is there for 0.9 s and away for 1.1 s by turns, 60 s (not covered: valve 2 stays open): no fault; valve 1 +0.0 to +0.0 %, valve 2 -23.6 to +2.8 %, more than 1 % off for 0.0 and 155.1 s; hot water +0.0 to +0.0 K, heating -10.1 to +0.0 K; valve 2 open for 33.0 s of the trip
+      WRONG language 1: V2 -23.6 to +2.8, allowed (-1, 30)
+      WRONG language 1: T2 -10.1 to +0.0, allowed (-7, 4)
+      WRONG language 1: valve 2 open for 33.0 s of the trip, allowed (59, 61)
+      WRONG language 2: V2 -23.6 to +2.8, allowed (-1, 30)
+      WRONG language 2: T2 -10.1 to +0.0, allowed (-7, 4)
+      WRONG language 2: valve 2 open for 33.0 s of the trip, allowed (59, 61)
+      WRONG language 3: V2 -23.6 to +2.8, allowed (-1, 30)
+      WRONG language 3: T2 -10.1 to +0.0, allowed (-7, 4)
+      WRONG language 3: valve 2 open for 33.0 s of the trip, allowed (59, 61)
+   P2 trips for one call every 1.1 s, 60 s: no fault; valve 1 +0.0 to +0.0 %, valve 2 -23.6 to +0.0 %, more than 1 % off for 0.0 and 178.7 s; hot water +0.0 to +0.0 K, heating -5.7 to +0.0 K; valve 2 open for 58.9 s of the trip
+      WRONG language 1: V2 -23.6 to +0.0, allowed (-1, 3)
+      WRONG language 1: T2 -5.7 to +0.0, allowed (-0.5, 0.5)
+      WRONG language 1: valve 2 open for 58.9 s of the trip, allowed (59, 61)
+      WRONG language 2: V2 -23.6 to +0.0, allowed (-1, 3)
+      WRONG language 2: T2 -5.7 to +0.0, allowed (-0.5, 0.5)
+      WRONG language 2: valve 2 open for 58.9 s of the trip, allowed (59, 61)
+      WRONG language 3: V2 -23.6 to +0.0, allowed (-1, 3)
+      WRONG language 3: T2 -5.7 to +0.0, allowed (-0.5, 0.5)
+      WRONG language 3: valve 2 open for 58.9 s of the trip, allowed (59, 61)
+test_7_pump_trip                        16.5 s  ERROR AssertionError: ['P2 trips for one call', 'the contact of P2 chatters for 60 s, one call away every 0.5 s', 'the contact of P2 chatters for 60 s, every second call away', 'the contact of P2 is there for 0.9 s and away for 1.1 s by turns, 60 s (not covered: valve 2 stays open)', 'P2 trips for one call every 1.1 s, 60 s']
+   sensor dead for 5 s: fault False; delay of 2 s after 5 s: False
+test_8_memory                            0.2 s  ERROR AssertionError
+   40 degC before the pause, 60 after it, then dead: holds 40.0
+   60 degC before the pause, 40 after it, then dead: holds 60.0
+test_9_pause                             6.2 s  ERROR AssertionError: [(40.0, 60.0, 40.0), (60.0, 40.0, 60.0)]
+   20 ms: holds 58.5, fault True, gone after 1 good calls, 0.0 s
+   0.1 s: holds 58.5, fault True, gone after 1 good calls, 0.1 s
+   0.95 and 1.05 s: holds 58.5, fault True, gone after 1 good calls, 1.1 s
+   1.5 s: holds 58.5, fault True, gone after 1 good calls, 1.5 s
+test_10_task                            24.5 s  PASS
+3 of 10 passed

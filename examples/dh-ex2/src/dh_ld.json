@@ -3,7 +3,7 @@
  "pou": "FB_DhLd",
  "type": "functionBlock",
  "lang": "ld",
- "vars": "VAR_INPUT // what the page or a test writes: other code may not write a plain VAR\n    // set values\n    TOUT_FALLBACK : REAL := 0.0;\n    TOUT_FILT_T : REAL := 900.0;\n    DHW_ENABLE : BOOL := TRUE;\n    DHW_SP : REAL := 58.0;\n    DHW_PID_P : REAL := 60.0;\n    DHW_PID_I : REAL := 15.0;\n    DHW_HI_LIM : REAL := 65.0;\n    DHW_LO_LIM : REAL := 50.0;\n    DHW_ALM_DLY : REAL := 300.0;\n    SUM_START : REAL := 16.0;\n    SUM_STOP : REAL := 18.0;\n    SUM_DLY : REAL := 3600.0;\n    HEAT_ENABLE : BOOL := TRUE;\n    CRV_N20 : REAL := 58.0;\n    CRV_0 : REAL := 41.0;\n    CRV_P20 : REAL := 20.0;\n    TS_MIN : REAL := 18.0;\n    TS_MAX : REAL := 70.0;\n    HEAT_PID_P : REAL := 40.0;\n    HEAT_PID_I : REAL := 60.0;\n    HEAT_HI_LIM : REAL := 80.0;\n    HEAT_LO_LIM : REAL := 8.0;\n    HEAT_ALM_DLY : REAL := 600.0;\n    // operator of the plant model\n    SIM_TOUT : REAL := -5.0; // outdoor temperature, degC\n    SIM_TAP : REAL := 0.0; // hot water tapping, l/min\n    SIM_SPEED : REAL := 1.0; // 1 = real time\n    SIM_P1_TRIP : BOOL; // motor protection tripped\n    SIM_P2_TRIP : BOOL;\nEND_VAR\nVAR_OUTPUT // measurements and status\n    TE2B : REAL; // outdoor temperature, raw\n    TE2B_F : REAL; // filtered\n    TE1 : REAL; // hot water\n    TE2A : REAL; // heating supply\n    HEAT_SP : REAL;\n    TV1 : REAL; // valve commands, %\n    TV2 : REAL;\n    P1_RUN : BOOL;\n    P2_RUN : BOOL;\n    P1_ON : BOOL; // the pump really runs\n    P2_ON : BOOL;\n    SUMMER : BOOL;\n    TE2B_FAULT : BOOL;\n    TE1_FAULT : BOOL;\n    TE2A_FAULT : BOOL;\n    P1_FAULT : BOOL;\n    P2_FAULT : BOOL;\n    DHW_TEMP_ALM : BOOL;\n    HEAT_TEMP_ALM : BOOL;\n    ALARM_SUM : BOOL;\nEND_VAR\nVAR\n    TS : REAL; // seconds since the last cycle\n    rOut : REAL;\n    rTout : REAL; // the temperatures the program works with: the last good value until the fault counts\n    rT1 : REAL;\n    rT2 : REAL;\n    xEn1 : BOOL;\n    xEn2 : BOOL;\n    fbCycle : FB_CYCLE;\n    fbTe2b : FB_SENSOR;\n    fbTe1 : FB_SENSOR;\n    fbTe2a : FB_SENSOR;\n    fbOutFilt : FB_LAG1;\n    fbPI1 : FB_PI;\n    fbPI2 : FB_PI;\n    fbAlm1 : FB_DELAY;\n    fbAlm2 : FB_DELAY;\n    fbSumDly : FB_DELAY;\n    fbSummer : RS;\n    fbCurve : FB_CURVE3;\n    fbPlant : FB_DH_PLANT;\nEND_VAR",
+ "vars": "VAR_INPUT // what the page or a test writes: other code may not write a plain VAR\n    // set values\n    TOUT_FALLBACK : REAL := 0.0;\n    TOUT_FILT_T : REAL := 900.0;\n    DHW_ENABLE : BOOL := TRUE;\n    DHW_SP : REAL := 58.0;\n    DHW_PID_P : REAL := 60.0;\n    DHW_PID_I : REAL := 15.0;\n    DHW_HI_LIM : REAL := 65.0;\n    DHW_LO_LIM : REAL := 50.0;\n    DHW_ALM_DLY : REAL := 300.0;\n    SUM_START : REAL := 16.0;\n    SUM_STOP : REAL := 18.0;\n    SUM_DLY : REAL := 3600.0;\n    HEAT_ENABLE : BOOL := TRUE;\n    CRV_N20 : REAL := 58.0;\n    CRV_0 : REAL := 41.0;\n    CRV_P20 : REAL := 20.0;\n    TS_MIN : REAL := 18.0;\n    TS_MAX : REAL := 70.0;\n    HEAT_PID_P : REAL := 40.0;\n    HEAT_PID_I : REAL := 60.0;\n    HEAT_HI_LIM : REAL := 80.0;\n    HEAT_LO_LIM : REAL := 8.0;\n    HEAT_ALM_DLY : REAL := 600.0;\n    // operator of the plant model\n    SIM_TOUT : REAL := -5.0; // outdoor temperature, degC\n    SIM_TAP : REAL := 0.0; // hot water tapping, l/min\n    SIM_SPEED : REAL := 1.0; // 1 = real time\n    SIM_P1_TRIP : BOOL; // motor protection tripped\n    SIM_P2_TRIP : BOOL;\nEND_VAR\nVAR_OUTPUT // measurements and status\n    TE2B : REAL; // outdoor temperature, raw\n    TE2B_F : REAL; // filtered\n    TE1 : REAL; // hot water\n    TE2A : REAL; // heating supply\n    HEAT_SP : REAL;\n    TV1 : REAL; // valve commands, %\n    TV2 : REAL;\n    P1_RUN : BOOL;\n    P2_RUN : BOOL;\n    P1_ON : BOOL; // the pump really runs\n    P2_ON : BOOL;\n    SUMMER : BOOL;\n    TE2B_FAULT : BOOL;\n    TE1_FAULT : BOOL;\n    TE2A_FAULT : BOOL;\n    P1_FAULT : BOOL;\n    P2_FAULT : BOOL;\n    DHW_TEMP_ALM : BOOL;\n    HEAT_TEMP_ALM : BOOL;\n    ALARM_SUM : BOOL;\nEND_VAR\nVAR\n    TS : REAL; // seconds since the last cycle\n    rOut : REAL;\n    rTout : REAL; // the temperatures the program works with: the last good value until it is too old\n    rT1 : REAL;\n    rT2 : REAL;\n    xLost0 : BOOL; // no good value of TE2B, TE1, TE2A for 2 s\n    xLost1 : BOOL;\n    xLost2 : BOOL;\n    xEn1 : BOOL;\n    xEn2 : BOOL;\n    xP2Off : BOOL; // P2 has been tripped for 1 s in all\n    fbCycle : FB_CYCLE;\n    fbTe2b : FB_SENSOR;\n    fbTe1 : FB_SENSOR;\n    fbTe2a : FB_SENSOR;\n    fbOutFilt : FB_LAG1;\n    fbPI1 : FB_PI;\n    fbPI2 : FB_PI;\n    fbAlm1 : FB_DELAY;\n    fbAlm2 : FB_DELAY;\n    fbSumDly : FB_DELAY;\n    fbP2Dly : FB_STAND;\n    fbSummer : RS;\n    fbCurve : FB_CURVE3;\n    fbPlant : FB_DH_PLANT;\nEND_VAR",
  "networks": [
   {
    "title": "Seconds since the last cycle",
@@ -45,16 +45,17 @@
      "TS": "TS"
     },
     "out": {
-     "Y": "rTout"
+     "Y": "rTout",
+     "LOST": "xLost0"
     }
    }
   },
   {
-   "title": "Fallback value during a fault",
+   "title": "Fallback value without a good one for 2 s",
    "to": "rOut",
    "from": [
     "SEL",
-    "TE2B_FAULT",
+    "xLost0",
     "rTout",
     "TOUT_FALLBACK"
    ]
@@ -68,6 +69,7 @@
     "in": {
      "X": "rOut",
      "TAU": "TOUT_FILT_T",
+     "MEAN": "TRUE",
      "TS": "TS"
     }
    }
@@ -86,7 +88,8 @@
      "TS": "TS"
     },
     "out": {
-     "Y": "rT1"
+     "Y": "rT1",
+     "LOST": "xLost1"
     }
    }
   },
@@ -106,7 +109,7 @@
    "from": [
     "AND",
     "P1_RUN",
-    "!TE1_FAULT"
+    "!xLost1"
    ]
   },
   {
@@ -172,7 +175,8 @@
      "TS": "TS"
     },
     "out": {
-     "Y": "rT2"
+     "Y": "rT2",
+     "LOST": "xLost2"
     }
    }
   },
@@ -238,13 +242,27 @@
    }
   },
   {
+   "title": "P2 tripped for 1 s in all, not for a single call",
+   "to": "xP2Off",
+   "from": {
+    "fb": "fbP2Dly",
+    "take": "Q",
+    "in": {
+     "X": "P2_FAULT",
+     "DELAY": "1.0",
+     "CLEAR": "1.0",
+     "TS": "TS"
+    }
+   }
+  },
+  {
    "title": "TC2 enabled: a P2 fault closes TV2",
    "to": "xEn2",
    "from": [
     "AND",
     "P2_RUN",
-    "!TE2A_FAULT",
-    "!P2_FAULT"
+    "!xLost2",
+    "!xP2Off"
    ]
   },
   {

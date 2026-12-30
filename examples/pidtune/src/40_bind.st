@@ -219,6 +219,10 @@ VAR
     rBandNow : REAL; // of the last call
     rTiNow : REAL;
     nHeld : INT; // calls in a row that held the valve
+    rPv1 : REAL; // the PV of the two calls before
+    rPv2 : REAL;
+    gPv1 : REAL;
+    gPv2 : REAL;
 END_VAR
 VAR_TEMP
     P : ST_TunePar;
@@ -238,6 +242,8 @@ VAR_TEMP
     rTiOld : REAL;
     xHeld : BOOL; // this call holds the valve
     rErr : REAL;
+    tPv1 : REAL;
+    tPv2 : REAL;
 END_VAR
 tTs := LIMIT(0.0, F_Read(ADR(TS), ADR(gTS)), 1.0);
 tU := LIMIT(0.0, F_Read(ADR(U), ADR(gU)), 100.0);
@@ -278,6 +284,8 @@ END_IF
 IF NOT xInit THEN
     rBandOld := tBand;
     rTiOld := tTi;
+    rPv1 := Pv;
+    rPv2 := rPv1;
 END_IF
 xInit := TRUE;
 
@@ -336,10 +344,14 @@ IF NOT F_In(tVal, 0.0, 100.0) THEN
     tVal := tU;
 END_IF
 tPvPi := SEL(xDrv, rPv, tSp);
-xHeld := (tBand <> rBandOld OR tTi <> rTiOld) AND nHeld < 5 AND NOT xDrv AND X.Auto AND NOT X.Held AND NOT X.PvBad;
+xHeld := (tBand <> rBandOld OR tTi <> rTiOld) AND nHeld < 5 AND NOT xDrv AND X.Auto AND NOT X.Held AND xOk; // also with the alarm of the sensor: the controller may go on then
 nHeld := SEL(xHeld, 0, LIMIT(0, nHeld, 5) + 1);
+tPv1 := F_Read(ADR(rPv1), ADR(gPv1));
+tPv2 := F_Read(ADR(rPv2), ADR(gPv2));
+rPv2 := tPv1;
+rPv1 := rPv;
 IF xHeld THEN
-    rErr := tSp - rPv;
+    rErr := tSp - MAX(MIN(rPv, tPv1), MIN(MAX(rPv, tPv1), tPv2)); // the middle one of three: a single wrong value would stay in the I part for the time of Ti
     IF ABS(rErr) < tDz THEN
         rErr := 0.0;
     END_IF

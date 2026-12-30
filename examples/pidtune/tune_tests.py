@@ -1162,7 +1162,12 @@ def test_8_T14(p):
     b.run(2)
     b.check("after the end of TC1 TC2 may: step", b.get("H[2].nStep"), 2)
     b.put("Dh.SIM_P2_TRIP", True)
-    b.run(1)
+    b.run(0.1)
+    b.put("Dh.SIM_P2_TRIP", False)
+    b.run(2)
+    b.check("pump trip of one call: the test of TC2 goes on, step", b.get("H[2].nStep"), 2)
+    b.put("Dh.SIM_P2_TRIP", True)
+    b.run(1.5)
     b.check("pump trip in the test of TC2: reason", b.get("Dh.T2.Core.Reason"), 6)
     b.check("valve of TC2, %", b.get("Dh.TV2"), 0.0)
     b.done()
@@ -1183,6 +1188,65 @@ def test_8_X13(p):
     b.run(3)
     b.check("reason", b.q("Reason"), 2)
     b.check("valve, %", b.get("Dh.TV1"), 0.0)
+    b.cold()                                                 # the alarm without the stop: one good call every 2 s
+    b.run(900)
+    b.relay()
+    for _ in range(3):
+        b.put("Dh.BRK1", True)
+        b.run(1.9)
+        b.put("Dh.BRK1", False)
+        b.run(0.1)
+    b.check("three times 1.9 s dead: the alarm, and the reason of the end of the test", [b.get("Dh.TE1_FAULT"), b.q("Reason")], [True, 2])
+    b.check("the controller goes on: valve, %", b.get("Dh.TV1"), 5, 100)
+    b.put("Dh.DHW_SP", 52.0)
+    b.run(0.1)
+    before = b.get("Dh.TV1")
+    b.put("Dh.DHW_PID_P", 30.0)
+    b.run(0.1)
+    b.check("a new band during the alarm: the valve moves by, %", b.get("Dh.TV1") - before, -2, 2)
+    b.put("Dh.DHW_PID_P", 60.0)
+    b.put("Dh.DHW_SP", 58.0)
+    got = {}
+    for hold in False, True:                                 # the result of a test with and without a hold of 1 s in it
+        b.cold()
+        b.run(900)
+        b.relay()
+        if hold:
+            b.put("Dh.BRK1", True)
+            b.run(1)
+            b.put("Dh.BRK1", False)
+        b.halt(99, 2000)
+        b.check(f"{'1 s without the sensor' if hold else 'undisturbed'}: last step", b.h("nStep"), 4)
+        got[hold] = b.h("Ku"), b.h("Tu")
+    for k, n in enumerate(("Ku", "Tu")):
+        b.check(f"{n} with the hold / {n} without", got[True][k] / got[False][k], 0.95, 1.05)
+    b.done()
+
+
+def test_8_X14(p):
+    b = Bench(p, 8, "X14", "a new band given to the PI of dh-ex2 in the call in which the hot water sensor reads one wrong value")
+    def move(off, late):
+        """the output from the wrong call on, minus that of a run without it. late: the wrong value comes one call after the new band, so no I part is made from it"""
+        out = []
+        for x in 0.0, off:
+            b.cold()
+            b.run(900)
+            b.put("Dh.DHW_PID_P", 50.0)
+            if late:
+                b.run(0.1)
+            b.clear()
+            b.put("Dh.ONE1", x)
+            b.run(0.1)
+            b.put("Dh.ONE1", 0.0)
+            b.run(120)
+            out.append([t[2] for t in b.trace()])
+        return [y - x for x, y in zip(*out)]
+    for off in 30.0, -30.0:
+        ref, d = move(off, True), move(off, False)           # the call itself moves the valve, and the hot water answers: that is in both
+        b.notes[f"{off:+.0f} K: the call itself, %, and one call later"] = [d[0], ref[0]]
+        b.notes[f"{off:+.0f} K: after it, least and greatest, %, and one call later"] = [min(d[1:]), max(d[1:]), min(ref[1:]), max(ref[1:])]
+        b.check(f"{off:+.0f} K in that call: valve 1 from the next call on, least, beside the same value one call later, %", min(d[1:]) - min(ref[1:]), -0.5, 0.5)
+        b.check(f"{off:+.0f} K: greatest, %", max(d[1:]) - max(ref[1:]), -0.5, 0.5)
     b.done()
 
 

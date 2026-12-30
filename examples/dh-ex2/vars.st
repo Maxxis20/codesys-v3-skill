@@ -55,11 +55,15 @@ END_VAR
 VAR
     TS : REAL; // seconds since the last cycle
     rOut : REAL;
-    rTout : REAL; // the temperatures the program works with: the last good value until the fault counts
+    rTout : REAL; // the temperatures the program works with: the last good value until it is too old
     rT1 : REAL;
     rT2 : REAL;
+    xLost0 : BOOL; // no good value of TE2B, TE1, TE2A for 2 s
+    xLost1 : BOOL;
+    xLost2 : BOOL;
     xEn1 : BOOL;
     xEn2 : BOOL;
+    xP2Off : BOOL; // P2 has been tripped for 1 s in all
     fbCycle : FB_CYCLE;
     fbTe2b : FB_SENSOR;
     fbTe1 : FB_SENSOR;
@@ -70,6 +74,7 @@ VAR
     fbAlm1 : FB_DELAY;
     fbAlm2 : FB_DELAY;
     fbSumDly : FB_DELAY;
+    fbP2Dly : FB_STAND;
     fbSummer : RS;
     fbCurve : FB_CURVE3;
     fbPlant : FB_DH_PLANT;

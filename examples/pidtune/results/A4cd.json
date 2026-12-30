@@ -1,14 +1,14 @@
 {
- "date": "2026-12-30 11:06",
+ "date": "2026-12-30 13:53",
  "library": "DevLib, 1.0.11 (Examples)",
- "sources": "0488dab8a3",
+ "sources": "f76d1cf278",
  "test": "A4cd",
  "what": "no number into every input of the district heating and every parameter of its tuner",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
  "pass": true,
  "checks": [
   {
-   "check": "inputs of the substation: 22 values, four each: DEAD1, DEAD2, TOUT_FALLBACK, TOUT_FILT_T, DHW_SP, DHW_HI_LIM, DHW_LO_LIM, DHW_ALM_DLY, SUM_START, SUM_STOP, SUM_DLY, CRV_N20, CRV_0, CRV_P20, TS_MIN, TS_MAX, HEAT_HI_LIM, HEAT_LO_LIM, HEAT_ALM_DLY, SIM_TOUT, SIM_TAP, SIM_SPEED",
+   "check": "inputs of the substation: 23 values, four each: DEAD1, DEAD2, ONE1, TOUT_FALLBACK, TOUT_FILT_T, DHW_SP, DHW_HI_LIM, DHW_LO_LIM, DHW_ALM_DLY, SUM_START, SUM_STOP, SUM_DLY, CRV_N20, CRV_0, CRV_P20, TS_MIN, TS_MAX, HEAT_HI_LIM, HEAT_LO_LIM, HEAT_ALM_DLY, SIM_TOUT, SIM_TAP, SIM_SPEED",
    "expected": [],
    "got": [],
    "ok": true

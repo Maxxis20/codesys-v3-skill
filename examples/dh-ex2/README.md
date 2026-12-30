@@ -15,7 +15,7 @@ fault. The files here are not from that run.
 
 ![normal](shot-normal.png)
 
-Part of the function block diagram and of the ladder in the CODESYS editor (not online):
+Part of the function block diagram and of the ladder in the CODESYS editor (not online; from the version before, the plant model is network 24 now):
 
 ![FBD](shot-fbd.png)
 ![ladder](shot-ld.png)
@@ -24,11 +24,11 @@ Part of the function block diagram and of the ladder in the CODESYS editor (not 
 |---|---|
 | `vars.st` | the variables, the same for all three |
 | `st_body.st` | the controller in Structured Text |
-| `gen.py` | the controller as 23 networks; writes `src/20_controllers.st`, `src/dh_fbd.json`, `src/dh_ld.json` |
+| `gen.py` | the controller as 24 networks; writes `src/20_controllers.st`, `src/dh_fbd.json`, `src/dh_ld.json` |
 | `src/10_blocks.st` | filter, delay, sensor check, PI controller, heating curve, plant model |
 | `dh_tests.py` | the tests, about 5 minutes, plant and controllers at ten times real speed |
 | `slow_tests.py`, `slow.sh`, `slow/slow.st` | filter, delay and PI controller alone at cycles of 20, 10 and 1 ms and at full length, about 90 s, in a project of its own (`results-slow.txt`) |
-| `sensor.sh`, `sensor/` | both sensors out of range, each controller beside a twin, about 4 minutes, in a project of its own (`results-sensor.txt`) |
+| `sensor.sh`, `sensor/` | sensors wrong, out of range, flickering, late at the start, pump trips of one call and from a chattering contact: each controller beside a twin, many calls in each task cycle, about 3 minutes, in a project of its own (`results-sensor.txt`; the version before: `results-sensor-before.txt`) |
 | `gap.sh`, `gap/` | NaN written while the controllers work, about 3 minutes, in a project of its own (`results-gap.txt`) |
 | `page.py` | the operator page, one panel for each controller |
 | `page.steps` | the page test, at real speed |
@@ -46,29 +46,54 @@ User and password come from the environment (`CDS_PLC_USER`, `CDS_PLC_PASSWORD`)
 
 - `SIM_SPEED` multiplies the time of controller and plant alike: 1 is real time, and anything below acts as 1, so that nobody can stop the time and with it
   every delayed alarm (test 12). The tests shorten the filter and the long delays too.
-- **A temperature out of its range is replaced at once and is a fault after 2 s** (`FB_SENSOR`). Until then the controller goes on with the middle one of the last three good values and keeps its
-  integral. Then the alarm comes, the valve goes to 0 and the integral is cleared, and the outdoor temperature becomes its fallback. So the sentence of the task, "valid from -45 to 50, otherwise an alarm
-  and the fallback 0", is met 2 s later than word for word; a value out of the range never reaches a controller. A single call is not a fault, whatever its time step, once
+- **A temperature out of its range is replaced at once; after 2 s without a good value the controller stops** (`FB_SENSOR`). Until then it goes on with the middle one of the last three good values and keeps its
+  integral. Then (`LOST`) the valve goes to 0 and the integral is cleared, and the outdoor temperature becomes its fallback. So the sentence of the task, "valid from -45 to 50, otherwise an alarm
+  and the fallback 0", is met 2 s later than word for word; a value out of the range never reaches a controller. A single call is no fault, whatever its time step, once
   there was a good value: before the first one since the start it is a fault at once, and so it can be after a client wrote into the memory of the block.
-  Before, one call was a fault at once. Measured in the PLC, each controller beside a twin that nobody disturbs, both sensors at the same time, the same in all three languages (`sensor.sh`, `results-sensor.txt`):
+- **The alarm (`FAULT`) and the stop are two things.** The alarm counts the bad time less the good time and comes at 2 s; it goes when good time has made up for it, up to 2 s after the sensor is good again. A sensor that is dead for more than half of the
+  time gives the alarm, **and the controllers go on**, as long as a good value comes at least every 2 s. Eight patterns, 120 s each, from 1 good call of 95 to 50 of 101: one alarm, no valve moved, 0.0 K; while 10 or 30 l/min are tapped, 3 good calls a second: hot water at most 0.8 K off (`sensor.sh`, test 5).
+  With only one good call every 1.9 s while 10 l/min are tapped the hot water is up to 5.5 K too cold, the same as in the version before (offline, a model).
+  **The page shows the alarm only**: its sensor lamp is the same whether the controller goes on or has stopped. A stop shows in the valve, which goes to 0.
+  Neither the alarm nor the stop can come and go faster than every 2 s.
 
-  | Both sensors | before: valve 1, valve 2; hot water, heating (largest difference) | now |
+  What the block does more, each because the version before did it wrong. Measured in the PLC, each controller beside a twin that nobody disturbs, the same in all three languages
+  (`sensor.sh`, `results-sensor.txt`; the version before in `results-sensor-before.txt`). The hot water is the controller minus its twin, + is too hot:
+
+  | Case | before | now |
   |---|---|---|
-  | 500 degC or no number for one call | shut: 5.6 and 23.6 % off; 2.2 and up to 2.9 K too cold | nothing, no fault |
-  | -200 degC for 1.5 s | shut; up to 8.5 and 3.3 K too cold | nothing, no fault |
-  | a wire that breaks: 0.5 s 40 K too low, then 3 s out of range, then good again | 67.5 and 76.4 % off; hot water 14.3 K too COLD, heating 3.6 K too cold | 75.6 and 76.4 % off; hot water 7.7 K too HOT, heating 2.0 K too cold |
-  | 10 s out of range | shut; 35.4 and 6.0 K too cold | shut; 31.3 to 31.4 and 5.2 K too cold |
+  | a wire that breaks: 0.5 s 40 K too low, then 3 s out of range | +7.7 and -2.1 K | +2.7 and -3.6 K |
+  | the same, 40 K too high | -17.6 K | -8.1 K |
+  | 3 s out of range, and the first good value is 40 K too low | valve 1 opens by 72 %, valve 2 by 76 %, for one call | nothing |
+  | 10 s with one good call every 3 s | the fault goes and comes: 6 changes | one fault |
+  | 120 s with one good call every 1.9 s | no alarm; 0.0 K | the alarm after 2.04 s; 0.0 K |
+  | not called for 3 s, 40 degC before and 60 after it, then out of range | holds 40 | holds 60 |
+  | -1E11 written into its time `rT`, then a dead sensor | never a fault | a fault after 2 s |
 
-  **The price of the 2 s: a wire that breaks through believable low values makes the hot water hotter than before.** The low value is held until the fault comes, so valve 1 stays open at about 81 % for
-  2.5 s instead of 0.5: 65.2 degC beside a twin at 57.5; before, 1.7 K too hot at most. A break that lasts ends cold either way (49.5 K too cold after a minute), and the hot peak now comes before it.
-  The bench records only the size of a difference; which way it goes, and the numbers of this paragraph, are from a model of the same loops that gives the records within 0.4.
+  1. **The last values before a sensor fails are often wrong already.** When they are more than 10 K (`MAX_DIFF`) from the middle one of three values taken 1 s apart, the older one is held. 10 K is for the
+     temperatures of this plant, with little margin: the hot water moves by up to 8.8 K in 2 s when 30 l/min are tapped at once (model). Choose more than yours can move in 2 s: with less, a real fast change just before a failure is taken for wrong, and the older value is held. Wrong values that last longer
+     than about 1 s before the failure, or less than 10 K, are held as before.
+  2. **A stop ends with the third good value**, and the controller begins with the middle one of them. Bad calls between them do not matter, as long as the good ones are less than 2 s apart.
+     The price: a sensor with single good calls a little more than 2 s apart stops its controllers for good (120 s of it: hot water 49.5 K too cold, heating 19.4 K); the version before went on and off with it, about every second: 15.4 K and 5.6 K.
+     Three good calls together end the stop: with 3 good and 103 dead by turns it goes on and off as the version before did, hot water 6.1 K too cold (before: 6.0 K; offline, a model).
+  3. **After a pause in the calls the kept values are not used.** If the first value after the pause is out of range already, the one from before it is held for the 2 s. A pause is more than 1 s and more than three times the time between the two calls before, so a task
+     of 1 s or slower works too (test 10: 20 ms, 0.1 s, about 1 s, 1.5 s).
 
-  After a fault the controller starts from 0, not from where it was: 2.1 s out of range leave the heating valve more than 1 % off for about 2.3 minutes (offline, a model). ONE good call is enough for that
-  start, so a bad contact makes the controller go on and off; and a sensor that is good for one call every 2 s or less is never a fault at all.
+  A short failure costs nothing: up to 1.5 s out of range at rest 0.0 % and 0.0 K; in a load change (0 to 10 l/min, dead from 2 s after it for 1.5 s) valve 1 4.5 % off, 0.4 K. A long one costs what it did before (within 0.2 K):
+  3 s -6.0 K, 10 s -31.4 K. After a fault the controller starts from 0, not from where it was: the heating valve is more than 1 % off for 129 s.
 
-  What stays: a wrong value INSIDE the range is taken for true. One call 10 K too high moves the valves for that call, by up to 24 %, and leaves nothing behind. Two or more wild values in a row just before the
-  sensor fails are what is held for the 2 s. If the input module gives a new value only every few calls, one wild value fills all three places.
-- A fault of P1 is an alarm only: hot water flows through the exchanger without it. A fault of P2 closes TV2.
+  What stays: a wrong value INSIDE the range is taken for true. One call 10 K too low opens valve 1 by 17 % and valve 2 by 26 % for that call and leaves nothing behind.
+- **The outdoor filter does not start from one value** (`MEAN` of `FB_LAG1`). With 900 s, a first call that is 30 K wrong was still there after 15 minutes: the set value of the heating 10.6 K too low
+  or 9.4 K too high; a sensor that comes up 5 calls late left 1.6 K. Input modules often give 0 or nothing in the first calls. Now the output is the mean of all values since the start until the filter time is over:
+  0.0 K after one minute in all three cases (`sensor.sh`, test 6; the 11.9 K and 101 s in its first line come from the plant model, whose lag takes the first valve position as its start). Wrong for longer is not covered so well: 3 s, 20 K wrong, are 1 K after one minute and 0.2 K after five (offline, a model).
+  The price: until the filter time is over, the set value follows a real change of the outdoor temperature much faster than the filter would. 10 K warmer 2 min after a start: the set value up to 4.1 K, TV2 up to 7 % from what the plain filter gives, more than 1 % for 32 min (offline, a model).
+- **The PI controller starts from an integral of 0**, after a start, a fault or a pump trip. So one wrong value in its first call moves the valve in that call only (tests 6 and 7), it does not stay in the integral.
+- A fault of P1 is an alarm only: hot water flows through the exchanger without it. A fault of P2 is an alarm at once and closes TV2 when it has been there for 1 s in all (`FB_STAND`). Before, a single call of the contact cleared the integral: valve 2 23.6 % off, more than 1 % for 129 s, the heating 4.5 K too cold; now only the step of 1.3 % at the edge of the dead band (`sensor.sh`, test 7).
+  **A contact that chatters cannot hold that off**: the time stands still while the contact is away and is forgotten only after 1 s away without a break. Tripped for 60 s and away for one call every 0.5 to 1 s: TV2 open for 1.0 s of it; away in every second call: 2.0 s.
+  **The price: TV2 is open for the first 1 s of every trip, while the pump stands. The version before shut it at once.** And a contact that is away for 1 s or longer each time starts the time again: when it is there for less than 1 s each time, TV2 never shuts (the alarm comes each time).
+  There for 0.9 s and away for 1.1 s by turns, for 60 s: TV2 open all the time, 27 s of it while the pump stands (before: 0 s), by up to 26 % more than without the trips. The integral grows meanwhile, so the heating is up to 2.8 K too warm afterwards (before: never too warm, but up to 10.1 K too cold; now 5.5 K),
+  and TV2 is more than 1 % off for 342 s in all (before: 156 s). The worst pattern found, there for 0.98 s and away for 1.02 s: 29.4 s open while the pump stands, TV2 up to 29.6 % more, the heating up to 3.1 K too warm. The seconds while the pump stands and what comes afterwards are from offline models, the rest is test 7.
+  TV2 also stays shut for 1 s after a trip that has closed it. Single calls less than 1 s apart add up: one every 0.5 s closes TV2 after 25 s (offline, a model).
+- **The delays of the temperature alarms and of the summer stop (`FB_DELAY`) start again with every call in which their cause is away.** For a slow temperature that is meant so. A sensor whose readings jump over the limit and back at least once in 300 or 600 s gives no temperature alarm.
 - A loop rests anywhere inside the 0.5 degree dead band of its controller. The tests take 0.8 degrees as "at the set value".
 - The three are compared when settled (0.5 degrees, 2 %), not in the middle of a change: the test writes to them one after the other. After different
   histories they may rest up to 1 degree apart, at different places of the dead band: the tests then start all three again from cold.
@@ -81,9 +106,19 @@ User and password come from the environment (`CDS_PLC_USER`, `CDS_PLC_PASSWORD`)
   thousands of NaN into each controller while it works: with the first version outputs jumped, some were no number, and standing alarms went away; now nothing moves (`results-gap.txt`).
   The time step `TS` counts from 0 to 1 s only: one write of 1E11 ended the summer stop's delay of an hour before.
   What stays open: the networks hand signals such as `TE1`, `TV1` or `P2_RUN` to each other through the output pins, as a diagram does. A wrong but possible number that a client writes into such a pin
-  in the middle of a call acts on the networks after it for that one call; an alarm delay can start again. One write of -1E11 into the time of `FB_SENSOR` (`rT`), or a 0 every second, and a dead
-  sensor is never a fault: the value stays held, and only the temperature alarms come, after 300 and 600 s. Give clients write access to set values and buttons only.
-  A client can write the memory of the blocks too (OPC UA shows whole instances): filter, delay and PI start again when theirs is no number (tests 9 and 10). The PI keeps its integral three times: a possible number written into one copy is seen, and the two that agree go on (`slow_tests.py`, test 4; before, 4000 written there put the output to 100 %). The lines of `F_GOOD` are in the program, not in the controllers: take them along
+  in the middle of a call acts on the networks after it for that one call; an alarm delay can start again. Give clients write access to set values and buttons only.
+  A client can write the memory of the blocks too (OPC UA shows whole instances): filter, delay and PI start again when theirs is no number (tests 9 and 10). The PI keeps its integral three times: a possible number written into one copy is seen, and the two that agree go on (`slow_tests.py`, test 4; before, 4000 written there put the output to 100 %). A possible number in the other memories does this (by reading and in a model):
+
+  | Written | What happens |
+  |---|---|
+  | `FB_SENSOR`: 0 into `rT` and `rOld` at least every 2 s | a dead sensor is never a fault: the value stays held, only the temperature alarms come, after 300 and 600 s. Into `rT` alone: alarm and stop come; into `rOld` alone: the alarm comes, the stop does not |
+  | `FB_SENSOR`: 0 into `nGood` just before a bad call | alarm and stop from that one call; the stop ends with the third good value. TRUE into `xLost` or `xFlt` while the sensor is good: nothing, but when the next call after a write into `xLost` is a bad one, the controller stops at once and not after 2 s |
+  | `FB_SENSOR`: 3 into `nGood` during a stop | it ends with the next good value, and the controller begins with old kept values, for one call |
+  | `FB_STAND`: 0 into `rOn` more than once a second | a trip of P2 does not close TV2; the alarm stands |
+  | `FB_LAG1`: 0 into `rRun` | the outdoor filter takes the next value whole, right or wrong; it is right again after about 1 min |
+  | `FB_LAG1`: 1E11 into `rY` | the outdoor temperature is far out and the set value of the heating at the end of its curve, 20 degC, for about 5.5 h: the filter starts again only when its memory is no number |
+
+  The lines of `F_GOOD` are in the program, not in the controllers: take them along
   when you copy one.
 - **The memory of filter, delay and integral is LREAL.** In the first version it was REAL, and the tests, ten times faster and with a filter of 10 s, did not show what that costs: with
   900 s the steps of the filter get smaller than its last digit and it stops short of its input. Measured from 25 to 15.5 degC: 0.02 degC at a cycle of 20 ms, 0.04 at 10 ms, 0.86 at 1 ms; there

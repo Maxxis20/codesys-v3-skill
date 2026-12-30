@@ -1,8 +1,8 @@
-2026-12-30 11:09, DevLib, 1.0.11 (Examples), sources 0488dab8a3, soft PLC Control Win V3 x64
+2026-12-30 13:51, DevLib, 1.0.11 (Examples), sources f76d1cf278, soft PLC Control Win V3 x64
 --- dark
 ok    colour 10 850 12181F
 ok    click 1010 28
-ok    until G.Warp=10 3  after 0.1 s
+ok    until G.Warp=10 3  after 0.0 s
 ok    click 952 158
 ok    wait 2
 ok    click 142 370
@@ -29,7 +29,7 @@ ok    until G.H[2].nStep=4 30  after 2.2 s
 ok    wait 1
 ok    shot img/dark-result.png
 ok    click 309 588
-ok    until G.H[2].Rule=2 3  after 0.1 s
+ok    until G.H[2].Rule=2 3  after 0.0 s
 ok    click 433 588
 ok    until G.H[2].Rule=3 3  after 0.0 s
 ok    click 185 588
@@ -97,13 +97,13 @@ ok    shot img/light-question.png
 ok    click 693 445
 ok    until G.H[1].Ask=FALSE 3  after 0.0 s
 ok    click 142 370
-ok    until G.H[1].Ask=TRUE 3  after 0.0 s
+ok    until G.H[1].Ask=TRUE 3  after 0.1 s
 ok    click 142 370
 ok    wait 0.5
 ok    until G.H[1].Ask=TRUE 3  after 0.0 s
 ok    until G.H[1].nStep=0 3  after 0.0 s
 ok    click 594 445
-ok    until G.H[1].nStep=3 30  after 3.0 s
+ok    until G.H[1].nStep=3 30  after 3.1 s
 ok    until G.H[1].Cycle>1 30  after 13.2 s
 ok    shot img/light-relay.png
 ok    click 1479 77
@@ -116,7 +116,7 @@ ok    shot img/light-result.png
 ok    click 309 588
 ok    until G.H[1].Rule=2 3  after 0.0 s
 ok    click 433 588
-ok    until G.H[1].Rule=3 3  after 0.1 s
+ok    until G.H[1].Rule=3 3  after 0.0 s
 ok    click 185 588
 ok    until G.H[1].Rule=1 3  after 0.0 s
 ok    click 688 663
@@ -125,7 +125,7 @@ ok    until G.H[1].sBy=bench 3  after 0.0 s
 ok    wait 1
 ok    shot img/light-applied.png
 ok    click 688 713
-ok    until G.Pid[1].Kp=2 3  after 0.1 s
+ok    until G.Pid[1].Kp=2 3  after 0.0 s
 ok    enter 132 296 1.5
 ok    until G.Pid[1].Kp=1.5 3  after 0.0 s
 ok    wait 1.5
@@ -149,7 +149,7 @@ ok    click 142 370
 ok    until G.H[1].Ask=TRUE 3  after 0.0 s
 ok    wait 1
 ok    click 594 445
-ok    until G.H[1].nStep=3 60  after 4.7 s
+ok    until G.H[1].nStep=3 60  after 4.6 s
 ok    until G.H[1].Cycle>0 15  after 9.3 s
 ok    click 142 370
 ok    click 142 370

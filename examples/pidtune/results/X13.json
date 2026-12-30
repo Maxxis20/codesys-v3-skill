@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:06",
+ "date": "2026-12-30 13:53",
  "library": "DevLib, 1.0.11 (Examples)",
- "sources": "0488dab8a3",
+ "sources": "f76d1cf278",
  "test": "X13",
  "what": "sensor of the hot water fails in the test: 1 s does nothing, after 2 s the valve closes",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
@@ -35,6 +35,54 @@
    "check": "valve, %",
    "expected": 0.0,
    "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "three times 1.9 s dead: the alarm, and the reason of the end of the test",
+   "expected": [
+    true,
+    2
+   ],
+   "got": [
+    true,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "the controller goes on: valve, %",
+   "expected": "5 to 100",
+   "got": 40.838,
+   "ok": true
+  },
+  {
+   "check": "a new band during the alarm: the valve moves by, %",
+   "expected": "-2 to 2",
+   "got": -0.14721,
+   "ok": true
+  },
+  {
+   "check": "undisturbed: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "1 s without the sensor: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "Ku with the hold / Ku without",
+   "expected": "0.95 to 1.05",
+   "got": 1.0,
+   "ok": true
+  },
+  {
+   "check": "Tu with the hold / Tu without",
+   "expected": "0.95 to 1.05",
+   "got": 1.0,
    "ok": true
   }
  ]

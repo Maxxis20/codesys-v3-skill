@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:06",
+ "date": "2026-12-30 13:53",
  "library": "DevLib, 1.0.11 (Examples)",
- "sources": "0488dab8a3",
+ "sources": "f76d1cf278",
  "test": "T14",
  "what": "two loops of one plant: one tuner at a time, the other loop is left alone",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
@@ -45,6 +45,12 @@
   },
   {
    "check": "after the end of TC1 TC2 may: step",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "pump trip of one call: the test of TC2 goes on, step",
    "expected": 2,
    "got": 2,
    "ok": true

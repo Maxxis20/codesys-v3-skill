@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-30 13:53",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "f76d1cf278",
+ "test": "X14",
+ "what": "a new band given to the PI of dh-ex2 in the call in which the hot water sensor reads one wrong value",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "+30 K in that call: valve 1 from the next call on, least, beside the same value one call later, %",
+   "expected": "-0.5 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "+30 K: greatest, %",
+   "expected": "-0.5 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "-30 K in that call: valve 1 from the next call on, least, beside the same value one call later, %",
+   "expected": "-0.5 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "-30 K: greatest, %",
+   "expected": "-0.5 to 0.5",
+   "got": 0.0,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "+30 K: the call itself, %, and one call later": [
+   -39.074,
+   -39.074
+  ],
+  "+30 K: after it, least and greatest, %, and one call later": [
+   0.0,
+   2.2051,
+   0.0,
+   2.2051
+  ],
+  "-30 K: the call itself, %, and one call later": [
+   60.926,
+   60.926
+  ],
+  "-30 K: after it, least and greatest, %, and one call later": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

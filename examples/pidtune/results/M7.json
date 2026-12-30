@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:06",
+ "date": "2026-12-30 13:53",
  "library": "DevLib, 1.0.11 (Examples)",
- "sources": "0488dab8a3",
+ "sources": "f76d1cf278",
  "test": "M7",
  "what": "a client that writes no numbers and +-1E9 into the pins of the tuner all the time, 12 s, through test after test",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
@@ -16,7 +16,7 @@
   {
    "check": "writes",
    "expected": "300 to 1000000000.0",
-   "got": 2057,
+   "got": 1819,
    "ok": true
   },
   {
@@ -39,8 +39,8 @@
   }
  ],
  "notes": {
-  "writes": 2057,
+  "writes": 1819,
   "results_applied": 38,
-  "tests": 75
+  "tests": 66
  }
 }
