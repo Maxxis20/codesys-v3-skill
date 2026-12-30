@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:38",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-30 23:43",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "X10",
  "what": "TEMP: soak and ramp changed while it works, a set value typed after a power loss, a trip while IDLE",
  "pass": true,
@@ -17,8 +17,8 @@
    "check": "0.2 instead of 2 K/min typed in the ramp",
    "expected": "allowed time for the way that is left",
    "got": [
-    13313.335,
-    60.812
+    13312.524,
+    60.814
    ],
    "ok": true
   },

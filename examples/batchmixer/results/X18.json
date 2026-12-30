@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:38",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-30 23:43",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "X18",
  "what": "TEMP: running and speed feedback of the agitator missing for one call and for 0.5 s, beside a twin; for 5 s the phase holds",
  "pass": true,
@@ -9,7 +9,7 @@
  "checks": [
   {
    "check": "missing for 0.1 s: integral beside the twin",
-   "expected": "64.1439 +- 1",
+   "expected": "64.1444 +- 1",
    "got": 64.144,
    "ok": true
   },
@@ -30,7 +30,7 @@
   },
   {
    "check": "missing for 0.5 s: integral beside the twin",
-   "expected": "64.1738 +- 1",
+   "expected": "64.1743 +- 1",
    "got": 64.174,
    "ok": true
   },

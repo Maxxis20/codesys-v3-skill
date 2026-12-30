@@ -29,3 +29,11 @@ ok  the worn pump has learnt a lower capacity than Pump02 {'worn': 28.22, 'pump0
 ok  the write fell into the learning {'measurements': 3}
 BAD the new baseline is that of the repaired pump, within 5 % {'baseline': 28.221, 'pump02': 34.96}
 BAD it wears again: the warning comes {'percent': 99.927}
+
+2026-12-30, B28 on DevLib 1.0.12 with src/20_pump.st of the version before (either copy of xBusy written FALSE before every call):
+ok  FALSE into xBusy1: written before each call of these 15 min, and the pump turned backwards until the limit {'writes': 1800, 'backwards_s': 130.5}
+BAD FALSE into xBusy1: never from backwards to forwards without a stop {'times': 1}
+ok  FALSE into xBusy1: an hour later the well is under control {'level': 0.739}
+ok  FALSE into xBusy2: written before each call of these 15 min, and the pump turned backwards until the limit {'writes': 1800, 'backwards_s': 130.5}
+BAD FALSE into xBusy2: never from backwards to forwards without a stop {'times': 1}
+ok  FALSE into xBusy2: an hour later the well is under control {'level': 0.74}

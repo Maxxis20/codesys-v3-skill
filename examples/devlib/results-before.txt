@@ -181,3 +181,301 @@ BAD clean: Sim switched on, Man to Auto in the same call, the other value +3.3 %
 BAD clean: Sim switched on, Man to Auto in the same call, the other value -3.3 % beside      0.0 -12.557 29.9 0.0 -1.486 1 0.0 0.0 0
 ok  clean: Sim switched on, Man to Auto one call later, the other value +3.3 % beside        0.0 0.0 0.0 0.0 0.0 300 0.0 0.0 0
 ok  clean: Sim switched on, Man to Auto one call later, the other value -3.3 % beside        0.0 0.0 0.0 0.0 0.0 300 0.0 0.0 0
+
+2026-12-30, DevLib, 1.0.11 (Examples), soft PLC Control Win V3 x64: the new and changed tests of 1.0.12 on the version before, with the rigs of demo/22_filter.st and demo/21_pause.st (without the writes into memories that 1.0.11 does not have: those rows fail there for that reason, marked n/a).
+BAD = must fail there and does. In FSIDE every difference is 0.000: in normal work the plain filter of the rig IS the filter of 1.0.11. Up, Dn: beside the twin without the wrong reading, % of output; Secs: s with more than 1 %. THit: s to the fault or alarm, -1 = never, in 10 min.
+
+FSIDE: 0 of 6 lines fail
+ok  tank of the demo, noise 0 %   Up 0.0 Dn 0.0 Secs 0.0 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+ok  tank of the demo, noise 0.5 %   Up 0.0 Dn 0.0 Secs 0.0 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+ok  well of pumpstn, noise 0 %   Up 0.0 Dn 0.0 Secs 0.0 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+ok  well of pumpstn, noise 0.5 %   Up 0.0 Dn 0.0 Secs 0.0 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+ok  vessel of batchmixer, noise 0 %   Up 0.0 Dn 0.0 Secs 0.0 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+ok  vessel of batchmixer, noise 0.05 %   Up 0.0 Dn 0.0 Secs 0.0 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+
+FONE: 16 of 17 lines fail
+BAD tank of the demo, restart, the first reading +30 %   Up 5.587 Dn -39.866 Secs 509.022 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD tank of the demo, restart, the first reading -30 %   Up 54.05 Dn -5.41 Secs 495.421 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD tank of the demo, restart, the second reading +30 %   Up 0.281 Dn -2.685 Secs 64.7 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD tank of the demo, restart, the second reading -30 %   Up 2.678 Dn -0.28 Secs 69.1 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD tank of the demo, two calls before Auto +30 %   Up 0.237 Dn -2.56 Secs 74.999 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD tank of the demo, two calls before Auto -30 %   Up 2.56 Dn -0.235 Secs 75.499 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD tank of the demo, one call before Auto +30 %   Up 0.237 Dn -2.558 Secs 74.899 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD tank of the demo, one call before Auto -30 %   Up 2.558 Dn -0.235 Secs 75.499 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD well of pumpstn, restart, the first reading +30 %   Up 7.999 Dn -5.912 Secs 1978.564 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD well of pumpstn, restart, the first reading -30 %   Up 15.994 Dn -5.725 Secs 1989.561 SdUp 0.0 SdDn -0.013 PvUp 0.0 PvDn -0.0
+BAD well of pumpstn, restart, the second reading +30 %   Up 1.182 Dn -5.744 Secs 440.718 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD well of pumpstn, restart, the second reading -30 %   Up 15.863 Dn -1.198 Secs 359.113 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD well of pumpstn, two calls before Auto +30 %   Up 1.182 Dn -5.588 Secs 409.016 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD well of pumpstn, two calls before Auto -30 %   Up 10.415 Dn -1.184 Secs 365.713 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD well of pumpstn, one call before Auto +30 %   Up 1.182 Dn -5.588 Secs 408.916 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+BAD well of pumpstn, one call before Auto -30 %   Up 10.415 Dn -1.184 Secs 365.613 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+ok  vessel of batchmixer, one call before Auto +30 %   Up 0.0 Dn 0.0 Secs 0.0 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+
+FLIM: 4 of 7 lines fail
+n/a tank of the demo, 20 mA into rR1   Up 0.0 Dn 0.0 Secs 0.0 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn 0.0
+n/a tank of the demo, 20 mA into rR2   Up 0.0 Dn 0.0 Secs 0.0 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn 0.0
+n/a tank of the demo, 0 into rRun   Up 0.0 Dn 0.0 Secs 0.0 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn 0.0
+n/a tank of the demo, no number into rRun   Up 0.0 Dn 0.0 Secs 0.0 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn 0.0
+ok  shown: tank of the demo, two wrong readings just before Auto, +30 %   Up 0.465 Dn -4.996 Secs 108.399 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+ok  shown: tank of the demo, restart, two wrong, +30 %   Up 5.863 Dn -41.191 Secs 515.121 SdUp 0.0 SdDn -0.0 PvUp 0.0 PvDn -0.0
+ok  shown: tank of the demo, restart, wrong for 2 s, FiltT 30, +30 %   Up 9.222 Dn -34.354 Secs 434.417 SdUp 0.001 SdDn -0.001 PvUp 0.0 PvDn -0.001
+
+FPEAK: 5 of 6 lines fail
+BAD a peak of one call is not seen, not by HH either   PvMax 100.0 xHH 1 nLate 0
+BAD nor behind FiltT 2   PvMax 52.439 xHH 0 nLate 0
+ok  one of two calls is   PvMax 100.0 xHH 1 nLate 0
+BAD a step comes one call later   PvMax 100.0 xHH 1 nLate 0
+BAD a wire broken for 20 calls, 100 for one, again and again: the value from before is held   PvMax 52.439 xHH 0 nLate 20
+BAD the same, 100 for two calls   PvMax 100.0 xHH 0 nLate 20
+
+CHAT: 32 of 47 lines fail
+ok  signal out of range, without a break: after 0.5 s   THit 0.5 Code 0
+BAD signal out of range, 3 calls there, 1 away: after 0.6 s   THit -1.0 Code 0
+BAD signal out of range, 1 calls there, 1 away: after 1 s   THit -1.0 Code 0
+BAD signal out of range, 1 calls there, 4 away: after 2.5 s   THit -1.0 Code 0
+ok  signal out of range, 2 calls there, 5 away, the length of the delay: never, in 10 min   THit -1.0 Code 0
+BAD above HH, without a break: after 2 s   THit 2.0 Code 0
+BAD above HH, 10 calls there, 3 away: after 2.7 s   THit -1.0 Code 0
+BAD above HH, 4 calls there, 4 away: after 4.1 s   THit -1.0 Code 0
+BAD above HH, 2 calls there, 19 away: after 21.1 s   THit -1.0 Code 0
+ok  above HH, 2 calls there, 20 away, the length of the delay: never, in 10 min   THit -1.0 Code 0
+BAD above H, without a break: after 5 s   THit 5.0 Code 0
+BAD above H, 10 calls there, 3 away: after 6.6 s   THit -1.0 Code 0
+BAD above H, 4 calls there, 4 away: after 9.9 s   THit -1.0 Code 0
+BAD above H, 2 calls there, 49 away: after 127.6 s   THit -1.0 Code 0
+ok  above H, 2 calls there, 50 away, the length of the delay: never, in 10 min   THit -1.0 Code 0
+BAD below LL, without a break: after 2 s   THit 2.0 Code 0
+BAD below LL, 10 calls there, 3 away: after 2.7 s   THit -1.0 Code 0
+BAD below LL, 4 calls there, 4 away: after 4.1 s   THit -1.0 Code 0
+BAD below LL, 2 calls there, 19 away: after 21.1 s   THit -1.0 Code 0
+ok  below LL, 2 calls there, 20 away, the length of the delay: never, in 10 min   THit -1.0 Code 0
+BAD below L, without a break: after 5 s   THit 5.0 Code 0
+BAD below L, 10 calls there, 3 away: after 6.6 s   THit -1.0 Code 0
+BAD below L, 4 calls there, 4 away: after 9.9 s   THit -1.0 Code 0
+BAD below L, 2 calls there, 49 away: after 127.6 s   THit -1.0 Code 0
+ok  below L, 2 calls there, 50 away, the length of the delay: never, in 10 min   THit -1.0 Code 0
+ok  motor, running feedback lost, without a break: after 1 s   THit 1.0 Code 3
+BAD motor, running feedback lost, 3 calls there, 1 away: after 1.3 s   THit -1.0 Code 0
+BAD motor, running feedback lost, 1 calls there, 1 away: after 2 s   THit -1.0 Code 0
+BAD motor, running feedback lost, 1 calls there, 4 away: after 5 s   THit -1.0 Code 0
+ok  motor, running feedback lost, 2 calls there, 10 away, the length of the delay: never, in 10 min   THit -1.0 Code 0
+ok  motor, feedback without a command, without a break: after 5 s   THit 5.0 Code 2
+BAD motor, feedback without a command, 3 calls there, 1 away: after 6.6 s   THit -1.0 Code 0
+BAD motor, feedback without a command, 1 calls there, 1 away: after 10 s   THit -1.0 Code 0
+BAD motor, feedback without a command, 1 calls there, 4 away: after 25 s   THit -1.0 Code 0
+ok  motor, feedback without a command, 2 calls there, 50 away, the length of the delay: never, in 10 min   THit -1.0 Code 0
+ok  valve, end position lost, without a break: after 2 s   THit 2.0 Code 4
+BAD valve, end position lost, 3 calls there, 1 away: after 2.6 s   THit -1.0 Code 0
+BAD valve, end position lost, 1 calls there, 1 away: after 4 s   THit -1.0 Code 0
+BAD valve, end position lost, 1 calls there, 4 away: after 10 s   THit -1.0 Code 0
+ok  valve, end position lost, 2 calls there, 20 away, the length of the delay: never, in 10 min   THit -1.0 Code 0
+ok  valve, both end positions, without a break: after 1 s   THit 1.0 Code 3
+BAD valve, both end positions, 3 calls there, 1 away: after 1.3 s   THit -1.0 Code 0
+BAD valve, both end positions, 1 calls there, 1 away: after 2 s   THit -1.0 Code 0
+BAD valve, both end positions, 1 calls there, 4 away: after 5 s   THit -1.0 Code 0
+ok  valve, both end positions, 2 calls there, 10 away, the length of the delay: never, in 10 min   THit -1.0 Code 0
+ok  motor started and stopped every 2 s, its feedback falls 1.8 s late: no fault in 10 min   THit -1.0 Code 0
+BAD HH gone below its hysteresis for 3 calls: the next one takes the whole delay   THit 2.0 Code 0
+
+SEEN: 5 of 13 lines fail
+ok  motor, no feedback: fault 1 after 5 s   THit 5.0 Code 1
+BAD motor, feedback for one call after 1 s, then none: fault 1 after 5 s   THit 2.1 Code 3
+BAD motor, for three calls: the same   THit 2.3 Code 3
+BAD motor, one call after 1 s, for good from 3 s on: no fault   THit 2.1 Code 3
+ok  motor, for good from 4.9 s on: no fault   THit -1.0 Code 0
+ok  motor, for good in the very call in which the time ends: no fault   THit -1.0 Code 0
+ok  motor, one call later: fault 1   THit 5.0 Code 1
+ok  motor, feedback for 1 s, then none: lost, fault 3 after 1 s   THit 3.0 Code 3
+ok  valve, no end position: fault 1 after 15 s   THit 15.0 Code 1
+BAD valve, the switch closes for one call after 1 s, then never: fault 1 after 15 s   THit 3.1 Code 4
+BAD valve, one call after 1 s, for good from 8 s on: no fault   THit 3.1 Code 4
+ok  valve, for good in the very call in which the time ends: no fault   THit -1.0 Code 0
+ok  valve, end position for 1 s, then none: left, fault 4 after 2 s   THit 4.0 Code 4
+
+A4w: 2 of 31 lines fail
+BAD held: the same, TRUE into copy 1 of its memory 'calls were missing before'   Up 0.754 Dn 0.0 Secs 0.0 PvUp 0.087 PvDn 0.0 HeldErr -3.262
+n/a held: the same, TRUE into copy 2 of its memory 'calls were missing before'   Up 0.754 Dn 0.0 Secs 0.0 PvUp 0.087 PvDn 0.0 HeldErr 0.0
+
+A2: 2 of 5 lines fail
+ok  start of the test   
+ok  no H at 4 s   
+BAD H when 81 has been there for 5 s in all: the dip does not start the delay again   1.7
+BAD held inside the hysteresis   
+ok  clear at 78.9   
+
+2026-12-30, DevLib, 1.0.11 (Examples), soft PLC Control Win V3 x64: the tests of 1.0.13 on the last version that was published. FST0 passes there, for its limits say "not worse than 1.0.11, one call later". FBAD shows 0.0 there: its loop without a filter is 1.0.11. The other three fail.
+SdUp, SdDn: output above and below the loop without a filter that sees no wrong reading, %; SdSecs: s with more than 1 %.
+
+SLOW: 1 of 6 lines fail
+ok  a call every 500 ms, 5 ms early or late, TS 0   DMean -2.994 DMin -2.999 DMax -2.985 nGap 0
+ok  a call every 900 ms, 5 ms early or late, TS 0   DMean -3.0 DMin -3.0 DMax -3.0 nGap 0
+BAD a call every 1000 ms, 5 ms early or late, TS 0   DMean -2.335 DMin -2.56 DMax -2.027 nGap 42
+ok  a call every 1000 ms, 5 ms early or late, TS 1   DMean -3.0 DMin -3.005 DMax -2.996 nGap 0
+ok  shown: a call every 2000 ms, 5 ms early or late, TS 0   DMean -5.9 DMin -5.906 DMax -5.897 nGap 99
+ok  shown: a call every 5000 ms, 5 ms early or late, TS 0   DMean -14.75 DMin -14.755 DMax -14.747 nGap 99
+
+FBAD: 4 of 4 lines fail
+BAD after a fault, the level moved by +0 %: -2.0 % of output   SdUp 0.0 SdDn -0.0 SdSecs 0.0
+BAD after a fault, the level moved by +5 %: -2.1 % of output   SdUp 0.0 SdDn -0.0 SdSecs 0.0
+BAD after a fault, the level moved by +20 %: -2.3 % of output   SdUp 0.0 SdDn -0.0 SdSecs 0.0
+BAD after a fault, the level moved by -20 %: -1.7 % of output   SdUp 0.0 SdDn -0.0 SdSecs 0.0
+
+FST0: 0 of 19 lines fail
+ok  after a fault, output held, FiltT 2, +30 % for 0.5 s   SdUp 1.039 SdDn -11.046 SdSecs 189.902
+ok  after a fault, output held, FiltT 2, -30 % for 1 s   SdUp 16.178 SdDn -5.927 SdSecs 325.111
+ok  after a fault, output held, FiltT 30, +30 % for 0.5 s   SdUp 0.121 SdDn -0.51 SdSecs 0.0
+ok  after a fault, output held, FiltT 30, -30 % for 1 s   SdUp 0.65 SdDn -0.586 SdSecs 0.0
+ok  after a fault, SafeOut 0, FiltT 2, +30 % for 0.5 s   SdUp 16.839 SdDn -1.696 SdSecs 339.111
+ok  after a fault, SafeOut 0, FiltT 2, -30 % for 1 s   SdUp 44.238 SdDn -4.371 SdSecs 476.02
+ok  after a fault, SafeOut 0, FiltT 30, +30 % for 0.5 s   SdUp 16.497 SdDn -4.529 SdSecs 542.914
+ok  after a fault, SafeOut 0, FiltT 30, -30 % for 1 s   SdUp 17.338 SdDn -4.686 SdSecs 542.615
+ok  after a fault, output held, FiltT 2, nothing wrong, the level moved by +20 %   SdUp 23.268 SdDn -2.089 SdSecs 393.815
+ok  after a fault, SafeOut 0, FiltT 2, nothing wrong   SdUp 27.854 SdDn -2.8 SdSecs 420.316
+ok  restart, FiltT 2, nothing wrong   SdUp 0.453 SdDn -1.44 SdSecs 25.1
+ok  restart, FiltT 30, -30 % for 0.5 s   SdUp 17.535 SdDn -3.819 SdSecs 537.116
+ok  pause of 5 s in Auto, FiltT 2, +30 % for 0.5 s   SdUp 13.305 SdDn -0.07 SdSecs 5.7
+ok  pause of 5 s in Auto, FiltT 30, +30 % for 0.5 s   SdUp 0.994 SdDn -0.134 SdSecs 0.0
+ok  pause of 5 s in Man, then Auto, FiltT 2, +30 % for 0.5 s   SdUp 7.582 SdDn -5.167 SdSecs 111.699
+ok  pause of 5 s in Man, then Auto, FiltT 30, +30 % for 0.5 s   SdUp 0.595 SdDn -0.194 SdSecs 0.0
+ok  pause of 5 s in Man, then Auto, FiltT 2, nothing wrong, the level moved by +20 %   SdUp 28.722 SdDn -2.614 SdSecs 431.117
+ok  after a fault, output held, FiltT 0, +30 % for 2 s, calls of 1 s   SdUp 0.0 SdDn 0.0 SdSecs 0.0
+ok  after a fault, SafeOut 0, FiltT 0, -30 % for 2 s, calls of 1 s   SdUp 0.0 SdDn -0.0 SdSecs 0.0
+
+FST5: 15 of 18 lines fail
+BAD after a fault, output held, FiltT 2, +30 % for 1 s   SdUp 5.927 SdDn -16.174 SdSecs 327.211
+BAD after a fault, output held, FiltT 2, -30 % for 4 s   SdUp 16.027 SdDn -35.022 SdSecs 313.71
+ok  after a fault, output held, FiltT 30, +30 % for 1 s   SdUp 0.586 SdDn -0.65 SdSecs 0.0
+BAD after a fault, output held, FiltT 30, -30 % for 4 s   SdUp 1.137 SdDn -6.226 SdSecs 102.699
+BAD after a fault, SafeOut 0, FiltT 2, +30 % for 1 s   SdUp 12.041 SdDn -1.184 SdSecs 244.306
+BAD after a fault, SafeOut 0, FiltT 2, -30 % for 4 s   SdUp 43.335 SdDn -4.234 SdSecs 476.52
+BAD after a fault, SafeOut 0, FiltT 30, +30 % for 1 s   SdUp 16.288 SdDn -4.498 SdSecs 544.614
+BAD after a fault, SafeOut 0, FiltT 30, -30 % for 4 s   SdUp 18.13 SdDn -4.739 SdSecs 543.614
+BAD restart, FiltT 2, +30 % for 0.5 s   SdUp 6.082 SdDn -41.42 SdSecs 512.022
+BAD restart, FiltT 2, -30 % for 4 s   SdUp 53.778 SdDn -5.356 SdSecs 502.321
+BAD restart, FiltT 30, +30 % for 0.5 s   SdUp 17.806 SdDn -45.283 SdSecs 552.412
+BAD restart, FiltT 30, -30 % for 4 s   SdUp 17.944 SdDn -3.947 SdSecs 535.116
+BAD after a fault, output held, FiltT 2, nothing wrong, the level moved by +20 %   SdUp 23.268 SdDn -2.089 SdSecs 393.815
+BAD after a fault, SafeOut 0, FiltT 2, nothing wrong, the level moved by +20 %   SdUp 54.302 SdDn -5.148 SdSecs 495.121
+BAD after a fault, SafeOut 0, FiltT 2, nothing wrong   SdUp 27.854 SdDn -2.8 SdSecs 420.316
+ok  restart, FiltT 2, nothing wrong   SdUp 0.453 SdDn -1.44 SdSecs 25.1
+ok  pause of 5 s in Auto, FiltT 2, +30 % for 0.5 s   SdUp 13.305 SdDn -0.07 SdSecs 5.7
+BAD after a fault, output held, FiltT 2, +30 % for 4 s, calls of 1 s   SdUp 4.185 SdDn -43.099 SdSecs 476.0
+
+FPEAK: 9 of 10 lines fail
+BAD a peak of one call is not seen, not by HH either   PvMax 100.0 nHH -1 nPv -1 nBad 0
+BAD nor behind FiltT 2   PvMax 52.439 nHH -1 nPv -1 nBad 0
+ok  one of two calls is   PvMax 100.0 nHH -1 nPv -1 nBad 0
+BAD a step comes one call later   PvMax 100.0 nHH -1 nPv -1 nBad 0
+BAD a wire broken for 20 calls, 100 for one, again and again: the value from before is held   PvMax 52.439 nHH -1 nPv -1 nBad 0
+BAD the same, 100 for two calls   PvMax 100.0 nHH -1 nPv -1 nBad 0
+BAD a fault, StartT 0: Bad is TRUE for 6 good calls (0.5 s and one call more)   PvMax 100.0 nHH 5 nPv 0 nBad 5
+BAD a fault, then really high-high, StartT 5: HH with the end of Bad, the value 5 s later   PvMax 100.0 nHH 32 nPv 0 nBad 5
+BAD a fault, then 100 for 3 s, StartT 5: HH, but the value never   PvMax 88.843 nHH -1 nPv 0 nBad 5
+BAD a fault, then 100 for one call: neither   PvMax 52.439 nHH -1 nPv 0 nBad 5
+
+2026-12-30, DevLib, 1.0.12 (Examples), never published, the same tests: the mean of all values until FiltT was over. All five fail.
+
+SLOW: 1 of 6 lines fail
+ok  a call every 500 ms, 5 ms early or late, TS 0   DMean -2.994 DMin -2.999 DMax -2.985 nGap 0
+ok  a call every 900 ms, 5 ms early or late, TS 0   DMean -3.0 DMin -3.0 DMax -3.0 nGap 0
+BAD a call every 1000 ms, 5 ms early or late, TS 0   DMean -2.335 DMin -2.56 DMax -2.027 nGap 42
+ok  a call every 1000 ms, 5 ms early or late, TS 1   DMean -3.0 DMin -3.005 DMax -2.996 nGap 0
+ok  shown: a call every 2000 ms, 5 ms early or late, TS 0   DMean -5.9 DMin -5.906 DMax -5.897 nGap 99
+ok  shown: a call every 5000 ms, 5 ms early or late, TS 0   DMean -14.75 DMin -14.755 DMax -14.747 nGap 99
+
+FBAD: 4 of 4 lines fail
+BAD after a fault, the level moved by +0 %: -2.0 % of output   SdUp 0.398 SdDn -0.084 SdSecs 0.0
+BAD after a fault, the level moved by +5 %: -2.1 % of output   SdUp 0.432 SdDn -0.091 SdSecs 0.0
+BAD after a fault, the level moved by +20 %: -2.3 % of output   SdUp 0.703 SdDn -0.117 SdSecs 0.0
+BAD after a fault, the level moved by -20 %: -1.7 % of output   SdUp 0.264 SdDn -0.056 SdSecs 0.0
+
+FST0: 15 of 19 lines fail
+BAD after a fault, output held, FiltT 2, +30 % for 0.5 s   SdUp 4.39 SdDn -45.386 SdSecs 481.02
+BAD after a fault, output held, FiltT 2, -30 % for 1 s   SdUp 29.289 SdDn -4.376 SdSecs 546.114
+BAD after a fault, output held, FiltT 30, +30 % for 0.5 s   SdUp 9.148 SdDn -43.74 SdSecs 425.217
+BAD after a fault, output held, FiltT 30, -30 % for 1 s   SdUp 29.289 SdDn -7.794 SdSecs 504.022
+BAD after a fault, SafeOut 0, FiltT 2, +30 % for 0.5 s   SdUp 4.808 SdDn -37.471 SdSecs 465.519
+BAD after a fault, SafeOut 0, FiltT 2, -30 % for 1 s   SdUp 54.753 SdDn -5.291 SdSecs 497.921
+BAD after a fault, SafeOut 0, FiltT 30, +30 % for 0.5 s   SdUp 17.933 SdDn -47.198 SdSecs 544.314
+BAD after a fault, SafeOut 0, FiltT 30, -30 % for 1 s   SdUp 48.586 SdDn -6.063 SdSecs 533.417
+ok  after a fault, output held, FiltT 2, nothing wrong, the level moved by +20 %   SdUp 0.277 SdDn -0.058 SdSecs 0.0
+ok  after a fault, SafeOut 0, FiltT 2, nothing wrong   SdUp 0.654 SdDn -1.199 SdSecs 10.6
+ok  restart, FiltT 2, nothing wrong   SdUp 0.477 SdDn -1.516 SdSecs 27.4
+BAD restart, FiltT 30, -30 % for 0.5 s   SdUp 53.787 SdDn -4.519 SdSecs 520.72
+BAD pause of 5 s in Auto, FiltT 2, +30 % for 0.5 s   SdUp 29.289 SdDn -0.143 SdSecs 7.0
+BAD pause of 5 s in Auto, FiltT 30, +30 % for 0.5 s   SdUp 29.289 SdDn -0.448 SdSecs 23.7
+BAD pause of 5 s in Man, then Auto, FiltT 2, +30 % for 0.5 s   SdUp 5.549 SdDn -57.023 SdSecs 502.821
+BAD pause of 5 s in Man, then Auto, FiltT 30, +30 % for 0.5 s   SdUp 11.735 SdDn -55.334 SdSecs 432.617
+ok  pause of 5 s in Man, then Auto, FiltT 2, nothing wrong, the level moved by +20 %   SdUp 0.339 SdDn -0.068 SdSecs 0.0
+BAD after a fault, output held, FiltT 0, +30 % for 2 s, calls of 1 s   SdUp 5.493 SdDn -60.0 SdSecs 504.0
+BAD after a fault, SafeOut 0, FiltT 0, -30 % for 2 s, calls of 1 s   SdUp 60.014 SdDn -5.391 SdSecs 497.0
+
+FST5: 14 of 18 lines fail
+BAD after a fault, output held, FiltT 2, +30 % for 1 s   SdUp 5.52 SdDn -56.143 SdSecs 502.521
+BAD after a fault, output held, FiltT 2, -30 % for 4 s   SdUp 29.289 SdDn -4.284 SdSecs 542.115
+BAD after a fault, output held, FiltT 30, +30 % for 1 s   SdUp 11.471 SdDn -52.425 SdSecs 433.317
+BAD after a fault, output held, FiltT 30, -30 % for 4 s   SdUp 29.289 SdDn -7.333 SdSecs 490.521
+BAD after a fault, SafeOut 0, FiltT 2, +30 % for 1 s   SdUp 5.873 SdDn -43.516 SdSecs 493.621
+BAD after a fault, SafeOut 0, FiltT 2, -30 % for 4 s   SdUp 53.021 SdDn -5.114 SdSecs 497.621
+BAD after a fault, SafeOut 0, FiltT 30, +30 % for 1 s   SdUp 17.488 SdDn -52.692 SdSecs 541.115
+BAD after a fault, SafeOut 0, FiltT 30, -30 % for 4 s   SdUp 35.07 SdDn -5.876 SdSecs 537.516
+BAD restart, FiltT 2, +30 % for 0.5 s   SdUp 6.145 SdDn -41.641 SdSecs 512.722
+BAD restart, FiltT 2, -30 % for 4 s   SdUp 53.738 SdDn -5.354 SdSecs 502.321
+BAD restart, FiltT 30, +30 % for 0.5 s   SdUp 20.714 SdDn -52.376 SdSecs 565.509
+BAD restart, FiltT 30, -30 % for 4 s   SdUp 35.774 SdDn -4.146 SdSecs 521.72
+ok  after a fault, output held, FiltT 2, nothing wrong, the level moved by +20 %   SdUp 0.277 SdDn -0.058 SdSecs 0.0
+ok  after a fault, SafeOut 0, FiltT 2, nothing wrong, the level moved by +20 %   SdUp 0.702 SdDn -1.136 SdSecs 6.9
+ok  after a fault, SafeOut 0, FiltT 2, nothing wrong   SdUp 0.654 SdDn -1.199 SdSecs 10.6
+ok  restart, FiltT 2, nothing wrong   SdUp 0.477 SdDn -1.516 SdSecs 27.4
+BAD pause of 5 s in Auto, FiltT 2, +30 % for 0.5 s   SdUp 29.289 SdDn -0.143 SdSecs 7.0
+BAD after a fault, output held, FiltT 2, +30 % for 4 s, calls of 1 s   SdUp 5.532 SdDn -56.082 SdSecs 499.0
+
+FPEAK: 3 of 10 lines fail
+ok  a peak of one call is not seen, not by HH either   PvMax 50.0 nHH -1 nPv -1 nBad 0
+ok  nor behind FiltT 2   PvMax 50.0 nHH -1 nPv -1 nBad 0
+ok  one of two calls is   PvMax 100.0 nHH -1 nPv -1 nBad 0
+ok  a step comes one call later   PvMax 100.0 nHH -1 nPv -1 nBad 0
+ok  a wire broken for 20 calls, 100 for one, again and again: the value from before is held   PvMax 50.0 nHH -1 nPv -1 nBad 0
+ok  the same, 100 for two calls   PvMax 50.0 nHH -1 nPv -1 nBad 0
+BAD a fault, StartT 0: Bad is TRUE for 6 good calls (0.5 s and one call more)   PvMax 100.0 nHH 5 nPv 2 nBad 5
+BAD a fault, then really high-high, StartT 5: HH with the end of Bad, the value 5 s later   PvMax 100.0 nHH 5 nPv 2 nBad 5
+BAD a fault, then 100 for 3 s, StartT 5: HH, but the value never   PvMax 100.0 nHH 5 nPv 2 nBad 5
+ok  a fault, then 100 for one call: neither   PvMax 50.0 nHH -1 nPv -1 nBad 5
+
+2026-12-31, DevLib, 1.0.11 (Examples), soft PLC Control Win V3 x64: the benches of test MISS on the version before, in a project of its own. Not a list of failures: what 1.0.11 does when a slow task misses calls, % of output beside the same controller called every time.
+Step: first call behind the gap; Up, Dn: most above and below; Secs: s with more than 1 %; Pl: the plain law with the true time, called like the block; nGap: pauses found by the block, nTwin by the twin
+loop 995 ms 1 missing early Td 10 up   Step -13.967 Up 0.904 Dn -13.967 Secs 1.99 PlStep 4.288 PlUp 4.288 PlDn 0.0 nGap 1 nTwin 0
+loop 995 ms 1 missing early Td 10 down Step 13.967 Up 13.967 Dn -0.904 Secs 1.99 PlStep -4.288 PlUp 0.0 PlDn -4.288 nGap 1 nTwin 0
+loop 995 ms 1 missing early Td 0 up   Step 0.159 Up 0.159 Dn 0.0 Secs 0.0 PlStep 0.203 PlUp 0.203 PlDn 0.0 nGap 1 nTwin 0
+loop 995 ms 1 missing early Td 0 down Step -0.159 Up 0.0 Dn -0.159 Secs 0.0 PlStep -0.203 PlUp 0.0 PlDn -0.203 nGap 1 nTwin 0
+loop 995 ms 2 missing early Td 10 up   Step -12.286 Up 1.39 Dn -12.286 Secs 11.94 PlStep 8.193 PlUp 8.193 PlDn 0.0 nGap 1 nTwin 0
+loop 995 ms 2 missing early Td 10 down Step 12.286 Up 12.286 Dn -1.39 Secs 11.94 PlStep -8.193 PlUp 0.0 PlDn -8.193 nGap 1 nTwin 0
+loop 995 ms 2 missing early Td 0 up   Step 0.463 Up 0.463 Dn 0.0 Secs 0.0 PlStep 0.596 PlUp 0.596 PlDn 0.0 nGap 1 nTwin 0
+loop 995 ms 2 missing early Td 0 down Step -0.463 Up 0.0 Dn -0.463 Secs 0.0 PlStep -0.596 PlUp 0.0 PlDn -0.596 nGap 1 nTwin 0
+loop 495 ms 1 missing early Td 10 up   Step 1.109 Up 1.109 Dn 0.0 Secs 0.495 PlStep 1.109 PlUp 1.109 PlDn 0.0 nGap 0 nTwin 0
+loop 495 ms 1 missing early Td 10 down Step -1.109 Up 0.0 Dn -1.109 Secs 0.495 PlStep -1.109 PlUp 0.0 PlDn -1.109 nGap 0 nTwin 0
+loop 495 ms 1 missing early Td 0 up   Step 0.049 Up 0.049 Dn 0.0 Secs 0.0 PlStep 0.049 PlUp 0.049 PlDn 0.0 nGap 0 nTwin 0
+loop 495 ms 1 missing early Td 0 down Step -0.049 Up 0.0 Dn -0.049 Secs 0.0 PlStep -0.049 PlUp 0.0 PlDn -0.049 nGap 0 nTwin 0
+loop 495 ms 2 missing early Td 10 up   Step -13.456 Up 0.673 Dn -13.456 Secs 1.485 PlStep 2.879 PlUp 2.879 PlDn 0.0 nGap 1 nTwin 0
+loop 495 ms 2 missing early Td 10 down Step 13.456 Up 13.456 Dn -0.673 Secs 1.485 PlStep -2.879 PlUp 0.0 PlDn -2.879 nGap 1 nTwin 0
+loop 495 ms 2 missing early Td 0 up   Step 0.131 Up 0.131 Dn 0.0 Secs 0.0 PlStep 0.147 PlUp 0.147 PlDn 0.0 nGap 1 nTwin 0
+loop 495 ms 2 missing early Td 0 down Step -0.131 Up 0.0 Dn -0.131 Secs 0.0 PlStep -0.147 PlUp 0.0 PlDn -0.147 nGap 1 nTwin 0
+ramp 995 ms 1 missing early Td 10 up   Step -10.166 Up 0.0 Dn -10.166 Secs 3.98 PlStep 0.01 PlUp 0.015 PlDn 0.0 nGap 1 nTwin 0
+ramp 995 ms 1 missing early Td 10 down Step 10.166 Up 10.166 Dn 0.0 Secs 3.98 PlStep -0.01 PlUp 0.0 PlDn -0.015 nGap 1 nTwin 0
+ramp 995 ms 1 missing early Td 0 up   Step -0.146 Up 0.0 Dn -0.146 Secs 0.0 PlStep 0.016 PlUp 0.016 PlDn 0.0 nGap 1 nTwin 0
+ramp 995 ms 1 missing early Td 0 down Step 0.146 Up 0.146 Dn 0.0 Secs 0.0 PlStep -0.016 PlUp 0.0 PlDn -0.016 nGap 1 nTwin 0
+ramp 995 ms 2 missing early Td 10 up   Step -10.341 Up 0.0 Dn -10.341 Secs 3.98 PlStep 0.039 PlUp 0.048 PlDn 0.0 nGap 1 nTwin 0
+ramp 995 ms 2 missing early Td 10 down Step 10.341 Up 10.341 Dn 0.0 Secs 3.98 PlStep -0.039 PlUp 0.0 PlDn -0.048 nGap 1 nTwin 0
+ramp 995 ms 2 missing early Td 0 up   Step -0.311 Up 0.0 Dn -0.311 Secs 0.0 PlStep 0.049 PlUp 0.049 PlDn 0.0 nGap 1 nTwin 0
+ramp 995 ms 2 missing early Td 0 down Step 0.311 Up 0.311 Dn 0.0 Secs 0.0 PlStep -0.049 PlUp 0.0 PlDn -0.049 nGap 1 nTwin 0
+ramp 495 ms 1 missing early Td 10 up   Step 0.002 Up 0.003 Dn 0.0 Secs 0.0 PlStep 0.002 PlUp 0.003 PlDn 0.0 nGap 0 nTwin 0
+ramp 495 ms 1 missing early Td 10 down Step -0.002 Up 0.0 Dn -0.003 Secs 0.0 PlStep -0.002 PlUp 0.0 PlDn -0.003 nGap 0 nTwin 0
+ramp 495 ms 1 missing early Td 0 up   Step 0.004 Up 0.004 Dn 0.0 Secs 0.0 PlStep 0.004 PlUp 0.004 PlDn 0.0 nGap 0 nTwin 0
+ramp 495 ms 1 missing early Td 0 down Step -0.004 Up 0.0 Dn -0.004 Secs 0.0 PlStep -0.004 PlUp 0.0 PlDn -0.004 nGap 0 nTwin 0
+ramp 495 ms 2 missing early Td 10 up   Step -10.069 Up 0.0 Dn -10.069 Secs 1.98 PlStep 0.009 PlUp 0.011 PlDn 0.0 nGap 1 nTwin 0
+ramp 495 ms 2 missing early Td 10 down Step 10.069 Up 10.069 Dn 0.0 Secs 1.98 PlStep -0.009 PlUp 0.0 PlDn -0.011 nGap 1 nTwin 0
+ramp 495 ms 2 missing early Td 0 up   Step -0.062 Up 0.0 Dn -0.062 Secs 0.0 PlStep 0.012 PlUp 0.012 PlDn 0.0 nGap 1 nTwin 0
+ramp 495 ms 2 missing early Td 0 down Step 0.062 Up 0.062 Dn 0.0 Secs 0.0 PlStep -0.012 PlUp 0.0 PlDn -0.012 nGap 1 nTwin 0
+loop 975 ms 2 missing late  Td 10 up   Step -12.374 Up 1.373 Dn -12.374 Secs 11.7 PlStep 8.079 PlUp 8.079 PlDn 0.0 nGap 1 nTwin 0
+ramp 975 ms 2 missing late  Td 10 up   Step -10.331 Up 0.0 Dn -10.331 Secs 3.9 PlStep 0.037 PlUp 0.047 PlDn 0.0 nGap 1 nTwin 0

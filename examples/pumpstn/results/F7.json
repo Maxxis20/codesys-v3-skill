@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "no voltage at the pumps for 5 min, the mains signal stays; two pumps ran",
  "checks": [
   {
@@ -23,12 +23,12 @@
   }
  ],
  "log": [
-  "     0.5 s  1.482 m  stop Pump01",
-  "     0.5 s  1.482 m  stop Pump02",
-  "    10.5 s  1.534 m  alarm no voltage",
-  "   150.5 s  2.262 m  alarm high level",
-  "   158.0 s  2.301 m  alarm high float",
-  "   245.0 s  2.744 m  alarm overflow",
+  "     0.5 s  1.481 m  stop Pump01",
+  "     0.5 s  1.481 m  stop Pump02",
+  "    10.5 s  1.533 m  alarm no voltage",
+  "   151.0 s  2.264 m  alarm high level",
+  "   158.0 s  2.300 m  alarm high float",
+  "   245.0 s  2.743 m  alarm overflow",
   "   300.5 s  2.776 m  alarm no supply 5 min",
   "   330.5 s  2.777 m  gone  no supply 5 min",
   "   330.5 s  2.777 m  gone  no voltage",

@@ -1,43 +1,42 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "one dry day without and one with the tariff; hours above 1.5 x the median of the day are dear; then a storm in a dear hour",
  "checks": [
   {
    "check": "dear hours: start at 1.40 m",
    "ok": true,
    "levels": [
-    1.401,
-    1.402,
-    1.402,
-    1.402,
-    1.402,
+    1.403,
+    1.404,
+    1.403,
+    1.403,
+    1.404,
+    1.404,
+    1.405,
+    1.403,
+    1.403,
     1.402,
     1.403,
-    1.401,
-    1.402,
-    1.402,
-    1.402,
-    1.402,
-    1.402,
-    1.402,
-    1.402
+    1.403,
+    1.403,
+    1.403
    ]
   },
   {
    "check": "after 2 h as always, 1.20 m",
    "ok": true,
    "levels": [
-    1.202,
-    1.202,
-    1.202,
-    1.202,
-    1.202,
-    1.202,
-    1.202,
-    1.202,
-    1.202
+    1.203,
+    1.203,
+    1.204,
+    1.203,
+    1.203,
+    1.203,
+    1.203,
+    1.203,
+    1.203
    ]
   },
   {
@@ -48,16 +47,16 @@
   {
    "check": "less energy in the dear hours",
    "ok": true,
-   "without_kwh": 30.254,
-   "with_kwh": 29.605
+   "without_kwh": 30.318,
+   "with_kwh": 29.988
   },
   {
    "check": "the day costs less",
    "ok": true,
-   "without_eur": 73.196,
-   "with_eur": 72.775,
-   "without_kwh": 75.748,
-   "with_kwh": 75.456
+   "without_eur": 72.963,
+   "with_eur": 72.884,
+   "without_kwh": 75.464,
+   "with_kwh": 75.524
   },
   {
    "check": "no saving in a storm: all pumps",
@@ -66,13 +65,13 @@
   }
  ],
  "log": [
-  "   101.5 s  1.407 m  start Pump01",
-  "   171.5 s  1.672 m  start Pump02",
-  "   225.5 s  1.802 m  start Pump03",
-  "   409.5 s  2.159 m  alarm high level",
-  "   484.5 s  2.300 m  alarm high float",
-  "   525.5 s  2.377 m  alarm storm",
-  "   712.0 s  2.716 m  alarm overflow"
+  "   102.0 s  1.410 m  start Pump03",
+  "   163.0 s  1.646 m  start Pump01",
+  "   229.5 s  1.804 m  start Pump02",
+  "   413.0 s  2.160 m  alarm high level",
+  "   487.5 s  2.300 m  alarm high float",
+  "   529.5 s  2.379 m  alarm storm",
+  "   715.0 s  2.716 m  alarm overflow"
  ],
  "verdict": "pass"
 }

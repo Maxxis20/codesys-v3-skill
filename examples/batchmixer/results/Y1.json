@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 12:00",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-31 00:08",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "Y1",
  "what": "by hand, no phase: the transfer pump fills product tank 1, then 2, from 2800 kg on; at its high-high level pump and route valve stop, the other tank can still be used; the same with a broken level",
  "pass": true,
@@ -17,7 +17,7 @@
    "check": "tank 1: the pump stops, kg in the tank",
    "expected": "2940 to 2990 of 3000",
    "got": [
-    2962.967,
+    2963.267,
     53.0
    ],
    "ok": true
@@ -74,7 +74,7 @@
    "check": "tank 2: the pump stops, kg in the tank",
    "expected": "2940 to 2990 of 3000",
    "got": [
-    2962.967,
+    2963.267,
     53.0
    ],
    "ok": true

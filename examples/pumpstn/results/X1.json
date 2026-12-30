@@ -1,44 +1,44 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "current of Pump01 at 2 A: it runs dry",
  "checks": [
   {
    "check": "three tries, 10 min apart, then locked",
    "ok": true,
    "starts": [
-    91.0,
-    710.0,
-    1329.0
+    91.5,
+    710.5,
+    1329.5
    ],
    "stops": [
-    109.5,
-    728.5,
-    1347.5
+    110.0,
+    729.0,
+    1348.0
    ]
   }
  ],
  "log": [
-  "    91.0 s  1.203 m  start Pump01",
-  "   109.5 s  1.214 m  stop Pump01",
-  "   109.5 s  1.214 m  alarm Pump01 dry run",
-  "   115.0 s  1.232 m  alarm no pump",
-  "   406.5 s  2.204 m  alarm high level",
+  "    91.5 s  1.205 m  start Pump01",
+  "   110.0 s  1.216 m  stop Pump01",
+  "   110.0 s  1.216 m  alarm Pump01 dry run",
+  "   115.5 s  1.234 m  alarm no pump",
+  "   407.0 s  2.206 m  alarm high level",
   "   435.5 s  2.301 m  alarm high float",
   "   565.5 s  2.729 m  alarm overflow",
-  "   709.5 s  2.757 m  gone  Pump01 dry run",
-  "   710.0 s  2.757 m  start Pump01",
-  "   710.0 s  2.757 m  gone  no pump",
-  "   728.5 s  2.720 m  stop Pump01",
-  "   728.5 s  2.720 m  alarm Pump01 dry run",
-  "   734.0 s  2.732 m  alarm no pump",
-  "  1328.5 s  2.757 m  gone  Pump01 dry run",
-  "  1329.0 s  2.757 m  start Pump01",
-  "  1329.0 s  2.757 m  gone  no pump",
-  "  1347.5 s  2.720 m  stop Pump01",
-  "  1347.5 s  2.720 m  locked Pump01",
-  "  1347.5 s  2.720 m  alarm Pump01 dry run"
+  "   710.0 s  2.757 m  gone  Pump01 dry run",
+  "   710.5 s  2.757 m  start Pump01",
+  "   710.5 s  2.757 m  gone  no pump",
+  "   729.0 s  2.720 m  stop Pump01",
+  "   729.0 s  2.720 m  alarm Pump01 dry run",
+  "   734.5 s  2.732 m  alarm no pump",
+  "  1329.0 s  2.757 m  gone  Pump01 dry run",
+  "  1329.5 s  2.757 m  start Pump01",
+  "  1329.5 s  2.757 m  gone  no pump",
+  "  1348.0 s  2.720 m  stop Pump01",
+  "  1348.0 s  2.720 m  locked Pump01",
+  "  1348.0 s  2.720 m  alarm Pump01 dry run"
  ],
  "verdict": "pass"
 }

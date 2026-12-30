@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:40",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-30 23:45",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "T16",
  "what": "BASE-SYRUP at 500 kg: scaled to 325, 162.5 and 12.5 kg",
  "pass": true,
@@ -54,11 +54,11 @@
    "got": [
     [
      75.0,
-     74.557
+     74.555
     ],
     [
      35.0,
-     35.064
+     35.063
     ]
    ],
    "ok": true
@@ -66,7 +66,7 @@
   {
    "check": "hottest",
    "expected": "set value + 2 K at most",
-   "got": 75.985,
+   "got": 75.986,
    "ok": true
   },
   {
@@ -99,7 +99,7 @@
    "check": "duration",
    "expected": "at most 1.3 x the sum of the step times",
    "got": [
-    9204.1,
+    9204.0,
     12038.325
    ],
    "ok": true
@@ -109,12 +109,12 @@
    "expected": "1 % or 0.3 kg",
    "got": [
     {
-     "1": 325.8612976074219,
+     "1": 325.861328125,
      "2": 163.08767700195312,
      "3": 12.57843017578125
     },
     {
-     "1": 325.8612976074219,
+     "1": 325.861328125,
      "2": 163.08767700195312,
      "3": 12.57843017578125
     },
@@ -130,7 +130,7 @@
    "check": "mass before the transfer = sum of the doses",
    "expected": "+- 2 kg",
    "got": [
-    501.584,
+    501.586,
     501.527
    ],
    "ok": true

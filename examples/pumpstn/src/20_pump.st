@@ -338,7 +338,7 @@ fbClean(Go := xRagGo, Abort := fbLong.Q OR tOpMode <> 2 OR NOT tReq OR NOT tSupp
 xChart1 := fbClean.Busy;
 xChart2 := fbClean.Busy;
 tBusy := fbClean.Busy AND NOT fbLong.Q; // the limit acts here, beside the chart: a client that writes the step flags before every call holds the chart, not the pump
-tFlip := tWas AND NOT tBusy AND Cmd.Rev AND Cmd.Run; // it turned backwards until now: a stop first, and Perm2 keeps it standing for 5 s
+tFlip := (xBusy1 OR xBusy2) AND NOT tBusy AND Cmd.Rev AND Cmd.Run; // it turned backwards until now: a stop first, and Perm2 keeps it standing for 5 s. Either copy is enough: one written from outside must not skip the stop
 xBusy1 := tBusy;
 xBusy2 := tBusy;
 tStop := tStop OR tOpMode <> 2 AND tWas; // LibMotor would keep it running into Manual, perhaps backwards

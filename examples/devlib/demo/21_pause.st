@@ -4,7 +4,7 @@ FUNCTION_BLOCK FB_PAUSE
 VAR_INPUT
     Go : BOOL;
     Pause : INT; // cycles without a call; the release is the first call behind them
-    Kase : INT; // 1 Man to Auto, 2 end of tracking, 3 in Auto before and after, 4 no controller: LibAnalog, one good call behind the pause, then the signal breaks. No call is left out: 5 Sim is switched off, 6 it is switched on, both before Man goes to Auto
+    Kase : INT; // 1 Man to Auto, 2 end of tracking, 3 in Auto before and after, 4 no controller: LibAnalog, two good calls behind the pause, then the signal breaks. No call is left out: 5 Sim is switched off, 6 it is switched on, both before Man goes to Auto
     Late : INT; // kase 5 and 6: calls between that switch and the release
     Dist : REAL; // %, a disturbance of the process that comes with the pause
     Cool : BOOL;
@@ -12,7 +12,7 @@ VAR_INPUT
     TsPin : REAL; // the pin TS
     Every : INT := 1; // called in each n-th cycle, the twin too
     Tail : INT := 300; // cycles behind the release
-    Spoil : INT; // one write into the memory of the pause just before the release: 1 Gap TRUE, 2 Gap FALSE, 3 and 4 one copy of 'it waited' TRUE, 5 both, 6 the step before 1 ms, 7 the step before 1 h, 8 the time of the last call = now, 9 and 10 one copy of 'Sim in the last call' = the new state, 11 and 12 one copy of 'calls were missing before' TRUE
+    Spoil : INT; // one write into the memory of the pause just before the release: 1 Gap TRUE, 2 Gap FALSE, 3 and 4 one copy of 'it waited' TRUE, 5 both, 6 the step before 1 ms, 7 the step before 1 h, 8 the time of the last call = now, 9 and 10 one copy of 'Sim in the last call' = the new state, 11 and 12 one copy of 'calls were missing before' TRUE; 13 and 14 the same of the LibAnalog (kase 4)
 END_VAR
 VAR_OUTPUT
     Busy : BOOL;
@@ -111,18 +111,30 @@ IF Kase = 4 THEN
     ALib.FiltT := 0.0;
     ALib.SubstMode := 0;
     IF NOT xPause THEN
-        IF n <= START + Pause + 1 THEN
+        IF n <= START + Pause + 2 THEN
             rGood := LREAL_TO_REAL(rL);
         END_IF
-        ALib(Raw := SEL(n > START + Pause + 1, 4.0 + LREAL_TO_REAL(rL) * 0.16, REAL#0.0), Sim := FALSE, TS := TsPin);
+        // NEW-1.0.12 begin: the second copy is not in an older library
+        IF n = START + Pause + 1 AND Spoil = 14 THEN
+            pFlag := ADR(ALib.xGapOl2);
+            pFlag^ := TRUE;
+            nHit := nHit + 1;
+        END_IF
+        // NEW-1.0.12 end
+        IF n = START + Pause + 1 AND Spoil = 13 THEN
+            pFlag := ADR(ALib.xGapOld);
+            pFlag^ := TRUE;
+            nHit := nHit + 1;
+        END_IF
+        ALib(Raw := SEL(n > START + Pause + 2, 4.0 + LREAL_TO_REAL(rL) * 0.16, REAL#0.0), Sim := FALSE, TS := TsPin);
     END_IF
 END_IF
 IF n MOD MAX(Every, 1) = 0 THEN
     PauseCall(C := Twin, rPv := LREAL_TO_REAL(rT), xAway := xAway, xTrk := Kase = 2 AND n > 20, xCool := Cool, rTd := Td, rTs := TsPin, xSim := Kase = 6 AND n > START); // from there on its simulated value is the 50 % that it has as output
     IF NOT xPause THEN
         r0 := Lib.Out;
-        // NEW-1.0.11 begin: these memories are not in an older library (lab/run/old-devlib.sh leaves the lines out)
-        IF n = START + Pause + 1 AND Spoil > 0 THEN
+        // NEW-1.0.11 begin: these memories are not in an older library (a script of the lab leaves the lines out)
+        IF n = START + Pause + 1 AND Spoil > 0 AND Spoil <= 12 THEN
             nHit := nHit + 1;
             pCyc := ADR(Lib.fbTs);
             IF Spoil >= 9 THEN

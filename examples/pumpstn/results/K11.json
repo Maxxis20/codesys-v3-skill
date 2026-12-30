@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "Manual while it turns backwards, then Start: the speed",
  "checks": [
   {
@@ -11,14 +11,14 @@
   }
  ],
  "log": [
-  "   226.0 s  1.201 m  start Pump01",
-  "   287.0 s  1.196 m  stop Pump01",
-  "   287.0 s  1.196 m  cleaning Pump01",
-  "   303.0 s  1.217 m  start Pump01",
-  "   306.5 s  1.222 m  stop Pump01",
-  "   312.0 s  1.229 m  alarm no pump",
-  "   506.5 s  1.489 m  start Pump01",
-  "   507.0 s  1.489 m  gone  no pump"
+  "   226.5 s  1.202 m  start Pump01",
+  "   287.5 s  1.197 m  stop Pump01",
+  "   287.5 s  1.197 m  cleaning Pump01",
+  "   303.5 s  1.218 m  start Pump01",
+  "   307.0 s  1.223 m  stop Pump01",
+  "   312.5 s  1.230 m  alarm no pump",
+  "   507.0 s  1.489 m  start Pump01",
+  "   507.5 s  1.490 m  gone  no pump"
  ],
  "verdict": "pass"
 }

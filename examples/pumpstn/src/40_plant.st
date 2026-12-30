@@ -357,7 +357,7 @@ VAR_INPUT
     DsHigh : BOOL;
     DsAge : LREAL;
     Hk : ST_Hk;
-    HoldStep : INT; // what a client can do: the flags of the steps of Pump01's cleaning written before EVERY call. 1 Backwards, 2 FlushIt; 0 = no write
+    HoldStep : INT; // what a client can do: the flags of the steps of Pump01's cleaning written before EVERY call. 1 Backwards, 2 FlushIt; 3 and 4 Backwards, and FALSE into xBusy1 or xBusy2 (the pump cleaned in the last call); 0 = no write
 END_VAR
 VAR_OUTPUT RETAIN
     T : LREAL; // kept like the clock of the plant: the station remembers days
@@ -438,10 +438,15 @@ PutFlag(ADR(Sta.P[1].fbClean.Rest._x), FALSE);
 PutFlag(ADR(Sta.P[1].fbClean.Rest.x), FALSE);
 PutFlag(ADR(Sta.P[1].fbClean.Stand._x), FALSE);
 PutFlag(ADR(Sta.P[1].fbClean.Stand.x), FALSE);
-PutFlag(ADR(Sta.P[1].fbClean.Backwards._x), HoldStep = 1);
-PutFlag(ADR(Sta.P[1].fbClean.Backwards.x), HoldStep = 1);
+PutFlag(ADR(Sta.P[1].fbClean.Backwards._x), HoldStep <> 2);
+PutFlag(ADR(Sta.P[1].fbClean.Backwards.x), HoldStep <> 2);
 PutFlag(ADR(Sta.P[1].fbClean.FlushIt._x), HoldStep = 2);
 PutFlag(ADR(Sta.P[1].fbClean.FlushIt.x), HoldStep = 2);
+IF HoldStep = 3 THEN
+    PutFlag(ADR(Sta.P[1].xBusy1), FALSE);
+ELSIF HoldStep = 4 THEN
+    PutFlag(ADR(Sta.P[1].xBusy2), FALSE);
+END_IF
 END_ACTION
 
 ACTION Look:

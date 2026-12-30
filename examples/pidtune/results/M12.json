@@ -1,6 +1,6 @@
 {
- "date": "2026-12-30 14:52",
- "library": "DevLib, 1.0.11 (Examples)",
+ "date": "2026-12-30 23:16",
+ "library": "DevLib, 1.0.13 (Examples)",
  "sources": "b4f84c4101",
  "test": "M12",
  "what": "mode button and typed values, written while the block works all the time: each one must count",
@@ -10,7 +10,7 @@
   {
    "check": "rounds",
    "expected": "100 to 1000000000.0",
-   "got": 401,
+   "got": 400,
    "ok": true
   },
   {
@@ -21,7 +21,7 @@
   }
  ],
  "notes": {
-  "rounds": 401,
+  "rounds": 400,
   "lost": "none"
  }
 }

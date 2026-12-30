@@ -1,16 +1,16 @@
 {
- "date": "2026-12-30 11:58",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-31 00:06",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "S7",
  "what": "every input of the devices, phases and the controller that is no operator's, written once: after a pass it is what it was",
  "pass": true,
- "plant_s": 160,
+ "plant_s": 162,
  "checks": [
   {
    "check": "inputs written",
    "expected": "more than 500",
-   "got": 573,
+   "got": 582,
    "ok": true
   },
   {

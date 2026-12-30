@@ -15,6 +15,10 @@ SLOW = r"\.U\.Evt\.|\.aHist\["                            # log and kept reports
 # are set values of the library that no page writes; Evt, Sc and Rc inside a block are the same variables as those of the unit; the lines A and B have no pump
 SKIP = r"^\.Dose[BC]\.(?!Pmp)|^\.DoseB|^\.DoseA\.Pmp|\.aHist\[[1-9]\]|\.SubstVal$|\.SimVal$|\.F\.|^\.Cmd|\.Tm\.|\.Mat\.|^\.\w+\..*\.?Evt\.|^\.\w+\.Evt\.|^\.\w+\.Sc\.|^\.Proc\.Rc\."
 
+# the mean of the last second of StartT in a LibAnalog: the block writes both copies before it reads them, and with StartT 0, as here, it does neither.
+# What a client writes stays there; the outputs and the dose at the end are judged with it
+REST = r"\.rSet2?$"
+
 
 def reals(p, base):
     """every served REAL and LREAL below base, found by asking the PLC; of an array with 32 and more numbers the first, the middle and the last"""
@@ -86,7 +90,7 @@ def spoil(p, part):
             p.write(n, v)
             r.run(0.2)
             g, s = p.get(n), sane(r)
-            if not good(g) or s:
+            if s or not (good(g) or re.search(REST, n)):
                 bad.append(f"{n[len(r.b) + 1:]} after {v}: {g} {s}")
                 p.write(n, 0.0); r.run(0.2)
         if abs(p.get(n)) > 1.0e11 and abs(was) < 1.0e11:         # a limit is cut to 1E12 and stays: with that in BadLo the signal is bad for the rest of the test

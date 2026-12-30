@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 12:00",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-31 00:08",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "V2",
  "what": "an ACCEPT, and a dose that was broken off with an open question, both without a batch, then RESET; the next batch has none of it in its report",
  "pass": true,

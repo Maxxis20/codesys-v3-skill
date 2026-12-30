@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "the start of one pump pulls the voltage of all down for 2 s, 1 s or 8 s after it, seen by the voltage relay or not; 38 and 60 l/s, 3 h each",
  "checks": [
   {
@@ -32,7 +32,7 @@
   {
    "check": "38 l/s, 1 s after the start of Pump03, not seen by the relay: no overflow",
    "ok": true,
-   "high": 2.232
+   "high": 2.233
   },
   {
    "check": "38 l/s, 8 s: Pump03 started at least twice",
@@ -119,21 +119,21 @@
   }
  ],
  "log": [
-  "    38.5 s  1.208 m  start Pump02",
-  "   117.0 s  1.503 m  start Pump03",
-  "   125.0 s  1.531 m  stop Pump02",
-  "   125.0 s  1.531 m  stop Pump03",
-  "   186.0 s  2.019 m  start Pump01",
-  "   216.0 s  2.151 m  start Pump02",
-  "   231.0 s  2.193 m  alarm high level",
-  "   246.0 s  2.225 m  start Pump03",
-  "   254.0 s  2.245 m  stop Pump01",
-  "   254.0 s  2.245 m  stop Pump02",
-  "   254.0 s  2.245 m  stop Pump03",
-  "   254.0 s  2.245 m  alarm Pump03 kept out",
-  "   261.0 s  2.301 m  alarm high float",
-  "   315.0 s  2.731 m  start Pump01",
-  "   321.0 s  2.764 m  alarm overflow",
+  "    39.0 s  1.212 m  start Pump02",
+  "   117.0 s  1.505 m  start Pump03",
+  "   125.0 s  1.534 m  stop Pump02",
+  "   125.0 s  1.534 m  stop Pump03",
+  "   186.0 s  2.022 m  start Pump01",
+  "   216.0 s  2.153 m  start Pump02",
+  "   231.0 s  2.195 m  alarm high level",
+  "   246.0 s  2.227 m  start Pump03",
+  "   254.0 s  2.247 m  stop Pump01",
+  "   254.0 s  2.247 m  stop Pump02",
+  "   254.0 s  2.247 m  stop Pump03",
+  "   254.0 s  2.247 m  alarm Pump03 kept out",
+  "   261.0 s  2.303 m  alarm high float",
+  "   315.0 s  2.733 m  start Pump01",
+  "   321.0 s  2.765 m  alarm overflow",
   "   345.0 s  2.756 m  start Pump02"
  ],
  "verdict": "pass"

@@ -1,73 +1,73 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "1E11 and -1E11, numbers but impossible, into the memory of the level controller and the level measurement while a pump holds the level",
  "checks": [
   {
    "check": "the controller holds the level, the speed is between its limits",
    "ok": true,
-   "speed": 89.62,
+   "speed": 89.628,
    "level": 0.9
   },
   {
    "check": "1e+11 into Pid.rI: speed as before",
    "ok": true,
-   "speed": 89.691,
-   "level": 0.901
+   "speed": 89.553,
+   "level": 0.9
   },
   {
    "check": "1e+11 into Pid.rSp: speed as before",
    "ok": true,
-   "speed": 89.57,
+   "speed": 89.656,
    "level": 0.9
   },
   {
    "check": "1e+11 into Pid.rLast: speed as before",
    "ok": true,
-   "speed": 89.503,
-   "level": 0.9
+   "speed": 89.48,
+   "level": 0.899
   },
   {
    "check": "1e+11 into Pid.rXOld: speed as before",
    "ok": true,
-   "speed": 89.653,
+   "speed": 89.65,
    "level": 0.9
   },
   {
    "check": "1e+11 into Ltx.rF: speed as before",
    "ok": true,
-   "speed": 89.642,
+   "speed": 89.572,
    "level": 0.9
   },
   {
    "check": "-1e+11 into Pid.rI: speed as before",
    "ok": true,
-   "speed": 89.671,
-   "level": 0.9
+   "speed": 89.464,
+   "level": 0.899
   },
   {
    "check": "-1e+11 into Pid.rSp: speed as before",
    "ok": true,
-   "speed": 89.523,
+   "speed": 89.607,
    "level": 0.9
   },
   {
    "check": "-1e+11 into Pid.rLast: speed as before",
    "ok": true,
-   "speed": 89.603,
+   "speed": 89.625,
    "level": 0.9
   },
   {
    "check": "-1e+11 into Pid.rXOld: speed as before",
    "ok": true,
-   "speed": 89.559,
+   "speed": 89.495,
    "level": 0.9
   },
   {
    "check": "-1e+11 into Ltx.rF: speed as before",
    "ok": true,
-   "speed": 89.55,
+   "speed": 89.635,
    "level": 0.9
   },
   {
@@ -77,9 +77,9 @@
   }
  ],
  "log": [
-  "    81.5 s  1.204 m  start Pump03",
-  "   792.5 s  0.599 m  stop Pump03",
-  "   954.5 s  1.204 m  start Pump01"
+  "    82.0 s  1.206 m  start Pump03",
+  "   795.0 s  0.599 m  stop Pump03",
+  "   957.5 s  1.206 m  start Pump01"
  ],
  "verdict": "pass"
 }

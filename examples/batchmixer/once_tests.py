@@ -318,17 +318,19 @@ def heat(r, event=None):
 
 
 def test_L3_S12(p):
-    r = Rig(p, 3, "S12", "TEMP: what a hold with the heating off for a minute costs: the agitator's feedback missing for 0.5, 0.9, 1.5 s; one reading of 96 degC")
+    r = Rig(p, 3, "S12", "TEMP: what a hold with the heating off for a minute costs: the agitator's feedback missing for 0.5, 0.9, 1.5 s; one and two readings of 96 degC")
 
     def mute(secs):
         def f():
             r.w("Pl.AgMute", True); r.run(secs); r.w("Pl.AgMute", False); r.run(1)
         return f
 
-    def hot():
-        r.w("Pl.TtAdd", 96.0 - r.g("U.Temp.T0")); r.run(0.1); r.w("Pl.TtAdd", 0.0); r.run(1)
+    def hot(secs):
+        def f():
+            r.w("Pl.TtAdd", 96.0 - r.g("U.Temp.T0")); r.run(secs); r.w("Pl.TtAdd", 0.0); r.run(1)
+        return f
     twin, _, _ = heat(r)
-    for text, f, want in (("feedback missing 0.5 s", mute(0.5), RUNNING), ("feedback missing 0.9 s", mute(0.9), RUNNING), ("feedback missing 1.5 s", mute(1.5), HELD), ("one reading of 96 degC", hot, HELD)):
+    for text, f, want in (("feedback missing 0.5 s", mute(0.5), RUNNING), ("feedback missing 0.9 s", mute(0.9), RUNNING), ("feedback missing 1.5 s", mute(1.5), HELD), ("one reading of 96 degC", hot(0.1), RUNNING), ("two readings of 96 degC", hot(0.2), HELD)):
         got, st, end = heat(r, f)
         y = [min(twin, key=lambda z: abs(z[2] - x[2])) for x in got]
         out, (hot_, cold_) = max(abs(x[0] - z[0]) for x, z in zip(got, y)), beside([x[1] for x in got], [z[1] for z in y])

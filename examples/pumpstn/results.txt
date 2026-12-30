@@ -1,6 +1,6 @@
-2026-12-30, one build, DevLib, 1.0.11 (Examples), sources c079d40543, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values and the events).
+2026-12-30, one build, DevLib, 1.0.13 (Examples), sources 045f700091, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values and the events).
 
-One station (tests.sh): 83 of 83
+One station (tests.sh): 84 of 84
   P1   pass  4 checks  dry-weather inflow of the daily curve, 4 h
   P2   pass  6 checks  impeller of the next pump blocked for good; then one that turning backwards frees
   P3   pass  9 checks  thermal switch of the running pump opens three times; then seal leak
@@ -84,6 +84,7 @@ One station (tests.sh): 83 of 83
   B25  pass  8 checks  a client writes 0 into the step timer of the cleaning again and again, while it turns backwards, and while it flushes
   B26  pass  16 checks  a client writes the flags of the steps of a cleaning before EVERY call, for 15 min: turning backwards, flushing, and flushing with a pump that runs dry
   B27  pass  4 checks  Pump01 wears, is repaired and learns its capacity again; a client writes 10 into the number of its measurements after the first ones. Then it wears again
+  B28  pass  6 checks  the cleaning is held in Backwards until its time limit, and FALSE is written before every call into ONE copy of the memory 'it cleaned in the last call': the stop between backwards and forwards stays
 
 The chain (chain.sh): 5 of 5
   F1   pass  7 checks  five dry days of the chain, all pumps healthy

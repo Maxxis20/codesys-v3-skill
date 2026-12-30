@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-31 01:45",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "72644c48cf",
+ "lib_sources_sha256": "8b82bd2d2e939106",
+ "stimulus": "the price of Bad one call later: nothing wrong, calls of 1 s, SafeOut 0, FiltT 0, beside a loop with the Bad of 1.0.11. The number of the offline model, plus or minus 0.3; fixed before the first run. On 1.0.11 all are 0",
+ "samples": [],
+ "checks": [
+  {
+   "check": "after a fault, the level moved by +0 %: -2.0 % of output",
+   "ok": true,
+   "limit": {
+    "band": -2.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 2.0,
+    "PlDn": -0.318,
+    "PlSecs": 8.0,
+    "SdUp": 0.318,
+    "SdDn": -2.0,
+    "SdSecs": 8.0,
+    "PvUp": 0.216,
+    "PvDn": -0.099,
+    "OutOld": 0.0,
+    "nWrong": 0,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "after a fault, the level moved by +5 %: -2.1 % of output",
+   "ok": true,
+   "limit": {
+    "band": -2.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 2.083,
+    "PlDn": -0.337,
+    "PlSecs": 10.0,
+    "SdUp": 0.337,
+    "SdDn": -2.083,
+    "SdSecs": 10.0,
+    "PvUp": 0.229,
+    "PvDn": -0.104,
+    "OutOld": 0.0,
+    "nWrong": 0,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "after a fault, the level moved by +20 %: -2.3 % of output",
+   "ok": true,
+   "limit": {
+    "band": -2.3
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 2.333,
+    "PlDn": -0.21,
+    "PlSecs": 14.0,
+    "SdUp": 0.21,
+    "SdDn": -2.333,
+    "SdSecs": 14.0,
+    "PvUp": 0.193,
+    "PvDn": -0.068,
+    "OutOld": 0.0,
+    "nWrong": 0,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "after a fault, the level moved by -20 %: -1.7 % of output",
+   "ok": true,
+   "limit": {
+    "band": -1.7
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 1.666,
+    "PlDn": -0.246,
+    "PlSecs": 1.0,
+    "SdUp": 0.246,
+    "SdDn": -1.666,
+    "SdSecs": 1.0,
+    "PvUp": 0.167,
+    "PvDn": -0.081,
+    "OutOld": 0.0,
+    "nWrong": 0,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  }
+ ],
+ "verdict": "pass"
+}

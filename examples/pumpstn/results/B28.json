@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
+ "stimulus": "the cleaning is held in Backwards until its time limit, and FALSE is written before every call into ONE copy of the memory 'it cleaned in the last call': the stop between backwards and forwards stays",
+ "checks": [
+  {
+   "check": "FALSE into xBusy1: written before each call of these 15 min, and the pump turned backwards until the limit",
+   "ok": true,
+   "writes": 1800,
+   "backwards_s": 130.5
+  },
+  {
+   "check": "FALSE into xBusy1: never from backwards to forwards without a stop",
+   "ok": true,
+   "times": 0
+  },
+  {
+   "check": "FALSE into xBusy1: an hour later the well is under control",
+   "ok": true,
+   "level": 0.61
+  },
+  {
+   "check": "FALSE into xBusy2: written before each call of these 15 min, and the pump turned backwards until the limit",
+   "ok": true,
+   "writes": 1800,
+   "backwards_s": 130.5
+  },
+  {
+   "check": "FALSE into xBusy2: never from backwards to forwards without a stop",
+   "ok": true,
+   "times": 0
+  },
+  {
+   "check": "FALSE into xBusy2: an hour later the well is under control",
+   "ok": true,
+   "level": 0.603
+  }
+ ],
+ "log": [
+  "     0.5 s  1.118 m  cleaning Pump01",
+  "   131.0 s  1.466 m  stop Pump01",
+  "   311.0 s  1.946 m  start Pump01",
+  "  2117.0 s  0.599 m  stop Pump01",
+  "  2344.0 s  1.205 m  start Pump01",
+  "  3307.5 s  0.599 m  stop Pump01",
+  "  3534.5 s  1.205 m  start Pump01",
+  "  4498.0 s  0.600 m  stop Pump01"
+ ],
+ "verdict": "pass"
+}

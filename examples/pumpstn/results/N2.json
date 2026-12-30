@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 10:58",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:06",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "Station 2 put to 2.20 m with its pumps off; then the link of Station 2 cut",
  "checks": [
   {
@@ -12,7 +12,7 @@
   {
    "check": "starts at 1.80 m",
    "ok": true,
-   "level": 1.801
+   "level": 1.802
   },
   {
    "check": "one pump at its lowest speed",
@@ -23,7 +23,7 @@
   {
    "check": "past its own 2.10 m it pumps as always",
    "ok": true,
-   "level": 2.114,
+   "level": 2.116,
    "running": 3
   },
   {
@@ -42,24 +42,24 @@
  ],
  "log": [
   "       6 s  Station 2  2.200 m  alarm no pump",
-  "      33 s  Station 2  2.200 m  alarm high level",
-  "      38 s  Station 1  0.951 m  alarm hold",
-  "     481 s  Station 3  1.201 m  start Pump03",
-  "     632 s  Station 3  0.596 m  stop Pump03",
-  "     676 s  Station 1  1.801 m  start Pump01",
-  "     730 s  Station 2  2.300 m  alarm high float",
-  "     924 s  Station 1  2.102 m  start Pump02",
-  "     924 s  Station 1  2.102 m  gone  hold",
-  "     929 s  Station 2  2.723 m  alarm overflow",
-  "     934 s  Station 1  2.114 m  start Pump03",
-  "     954 s  Station 1  2.115 m  alarm high level",
-  "     976 s  Station 1  2.044 m  gone  high level",
-  "    1220 s  Station 1  0.596 m  stop Pump01",
-  "    1224 s  Station 1  0.568 m  stop Pump02",
-  "    1225 s  Station 1  0.566 m  alarm hold",
-  "    1230 s  Station 1  0.545 m  stop Pump03",
-  "    1453 s  Station 1  0.545 m  alarm no data",
-  "    1573 s  Station 1  0.545 m  gone  hold"
+  "      34 s  Station 2  2.200 m  alarm high level",
+  "      39 s  Station 1  0.952 m  alarm hold",
+  "     482 s  Station 3  1.201 m  start Pump03",
+  "     633 s  Station 3  0.595 m  stop Pump03",
+  "     676 s  Station 1  1.802 m  start Pump01",
+  "     731 s  Station 2  2.300 m  alarm high float",
+  "     923 s  Station 1  2.104 m  start Pump02",
+  "     923 s  Station 1  2.104 m  gone  hold",
+  "     930 s  Station 2  2.725 m  alarm overflow",
+  "     933 s  Station 1  2.116 m  start Pump03",
+  "     953 s  Station 1  2.117 m  alarm high level",
+  "     978 s  Station 1  2.040 m  gone  high level",
+  "    1220 s  Station 1  0.592 m  stop Pump01",
+  "    1226 s  Station 1  0.564 m  stop Pump02",
+  "    1226 s  Station 1  0.562 m  alarm hold",
+  "    1230 s  Station 1  0.541 m  stop Pump03",
+  "    1454 s  Station 1  0.541 m  alarm no data",
+  "    1574 s  Station 1  0.541 m  gone  hold"
  ],
  "verdict": "pass"
 }

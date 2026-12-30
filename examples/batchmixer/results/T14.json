@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:40",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-30 23:45",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "T14",
  "what": "a whole batch LIGHT-BLEND, 600 kg; numbers and the ring of reports",
  "pass": true,
@@ -92,12 +92,12 @@
    "expected": "1 % or 0.3 kg",
    "got": [
     {
-     "1": 540.7453002929688,
+     "1": 540.745361328125,
      "2": 57.49188232421875,
      "3": 3.02716064453125
     },
     {
-     "1": 540.7453002929688,
+     "1": 540.745361328125,
      "2": 57.49188232421875,
      "3": 3.02716064453125
     },

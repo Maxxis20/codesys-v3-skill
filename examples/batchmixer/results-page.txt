@@ -1,4 +1,4 @@
-Build: DevLib, 1.0.11 (Examples), sources 8fbb1b4eaa
+Build: DevLib, 1.0.13 (Examples), sources 5795f7b8d8
 ok    until G.Pl.Quiet=TRUE 5  after 0.0 s
 ok    wait 2
 ok    click 1557 75
@@ -17,7 +17,7 @@ ok    shot img/valve-dark.png
 ok    click 175 25
 ok    wait 2
 ok    click 166 168
-ok    until G.U.Rcp.OpSel=2 3  after 0.0 s
+ok    until G.U.Rcp.OpSel=2 3  after 0.1 s
 ok    enter 246 271 600
 ok    until G.U.Rcp.OpSize=600 3  after 0.0 s
 ok    click 166 348
@@ -31,7 +31,7 @@ ok    until G.U.DoseA.Net>150 60  after 10.2 s
 ok    click 283 25
 ok    wait 2
 ok    click 125 841
-ok    until G.U.Proc.Ph.State=3 20  after 0.7 s
+ok    until G.U.Proc.Ph.State=3 20  after 0.6 s
 ok    wait 4
 ok    click 67 25
 ok    wait 2
@@ -49,7 +49,7 @@ ok    until G.V.PhAsk=4 5  after 0.0 s
 ok    wait 1
 ok    shot img/question-dark.png
 ok    click 1297 544
-ok    until G.V.nAsk=0 3  after 0.2 s
+ok    until G.V.nAsk=0 3  after 0.0 s
 ok    click 325 841
 ok    until G.U.Proc.Ph.State=1 10  after 0.7 s
 ok    wait 3
@@ -65,7 +65,7 @@ ok    wait 2
 ok    click 1557 75
 ok    wait 1
 ok    click 1522 765
-ok    until G.Clock.Warp=50 3  after 0.0 s
+ok    until G.Clock.Warp=50 3  after 0.1 s
 ok    until G.U.Proc.iS=6 200  after 8.9 s
 ok    click 1412 765
 ok    wait 1
@@ -122,7 +122,7 @@ ok    wait 2
 ok    shot img/notshut-light.png
 ok    click 1440 841
 ok    until G.U.DoseA.xOpenSeen=TRUE 3  after 0.0 s
-ok    until G.U.Full.Lvl=2 150  after 13.4 s
+ok    until G.U.Full.Lvl=2 150  after 13.3 s
 ok    wait 1
 ok    shot img/toofull-light.png
 ok    click 67 25
@@ -130,13 +130,13 @@ ok    wait 2
 ok    click 1557 75
 ok    wait 1
 ok    click 1466 190
-ok    until G.U.DoseA.AlmOpen=FALSE 10  after 0.2 s
+ok    until G.U.DoseA.AlmOpen=FALSE 10  after 0.1 s
 ok    click 1466 512
-ok    until G.U.Full.Lvl=0 10  after 0.1 s
+ok    until G.U.Full.Lvl=0 10  after 0.0 s
 ok    until G.U.Full.Alarm=TRUE 3  after 0.0 s
 ok    click 283 25
 ok    wait 2
 ok    click 1160 841
-ok    until G.U.Full.Alarm=FALSE 3  after 0.0 s
-ok    until G.V.nTop=0 3  after 0.0 s
+ok    until G.U.Full.Alarm=FALSE 3  after 0.1 s
+ok    until G.V.nTop=0 3  after 0.1 s
 all steps passed

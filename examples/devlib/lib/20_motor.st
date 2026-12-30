@@ -80,8 +80,9 @@ VAR
     fbAck : LibEdge;
     fbLoc : LibEdge;
     fbNoOn : LibDelay;
-    fbNoOff : LibDelay;
-    fbLost : LibDelay;
+    fbNoOff : LibStand; // these two count the time with the cause: a contact that chatters does not hold them off
+    fbLost : LibStand;
+    fbCame : LibDelay; // the feedback of this start stands
     fbSim : LibDelay;
     xInit : BOOL;
     xRst : BOOL;
@@ -271,11 +272,12 @@ END_IF
 xTripNew := NOT xSaf AND NOT tTripped;
 tTripped := tTripped OR NOT xSaf;
 xStale := xStale AND xFb AND xCmd;
-xSeen := xCmd AND (xSeen OR (xFb AND NOT xStale));
+fbCame(X := xCmd AND xFb AND NOT xStale, DLY := 0.3, TS := tCyc); // one call of feedback does not end the supervision of the start: it must stand for 0.3 s
+xSeen := xCmd AND (xSeen OR fbCame.Q);
 fbNoOn(X := xCmd AND NOT xSeen, DLY := MAX(tFbTime, tCyc), TS := tCyc); // from the start on, whatever an old feedback does
 xSeen := xSeen OR (fbNoOn.Q AND xFb);
-fbLost(X := xCmd AND NOT xFb AND xSeen, DLY := MAX(tFbLoss, tCyc), TS := tCyc);
-fbNoOff(X := xFb AND NOT xCmd, DLY := MAX(tFbTime, tCyc), TS := tCyc);
+fbLost(X := xCmd AND NOT xFb AND xSeen, Rst := NOT xSeen, DLY := MAX(tFbLoss, tCyc), TS := tCyc);
+fbNoOff(X := xFb AND NOT xCmd, Rst := xCmd, DLY := MAX(tFbTime, tCyc), TS := tCyc); // every command forgets it: motors that coast are started again and again
 nCode := 0;
 IF NOT xOvl THEN
     nCode := 4;
@@ -299,6 +301,9 @@ IF xRst THEN
     IF nCode = 4 OR nCode = 2 THEN
         tFaultCode := nCode; // what keeps the fault now
     ELSIF NOT (tFaultCode = 2 AND xFb) THEN
+        IF tFault THEN // the supervision starts again
+            fbNoOff(X := FALSE, Rst := TRUE, DLY := MAX(tFbTime, tCyc), TS := tCyc);
+        END_IF
         tFault := FALSE;
         tFaultCode := 0;
     END_IF

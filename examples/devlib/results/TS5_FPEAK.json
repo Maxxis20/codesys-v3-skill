@@ -1,0 +1,235 @@
+{
+ "date": "2026-12-31 01:45",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "72644c48cf",
+ "lib_sources_sha256": "8b82bd2d2e939106",
+ "stimulus": "a peak of one, two and three calls, a step, and a wire that chatters while Bad stands: what comes out, DlyHHLL 0",
+ "samples": [],
+ "checks": [
+  {
+   "check": "a peak of one call is not seen, not by HH either",
+   "ok": true,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 50.0,
+    "xHH": 0,
+    "nLate": -1,
+    "PvEnd": 50.0,
+    "nHH": -1,
+    "nPv": -1,
+    "nStart": 0,
+    "nBad": 0,
+    "xPar": 0
+   }
+  },
+  {
+   "check": "nor behind FiltT 2",
+   "ok": true,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 50.0,
+    "xHH": 0,
+    "nLate": -1,
+    "PvEnd": 50.0,
+    "nHH": -1,
+    "nPv": -1,
+    "nStart": 0,
+    "nBad": 0,
+    "xPar": 0
+   }
+  },
+  {
+   "check": "one of two calls is",
+   "ok": 1,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 100.0,
+    "xHH": 1,
+    "nLate": 1,
+    "PvEnd": 50.0,
+    "nHH": -1,
+    "nPv": -1,
+    "nStart": 0,
+    "nBad": 0,
+    "xPar": 0
+   }
+  },
+  {
+   "check": "a step comes one call later",
+   "ok": true,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 100.0,
+    "xHH": 1,
+    "nLate": 1,
+    "PvEnd": 100.0,
+    "nHH": -1,
+    "nPv": -1,
+    "nStart": 0,
+    "nBad": 0,
+    "xPar": 0
+   }
+  },
+  {
+   "check": "a wire broken for 20 calls, 100 for one, again and again: the value from before is held",
+   "ok": true,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 50.0,
+    "xHH": 0,
+    "nLate": -1,
+    "PvEnd": 50.0,
+    "nHH": -1,
+    "nPv": -1,
+    "nStart": 0,
+    "nBad": 0,
+    "xPar": 0
+   }
+  },
+  {
+   "check": "the same, 100 for two calls",
+   "ok": true,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 50.0,
+    "xHH": 0,
+    "nLate": -1,
+    "PvEnd": 50.0,
+    "nHH": -1,
+    "nPv": -1,
+    "nStart": 0,
+    "nBad": 0,
+    "xPar": 0
+   }
+  },
+  {
+   "check": "a fault, StartT 0: Bad is TRUE for 6 good calls (0.5 s and one call more)",
+   "ok": true,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 100.0,
+    "xHH": 1,
+    "nLate": 31,
+    "PvEnd": 100.0,
+    "nHH": 6,
+    "nPv": 1,
+    "nStart": 0,
+    "nBad": 6,
+    "xPar": 0
+   }
+  },
+  {
+   "check": "a fault, then really high-high, StartT 5: HH with the end of Bad, the value 5 s later",
+   "ok": true,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 100.0,
+    "xHH": 1,
+    "nLate": 80,
+    "PvEnd": 100.0,
+    "nHH": 6,
+    "nPv": 50,
+    "nStart": 50,
+    "nBad": 6,
+    "xPar": 0
+   }
+  },
+  {
+   "check": "a fault, then 100 for 3 s, StartT 5: HH, but the value never",
+   "ok": true,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 50.0,
+    "xHH": 1,
+    "nLate": -1,
+    "PvEnd": 50.0,
+    "nHH": 6,
+    "nPv": -1,
+    "nStart": 50,
+    "nBad": 6,
+    "xPar": 0
+   }
+  },
+  {
+   "check": "a fault, StartT 1E9: acts as 60 s, and ParLim shows it",
+   "ok": 1,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 100.0,
+    "xHH": 1,
+    "nLate": 630,
+    "PvEnd": 100.0,
+    "nHH": 6,
+    "nPv": 600,
+    "nStart": 600,
+    "nBad": 6,
+    "xPar": 1
+   }
+  },
+  {
+   "check": "the same, 60 s: allowed",
+   "ok": true,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 100.0,
+    "xHH": 1,
+    "nLate": 630,
+    "PvEnd": 100.0,
+    "nHH": 6,
+    "nPv": 600,
+    "nStart": 600,
+    "nBad": 6,
+    "xPar": 0
+   }
+  },
+  {
+   "check": "the same, -5: acts as 0, and ParLim shows it",
+   "ok": 1,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 100.0,
+    "xHH": 1,
+    "nLate": 31,
+    "PvEnd": 100.0,
+    "nHH": 6,
+    "nPv": 1,
+    "nStart": 0,
+    "nBad": 6,
+    "xPar": 1
+   }
+  },
+  {
+   "check": "the same, no number: the last good one, here 0, and ParLim shows it",
+   "ok": 1,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 100.0,
+    "xHH": 1,
+    "nLate": 31,
+    "PvEnd": 100.0,
+    "nHH": 6,
+    "nPv": 1,
+    "nStart": 0,
+    "nBad": 6,
+    "xPar": 1
+   }
+  },
+  {
+   "check": "a fault, then 100 for one call: neither",
+   "ok": true,
+   "seen": {
+    "Busy": 0,
+    "PvMax": 50.0,
+    "xHH": 0,
+    "nLate": -1,
+    "PvEnd": 50.0,
+    "nHH": -1,
+    "nPv": -1,
+    "nStart": 50,
+    "nBad": 6,
+    "xPar": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

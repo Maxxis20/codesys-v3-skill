@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "converters that lose their feedback with the voltage, too early or for longer; then a real fault of a drive",
  "checks": [
   {
@@ -74,10 +74,10 @@
   }
  ],
  "log": [
-  "     4.5 s  1.210 m  stop Pump03",
-  "     4.5 s  1.210 m  locked Pump03",
-  "     5.0 s  1.211 m  start Pump01",
-  "     6.5 s  1.215 m  alarm Pump03 drive"
+  "     4.5 s  1.211 m  stop Pump03",
+  "     4.5 s  1.211 m  locked Pump03",
+  "     5.0 s  1.213 m  start Pump01",
+  "     6.5 s  1.217 m  alarm Pump03 drive"
  ],
  "verdict": "pass"
 }

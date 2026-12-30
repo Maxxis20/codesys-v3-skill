@@ -1,0 +1,592 @@
+{
+ "date": "2026-12-31 01:31",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "72644c48cf",
+ "lib_sources_sha256": "8b82bd2d2e939106",
+ "stimulus": "causes that come and go, in calls of 0.1 s: the time with the cause counts, and it is forgotten when the cause has been away as long as the delay. Without a break: as before",
+ "samples": [],
+ "checks": [
+  {
+   "check": "signal out of range, without a break: after 0.5 s",
+   "ok": true,
+   "allowed_s": [
+    0.5,
+    0.5
+   ],
+   "seen": {
+    "THit": 0.5,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "signal out of range, 3 calls there, 1 away: after 0.6 s",
+   "ok": true,
+   "allowed_s": [
+    0.6,
+    0.6
+   ],
+   "seen": {
+    "THit": 0.6,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "signal out of range, 1 calls there, 1 away: after 1 s",
+   "ok": true,
+   "allowed_s": [
+    1.0,
+    1.0
+   ],
+   "seen": {
+    "THit": 1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "signal out of range, 1 calls there, 4 away: after 2.5 s",
+   "ok": true,
+   "allowed_s": [
+    2.5,
+    2.5
+   ],
+   "seen": {
+    "THit": 2.5,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "signal out of range, 2 calls there, 5 away, the length of the delay: never, in 10 min",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "above HH, without a break: after 2 s",
+   "ok": true,
+   "allowed_s": [
+    2.1,
+    2.1
+   ],
+   "seen": {
+    "THit": 2.1,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "above HH, 10 calls there, 3 away: after 2.7 s",
+   "ok": true,
+   "allowed_s": [
+    2.7,
+    2.7
+   ],
+   "seen": {
+    "THit": 2.7,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "above HH, 4 calls there, 4 away: after 4.1 s",
+   "ok": true,
+   "allowed_s": [
+    4.1,
+    4.1
+   ],
+   "seen": {
+    "THit": 4.1,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "above HH, 2 calls there, 19 away: after 21.1 s",
+   "ok": true,
+   "allowed_s": [
+    21.1,
+    21.1
+   ],
+   "seen": {
+    "THit": 21.1,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "above HH, 2 calls there, 20 away, the length of the delay: never, in 10 min",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "above H, without a break: after 5 s",
+   "ok": true,
+   "allowed_s": [
+    5.1,
+    5.1
+   ],
+   "seen": {
+    "THit": 5.1,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "above H, 10 calls there, 3 away: after 6.6 s",
+   "ok": true,
+   "allowed_s": [
+    6.6,
+    6.6
+   ],
+   "seen": {
+    "THit": 6.6,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "above H, 4 calls there, 4 away: after 9.9 s",
+   "ok": true,
+   "allowed_s": [
+    9.9,
+    9.9
+   ],
+   "seen": {
+    "THit": 9.9,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "above H, 2 calls there, 49 away: after 127.6 s",
+   "ok": true,
+   "allowed_s": [
+    127.6,
+    127.6
+   ],
+   "seen": {
+    "THit": 127.6,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "above H, 2 calls there, 50 away, the length of the delay: never, in 10 min",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "below LL, without a break: after 2 s",
+   "ok": true,
+   "allowed_s": [
+    2.1,
+    2.1
+   ],
+   "seen": {
+    "THit": 2.1,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "below LL, 10 calls there, 3 away: after 2.7 s",
+   "ok": true,
+   "allowed_s": [
+    2.7,
+    2.7
+   ],
+   "seen": {
+    "THit": 2.7,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "below LL, 4 calls there, 4 away: after 4.1 s",
+   "ok": true,
+   "allowed_s": [
+    4.1,
+    4.1
+   ],
+   "seen": {
+    "THit": 4.1,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "below LL, 2 calls there, 19 away: after 21.1 s",
+   "ok": true,
+   "allowed_s": [
+    21.1,
+    21.1
+   ],
+   "seen": {
+    "THit": 21.1,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "below LL, 2 calls there, 20 away, the length of the delay: never, in 10 min",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "below L, without a break: after 5 s",
+   "ok": true,
+   "allowed_s": [
+    5.1,
+    5.1
+   ],
+   "seen": {
+    "THit": 5.1,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "below L, 10 calls there, 3 away: after 6.6 s",
+   "ok": true,
+   "allowed_s": [
+    6.6,
+    6.6
+   ],
+   "seen": {
+    "THit": 6.6,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "below L, 4 calls there, 4 away: after 9.9 s",
+   "ok": true,
+   "allowed_s": [
+    9.9,
+    9.9
+   ],
+   "seen": {
+    "THit": 9.9,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "below L, 2 calls there, 49 away: after 127.6 s",
+   "ok": true,
+   "allowed_s": [
+    127.6,
+    127.6
+   ],
+   "seen": {
+    "THit": 127.6,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "below L, 2 calls there, 50 away, the length of the delay: never, in 10 min",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, running feedback lost, without a break: after 1 s",
+   "ok": true,
+   "allowed_s": [
+    1.0,
+    1.0
+   ],
+   "seen": {
+    "THit": 1.0,
+    "Code": 3,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, running feedback lost, 3 calls there, 1 away: after 1.3 s",
+   "ok": true,
+   "allowed_s": [
+    1.3,
+    1.3
+   ],
+   "seen": {
+    "THit": 1.3,
+    "Code": 3,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, running feedback lost, 1 calls there, 1 away: after 2 s",
+   "ok": true,
+   "allowed_s": [
+    2.0,
+    2.0
+   ],
+   "seen": {
+    "THit": 2.0,
+    "Code": 3,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, running feedback lost, 1 calls there, 4 away: after 5 s",
+   "ok": true,
+   "allowed_s": [
+    5.0,
+    5.0
+   ],
+   "seen": {
+    "THit": 5.0,
+    "Code": 3,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, running feedback lost, 2 calls there, 10 away, the length of the delay: never, in 10 min",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, feedback without a command, without a break: after 5 s",
+   "ok": true,
+   "allowed_s": [
+    5.0,
+    5.0
+   ],
+   "seen": {
+    "THit": 5.0,
+    "Code": 2,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, feedback without a command, 3 calls there, 1 away: after 6.6 s",
+   "ok": true,
+   "allowed_s": [
+    6.6,
+    6.6
+   ],
+   "seen": {
+    "THit": 6.6,
+    "Code": 2,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, feedback without a command, 1 calls there, 1 away: after 10 s",
+   "ok": true,
+   "allowed_s": [
+    10.0,
+    10.0
+   ],
+   "seen": {
+    "THit": 10.0,
+    "Code": 2,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, feedback without a command, 1 calls there, 4 away: after 25 s",
+   "ok": true,
+   "allowed_s": [
+    25.0,
+    25.0
+   ],
+   "seen": {
+    "THit": 25.0,
+    "Code": 2,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, feedback without a command, 2 calls there, 50 away, the length of the delay: never, in 10 min",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, end position lost, without a break: after 2 s",
+   "ok": true,
+   "allowed_s": [
+    2.0,
+    2.0
+   ],
+   "seen": {
+    "THit": 2.0,
+    "Code": 4,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, end position lost, 3 calls there, 1 away: after 2.6 s",
+   "ok": true,
+   "allowed_s": [
+    2.6,
+    2.6
+   ],
+   "seen": {
+    "THit": 2.6,
+    "Code": 4,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, end position lost, 1 calls there, 1 away: after 4 s",
+   "ok": true,
+   "allowed_s": [
+    4.0,
+    4.0
+   ],
+   "seen": {
+    "THit": 4.0,
+    "Code": 4,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, end position lost, 1 calls there, 4 away: after 10 s",
+   "ok": true,
+   "allowed_s": [
+    10.0,
+    10.0
+   ],
+   "seen": {
+    "THit": 10.0,
+    "Code": 4,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, end position lost, 2 calls there, 20 away, the length of the delay: never, in 10 min",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, both end positions, without a break: after 1 s",
+   "ok": true,
+   "allowed_s": [
+    1.0,
+    1.0
+   ],
+   "seen": {
+    "THit": 1.0,
+    "Code": 3,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, both end positions, 3 calls there, 1 away: after 1.3 s",
+   "ok": true,
+   "allowed_s": [
+    1.3,
+    1.3
+   ],
+   "seen": {
+    "THit": 1.3,
+    "Code": 3,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, both end positions, 1 calls there, 1 away: after 2 s",
+   "ok": true,
+   "allowed_s": [
+    2.0,
+    2.0
+   ],
+   "seen": {
+    "THit": 2.0,
+    "Code": 3,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, both end positions, 1 calls there, 4 away: after 5 s",
+   "ok": true,
+   "allowed_s": [
+    5.0,
+    5.0
+   ],
+   "seen": {
+    "THit": 5.0,
+    "Code": 3,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, both end positions, 2 calls there, 10 away, the length of the delay: never, in 10 min",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor started and stopped every 2 s, its feedback falls 1.8 s late: no fault in 10 min",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "HH gone below its hysteresis for 3 calls: the next one takes the whole delay",
+   "ok": true,
+   "allowed_s": [
+    2.1,
+    2.1
+   ],
+   "seen": {
+    "THit": 2.1,
+    "Code": 0,
+    "nSlow": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

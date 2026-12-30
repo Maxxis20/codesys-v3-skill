@@ -1,0 +1,165 @@
+{
+ "date": "2026-12-31 01:31",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "72644c48cf",
+ "lib_sources_sha256": "8b82bd2d2e939106",
+ "stimulus": "ONE call of the running feedback, or of the end position, does not end the supervision of the start or of the travel",
+ "samples": [],
+ "checks": [
+  {
+   "check": "motor, no feedback: fault 1 after 5 s",
+   "ok": true,
+   "allowed_s": [
+    5.0,
+    5.0
+   ],
+   "seen": {
+    "THit": 5.0,
+    "Code": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, feedback for one call after 1 s, then none: fault 1 after 5 s",
+   "ok": true,
+   "allowed_s": [
+    5.0,
+    5.0
+   ],
+   "seen": {
+    "THit": 5.0,
+    "Code": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, for three calls: the same",
+   "ok": true,
+   "allowed_s": [
+    5.0,
+    5.0
+   ],
+   "seen": {
+    "THit": 5.0,
+    "Code": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, one call after 1 s, for good from 3 s on: no fault",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, for good from 4.9 s on: no fault",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, for good in the very call in which the time ends: no fault",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, one call later: fault 1",
+   "ok": true,
+   "allowed_s": [
+    5.0,
+    5.0
+   ],
+   "seen": {
+    "THit": 5.0,
+    "Code": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "motor, feedback for 1 s, then none: lost, fault 3 after 1 s",
+   "ok": true,
+   "allowed_s": [
+    3.0,
+    3.0
+   ],
+   "seen": {
+    "THit": 3.0,
+    "Code": 3,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, no end position: fault 1 after 15 s",
+   "ok": true,
+   "allowed_s": [
+    15.0,
+    15.0
+   ],
+   "seen": {
+    "THit": 15.0,
+    "Code": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, the switch closes for one call after 1 s, then never: fault 1 after 15 s",
+   "ok": true,
+   "allowed_s": [
+    15.0,
+    15.0
+   ],
+   "seen": {
+    "THit": 15.0,
+    "Code": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, one call after 1 s, for good from 8 s on: no fault",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, for good in the very call in which the time ends: no fault",
+   "ok": true,
+   "allowed_s": null,
+   "seen": {
+    "THit": -1.0,
+    "Code": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "valve, end position for 1 s, then none: left, fault 4 after 2 s",
+   "ok": true,
+   "allowed_s": [
+    4.0,
+    4.0
+   ],
+   "seen": {
+    "THit": 4.0,
+    "Code": 4,
+    "nSlow": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

@@ -7,7 +7,7 @@ END_VAR
 VAR_OUTPUT
     TS : LREAL;
     Slow : BOOL; // the given time is less than half of the real one: every delay runs too slowly
-    Gap : BOOL; // calls are missing before this one. The real time counts, TS ends at 1 s. TRUE in every call of a block whose given time is always too short, or that is called less than once a second
+    Gap : BOOL; // calls are missing before this one: it is late against the block's own cycle, whatever that is. The real time counts, TS ends at 1 s. TRUE in every call of a block whose given time is always too short
 END_VAR
 VAR
     tNow : TIME;
@@ -15,10 +15,14 @@ VAR
     tStep : TIME; // between the two calls before; 0 = not known
     xInit : BOOL;
 END_VAR
+VAR // behind the others: a test bench lays an image of the older ones over this block
+    tStep2 : TIME; // the second copy: a long time written into one of them hides no pause
+END_VAR
 VAR_TEMP // read once: a client can write the variables above at any moment
     tDiff : TIME;
     tOvr : REAL;
     tReal : LREAL;
+    tUsed : TIME;
 END_VAR
 tOvr := OVR;
 IF NOT LibNum(ADR(tOvr)) THEN
@@ -31,9 +35,14 @@ IF xInit THEN
     tDiff := tNow - tOld;
     tReal := TIME_TO_LREAL(tDiff) / 1000.0;
 END_IF
+tUsed := MIN(tStep, tStep2);
+IF tUsed = T#0S THEN
+    tUsed := MAX(tStep, tStep2);
+END_IF
 Slow := tOvr >= 0.001 AND tOvr < 0.5 * tReal;
-Gap := Slow OR (tOvr < 0.001 AND (tDiff > T#1S OR (tDiff > T#50MS AND tStep > T#0S AND tDiff / 3 > tStep))); // measured: more than three times the step before
+Gap := Slow OR (tOvr < 0.001 AND tDiff > T#50MS AND tUsed > T#0S AND tDiff / 3 > tUsed); // measured: more than three times the step before
 tStep := tDiff;
+tStep2 := tDiff;
 IF NOT xInit THEN
     TS := 0.0;
 ELSIF tOvr >= 0.001 THEN
@@ -79,6 +88,69 @@ ELSIF tEt < tDly THEN
 END_IF
 xOld := xNow;
 ET := tEt;
+Q := xNow AND tEt >= tDly - 0.0005;
+END_FUNCTION_BLOCK
+
+// The same for a cause that chatters: the seconds WITH the cause are counted. They stand still while it is away and are forgotten when it has been away as long
+// as the delay itself, without a break. A cause without a break: as LibDelay, to the call. Rst: forgotten at once. Q only while the cause is there.
+FUNCTION_BLOCK INTERNAL LibStand
+VAR_INPUT
+    X : BOOL;
+    Rst : BOOL;
+    DLY : LREAL;
+    TS : LREAL;
+END_VAR
+VAR_OUTPUT
+    Q : BOOL;
+    ET : LREAL; // s with the cause
+END_VAR
+VAR
+    Away : LREAL; // s without it
+    xOn : BOOL; // it counts: the first call with the cause was before
+END_VAR
+VAR_TEMP // read once: a client can write the variables above at any moment
+    tDly : LREAL;
+    tTs : LREAL;
+    tEt : LREAL;
+    tAway : LREAL;
+    xNow : BOOL;
+    xCnt : BOOL;
+END_VAR
+tDly := DLY;
+tTs := TS;
+tEt := ET;
+tAway := Away;
+xNow := X;
+IF NOT LibNumL(ADR(tDly)) OR NOT LibNumL(ADR(tTs)) THEN
+    RETURN;
+END_IF
+xCnt := xOn AND NOT Rst;
+IF NOT xCnt OR NOT LibNumL(ADR(tEt)) OR_ELSE tEt < 0.0 THEN // memory that is no time: the delay starts again
+    tEt := 0.0;
+    xCnt := FALSE;
+END_IF
+IF NOT LibNumL(ADR(tAway)) OR_ELSE tAway < 0.0 THEN
+    tAway := 0.0;
+END_IF
+IF xNow THEN
+    tAway := 0.0;
+    IF xCnt AND tEt < tDly THEN
+        tEt := tEt + tTs;
+    END_IF
+    xCnt := TRUE;
+ELSIF xCnt THEN
+    tAway := tAway + tTs;
+    IF tAway >= tDly - 0.0005 THEN
+        tEt := 0.0;
+        tAway := 0.0;
+        xCnt := FALSE;
+    END_IF
+ELSE
+    tAway := 0.0;
+END_IF
+xOn := xCnt;
+ET := tEt;
+Away := tAway;
 Q := xNow AND tEt >= tDly - 0.0005;
 END_FUNCTION_BLOCK
 

@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 12:04",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-31 00:12",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "P4",
  "what": "power loss in the caustic step of a cleaning; the controller is off for 700 s; set values",
  "pass": true,
@@ -24,8 +24,8 @@
   },
   {
    "check": "its time kept",
-   "expected": "204.5 +- 1",
-   "got": 204.5,
+   "expected": "204.4 +- 1",
+   "got": 204.4,
    "ok": true
   },
   {
@@ -46,8 +46,8 @@
    "check": "time without the controller counts for the cleaning and for the contact",
    "expected": "> 700 s",
    "got": [
-    -10000741.0,
-    741.2
+    -10000748.0,
+    748.2
    ],
    "ok": true
   },

@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "a client writes the flags of the steps of a cleaning before EVERY call, for 15 min: turning backwards, flushing, and flushing with a pump that runs dry",
  "checks": [
   {
@@ -27,7 +27,7 @@
   {
    "check": "held in Backwards: an hour later the well is under control",
    "ok": true,
-   "level": 0.711
+   "level": 0.679
   },
   {
    "check": "held in FlushIt: the flags were written before each call of these 15 min",
@@ -52,7 +52,7 @@
   {
    "check": "held in FlushIt: an hour later the well is under control",
    "ok": true,
-   "level": 1.055
+   "level": 1.075
   },
   {
    "check": "held in FlushIt, dry: the flags were written before each call of these 15 min",
@@ -82,33 +82,33 @@
   {
    "check": "held in FlushIt, dry: an hour later the well is under control",
    "ok": true,
-   "level": 0.72
+   "level": 0.723
   }
  ],
  "log": [
-  "     0.5 s  1.117 m  cleaning Pump01",
-  "   141.0 s  0.853 m  stop Pump01",
-  "   141.0 s  0.853 m  alarm Pump01 dry run",
-  "   146.5 s  0.867 m  alarm no pump",
-  "   640.0 s  2.183 m  alarm high level",
-  "   684.0 s  2.301 m  alarm high float",
-  "   741.0 s  2.453 m  gone  Pump01 dry run",
-  "   741.5 s  2.454 m  start Pump01",
-  "   741.5 s  2.454 m  gone  no pump",
-  "   760.0 s  2.449 m  stop Pump01",
-  "   760.0 s  2.449 m  alarm Pump01 dry run",
-  "   765.5 s  2.464 m  alarm no pump",
-  "   864.5 s  2.724 m  alarm overflow",
+  "     0.5 s  1.118 m  cleaning Pump01",
+  "   141.0 s  0.854 m  stop Pump01",
+  "   141.0 s  0.854 m  alarm Pump01 dry run",
+  "   146.5 s  0.869 m  alarm no pump",
+  "   639.5 s  2.183 m  alarm high level",
+  "   683.5 s  2.301 m  alarm high float",
+  "   741.0 s  2.454 m  gone  Pump01 dry run",
+  "   741.5 s  2.455 m  start Pump01",
+  "   741.5 s  2.455 m  gone  no pump",
+  "   760.0 s  2.450 m  stop Pump01",
+  "   760.0 s  2.450 m  alarm Pump01 dry run",
+  "   765.5 s  2.465 m  alarm no pump",
+  "   864.0 s  2.724 m  alarm overflow",
   "  1360.0 s  2.749 m  gone  Pump01 dry run",
   "  1360.5 s  2.749 m  start Pump01",
   "  1360.5 s  2.749 m  gone  no pump",
   "  1444.0 s  2.567 m  gone  overflow",
   "  1590.5 s  2.249 m  gone  high float",
-  "  1685.0 s  2.048 m  gone  high level",
+  "  1685.5 s  2.047 m  gone  high level",
   "  2402.5 s  0.597 m  stop Pump01",
-  "  2629.5 s  1.203 m  start Pump01",
-  "  3589.5 s  0.599 m  stop Pump01",
-  "  3816.0 s  1.203 m  start Pump01"
+  "  2630.0 s  1.204 m  start Pump01",
+  "  3593.0 s  0.599 m  stop Pump01",
+  "  3820.0 s  1.204 m  start Pump01"
  ],
  "verdict": "pass"
 }

@@ -3,11 +3,13 @@
 // Priority: TrkOn (TrkVal) > Forced (bad PV in Auto or Cas) > Man (OpOut) > Cas (SpExt) > Auto (OpSp).
 // Bumpless: the first cycle in control sets I from the present output; OpOut follows the output whenever Man does not set it; leaving
 // Cas copies Sp to OpSp. Anti-windup: no integration while the output is at a limit and the error pushes on.
+// PvStart: the measurement is not to be trusted yet (Starting of LibAnalog). A controller that would begin keeps its output until it is over, one that works goes on.
 // RETAIN: operator mode, set value, manual output, parameters. After a restart Auto starts from output 0 or the tracked value.
 FUNCTION_BLOCK LibPid
 VAR_INPUT
     Pv : REAL;
     PvBad : BOOL;
+    PvStart : BOOL; // the measurement is starting: Starting of the LibAnalog in front
     SpExt : REAL; // the master's set value (Cas)
     TrkOn : BOOL;
     TrkVal : REAL;
@@ -130,6 +132,7 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     rTgt : REAL;
     rStep : REAL;
     xWait : BOOL; // PID is asked for, and three good values in a row are not there yet
+    tStart : BOOL;
     xBegin : BOOL; // PID begins in this call
     tLast : REAL; // output of the last call
     tOut1 : REAL;
@@ -389,7 +392,8 @@ END_IF
 xSimOld := tSim;
 xSimOl2 := tSim;
 xBegin := nMode >= 2 AND NOT tTrkOn AND NOT xBad AND NOT xWas;
-xWait := xBegin AND NOT (LibNum(ADR(tPv1)) AND LibNum(ADR(tPv2)));
+tStart := PvStart AND NOT tSim;
+xWait := xBegin AND (tStart OR NOT (LibNum(ADR(tPv1)) AND LibNum(ADR(tPv2))));
 xBegin := xBegin AND NOT xWait;
 xWaitOld := xWait;
 xWaitOl2 := xWait;
@@ -399,7 +403,7 @@ IF xBegin THEN
 END_IF
 rPv2 := tPv1;
 rPv1 := tPvUsed;
-IF xBad THEN
+IF xBad OR tStart THEN
     rPv1 := 1.0E30;
     rPv2 := 1.0E30;
 END_IF
@@ -438,7 +442,7 @@ ELSIF tForced THEN
         END_IF
     END_IF
 ELSIF xWait THEN
-    tU := tOut; // two calls at most, unless the measurement is bad again and again
+    tU := tOut; // while the measurement starts, and then two calls, unless it is bad again and again
 ELSIF NOT xPid THEN
     IF tOpOut < 0.0 OR tOpOut > 100.0 THEN
         tOpOut := LIMIT(0.0, tOpOut, 100.0);

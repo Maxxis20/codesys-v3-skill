@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:40",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-30 23:45",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "X11",
  "what": "batch: every device belongs to it, other recipes downloaded meanwhile, the clock set back while off, batch numbers when the clock jumps",
  "pass": true,

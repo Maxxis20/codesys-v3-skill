@@ -17,7 +17,8 @@ agent yet. Written for the skill as of 2026-12-25.
 >   service interval, simulation.
 > - `LibValve`: single solenoid, two limit switches, fail position, travel supervision, four interlocks, Manual / Auto, simulation.
 > - `LibAnalog`: 4 to 20 mA, bad signal outside 3.6 to 21 mA with hold or substitute, filter, HH / H / L / LL with hysteresis and delays,
->   suppression, simulation.
+>   suppression, simulation. The middle one of the last three readings goes into the filter. After a restart and after a bad signal it can wait
+>   some seconds, show that on an output, and start the filter from the mean of the last second; `LibPid` holds its output meanwhile.
 > - `LibPid`: Manual / Auto / Cascade, tracking, bumpless changes, set value ramp, anti-windup, safe output on a bad measurement, deviation alarm.
 > - Every interlock and `...Ok` input: 1 = healthy. Buttons act on the rising edge. A parameter that makes no sense is limited and shown.
 > - Latches, counters, start history, operator mode and parameters survive a restart of the PLC, everything else starts fresh.

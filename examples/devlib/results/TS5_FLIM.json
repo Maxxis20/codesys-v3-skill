@@ -1,0 +1,227 @@
+{
+ "date": "2026-12-31 01:45",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "72644c48cf",
+ "lib_sources_sha256": "8b82bd2d2e939106",
+ "stimulus": "one write into each memory of the filter just before Man goes to Auto; and what is not covered, shown without a limit: two wrong readings in a row, a reading wrong for 2 s at a restart",
+ "samples": [],
+ "checks": [
+  {
+   "check": "tank of the demo, 20 mA into rR1",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, 20 mA into rR2",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, 0 into rRun",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, no number into rRun",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, 0 into rRun2",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, TRUE into xGoodOld",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": 0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "shown: tank of the demo, two wrong readings just before Auto, +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 101.0
+   },
+   "seen": {
+    "Up": 0.466,
+    "Dn": -4.997,
+    "Secs": 108.299,
+    "PlUp": 0.465,
+    "PlDn": -4.996,
+    "PlSecs": 108.399,
+    "SdUp": 0.252,
+    "SdDn": -0.007,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.003,
+    "OutOld": 70.711,
+    "nWrong": 2,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "shown: tank of the demo, restart, two wrong, +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 101.0
+   },
+   "seen": {
+    "Up": 5.868,
+    "Dn": -41.219,
+    "Secs": 514.921,
+    "PlUp": 5.851,
+    "PlDn": -41.176,
+    "PlSecs": 515.321,
+    "SdUp": 0.034,
+    "SdDn": -0.072,
+    "SdSecs": 0.0,
+    "PvUp": 0.011,
+    "PvDn": -0.016,
+    "OutOld": 70.711,
+    "nWrong": 2,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "shown: tank of the demo, restart, wrong for 2 s, FiltT 30, +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 101.0
+   },
+   "seen": {
+    "Up": 9.239,
+    "Dn": -34.332,
+    "Secs": 434.017,
+    "PlUp": 9.185,
+    "PlDn": -34.306,
+    "PlSecs": 434.917,
+    "SdUp": 0.199,
+    "SdDn": -0.047,
+    "SdSecs": 0.0,
+    "PvUp": 0.016,
+    "PvDn": -0.025,
+    "OutOld": 70.711,
+    "nWrong": 20,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

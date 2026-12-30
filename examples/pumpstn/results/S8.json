@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "mains failure at 1.0 m with a pump running, back after 20 min; inflow 38 l/s",
  "checks": [
   {
@@ -47,8 +47,8 @@
   "     0.5 s  1.453 m  stop Pump03",
   "    10.5 s  1.503 m  alarm mains",
   "   122.0 s  2.068 m  start Pump01",
-  "   159.5 s  2.114 m  alarm high level",
-  "   881.0 s  2.300 m  alarm high float",
+  "   160.0 s  2.114 m  alarm high level",
+  "   880.5 s  2.300 m  alarm high float",
   "  1200.5 s  2.380 m  stop Pump01",
   "  1200.5 s  2.380 m  gone  mains",
   "  1262.5 s  2.694 m  start Pump02",

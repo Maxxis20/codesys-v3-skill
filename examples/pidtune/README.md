@@ -4,7 +4,7 @@
 proposes: the controller keeps its tuning until somebody presses Apply, and Undo puts back the values from before the last Apply.
 
 One block, `FB_Tune`, measures a loop with a relay test (Åström and Hägglund) and works out `Kp`, `Ti` and `Td`. Five loops use it here: three plant models
-with `LibPid` of the library [devlib](../devlib/README.md) (version 1.0.11), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them.
+with `LibPid` of the library [devlib](../devlib/README.md) (version 1.0.13), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them. There is no `LibAnalog` in front of the controllers here, and `PvStart` of `LibPid` is not wired.
 [PROMPT.md](PROMPT.md) says the task in a user's words.
 
 
@@ -212,6 +212,7 @@ What stays open:
 | a possible number into the result that waits (`Ku`, `Tu`) or into the kept old tuning | not recognised: Apply or Undo takes it. The pop-up shows the proposal before the click |
 | a possible number into a time or a peak of the relay during a test | a wrong half cycle; three cycles must agree, so mostly a longer test. Three written alike give a wrong result |
 | `Ti` or a gain straight into the controller | the client's own value: nobody can tell it from an operator's |
+| the same in the very call in which another of the three is typed on the page, or in which the tuner writes its result or puts the old values back | lost: `Kp`, `Ti` and `Td` are written together, from the values read at the start of that call. In every other call nothing writes them back (by reading) |
 | `Relay.High` in a test | the output changes between its two levels early |
 | `RunT` set back to 0 again and again | the time limit never comes. With a valve that sticks the relay never switches, and the output stays at one level of the relay as long as the writes go on |
 | possible numbers into all of `Settle.Out0`, `Dz`, `Hz`, `SetT`, and then `Settle.Done` | a relay around that output, and that output after the test |

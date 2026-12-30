@@ -1,10 +1,10 @@
 # pumpstn: wastewater pumping station with three pumps, and a chain of three stations
 
 One pump type, one station type, three stations in a chain with telemetry, a plant model, and operator pages in a dark and a light style. The pump, the
-level measurement and the level controller are built on the library of [devlib](../devlib/README.md), version 1.0.11 (`LibMotor`, `LibAnalog`, `LibPid`).
+level measurement and the level controller are built on the library of [devlib](../devlib/README.md), version 1.0.13 (`LibMotor`, `LibAnalog`, `LibPid`). `StartT` of `LibAnalog` stays 0 here and `Starting` is not wired: the filter begins as with DevLib 1.0.11, one call later; what that call costs in a few cases stands in a table in [devlib](../devlib/README.md).
 A project keeps the version it was made with: after an update of the library run `./build.sh new`. `./build.sh load` prints the version in use.
 
-**Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 83 of 83 tests of one station, 5 of 5 of the chain, a restart during an overflow (`results.txt`, one record a test in
+**Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 84 of 84 tests of one station, 5 of 5 of the chain, a restart during an overflow (`results.txt`, one record a test in
 `results/`, each with date, version of the library and checksum of the sources), and the pages operated by mouse in both styles (`results-page.txt`).
 **Bench only.** The low float locks the pumps in the program here. In a real station it is wired to the starters, and the float backup is a relay circuit.
 
@@ -77,7 +77,7 @@ python3 results.py table                 # results.txt from the records; stops w
 | X1, R1 to R15 | faults that other readers found in this build, in three rounds | pass |
 | K1 to K14, K15 | faults that readers found in the same station on another controller, tried here; K1 is part of the restart test, K7b of the chain | pass |
 | B1 to B10 | faults of the fifth reading, see below | pass |
-| B11 to B23, B25 to B27 | what a client can write, see below | pass |
+| B11 to B23, B25 to B28 | what a client can write, see below | pass |
 | B24 | the run feedback of a pump that turns is missing for 0.5 and 2 s, while the speed still settles: no start counted, no alarm, the speed at most 0.35 % beside the same hour without it | pass |
 | `ui.steps` | mode, manual speed, set value good and refused, faults, acknowledge, link, change of style; in both styles | pass |
 
@@ -190,8 +190,10 @@ Other agents read the blocks three times, and the faults found in another build 
 ## Known limits
 
 - **A running feedback that is missing for a moment** is no start any more (up to `LibMotor` 1.0.7 it counted one more in the display; test FLK of [devlib](../devlib/README.md)), and the level control goes on (B24). Longer than 4 s is a fault of the drive.
-- The level controller begins with the middle one of three good levels when it takes over. What that does not cover: a level that is wrong for two calls or longer, and here also ONE wrong level one or two calls before a pump starts,
-  because the filter of 1 s in front of the controller spreads it over all three. Offline model, not run in the PLC: wrong by 30 % of the span (1.2 m), 2.6 % of span is left in the middle one, 20.7 % of output before the limits of the speed, and it goes with `Ti` (600 s). After a restart the first reading has faded: no pump runs in the first 60 s. See "What it does not cover" in [devlib](../devlib/README.md).
+- **One wrong level is not seen**, not by the display, not by the controller and not by the alarms (from DevLib 1.0.13 on: `LibAnalog` passes on the middle one of the last three). The price is one call. Two wrong ones in a row are not covered, nor is a level that stays wrong:
+  see "What it does not cover" in [devlib](../devlib/README.md). The same loop in the PLC with one level 30 % of the span wrong just before the controller takes over: tests FONE and FSIDE there. After a restart no pump runs in the first 60 s.
+- **A transmitter that is doubted and comes right in the moment when the low float is down is believed again without a reset, and the low float is reported as bad** until it has been up for 10 s. The reading then slides through the band above the float, and the station takes that for a living transmitter
+  beside a hanging float. With an error of +0.5 m: seen in the PLC with the well at 0.30 m, not at 0.32 and 0.48 m, the same with DevLib 1.0.11 and with the middle one of three behind it. The reading is right at that time; a transmitter that comes and goes is doubted again at its next contradiction. Not repaired yet.
 - **A transmitter that reads too little** is found only when a float or the weir contradicts it: at 1.0 m too little the pumps start at a true 2.2 m, and
   nothing reports it until the high float lifts at 2.3 m.
 - A broken wire of the low float locks the pumps at once, but is reported as such only when the reading has moved 0.1 m (87 s at 10 l/s, longer at night).
@@ -201,7 +203,7 @@ Other agents read the blocks three times, and the faults found in another build 
 
 ## What a client can still do
 
-OPC UA shows whole blocks here, for the tests. In a plant give clients write access to set values, modes and buttons only. With write access to everything (each row that says a value comes back is tested: B14 to B21, B25 to B27):
+OPC UA shows whole blocks here, for the tests. In a plant give clients write access to set values, modes and buttons only. With write access to everything (each row that says a value comes back is tested: B14 to B21, B25 to B28):
 
 | Written | Worst case |
 |---|---|
@@ -212,7 +214,7 @@ OPC UA shows whole blocks here, for the tests. In a plant give clients write acc
 | outputs of the step charts (`fbSupply.Ok`, `OnGen`, `fbClean.Busy`, `Run`, `Rev`) | right again in the next call, and nothing of it stays: a pump in Manual runs on (B21) |
 | the step timer of the cleaning, `fbClean.ET`, again and again | the step is held, dry run is not watched, for 130 s at most; then the cleaning ends (B25). Who writes `fbLong.ET` as well holds it for longer |
 | flags of a step (`fbSupply.MainsRun._x`), one write | no step or two are active: the chart starts again, a minute without pumps, or a cleaning that ends (B23) |
-| `xBusy1` or `xBusy2` FALSE (one write is enough), just before the call in which the time limit ends a cleaning that is held in `Backwards` | the stop between backwards and forwards is skipped: the pump goes from backwards straight to forwards, the fault of point 10 (found by reading, not tested) |
+| `xBusy1` or `xBusy2` FALSE, one of the two, also before every call | nothing: the stop between backwards and forwards stays (B28; on the block before it was skipped). Both between the same two calls, just before the time limit ends a cleaning that is held in `Backwards`: the stop is skipped (by reading) |
 | flags of two steps between the same two calls, the active one FALSE and another one TRUE | not recognised, one step is active as it should be: the chart goes on from there. `fbClean.Backwards`: the pump turns backwards for the time of a cleaning, also one without a converter, and is flushed. Written again and again: for 130 s, then the pump leaves the cleaning and dry run is watched again, whatever the chart says (B26); `fbSupply.GenRun` or `MainsRun`: the pumps start before the supply has been stable for its time |
 | the number of capacity measurements, `nCap` | nothing, it is counted in each call (B27) |
 | `Fresh` of the float backup | the rest and the start limit do not count, or count, until that run of the floats ends |

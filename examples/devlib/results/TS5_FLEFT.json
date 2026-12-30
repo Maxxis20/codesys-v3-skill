@@ -1,0 +1,569 @@
+{
+ "date": "2026-12-31 01:45",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "72644c48cf",
+ "lib_sources_sha256": "8b82bd2d2e939106",
+ "stimulus": "no number LEFT in rSet and rSet2 while StartT is 0, as A4d leaves it, then StartT 5 s, then a fault; and the same written in the last second of StartT. Judged by the bits and beside a twin that nobody wrote into: Pv, PvMeas, the output, Bad, Starting, the limits. Two limits were changed after the first runs: Pv beside the twin is judged too (stricter), and a limit alarm written into in the last second may switch up to 10 calls beside the twin (wider: it was 'in the same call', missed by 5 calls and by 1)",
+ "samples": [],
+ "checks": [
+  {
+   "check": "left from before, wired, output held",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.0
+   }
+  },
+  {
+   "check": "left from before, NOT wired, output held",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.0
+   }
+  },
+  {
+   "check": "left from before, wired, SafeOut 0",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 5.754,
+    "PlDn": -0.871,
+    "PlSecs": 68.4,
+    "SdUp": 0.871,
+    "SdDn": -5.754,
+    "SdSecs": 68.4,
+    "PvUp": 1.517,
+    "PvDn": -0.058,
+    "OutOld": 0.0,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.772
+   }
+  },
+  {
+   "check": "left from before, NOT wired, SafeOut 0",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 4.833,
+    "PlDn": -43.459,
+    "PlSecs": 467.919,
+    "SdUp": 43.459,
+    "SdDn": -4.833,
+    "SdSecs": 467.919,
+    "PvUp": 0.195,
+    "PvDn": -12.262,
+    "OutOld": 0.0,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.517
+   }
+  },
+  {
+   "check": "left from before, wired, output held, the level moved by +48 %, above LimHH",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 1.781,
+    "PlDn": -0.214,
+    "PlSecs": 13.5,
+    "SdUp": 0.214,
+    "SdDn": -1.781,
+    "SdSecs": 13.5,
+    "PvUp": 0.261,
+    "PvDn": -0.014,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 258,
+    "PvOff": 0.461
+   }
+  },
+  {
+   "check": "left from before, NOT wired, output held, the level moved by +48 %, above LimHH",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 2.994,
+    "PlDn": -27.587,
+    "PlSecs": 478.92,
+    "SdUp": 27.587,
+    "SdDn": -2.994,
+    "SdSecs": 478.92,
+    "PvUp": 0.168,
+    "PvDn": -9.942,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 155,
+    "PvOff": 0.764
+   }
+  },
+  {
+   "check": "left, StartT set during the fault, wired, output held",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.0
+   }
+  },
+  {
+   "check": "left, StartT set during the fault, NOT wired, output held",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.0
+   }
+  },
+  {
+   "check": "left, StartT set during the fault, wired, SafeOut 0",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 5.754,
+    "PlDn": -0.871,
+    "PlSecs": 68.4,
+    "SdUp": 0.871,
+    "SdDn": -5.754,
+    "SdSecs": 68.4,
+    "PvUp": 1.517,
+    "PvDn": -0.058,
+    "OutOld": 0.0,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.772
+   }
+  },
+  {
+   "check": "left, StartT set during the fault, NOT wired, SafeOut 0",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 4.833,
+    "PlDn": -43.459,
+    "PlSecs": 467.919,
+    "SdUp": 43.459,
+    "SdDn": -4.833,
+    "SdSecs": 467.919,
+    "PvUp": 0.195,
+    "PvDn": -12.262,
+    "OutOld": 0.0,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.517
+   }
+  },
+  {
+   "check": "left, StartT set during the fault, wired, output held, the level moved by +48 %, above LimHH",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 1.781,
+    "PlDn": -0.214,
+    "PlSecs": 13.5,
+    "SdUp": 0.214,
+    "SdDn": -1.781,
+    "SdSecs": 13.5,
+    "PvUp": 0.261,
+    "PvDn": -0.014,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 258,
+    "PvOff": 0.461
+   }
+  },
+  {
+   "check": "left, StartT set during the fault, NOT wired, output held, the level moved by +48 %, above LimHH",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 2.994,
+    "PlDn": -27.587,
+    "PlSecs": 478.92,
+    "SdUp": 27.587,
+    "SdDn": -2.994,
+    "SdSecs": 478.92,
+    "PvUp": 0.168,
+    "PvDn": -9.942,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 155,
+    "PvOff": 0.764
+   }
+  },
+  {
+   "check": "written in the last second, wired, output held",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.0
+   }
+  },
+  {
+   "check": "written in the last second, NOT wired, output held",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.0,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.0
+   }
+  },
+  {
+   "check": "written in the last second, wired, SafeOut 0",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.022,
+    "Dn": -0.208,
+    "Secs": 0.0,
+    "PlUp": 5.754,
+    "PlDn": -0.871,
+    "PlSecs": 68.4,
+    "SdUp": 0.888,
+    "SdDn": -5.942,
+    "SdSecs": 69.8,
+    "PvUp": 1.58,
+    "PvDn": -0.056,
+    "OutOld": 0.0,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 5,
+    "PvTwin": 0.12,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.768
+   }
+  },
+  {
+   "check": "written in the last second, NOT wired, SafeOut 0",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.24,
+    "Dn": -0.0,
+    "Secs": 0.0,
+    "PlUp": 4.833,
+    "PlDn": -43.459,
+    "PlSecs": 467.919,
+    "SdUp": 43.699,
+    "SdDn": -4.833,
+    "SdSecs": 467.919,
+    "PvUp": 0.195,
+    "PvDn": -12.263,
+    "OutOld": 0.0,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.12,
+    "nStart": 50,
+    "nHH": 0,
+    "PvOff": 0.479
+   }
+  },
+  {
+   "check": "written in the last second, wired, output held, the level moved by +48 %, above LimHH",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.075,
+    "Dn": -0.007,
+    "Secs": 0.0,
+    "PlUp": 1.781,
+    "PlDn": -0.214,
+    "PlSecs": 13.5,
+    "SdUp": 0.216,
+    "SdDn": -1.781,
+    "SdSecs": 11.3,
+    "PvUp": 0.242,
+    "PvDn": -0.02,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 1,
+    "PvTwin": 0.043,
+    "nStart": 50,
+    "nHH": 258,
+    "PvOff": 0.462
+   }
+  },
+  {
+   "check": "written in the last second, NOT wired, output held, the level moved by +48 %, above LimHH",
+   "ok": true,
+   "limit": {
+    "beside the twin": 1.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.0,
+    "Secs": 0.0,
+    "PlUp": 2.994,
+    "PlDn": -27.587,
+    "PlSecs": 478.92,
+    "SdUp": 27.587,
+    "SdDn": -2.994,
+    "SdSecs": 478.92,
+    "PvUp": 0.168,
+    "PvDn": -9.942,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 1,
+    "nSlow": 0,
+    "nNoNum": 0,
+    "nDiff": 0,
+    "nLimD": 0,
+    "PvTwin": 0.043,
+    "nStart": 50,
+    "nHH": 155,
+    "PvOff": 0.764
+   }
+  }
+ ],
+ "verdict": "pass"
+}

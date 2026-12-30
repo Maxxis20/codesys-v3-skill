@@ -1,14 +1,14 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "no number, infinity, 1E9, -1E9 and -5 written into 46 values that the station remembers, all at once, twice in each run of 3 h at 20 l/s; places in lists outside of them",
  "checks": [
   {
    "check": "nan: the station pumps on, no overflow",
    "ok": true,
    "starts": 11,
-   "high": 1.222
+   "high": 1.223
   },
   {
    "check": "nan: no pump locked, no value stays no number",
@@ -24,7 +24,7 @@
    "check": "inf: the station pumps on, no overflow",
    "ok": true,
    "starts": 12,
-   "high": 1.221
+   "high": 1.223
   },
   {
    "check": "inf: no pump locked, no value stays no number",
@@ -40,7 +40,7 @@
    "check": "1000000000.0: the station pumps on, no overflow",
    "ok": true,
    "starts": 12,
-   "high": 1.222
+   "high": 1.223
   },
   {
    "check": "1000000000.0: no pump locked, no value stays no number",
@@ -56,7 +56,7 @@
    "check": "-1000000000.0: the station pumps on, no overflow",
    "ok": true,
    "starts": 12,
-   "high": 1.222
+   "high": 1.223
   },
   {
    "check": "-1000000000.0: no pump locked, no value stays no number",
@@ -72,7 +72,7 @@
    "check": "-5.0: the station pumps on, no overflow",
    "ok": true,
    "starts": 12,
-   "high": 1.222
+   "high": 1.223
   },
   {
    "check": "-5.0: no pump locked, no value stays no number",
@@ -92,25 +92,25 @@
   }
  ],
  "log": [
-  "   113.5 s  1.203 m  start Pump02",
-  "  1073.0 s  0.600 m  stop Pump02",
-  "  1299.0 s  1.202 m  start Pump01",
-  "  2258.0 s  0.600 m  stop Pump01",
-  "  2484.0 s  1.202 m  start Pump02",
-  "  3443.5 s  0.600 m  stop Pump02",
-  "  3670.0 s  1.204 m  start Pump03",
-  "  3996.0 s  0.597 m  stop Pump03",
-  "  4223.0 s  1.203 m  start Pump01",
-  "  5182.5 s  0.600 m  stop Pump01",
-  "  5408.5 s  1.202 m  start Pump02",
-  "  6368.0 s  0.599 m  stop Pump02",
-  "  6594.5 s  1.203 m  start Pump03",
-  "  6920.0 s  0.598 m  stop Pump03",
-  "  7146.5 s  1.202 m  start Pump01",
-  "  8104.5 s  0.600 m  stop Pump01",
-  "  8330.5 s  1.203 m  start Pump02",
-  "  9290.5 s  0.599 m  stop Pump02",
-  "  9517.0 s  1.203 m  start Pump03"
+  "   114.0 s  1.204 m  start Pump02",
+  "  1078.0 s  0.599 m  stop Pump02",
+  "  1305.0 s  1.204 m  start Pump01",
+  "  2270.0 s  0.599 m  stop Pump01",
+  "  2497.0 s  1.204 m  start Pump02",
+  "  3461.0 s  0.599 m  stop Pump02",
+  "  3688.0 s  1.204 m  start Pump03",
+  "  4014.5 s  0.597 m  stop Pump03",
+  "  4242.0 s  1.204 m  start Pump01",
+  "  5205.0 s  0.599 m  stop Pump01",
+  "  5431.5 s  1.203 m  start Pump02",
+  "  6392.5 s  0.599 m  stop Pump02",
+  "  6619.0 s  1.203 m  start Pump03",
+  "  6945.0 s  0.597 m  stop Pump03",
+  "  7172.5 s  1.204 m  start Pump01",
+  "  8136.0 s  0.599 m  stop Pump01",
+  "  8363.0 s  1.204 m  start Pump02",
+  "  9326.0 s  0.600 m  stop Pump02",
+  "  9552.5 s  1.204 m  start Pump03"
  ],
  "verdict": "pass"
 }

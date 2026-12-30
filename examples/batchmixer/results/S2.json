@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:58",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-31 00:06",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "S2",
  "what": "TEMP: the sensor is wrong when a new set value comes, 800 kg from 75 to 35 degC at 0.5 K/min, beside a twin",
  "pass": true,
@@ -11,7 +11,7 @@
    "check": "+3 K for one call: set value in use, above and below the twin",
    "expected": "<= 0.5 K",
    "got": [
-    0.005,
+    0.0,
     0.0
    ],
    "ok": true
@@ -20,8 +20,8 @@
    "check": "+3 K for one call: vessel above and below the twin, 10 min",
    "expected": "<= 0.5 K",
    "got": [
-    0.007,
-    -0.001
+    0.0,
+    0.0
    ],
    "ok": true
   },
@@ -35,7 +35,7 @@
    "check": "-3 K for one call: set value in use, above and below the twin",
    "expected": "<= 0.5 K",
    "got": [
-    0.005,
+    0.0,
     0.0
    ],
    "ok": true
@@ -44,8 +44,8 @@
    "check": "-3 K for one call: vessel above and below the twin, 10 min",
    "expected": "<= 0.5 K",
    "got": [
-    0.007,
-    0.0
+    0.0,
+    -0.0
    ],
    "ok": true
   },
@@ -59,7 +59,7 @@
    "check": "+10 K for one call: set value in use, above and below the twin",
    "expected": "<= 0.5 K",
    "got": [
-    0.005,
+    0.0,
     0.0
    ],
    "ok": true
@@ -68,8 +68,8 @@
    "check": "+10 K for one call: vessel above and below the twin, 10 min",
    "expected": "<= 0.5 K",
    "got": [
-    0.006,
-    -0.002
+    0.0,
+    0.0
    ],
    "ok": true
   },
@@ -83,7 +83,7 @@
    "check": "-10 K for one call: set value in use, above and below the twin",
    "expected": "<= 0.5 K",
    "got": [
-    0.005,
+    0.0,
     0.0
    ],
    "ok": true
@@ -92,8 +92,8 @@
    "check": "-10 K for one call: vessel above and below the twin, 10 min",
    "expected": "<= 0.5 K",
    "got": [
-    0.009,
-    0.0
+    0.0,
+    -0.0
    ],
    "ok": true
   },
@@ -155,7 +155,7 @@
    "check": "+10 K for 2 s: set value in use, above and below the twin",
    "expected": "<= 0.5 K",
    "got": [
-    0.013,
+    0.014,
     0.0
    ],
    "ok": true
@@ -164,8 +164,8 @@
    "check": "+10 K for 2 s: vessel above and below the twin, 10 min",
    "expected": "<= 0.5 K",
    "got": [
-    0.037,
-    -0.043
+    0.038,
+    -0.042
    ],
    "ok": true
   },
@@ -203,7 +203,7 @@
    "check": "+3 K for 10 s: set value in use, above and below the twin",
    "expected": "<= 0.5 K",
    "got": [
-    0.037,
+    0.038,
     0.0
    ],
    "ok": true
@@ -212,7 +212,7 @@
    "check": "+3 K for 10 s: vessel above and below the twin, 10 min",
    "expected": "<= 0.5 K",
    "got": [
-    0.067,
+    0.069,
     -0.133
    ],
    "ok": true
@@ -260,8 +260,8 @@
    "check": "+10 K for 10 s: vessel above and below the twin, 10 min",
    "expected": "<= 0.5 K",
    "got": [
-    0.164,
-    -0.21
+    0.165,
+    -0.209
    ],
    "ok": true
   },

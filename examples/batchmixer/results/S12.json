@@ -1,9 +1,9 @@
 {
- "date": "2026-12-30 11:58",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-31 00:06",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "S12",
- "what": "TEMP: what a hold with the heating off for a minute costs: the agitator's feedback missing for 0.5, 0.9, 1.5 s; one reading of 96 degC",
+ "what": "TEMP: what a hold with the heating off for a minute costs: the agitator's feedback missing for 0.5, 0.9, 1.5 s; one and two readings of 96 degC",
  "pass": true,
  "plant_s": 3150,
  "checks": [
@@ -49,27 +49,43 @@
    "check": "feedback missing 1.5 s, restarted after 60 s: output, s with more than 1 %, vessel above and below the twin",
    "expected": "measured; it works again, less than 6 K off",
    "got": [
-    57.718,
-    2070,
-    0.56,
+    57.713,
+    2060,
+    0.559,
     -4.443
    ],
    "ok": true
   },
   {
    "check": "one reading of 96 degC: state",
+   "expected": "1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "one reading of 96 degC: output, vessel above and below the twin",
+   "expected": "<= 1 % and 0.3 K",
+   "got": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "two readings of 96 degC: state",
    "expected": "3",
    "got": 3,
    "ok": true
   },
   {
-   "check": "one reading of 96 degC, restarted after 60 s: output, s with more than 1 %, vessel above and below the twin",
+   "check": "two readings of 96 degC, restarted after 60 s: output, s with more than 1 %, vessel above and below the twin",
    "expected": "measured; it works again, less than 6 K off",
    "got": [
-    56.898,
+    56.887,
     1940,
-    0.448,
-    -4.138
+    0.449,
+    -4.137
    ],
    "ok": true
   }

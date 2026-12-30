@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:34",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-30 23:38",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "N1",
  "what": "by hand 30 s from a line that gives nothing: the dose follows the operator's answer, the raw tank its own level; the same with STOP",
  "pass": true,
@@ -22,7 +22,7 @@
   {
    "check": "the scale is wrong: used by the total, 210.8 kg have left the tank",
    "expected": "210.804 +- 6",
-   "got": 210.693,
+   "got": 210.687,
    "ok": true
   },
   {

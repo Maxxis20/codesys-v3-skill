@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:34",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-30 23:38",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "N5",
  "what": "STOP and ABORT in the coarse feed in the moment the scale fails, and 1 s later: broken wire, no number, restless",
  "pass": true,
@@ -28,7 +28,7 @@
   {
    "check": "WtBreak, command 4, 0 s: used by the total, 94.6 kg have left the tank",
    "expected": "94.5994 +- 6",
-   "got": 94.512,
+   "got": 94.508,
    "ok": true
   },
   {
@@ -58,7 +58,7 @@
   {
    "check": "WtBreak, command 4, 1 s: used by the total, 96.5 kg have left the tank",
    "expected": "96.4544 +- 6",
-   "got": 96.382,
+   "got": 96.378,
    "ok": true
   },
   {
@@ -88,7 +88,7 @@
   {
    "check": "WtBreak, command 5, 0 s: used by the total, 94.9 kg have left the tank",
    "expected": "94.8615 +- 6",
-   "got": 94.77,
+   "got": 94.765,
    "ok": true
   },
   {
@@ -118,7 +118,7 @@
   {
    "check": "WtBreak, command 5, 1 s: used by the total, 96.5 kg have left the tank",
    "expected": "96.4584 +- 6",
-   "got": 96.385,
+   "got": 96.382,
    "ok": true
   },
   {
@@ -148,7 +148,7 @@
   {
    "check": "WtNaN, command 4, 0 s: used by the total, 94.9 kg have left the tank",
    "expected": "94.9276 +- 6",
-   "got": 94.836,
+   "got": 94.831,
    "ok": true
   },
   {
@@ -178,7 +178,7 @@
   {
    "check": "WtNaN, command 4, 1 s: used by the total, 96.6 kg have left the tank",
    "expected": "96.6419 +- 6",
-   "got": 96.569,
+   "got": 96.565,
    "ok": true
   },
   {
@@ -208,7 +208,7 @@
   {
    "check": "WtNaN, command 5, 0 s: used by the total, 94.6 kg have left the tank",
    "expected": "94.6342 +- 6",
-   "got": 94.542,
+   "got": 94.538,
    "ok": true
   },
   {
@@ -238,7 +238,7 @@
   {
    "check": "WtNaN, command 5, 1 s: used by the total, 96.6 kg have left the tank",
    "expected": "96.6045 +- 6",
-   "got": 96.532,
+   "got": 96.528,
    "ok": true
   },
   {
@@ -268,7 +268,7 @@
   {
    "check": "restless, command 4, 0 s: used by the total, 94.8 kg have left the tank",
    "expected": "94.7872 +- 6",
-   "got": 94.695,
+   "got": 94.69,
    "ok": true
   },
   {
@@ -298,7 +298,7 @@
   {
    "check": "restless, command 4, 1 s: used by the total, 98.3 kg have left the tank",
    "expected": "98.3032 +- 6",
-   "got": 98.211,
+   "got": 98.207,
    "ok": true
   },
   {
@@ -328,7 +328,7 @@
   {
    "check": "restless, command 5, 0 s: used by the total, 94.6 kg have left the tank",
    "expected": "94.6029 +- 6",
-   "got": 94.511,
+   "got": 94.506,
    "ok": true
   },
   {
@@ -358,7 +358,7 @@
   {
    "check": "restless, command 5, 1 s: used by the total, 98.4 kg have left the tank",
    "expected": "98.4122 +- 6",
-   "got": 98.321,
+   "got": 98.316,
    "ok": true
   },
   {

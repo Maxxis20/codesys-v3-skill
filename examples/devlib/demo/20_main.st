@@ -75,6 +75,7 @@ IF NOT Kept.LT01 THEN
     LT01.LimLL := 10.0;
     LT01.Hyst := 1.0;
     LT01.FiltT := 2.0;
+    LT01.StartT := 5.0;
     Kept.LT01 := TRUE;
 END_IF
 IF NOT Kept.XV01 THEN
@@ -238,6 +239,15 @@ Pauses.T[29]();
 Pauses.T[30]();
 Pauses.T[31]();
 Pauses.T[32]();
+Filters.T[1]();
+Filters.T[2]();
+Filters.Ch[1]();
+Filters.Ch[2]();
+Filters.Ch[3]();
+Filters.Ch[4]();
+Filters.Pk();
+Filters.Sl();
+Filters.Ms();
 TrendPv := LIC01.PvUsed;
 TrendSp := LIC01.Sp;
 TrendOut := LIC01.Out;
@@ -265,7 +275,7 @@ LT01(Raw := T01.LtMa, TS := SEL(SPEED > 1, 0.0, rTs));
 XV01(AutoCmd := RUN, ZSO := T01.Zso, ZSC := T01.Zsc, Ilk1 := NOT LT01.LL, TS := SEL(SPEED > 1, 0.0, rTs));
 P01(AutoCmd := RUN, RunFb := T01.RunFb, OvlOk := T01.OvlOk, SafIlk1 := T01.LshhOk, PrcIlk1 := NOT LT01.HH, PrcIlk2 := NOT LT01.Bad, Perm1 := SupplyOk, TS := SEL(SPEED > 1, 0.0, rTs));
 P02(TS := SEL(SPEED > 1, 0.0, rTs));
-LIC01(Pv := LT01.Pv, PvBad := LT01.Bad, TrkOn := NOT XV01.Out, TrkVal := 0.0, TS := SEL(SPEED > 1, 0.0, rTs));
+LIC01(Pv := LT01.Pv, PvBad := LT01.Bad, PvStart := LT01.Starting, TrkOn := NOT XV01.Out, TrkVal := 0.0, TS := SEL(SPEED > 1, 0.0, rTs));
 END_ACTION
 END_PROGRAM
 

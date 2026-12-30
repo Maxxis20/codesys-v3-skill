@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:38",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-30 23:43",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "Q8",
  "what": "CIP HELD with liquid inside: power loss; the same with a clock that is not known",
  "pass": true,
@@ -22,8 +22,8 @@
    "check": "short, clock known: the contact counts on",
    "expected": ">= before",
    "got": [
-    111.5,
-    114.2
+    111.4,
+    114.1
    ],
    "ok": true
   },

@@ -1,8 +1,8 @@
 {
- "date": "2026-12-30 10:41",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "ff01bd3fde",
- "lib_sources_sha256": "a52dd8aea9f0bf0e",
+ "date": "2026-12-31 01:31",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "72644c48cf",
+ "lib_sources_sha256": "8b82bd2d2e939106",
  "stimulus": "4000 written into the four copies of the integral in Auto, one in each call, 0.2 s after a jump of the measurement of 1 %, or of 10 % (output at its limit), Td 10 and 0: the integral comes back without the derivative in it",
  "samples": [],
  "checks": [

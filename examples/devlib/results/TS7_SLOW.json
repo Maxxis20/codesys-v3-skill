@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-31 01:31",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "72644c48cf",
+ "lib_sources_sha256": "8b82bd2d2e939106",
+ "stimulus": "the D part in a slow task, on a ramp for which it is -3 %: a call that comes some milliseconds late is no pause. Above 1 s the block calculates with 1 s (shown)",
+ "samples": [],
+ "checks": [
+  {
+   "check": "a call every 500 ms, 5 ms early or late, TS 0",
+   "ok": true,
+   "seen": {
+    "DMean": -2.994,
+    "DMin": -2.999,
+    "DMax": -2.985,
+    "nGap": 0
+   }
+  },
+  {
+   "check": "a call every 900 ms, 5 ms early or late, TS 0",
+   "ok": true,
+   "seen": {
+    "DMean": -3.0,
+    "DMin": -3.0,
+    "DMax": -3.0,
+    "nGap": 0
+   }
+  },
+  {
+   "check": "a call every 1000 ms, 5 ms early or late, TS 0",
+   "ok": true,
+   "seen": {
+    "DMean": -3.005,
+    "DMin": -3.008,
+    "DMax": -3.002,
+    "nGap": 0
+   }
+  },
+  {
+   "check": "a call every 1000 ms, 5 ms early or late, TS 1",
+   "ok": true,
+   "seen": {
+    "DMean": -3.0,
+    "DMin": -3.005,
+    "DMax": -2.996,
+    "nGap": 0
+   }
+  },
+  {
+   "check": "shown: a call every 2000 ms, 5 ms early or late, TS 0",
+   "ok": true,
+   "seen": {
+    "DMean": -6.0,
+    "DMin": -6.005,
+    "DMax": -5.997,
+    "nGap": 0
+   }
+  },
+  {
+   "check": "shown: a call every 5000 ms, 5 ms early or late, TS 0",
+   "ok": true,
+   "seen": {
+    "DMean": -15.0,
+    "DMin": -15.005,
+    "DMax": -14.997,
+    "nGap": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

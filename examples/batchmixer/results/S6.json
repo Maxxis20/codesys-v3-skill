@@ -1,11 +1,11 @@
 {
- "date": "2026-12-30 11:58",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-31 00:06",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "S6",
  "what": "Ct.Sim and Tr.Sim written TRUE in a cleaning: the steps take as long as without",
  "pass": true,
- "plant_s": 2269,
+ "plant_s": 2271,
  "checks": [
   {
    "check": "COMPLETE",
@@ -58,8 +58,8 @@
   },
   {
    "check": "step end: begins at",
-   "expected": "2269.1 +- 10",
-   "got": 2269.1,
+   "expected": "2271.1 +- 10",
+   "got": 2271.1,
    "ok": true
   },
   {

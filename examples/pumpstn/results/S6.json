@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "4 h of the daily curve; then over midnight",
  "checks": [
   {
@@ -13,10 +13,10 @@
    "check": "totals of the day frozen at midnight",
    "ok": true,
    "yesterday": {
-    "M3": 60.21,
-    "Kwh": 5.84,
-    "InM3": 63.71,
-    "RunH": 0.6,
+    "M3": 60.42,
+    "Kwh": 5.86,
+    "InM3": 63.42,
+    "RunH": 0.61,
     "Starts": 9
    }
   },
@@ -26,24 +26,24 @@
   }
  ],
  "log": [
-  "   251.0 s  1.201 m  start Pump03",
-  "   437.0 s  0.598 m  stop Pump03",
-  "   939.5 s  1.201 m  start Pump01",
-  "  1206.0 s  0.598 m  stop Pump01",
-  "  1708.5 s  1.201 m  start Pump02",
-  "  1975.0 s  0.598 m  stop Pump02",
-  "  2477.5 s  1.201 m  start Pump03",
-  "  2664.0 s  0.596 m  stop Pump03",
-  "  3168.5 s  1.201 m  start Pump01",
-  "  3435.5 s  0.598 m  stop Pump01",
-  "  4006.0 s  1.201 m  start Pump02",
-  "  4249.0 s  0.598 m  stop Pump02",
-  "  4852.0 s  1.201 m  start Pump03",
-  "  5028.0 s  0.597 m  stop Pump03",
-  "  5632.5 s  1.201 m  start Pump01",
-  "  5875.5 s  0.598 m  stop Pump01",
-  "  6478.5 s  1.201 m  start Pump02",
-  "  6721.5 s  0.598 m  stop Pump02"
+  "   251.5 s  1.202 m  start Pump03",
+  "   438.5 s  0.595 m  stop Pump03",
+  "   944.0 s  1.201 m  start Pump01",
+  "  1211.5 s  0.597 m  stop Pump01",
+  "  1715.5 s  1.202 m  start Pump02",
+  "  1983.0 s  0.597 m  stop Pump02",
+  "  2486.5 s  1.201 m  start Pump03",
+  "  2673.5 s  0.595 m  stop Pump03",
+  "  3179.5 s  1.202 m  start Pump01",
+  "  3447.0 s  0.597 m  stop Pump01",
+  "  4021.0 s  1.202 m  start Pump02",
+  "  4265.0 s  0.597 m  stop Pump02",
+  "  4870.0 s  1.202 m  start Pump03",
+  "  5047.0 s  0.594 m  stop Pump03",
+  "  5654.5 s  1.201 m  start Pump01",
+  "  5898.0 s  0.597 m  stop Pump01",
+  "  6502.0 s  1.201 m  start Pump02",
+  "  6746.0 s  0.596 m  stop Pump02"
  ],
  "verdict": "pass"
 }

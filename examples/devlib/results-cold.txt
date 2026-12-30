@@ -1,4 +1,4 @@
-2026-12-30 10:44, DevLib, 1.0.11 (Examples), sources ff01bd3fde, soft PLC Control Win V3 x64
-   cycles since the download 47
+2026-12-31 01:35, DevLib, 1.0.13 (Examples), sources 72644c48cf, soft PLC Control Win V3 x64
+   cycles since the download 80
 test_cold                                1.4 s  PASS
 1 of 1 passed

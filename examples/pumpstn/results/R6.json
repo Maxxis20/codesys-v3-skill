@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "transmitter frozen at 2.2 m, overflow",
  "checks": [
   {
@@ -14,17 +14,17 @@
   }
  ],
  "log": [
-  "    38.5 s  1.208 m  start Pump03",
-  "   117.5 s  1.504 m  start Pump01",
-  "   246.0 s  1.803 m  start Pump02",
-  "   429.5 s  2.159 m  alarm high level",
-  "   504.5 s  2.300 m  alarm high float",
-  "   546.0 s  2.378 m  alarm storm",
-  "   724.0 s  2.704 m  stop Pump03",
-  "   724.0 s  2.704 m  gone  high level",
-  "   724.0 s  2.704 m  alarm transmitter",
-  "   724.0 s  2.704 m  gone  storm",
-  "   732.0 s  2.718 m  alarm overflow"
+  "    39.0 s  1.212 m  start Pump03",
+  "   117.0 s  1.505 m  start Pump01",
+  "   245.5 s  1.803 m  start Pump02",
+  "   429.5 s  2.160 m  alarm high level",
+  "   504.0 s  2.301 m  alarm high float",
+  "   545.5 s  2.378 m  alarm storm",
+  "   723.5 s  2.704 m  stop Pump03",
+  "   723.5 s  2.704 m  gone  high level",
+  "   723.5 s  2.704 m  alarm transmitter",
+  "   723.5 s  2.704 m  gone  storm",
+  "   731.5 s  2.719 m  alarm overflow"
  ],
  "verdict": "pass"
 }

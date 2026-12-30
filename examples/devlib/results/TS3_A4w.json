@@ -1,8 +1,8 @@
 {
- "date": "2026-12-30 10:41",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "ff01bd3fde",
- "lib_sources_sha256": "a52dd8aea9f0bf0e",
+ "date": "2026-12-31 01:31",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "72644c48cf",
+ "lib_sources_sha256": "8b82bd2d2e939106",
  "stimulus": "not called for 1, 5 and 60 s while the plant moves, then Man to Auto or the end of tracking: as a twin that is called in every cycle; and what a block does that is always called too late",
  "samples": [],
  "checks": [
@@ -413,13 +413,13 @@
     "Up": 0.0,
     "Dn": -0.001,
     "Secs": 0.0,
-    "PlUp": 0.0,
-    "PlDn": -9.63,
-    "PlSecs": 26.1,
+    "PlUp": 4.952,
+    "PlDn": -0.495,
+    "PlSecs": 14.0,
     "PvUp": 0.0,
     "PvDn": -0.002,
     "Moved": 1.289,
-    "nHeld": 3,
+    "nHeld": 1,
     "nSkip": 0,
     "nHit": 0,
     "StepOut": 0.0,
@@ -427,7 +427,7 @@
    }
   },
   {
-   "check": "held: LibAnalog, 5 s without a call, one good call, then the signal breaks, disturbance +40 %",
+   "check": "held: LibAnalog, 5 s without a call, two good calls, then the signal breaks, disturbance +40 %",
    "ok": true,
    "seen": {
     "Up": 0.754,
@@ -443,11 +443,11 @@
     "nSkip": 50,
     "nHit": 0,
     "StepOut": 0.0,
-    "HeldErr": 0.0
+    "HeldErr": -0.061
    }
   },
   {
-   "check": "held: LibAnalog, 5 s without a call, one good call, then the signal breaks, disturbance -40 %",
+   "check": "held: LibAnalog, 5 s without a call, two good calls, then the signal breaks, disturbance -40 %",
    "ok": true,
    "seen": {
     "Up": 0.0,
@@ -463,7 +463,47 @@
     "nSkip": 50,
     "nHit": 0,
     "StepOut": 0.0,
-    "HeldErr": 0.0
+    "HeldErr": 0.061
+   }
+  },
+  {
+   "check": "held: the same, TRUE into copy 1 of its memory 'calls were missing before'",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": -0.061
+   }
+  },
+  {
+   "check": "held: the same, TRUE into copy 2 of its memory 'calls were missing before'",
+   "ok": true,
+   "seen": {
+    "Up": 0.754,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.245,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "PvUp": 0.087,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 3,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": 0.0,
+    "HeldErr": -0.061
    }
   },
   {
@@ -551,8 +591,8 @@
    "ok": true,
    "seen": {
     "Up": 7.186,
-    "Dn": -2.423,
-    "Secs": 26.6,
+    "Dn": -2.426,
+    "Secs": 26.5,
     "PlUp": 0.0,
     "PlDn": -29.656,
     "PlSecs": 4.0,
@@ -570,9 +610,9 @@
    "check": "auto: 5 s without a call, in Auto before and after, Td 10, disturbance -40 %: the first step is that of the P part",
    "ok": true,
    "seen": {
-    "Up": 2.423,
+    "Up": 2.426,
     "Dn": -7.186,
-    "Secs": 26.6,
+    "Secs": 26.5,
     "PlUp": 29.656,
     "PlDn": 0.0,
     "PlSecs": 4.0,

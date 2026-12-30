@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "all pumps lose their feedback: 1 s apart; with one feedback that hangs; again and again",
  "checks": [
   {
@@ -34,15 +34,15 @@
   }
  ],
  "log": [
-  "     1.5 s  2.271 m  stop Pump01",
-  "     1.5 s  2.271 m  stop Pump02",
-  "     1.5 s  2.271 m  stop Pump03",
-  "     1.5 s  2.271 m  alarm supply dip",
-  "     4.5 s  2.301 m  alarm high float",
-  "     7.0 s  2.326 m  locked Pump02",
-  "     9.0 s  2.346 m  alarm Pump02 drive",
-  "    54.5 s  2.777 m  alarm overflow",
-  "    62.5 s  2.803 m  start Pump01",
+  "     1.5 s  2.274 m  stop Pump01",
+  "     1.5 s  2.274 m  stop Pump02",
+  "     1.5 s  2.274 m  stop Pump03",
+  "     1.5 s  2.274 m  alarm supply dip",
+  "     4.5 s  2.304 m  alarm high float",
+  "     7.0 s  2.329 m  locked Pump02",
+  "     9.0 s  2.349 m  alarm Pump02 drive",
+  "    54.5 s  2.779 m  alarm overflow",
+  "    62.5 s  2.804 m  start Pump01",
   "    92.5 s  2.779 m  start Pump03"
  ],
  "verdict": "pass"

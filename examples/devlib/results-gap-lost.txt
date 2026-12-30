@@ -1,0 +1,54 @@
+DevLib, 1.0.13 (Examples), soft PLC Control Win V3 x64: the four runs of gap.sh before the complete one in results-gap.txt.
+Seven tests gave no result, each time the OPC UA connection: the server did not answer in time (six; in run 2 test 1 never got a connection and has no line), or it refused the first write because the session was not active (run 1, test 2, 0.0 s; the script printed that as FAIL). No check of a block failed, and every test that ran to its end passed.
+Run 1, 2026-12-30 19:19: the library without the upper bound of StartT and without the last change; run 2, 20:34: without the last change (LibAnalog compares the second copy of the mean only when it is a number). Runs 3, 22:52, and 4, 00:15: the library as it is.
+--- 1
+   P: 5512 writes, the calls fill 9.5 of 10 ms; calls gone wrong: none; by pin {}
+   the output stood at 40, no error; now 40.0
+test_1_controller                       46.9 s  PASS
+test_2_measurement                       0.0 s  FAIL  G.A.Raw: BadSessionNotActivated
+OPC UA connection was already gone at the end: BadSessionIdInvalid The session id is not valid.(BadSessionIdInvalid)
+   B: 7040 writes, the calls fill 10.2 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.9 s  PASS
+   M: 6552 writes, the calls fill 9.5 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.7 s  PASS
+   V: 6352 writes, the calls fill 10.0 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            46.0 s  PASS
+   K, W: 3432 presses of a button, lost: 0 ; the calls fill 6.8 of 10 ms
+test_6_buttons                          46.7 s  PASS
+5 of 6 passed
+--- 2
+   A: 6784 writes, the calls fill 10.7 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      46.8 s  PASS
+   B: 8448 writes, the calls fill 10.3 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.7 s  PASS
+test_4_motor                            43.1 s  ERROR asyncua.ua.uaerrors._base.UaError: Failed to send request to OPC UA server
+   V: 7984 writes, the calls fill 10.6 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            45.9 s  PASS
+   K, W: 1492 presses of a button, lost: 0 ; the calls fill 6.8 of 10 ms
+test_6_buttons                          46.9 s  PASS
+4 of 6 passed
+--- 3
+   P: 6344 writes, the calls fill 10.0 of 10 ms; calls gone wrong: none; by pin {}
+   the output stood at 40, no error; now 40.0
+test_1_controller                       46.5 s  PASS
+test_2_measurement                       9.3 s  ERROR asyncua.ua.uaerrors._base.UaError: Failed to send request to OPC UA server
+   B: 7832 writes, the calls fill 10.0 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.6 s  PASS
+test_4_motor                             6.0 s  ERROR asyncua.ua.uaerrors._base.UaError: Failed to send request to OPC UA server
+   V: 7360 writes, the calls fill 9.9 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            46.0 s  PASS
+   K, W: 3600 presses of a button, lost: 0 ; the calls fill 7.0 of 10 ms
+test_6_buttons                          46.7 s  PASS
+4 of 6 passed
+--- 4
+test_1_controller                        6.4 s  ERROR asyncua.ua.uaerrors._base.UaError: Failed to send request to OPC UA server
+test_2_measurement                       6.4 s  ERROR asyncua.ua.uaerrors._base.UaError: Failed to send request to OPC UA server
+   B: 7744 writes, the calls fill 9.7 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.8 s  PASS
+   M: 7200 writes, the calls fill 9.8 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.7 s  PASS
+   V: 7128 writes, the calls fill 10.2 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            45.9 s  PASS
+   K, W: 3640 presses of a button, lost: 0 ; the calls fill 6.9 of 10 ms
+test_6_buttons                          46.7 s  PASS
+4 of 6 passed

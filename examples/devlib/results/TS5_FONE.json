@@ -1,0 +1,419 @@
+{
+ "date": "2026-12-31 01:45",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "72644c48cf",
+ "lib_sources_sha256": "8b82bd2d2e939106",
+ "stimulus": "ONE reading 30 % of the span wrong, at a restart in Auto and just before Man goes to Auto, with the filter of the example in front: as without it",
+ "samples": [],
+ "checks": [
+  {
+   "check": "tank of the demo, restart, the first reading +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.002,
+    "Secs": 0.0,
+    "PlUp": 5.575,
+    "PlDn": -39.849,
+    "PlSecs": 509.122,
+    "SdUp": 39.848,
+    "SdDn": -5.575,
+    "SdSecs": 509.122,
+    "PvUp": 0.244,
+    "PvDn": -15.841,
+    "OutOld": 70.711,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, restart, the first reading -30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 54.12,
+    "PlDn": -5.424,
+    "PlSecs": 495.221,
+    "SdUp": 5.424,
+    "SdDn": -54.12,
+    "SdSecs": 495.221,
+    "PvUp": 15.207,
+    "PvDn": -0.262,
+    "OutOld": 70.711,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, restart, the second reading +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.002,
+    "Secs": 0.0,
+    "PlUp": 0.266,
+    "PlDn": -2.613,
+    "PlSecs": 64.2,
+    "SdUp": 2.611,
+    "SdDn": -0.266,
+    "SdSecs": 64.2,
+    "PvUp": 0.012,
+    "PvDn": -0.756,
+    "OutOld": 70.711,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, restart, the second reading -30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.001,
+    "Dn": -0.0,
+    "Secs": 0.0,
+    "PlUp": 2.751,
+    "PlDn": -0.296,
+    "PlSecs": 69.5,
+    "SdUp": 0.296,
+    "SdDn": -2.75,
+    "SdSecs": 69.5,
+    "PvUp": 0.781,
+    "PvDn": -0.013,
+    "OutOld": 70.711,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, two calls before Auto +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.237,
+    "PlDn": -2.56,
+    "PlSecs": 74.999,
+    "SdUp": 2.56,
+    "SdDn": -0.237,
+    "SdSecs": 74.999,
+    "PvUp": 0.012,
+    "PvDn": -0.693,
+    "OutOld": 70.711,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, two calls before Auto -30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 2.56,
+    "PlDn": -0.235,
+    "PlSecs": 75.499,
+    "SdUp": 0.235,
+    "SdDn": -2.56,
+    "SdSecs": 75.499,
+    "PvUp": 0.689,
+    "PvDn": -0.012,
+    "OutOld": 70.711,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, one call before Auto +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.237,
+    "PlDn": -2.558,
+    "PlSecs": 74.999,
+    "SdUp": 2.558,
+    "SdDn": -0.237,
+    "SdSecs": 74.999,
+    "PvUp": 0.012,
+    "PvDn": -0.692,
+    "OutOld": 70.711,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, one call before Auto -30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 2.558,
+    "PlDn": -0.235,
+    "PlSecs": 75.499,
+    "SdUp": 0.235,
+    "SdDn": -2.558,
+    "SdSecs": 75.499,
+    "PvUp": 0.689,
+    "PvDn": -0.012,
+    "OutOld": 70.711,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "well of pumpstn, restart, the first reading +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.001,
+    "Dn": -0.017,
+    "Secs": 0.0,
+    "PlUp": 7.999,
+    "PlDn": -5.913,
+    "PlSecs": 1978.364,
+    "SdUp": 5.914,
+    "SdDn": -7.998,
+    "SdSecs": 1978.164,
+    "PvUp": 0.0,
+    "PvDn": -13.659,
+    "OutOld": 89.584,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "well of pumpstn, restart, the first reading -30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 15.998,
+    "PlDn": -5.725,
+    "PlSecs": 1989.561,
+    "SdUp": 5.725,
+    "SdDn": -15.998,
+    "SdSecs": 1989.561,
+    "PvUp": 16.101,
+    "PvDn": -0.0,
+    "OutOld": 89.584,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "well of pumpstn, restart, the second reading +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.001,
+    "Dn": -0.017,
+    "Secs": 0.0,
+    "PlUp": 1.182,
+    "PlDn": -5.745,
+    "PlSecs": 440.218,
+    "SdUp": 5.746,
+    "SdDn": -1.181,
+    "SdSecs": 439.418,
+    "PvUp": 0.0,
+    "PvDn": -2.103,
+    "OutOld": 89.584,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "well of pumpstn, restart, the second reading -30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.008,
+    "Dn": -0.001,
+    "Secs": 0.0,
+    "PlUp": 15.881,
+    "PlDn": -1.198,
+    "PlSecs": 359.413,
+    "SdUp": 1.198,
+    "SdDn": -15.874,
+    "SdSecs": 359.213,
+    "PvUp": 2.173,
+    "PvDn": -0.0,
+    "OutOld": 89.584,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "well of pumpstn, two calls before Auto +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 1.182,
+    "PlDn": -5.588,
+    "PlSecs": 409.016,
+    "SdUp": 5.588,
+    "SdDn": -1.182,
+    "SdSecs": 409.016,
+    "PvUp": 0.0,
+    "PvDn": -2.116,
+    "OutOld": 89.588,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "well of pumpstn, two calls before Auto -30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.0,
+    "Secs": 0.0,
+    "PlUp": 10.415,
+    "PlDn": -1.184,
+    "PlSecs": 365.713,
+    "SdUp": 1.184,
+    "SdDn": -10.415,
+    "SdSecs": 365.713,
+    "PvUp": 2.16,
+    "PvDn": -0.0,
+    "OutOld": 89.588,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "well of pumpstn, one call before Auto +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 1.182,
+    "PlDn": -5.588,
+    "PlSecs": 408.916,
+    "SdUp": 5.588,
+    "SdDn": -1.182,
+    "SdSecs": 408.916,
+    "PvUp": 0.0,
+    "PvDn": -2.115,
+    "OutOld": 89.588,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "well of pumpstn, one call before Auto -30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": -0.0,
+    "Secs": 0.0,
+    "PlUp": 10.415,
+    "PlDn": -1.184,
+    "PlSecs": 365.613,
+    "SdUp": 1.184,
+    "SdDn": -10.415,
+    "SdSecs": 365.613,
+    "PvUp": 2.16,
+    "PvDn": -0.0,
+    "OutOld": 89.588,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "vessel of batchmixer, one call before Auto +30 %",
+   "ok": true,
+   "limit": {
+    "beside the twin": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": -0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": -0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.0,
+    "OutOld": 52.896,
+    "nWrong": 1,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

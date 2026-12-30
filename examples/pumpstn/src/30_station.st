@@ -416,7 +416,7 @@ Ltx.Supp := FALSE;
 Ltx.SubstMode := 0;
 Ltx.DlyHHLL := 2.0;
 rMa := tIo.LtMa; // LibAnalog refuses a NaN by itself: bad signal
-Ltx(Raw := rMa, RawLo := 4.0, RawHi := 20.0, EuLo := C.lt_lo, EuHi := C.lt_hi, Unit := 'm', BadLo := C.lt_bad_lo_ma, BadHi := C.lt_bad_hi_ma, BadDly := C.alm_lt_delay, FiltT := 1.0,
+Ltx(Raw := rMa, RawLo := 4.0, RawHi := 20.0, EuLo := C.lt_lo, EuHi := C.lt_hi, Unit := 'm', BadLo := C.lt_bad_lo_ma, BadHi := C.lt_bad_hi_ma, BadDly := C.alm_lt_delay, FiltT := 1.0, StartT := 0.0,
     LimHH := 3.9, LimH := tSet.HighL, LimL := 0.02, LimLL := 0.01, Hyst := 0.05, DlyHL := C.alm_high_delay, TS := LREAL_TO_REAL(tTS));
 tL := Ltx.Pv;
 
@@ -802,7 +802,7 @@ Pid.Sim := FALSE;
 Pid.BadAct := 1;
 Pid.SafeOut := 0.0;
 Pid.DevDly := 60.0;
-Pid(Pv := tL, PvBad := NOT tLtOk, TrkOn := tnRun = 0 OR xFull OR tHold, TrkVal := SEL(tHold AND NOT xFull, 100.0, tNMin), OpSp := rSetL, Kp := tSet.Kp * (C.lt_hi - C.lt_lo) / 100.0,
+Pid(Pv := tL, PvBad := NOT tLtOk, PvStart := FALSE, TrkOn := tnRun = 0 OR xFull OR tHold, TrkVal := SEL(tHold AND NOT xFull, 100.0, tNMin), OpSp := rSetL, Kp := tSet.Kp * (C.lt_hi - C.lt_lo) / 100.0,
     Ti := tSet.Ti, Td := 0.0, Dir := TRUE, PvLo := C.lt_lo, PvHi := C.lt_hi, SpLo := 0.3, SpHi := 3.0, SpRate := 0.0, OutLo := tNMin, OutHi := 100.0, DevLim := 100.0, TS := LREAL_TO_REAL(tTS));
 tSpeed := Pid.Out;
 cFull := tSpeed >= 99.5;

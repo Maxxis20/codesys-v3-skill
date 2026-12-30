@@ -261,7 +261,7 @@ nStand := SEL(ABS(T0 - rStand) < 0.001, 0, LIMIT(0, nStand, 2) + 1);
 xFree := Ctl AND NOT xUnload AND (xFree OR (xAim AND nStand >= 3));
 xAim := Ctl AND (Ph.State = 1 OR Ph.State = 4);
 tFree := SEL(Ctl AND Ph.State = 1 AND NOT xFree, 0.0, MIN(tFree + Tm.TS, 1000.0));
-Tic(Pv := T0, PvBad := Tt.Bad, SpExt := SpU, TrkOn := NOT xFree, TrkVal := SEL(Seq.nStep = 2, 50.0 + LIMIT(-40.0, F_Num(Tic.Kp, 0.0) * (SpU - rStand), 40.0), 50.0), TS := Tm.TS); // soak: from 50, no heating and no cooling
+Tic(Pv := T0, PvBad := Tt.Bad, PvStart := FALSE, SpExt := SpU, TrkOn := NOT xFree, TrkVal := SEL(Seq.nStep = 2, 50.0 + LIMIT(-40.0, F_Num(Tic.Kp, 0.0) * (SpU - rStand), 40.0), 50.0), TS := Tm.TS); // soak: from 50, no heating and no cooling
 U := (Tic.Out - 50.0) * 2.0;
 rHeat := LIMIT(0.0, (U - 5.0) / 0.95, 100.0);
 rCool := LIMIT(0.0, (-U - 5.0) / 0.95, 100.0);

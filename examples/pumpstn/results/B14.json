@@ -1,26 +1,26 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "README, 'What a client can still do': each row that says a value comes back",
  "checks": [
   {
    "check": "L, a wrong but possible number: right again",
    "ok": true,
-   "was": 1.179,
-   "now": 1.177
+   "was": 1.181,
+   "now": 1.18
   },
   {
    "check": "Flow, a wrong but possible number: right again",
    "ok": true,
-   "was": 34.732,
-   "now": 34.851
+   "was": 34.817,
+   "now": 34.987
   },
   {
    "check": "Press, a wrong but possible number: right again",
    "ok": true,
-   "was": 199.282,
-   "now": 199.271
+   "was": 199.289,
+   "now": 199.278
   },
   {
    "check": "Speed, a wrong but possible number: right again",
@@ -31,8 +31,8 @@
   {
    "check": "Inflow, a wrong but possible number: right again",
    "ok": true,
-   "was": 20.211,
-   "now": 20.211
+   "was": 20.387,
+   "now": 20.387
   },
   {
    "check": "P[1].Cur, a wrong but possible number: right again",
@@ -79,15 +79,15 @@
   }
  ],
  "log": [
-  "   113.5 s  1.203 m  start Pump02",
-  "   156.0 s  1.153 m  alarm Pump01 seal",
-  "   167.0 s  1.133 m  gone  Pump01 seal",
-  "   167.5 s  1.134 m  stop Pump02",
-  "   167.5 s  1.134 m  locked Pump02",
-  "   168.0 s  1.136 m  start Pump03",
-  "   169.5 s  1.140 m  alarm Pump02 thermal trip",
-  "   217.5 s  1.072 m  gone  Pump02 thermal trip",
-  "   219.5 s  1.068 m  alarm Pump02 thermal lockout"
+  "   114.0 s  1.204 m  start Pump02",
+  "   156.5 s  1.154 m  alarm Pump01 seal",
+  "   167.5 s  1.134 m  gone  Pump01 seal",
+  "   168.0 s  1.136 m  stop Pump02",
+  "   168.0 s  1.136 m  locked Pump02",
+  "   168.5 s  1.137 m  start Pump03",
+  "   170.0 s  1.141 m  alarm Pump02 thermal trip",
+  "   218.0 s  1.074 m  gone  Pump02 thermal trip",
+  "   220.0 s  1.070 m  alarm Pump02 thermal lockout"
  ],
  "verdict": "pass"
 }

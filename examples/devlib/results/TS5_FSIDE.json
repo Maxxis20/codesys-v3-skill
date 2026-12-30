@@ -1,0 +1,161 @@
+{
+ "date": "2026-12-31 01:45",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "72644c48cf",
+ "lib_sources_sha256": "8b82bd2d2e939106",
+ "stimulus": "nothing wrong: each loop of the examples behind LibAnalog beside the same loop behind the plain filter of 1.0.11, 2000 s after a real change. Limits from an offline model, set before the first run",
+ "samples": [],
+ "checks": [
+  {
+   "check": "tank of the demo, noise 0 %",
+   "ok": true,
+   "limit": {
+    "Sd": 0.1,
+    "Pv": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.01,
+    "PlDn": -0.002,
+    "PlSecs": 0.0,
+    "SdUp": 0.002,
+    "SdDn": -0.01,
+    "SdSecs": 0.0,
+    "PvUp": 0.003,
+    "PvDn": -0.0,
+    "OutOld": 70.711,
+    "nWrong": 0,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "tank of the demo, noise 0.5 %",
+   "ok": true,
+   "limit": {
+    "Sd": 0.5,
+    "Pv": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.161,
+    "PlDn": -0.163,
+    "PlSecs": 0.0,
+    "SdUp": 0.163,
+    "SdDn": -0.161,
+    "SdSecs": 0.0,
+    "PvUp": 0.009,
+    "PvDn": -0.004,
+    "OutOld": 70.828,
+    "nWrong": 0,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "well of pumpstn, noise 0 %",
+   "ok": true,
+   "limit": {
+    "Sd": 0.1,
+    "Pv": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.005,
+    "PlDn": -0.001,
+    "PlSecs": 0.0,
+    "SdUp": 0.001,
+    "SdDn": -0.005,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.0,
+    "OutOld": 89.584,
+    "nWrong": 0,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "well of pumpstn, noise 0.5 %",
+   "ok": true,
+   "limit": {
+    "Sd": 2.0,
+    "Pv": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 1.049,
+    "PlDn": -0.999,
+    "PlSecs": 0.2,
+    "SdUp": 0.999,
+    "SdDn": -1.049,
+    "SdSecs": 0.2,
+    "PvUp": 0.01,
+    "PvDn": -0.007,
+    "OutOld": 90.3,
+    "nWrong": 0,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "vessel of batchmixer, noise 0 %",
+   "ok": true,
+   "limit": {
+    "Sd": 0.1,
+    "Pv": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.013,
+    "PlDn": -0.011,
+    "PlSecs": 0.0,
+    "SdUp": 0.011,
+    "SdDn": -0.013,
+    "SdSecs": 0.0,
+    "PvUp": 0.001,
+    "PvDn": -0.001,
+    "OutOld": 52.896,
+    "nWrong": 0,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  },
+  {
+   "check": "vessel of batchmixer, noise 0.05 %",
+   "ok": true,
+   "limit": {
+    "Sd": 3.0,
+    "Pv": 0.1
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 1.506,
+    "PlDn": -1.465,
+    "PlSecs": 51.8,
+    "SdUp": 1.465,
+    "SdDn": -1.506,
+    "SdSecs": 51.8,
+    "PvUp": 0.009,
+    "PvDn": -0.002,
+    "OutOld": 52.58,
+    "nWrong": 0,
+    "nHit": 0,
+    "nSlow": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

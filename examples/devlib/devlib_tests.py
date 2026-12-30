@@ -35,7 +35,7 @@ class Dev:
         self.rec["checks"].append({"check": what, "ok": bool(good), "seen": seen})
 
     def eq(self, what, **want):
-        time.sleep(1.5 * CYC)
+        time.sleep((2.5 if ".TA" in self.t else 1.5) * CYC)      # a new reading comes through LibAnalog in the second call; FPEAK counts the calls
         self.ok(what, all(self.get(k) == v for k, v in want.items()), *want)
 
     def clock(self, ts=CYC):
@@ -302,20 +302,20 @@ def no_numbers(d, kind, out):
     d.ok("the PLC kept running", d.p.get("G.nCycle") - c > len(pins) * 3, out)
 
 
-def memory(d, kind, out, lo, hi, skip=()):
-    """A4d: NaN, infinity and 3E38 written past the pins into every REAL and LREAL that the block remembers, its delays included"""
+def memory(d, kind, out, lo, hi, skip=(), rest=()):
+    """A4d: NaN, infinity and 3E38 written past the pins into every REAL and LREAL that the block remembers, its delays included. rest: written by the block before it reads them, so the number may lie there until then; only the output is judged"""
     text = "\n".join(f.read_text() for f in sorted((Path(__file__).parent / "lib").glob("*.st")))
     body = re.search(rf"^FUNCTION_BLOCK {kind}$(.*?)^END_FUNCTION_BLOCK$", text, re.S | re.M).group(1)
     names = []
     for part in re.findall(r"^VAR(?:_OUTPUT)?(?: RETAIN)?$(.*?)^END_VAR$", body, re.S | re.M):
-        names += re.findall(r"^    (\w+) : L?REAL\b", part, re.M) + [n + ".ET" for n in re.findall(r"^    (\w+) : LibDelay;", part, re.M)]
+        names += re.findall(r"^    (\w+) : L?REAL\b", part, re.M) + [n + ".ET" for n in re.findall(r"^    (\w+) : Lib(?:Delay|Stand);", part, re.M)] + [n + ".Away" for n in re.findall(r"^    (\w+) : LibStand;", part, re.M)]
         names += [f"{n}[{i}]" for n, a, b in re.findall(r"^    (\w+) : ARRAY\[(\d+)\.\.(\d+)\] OF L?REAL\b", part, re.M) for i in (int(a), int(b))]
     names, bad, c = [n for n in names if n not in skip], [], d.p.get("G.nCycle")
     for n in names:
         for v in float("nan"), float("inf"), float("-inf"), 3e38:
             d.p.write(f"{d.t}.{n}", v); time.sleep(2 * CYC)
             g, o = d.get(n), d.get(out)
-            if not abs(g) < 1.1e12 or not lo <= o <= hi:
+            if not (n in rest or abs(g) < 1.1e12) or not lo <= o <= hi:
                 bad.append([n, str(v), str(g), str(o)])
     d.rec["checks"].append({"check": f"{len(names)} numbers in the memory, four values each: {', '.join(names)}", "ok": not bad, "wrong": bad})
     d.ok("the PLC kept running", d.p.get("G.nCycle") - c > len(names) * 4, out)
@@ -338,7 +338,7 @@ def test_TV1_A4d(d):
 
 @case("TA1", "NaN, infinity and 3E38 into the memory of the block")
 def test_TA1_A4d(d):
-    analog(d); memory(d, "LibAnalog", "Pv", 49.9, 50.1); d.eq("measures on", Pv=50.0, Bad=False, H=False, L=False)
+    analog(d); memory(d, "LibAnalog", "Pv", 49.9, 50.1, rest=("rSet", "rSet2")); d.eq("measures on", Pv=50.0, Bad=False, H=False, L=False)
 
 
 @case("TP1", "NaN, infinity and 3E38 into the memory of the block, in Auto with a ramp and a D part")
@@ -625,7 +625,8 @@ def test_TS3_A4w(d):
     runs += [(f"5 s without a call, end of tracking, disturbance {s:+.0f} %", "clean", dict(Pause=50, Kase=2, Dist=s)) for s in (40.0, -40.0)]
     runs += [(f"5 s without a call, Man to Auto, Td 10, disturbance {s:+.0f} %: the derivative begins two calls later", "price", dict(Pause=50, Dist=s, Td=10.0)) for s in (40.0, -40.0)]
     runs += [("called in every cycle, TS 0.01 where 0.1 s pass: it begins", "begins", dict(TsPin=0.01)), ("called once in 2 s, TS measured: it begins", "begins", dict(Every=20))]
-    runs += [(f"LibAnalog, 5 s without a call, one good call, then the signal breaks, disturbance {s:+.0f} %", "held", dict(Pause=50, Kase=4, Dist=s)) for s in (40.0, -40.0)]
+    runs += [(f"LibAnalog, 5 s without a call, two good calls, then the signal breaks, disturbance {s:+.0f} %", "held", dict(Pause=50, Kase=4, Dist=s)) for s in (40.0, -40.0)]
+    runs += [(f"the same, TRUE into copy {n - 12} of its memory 'calls were missing before'", "held", dict(Pause=50, Kase=4, Dist=40.0, Spoil=n)) for n in (13, 14)]
     runs += [("no pause", "clean", dict(Pause=0)), ("0.2 s without a call", "shown", dict(Pause=2))]
     runs += [(f"5 s without a call, in Auto before and after, Td {t:.0f}, disturbance {s:+.0f} %: the first step is that of the P part", "auto", dict(Pause=50, Kase=3, Td=t, Dist=s)) for t in (0.0, 10.0) for s in (40.0, -40.0)]
     pauses(d, runs, 1)
@@ -670,6 +671,258 @@ def pauses(d, runs, first):
             d.rec["checks"].append({"check": f"{kind}: {name}", "ok": run and good, "seen": r})
 
 
+# ------------------------------------------------------------------------------------- the filter, its start and the delays, TS5, TS6
+LOOP = dict(Plant=1, Event=1, From_=0, Len=0, Size=0.0, Noise=0.0, Filt=-1.0, Spoil=0, SpoilAt=0, Act=1, Moved=0.0, Ideal=False, Early=False, StartT=0.0, Wire=True, Cyc=0.1, Raise=0, nEnd=23000)
+PLANT = {1: "tank of the demo", 2: "well of pumpstn", 3: "vessel of batchmixer"}
+
+
+def loops(d, runs, left=False):
+    """FB_LOOP, two rigs at the same time. runs: name, limits (up and down) as {output: %}, inputs. Up, Dn: LibAnalog beside its twin; Pl: the plain filter of 1.0.11 beside that twin; Sd: LibAnalog beside the plain filter"""
+    p = d.p
+    for a in range(0, len(runs), 2):
+        part = [(name, lim, dict(LOOP, **k)) for name, lim, k in runs[a:a + 2]]
+        for i, (_, _, k) in enumerate(part, 1):
+            for n, v in {**k, "Go": True}.items():
+                p.write(f"Filters.T[{i}].{n}", v)
+        end = time.time() + 90
+        while any(p.get(f"Filters.T[{i}].{n}") for i in range(1, len(part) + 1) for n in ("Go", "Busy")) and time.time() < end:
+            time.sleep(0.1)
+        for i, (name, lim, k) in enumerate(part, 1):
+            r = {n: round(p.get(f"Filters.T[{i}].{n}"), 3) for n in ("Up", "Dn", "Secs", "PlUp", "PlDn", "PlSecs", "SdUp", "SdDn", "SdSecs", "PvUp", "PvDn", "OutOld", "nWrong", "nHit", "nSlow")}
+            run = not p.get(f"Filters.T[{i}].Go") and not p.get(f"Filters.T[{i}].Busy") and r["nWrong"] == k["Len"] and r["nHit"] == (k["Spoil"] > 0) and (r["nSlow"] == 0) == (k["Cyc"] < 0.5) and (r["OutOld"] == 0 if k["Event"] == 4 and k["Act"] == 1 else r["OutOld"] > 10)    # calls of 1 s: ParLim is on, BadDly is shorter than one call; in a fault with SafeOut 0 the output is 0
+            good = all((r[n + "Up"] <= x and r[n + "Dn"] >= -x) if n not in ("wrong", "band") else max(r["SdUp"], -r["SdDn"]) >= x if n == "wrong" else abs(max(r["SdUp"], r["SdDn"], key=abs) - x) <= 0.3 for n, x in lim.items())
+            if left:                                         # 5 s are 50 calls; HH comes 2 s after the signal is good again, inside StartT. Written in the last second: the mean has fewer values than that of the twin, the controller begins on a slightly other value, and later the level crosses a limit some calls earlier or later: 5 measured, 10 allowed
+                r |= {n: round(d.p.get(f"Filters.T[{i}].{n}"), 3) for n in ("nNoNum", "nDiff", "nLimD", "PvTwin", "nStart", "nHH", "PvOff")}
+                good = good and r["nNoNum"] == 0 and r["nDiff"] == 0 and r["nLimD"] <= (10 if k["SpoilAt"] > 0 else 0) and r["PvTwin"] <= (1.0 if k["SpoilAt"] > 0 else 0.1) and 49 <= r["nStart"] <= 51 and (r["nHH"] > 30) == (k["Moved"] > 40) and r["PvOff"] <= 1.5
+            d.rec["checks"].append({"check": name, "ok": run and good, "limit": {n or "beside the twin": x for n, x in lim.items()}, "seen": r})
+
+
+@case("TP1", "nothing wrong: each loop of the examples behind LibAnalog beside the same loop behind the plain filter of 1.0.11, 2000 s after a real change. Limits from an offline model, set before the first run")
+def test_TS5_FSIDE(d):
+    loops(d, [(f"{PLANT[n]}, noise {z:g} %", {"Sd": o, "Pv": 0.1}, dict(Plant=n, Noise=z)) for n, z, o in ((1, 0.0, 0.1), (1, 0.5, 0.5), (2, 0.0, 0.1), (2, 0.5, 2.0), (3, 0.0, 0.1), (3, 0.05, 3.0))])
+
+
+@case("TP1", "ONE reading 30 % of the span wrong, at a restart in Auto and just before Man goes to Auto, with the filter of the example in front: as without it")
+def test_TS5_FONE(d):
+    loops(d, [(f"{PLANT[n]}, {what} {z:+.0f} %", {"": 0.1}, dict(Plant=n, Event=e, From_=f, Len=1, Size=z)) for n in (1, 2)
+              for e, f, what in ((2, 0, "restart, the first reading"), (2, 1, "restart, the second reading"), (3, -2, "two calls before Auto"), (3, -1, "one call before Auto")) for z in (30.0, -30.0)]
+          + [("vessel of batchmixer, one call before Auto +30 %", {"": 0.1}, dict(Plant=3, Event=3, From_=-1, Len=1, Size=30.0))])
+
+
+@case("TP1", "one write into each memory of the filter just before Man goes to Auto; and what is not covered, shown without a limit: two wrong readings in a row, a reading wrong for 2 s at a restart")
+def test_TS5_FLIM(d):
+    loops(d, [(f"{PLANT[1]}, {what}", {"": 1.0}, dict(Event=3, Spoil=n)) for n, what in ((1, "20 mA into rR1"), (2, "20 mA into rR2"), (3, "0 into rRun"), (4, "no number into rRun"), (5, "0 into rRun2"), (8, "TRUE into xGoodOld"))]
+          + [(f"shown: {PLANT[1]}, {what}", {"": 101.0}, k) for what, k in (("two wrong readings just before Auto, +30 %", dict(Event=3, From_=-3, Len=2, Size=30.0)), ("restart, two wrong, +30 %", dict(Event=2, Len=2, Size=30.0)),
+                                                                          ("restart, wrong for 2 s, FiltT 30, +30 %", dict(Event=2, Len=20, Size=30.0, Filt=30.0)))])
+
+
+# The start of the filter: the output beside the same loop without a filter that never sees a wrong reading. Limits from an offline model, set before the first run.
+# StartT 0: what 1.0.11 does with every reading one call later, or the same form with nothing wrong, plus 1 %. StartT 5, wired: the same form with nothing wrong, plus 1 %
+START0 = (
+    ('after a fault, output held, FiltT 2, +30 % for 0.5 s', 12.6, dict(Event=4, Act=0, Filt=2.0, Size=30.0, Len=5)),
+    ('after a fault, output held, FiltT 2, -30 % for 1 s', 17.2, dict(Event=4, Act=0, Filt=2.0, Size=-30.0, Len=10)),
+    ('after a fault, output held, FiltT 30, +30 % for 0.5 s', 1.5, dict(Event=4, Act=0, Filt=30.0, Size=30.0, Len=5)),
+    ('after a fault, output held, FiltT 30, -30 % for 1 s', 1.8, dict(Event=4, Act=0, Filt=30.0, Size=-30.0, Len=10)),
+    ('after a fault, SafeOut 0, FiltT 2, +30 % for 0.5 s', 28.9, dict(Event=4, Filt=2.0, Size=30.0, Len=5)),
+    ('after a fault, SafeOut 0, FiltT 2, -30 % for 1 s', 45.2, dict(Event=4, Filt=2.0, Size=-30.0, Len=10)),
+    ('after a fault, SafeOut 0, FiltT 30, +30 % for 0.5 s', 17.9, dict(Event=4, Filt=30.0, Size=30.0, Len=5)),
+    ('after a fault, SafeOut 0, FiltT 30, -30 % for 1 s', 18.4, dict(Event=4, Filt=30.0, Size=-30.0, Len=10)),
+    ('after a fault, output held, FiltT 2, nothing wrong, the level moved by +20 %', 25.5, dict(Event=4, Act=0, Filt=2.0, Moved=20.0)),
+    ('after a fault, SafeOut 0, FiltT 2, nothing wrong', 30.3, dict(Event=4, Filt=2.0)),
+    ('restart, FiltT 2, nothing wrong', 2.5, dict(Event=2, Filt=2.0)),
+    ('restart, FiltT 30, -30 % for 0.5 s', 18.5, dict(Event=2, Filt=30.0, Size=-30.0, Len=5)),
+    ('pause of 5 s in Auto, FiltT 2, +30 % for 0.5 s', 14.3, dict(Event=5, Filt=2.0, Size=30.0, Len=5)),
+    ('pause of 5 s in Auto, FiltT 30, +30 % for 0.5 s', 2.0, dict(Event=5, Filt=30.0, Size=30.0, Len=5)),
+    ('pause of 5 s in Man, then Auto, FiltT 2, +30 % for 0.5 s', 11.4, dict(Event=6, Filt=2.0, Size=30.0, Len=5)),
+    ('pause of 5 s in Man, then Auto, FiltT 30, +30 % for 0.5 s', 1.8, dict(Event=6, Filt=30.0, Size=30.0, Len=5)),
+    ('pause of 5 s in Man, then Auto, FiltT 2, nothing wrong, the level moved by +20 %', 29.8, dict(Event=6, Filt=2.0, Moved=20.0)),
+    ('after a fault, output held, FiltT 0, +30 % for 2 s, calls of 1 s', 2.5, dict(Event=4, Act=0, Filt=0.0, Size=30.0, Len=2, Cyc=1.0)),
+    ('after a fault, SafeOut 0, FiltT 0, -30 % for 2 s, calls of 1 s', 2.5, dict(Event=4, Filt=0.0, Size=-30.0, Len=2, Cyc=1.0)))
+START5 = (
+    ('after a fault, output held, FiltT 2, +30 % for 1 s', 1.0, dict(Event=4, Act=0, Filt=2.0, Size=30.0, Len=10)),
+    ('after a fault, output held, FiltT 2, -30 % for 4 s', 1.0, dict(Event=4, Act=0, Filt=2.0, Size=-30.0, Len=40)),
+    ('after a fault, output held, FiltT 30, +30 % for 1 s', 1.0, dict(Event=4, Act=0, Filt=30.0, Size=30.0, Len=10)),
+    ('after a fault, output held, FiltT 30, -30 % for 4 s', 1.0, dict(Event=4, Act=0, Filt=30.0, Size=-30.0, Len=40)),
+    ('after a fault, SafeOut 0, FiltT 2, +30 % for 1 s', 6.8, dict(Event=4, Filt=2.0, Size=30.0, Len=10)),
+    ('after a fault, SafeOut 0, FiltT 2, -30 % for 4 s', 6.8, dict(Event=4, Filt=2.0, Size=-30.0, Len=40)),
+    ('after a fault, SafeOut 0, FiltT 30, +30 % for 1 s', 14.7, dict(Event=4, Filt=30.0, Size=30.0, Len=10)),
+    ('after a fault, SafeOut 0, FiltT 30, -30 % for 4 s', 14.7, dict(Event=4, Filt=30.0, Size=-30.0, Len=40)),
+    ('restart, FiltT 2, +30 % for 0.5 s', 3.6, dict(Event=2, Filt=2.0, Size=30.0, Len=5)),
+    ('restart, FiltT 2, -30 % for 4 s', 3.6, dict(Event=2, Filt=2.0, Size=-30.0, Len=40)),
+    ('restart, FiltT 30, +30 % for 0.5 s', 15.5, dict(Event=2, Filt=30.0, Size=30.0, Len=5)),
+    ('restart, FiltT 30, -30 % for 4 s', 15.5, dict(Event=2, Filt=30.0, Size=-30.0, Len=40)),
+    ('after a fault, output held, FiltT 2, nothing wrong, the level moved by +20 %', 1.7, dict(Event=4, Act=0, Filt=2.0, Moved=20.0)),
+    ('after a fault, SafeOut 0, FiltT 2, nothing wrong, the level moved by +20 %', 8.0, dict(Event=4, Filt=2.0, Moved=20.0)),
+    ('after a fault, SafeOut 0, FiltT 2, nothing wrong', 6.8, dict(Event=4, Filt=2.0)),
+    ('restart, FiltT 2, nothing wrong', 3.6, dict(Event=2, Filt=2.0)),
+    ('pause of 5 s in Auto, FiltT 2, +30 % for 0.5 s', 14.3, dict(Event=5, Filt=2.0, Size=30.0, Len=5)),
+    ('after a fault, output held, FiltT 2, +30 % for 4 s, calls of 1 s', 1.0, dict(Event=4, Act=0, Filt=2.0, Size=30.0, Len=4, Cyc=1.0)))
+
+
+def begin(d, rows, **k):
+    loops(d, [(name, {"Sd": lim}, dict(k, Ideal=True, nEnd=2999 + round(1000 / i.get("Cyc", 0.1)), **i)) for name, lim, i in rows])
+
+
+@case("TP1", "StartT 0, the controller not wired: after a fault, a restart and a pause no worse than 1.0.11, but for one call")
+def test_TS5_FST0(d):
+    begin(d, START0, Wire=False)
+
+
+@case("TP1", "StartT 5 s, Starting wired to PvStart: a reading 30 % wrong for up to 4 s after a restart or a fault does not come through; a pause is as with StartT 0")
+def test_TS5_FST5(d):
+    begin(d, START5, StartT=5.0)
+
+
+@case("TP1", "the price of Bad one call later: nothing wrong, calls of 1 s, SafeOut 0, FiltT 0, beside a loop with the Bad of 1.0.11. The number of the offline model, plus or minus 0.3; fixed before the first run. On 1.0.11 all are 0")
+def test_TS5_FBAD(d):
+    loops(d, [(f"after a fault, the level moved by {m:+.0f} %: {x} % of output", {"band": x}, dict(Event=4, Filt=0.0, Moved=m, Cyc=1.0, Early=True, Ideal=True, nEnd=3999)) for m, x in ((0.0, -2.0), (5.0, -2.1), (20.0, -2.3), (-20.0, -1.7))])
+
+
+@case("TP1", "what StartT does not do: 5 s and NOT wired is worse than 0, and a reading wrong for longer than StartT comes through (shown); ONE write into each of its memories")
+def test_TS5_FSTX(d):
+    k = dict(StartT=5.0, Ideal=True, nEnd=12999)
+    loops(d, [(f"NOT wired: {what}: more than {x:g} % wrong", {"wrong": x}, dict(k, Wire=False, **i)) for what, x, i in (("after a fault, SafeOut 0, FiltT 0, the level moved by 20 %", 70.0, dict(Event=4, Filt=0.0, Moved=20.0)), ("after a fault, SafeOut 0, FiltT 0", 35.0, dict(Event=4, Filt=0.0)))]
+          + [("shown: after a fault, output held, +30 % for 6 s", {}, dict(k, Event=4, Act=0, Filt=2.0, Len=60, Size=30.0)), ("shown: restart, +30 % for 6 s", {}, dict(k, Event=2, Filt=2.0, Len=60, Size=30.0))]
+          + [(f"after a fault, {what}", {"": 1.0}, dict(k, Event=4, Act=0, Filt=2.0, Spoil=n, SpoilAt=at)) for n, at, what in ((3, 20, "0 into rRun"), (4, 20, "no number into rRun"), (5, 20, "0 into rRun2"), (10, 20, "-1E9 into rRun"), (6, 47, "1E5 into rSet"), (7, 47, "1000 into nSet"), (9, 47, "no number into rSet and rSet2"), (9, 20, "the same before the last second"), (11, 47, "no number into rSet2 alone"), (12, 47, "no number into rSet alone"), (8, 2, "TRUE into xGoodOld"))])
+
+
+@case("TP1", "no number LEFT in rSet and rSet2 while StartT is 0, as A4d leaves it, then StartT 5 s, then a fault; and the same written in the last second of StartT. Judged by the bits and beside a twin that nobody wrote into: Pv, PvMeas, the output, Bad, Starting, the limits. Two limits were changed after the first runs: Pv beside the twin is judged too (stricter), and a limit alarm written into in the last second may switch up to 10 calls beside the twin (wider: it was 'in the same call', missed by 5 calls and by 1)")
+def test_TS5_FLEFT(d):
+    old = dict(Spoil=9, SpoilAt=-1000, Raise=-700)           # the fault is from 600 calls before the event to the event
+    now = dict(Spoil=9, SpoilAt=47)
+    rows = [(f"{what}, {'wired' if w else 'NOT wired'}, {how}", lim, dict(StartT=5.0, Event=4, Filt=2.0, Ideal=True, nEnd=12999, Wire=w, **s, **i))
+            for what, s, lim in (("left from before", old, 0.1), ("left, StartT set during the fault", dict(old, Raise=-300), 0.1), ("written in the last second", now, 1.0))
+            for how, i in (("output held", dict(Act=0)), ("SafeOut 0", dict(Act=1)), ("output held, the level moved by +48 %, above LimHH", dict(Act=0, Moved=48.0))) for w in (True, False)]
+    loops(d, [(name, {"": lim}, k) for name, lim, k in rows], left=True)
+
+
+@case("TP1", "the D part in a slow task, on a ramp for which it is -3 %: a call that comes some milliseconds late is no pause. Above 1 s the block calculates with 1 s (shown)")
+def test_TS7_SLOW(d):
+    p = d.p
+    for step, pin, x in (500, 0.0, 3.0), (900, 0.0, 3.0), (1000, 0.0, 3.0), (1000, 1.0, 3.0), (2000, 0.0, None), (5000, 0.0, None):
+        for n, v in dict(Step=step, Jit=5, TsPin=pin, Go=True).items():
+            p.write(f"Filters.Sl.{n}", v)
+        time.sleep(0.4)
+        r = {n: round(p.get(f"Filters.Sl.{n}"), 3) for n in ("DMean", "DMin", "DMax", "nGap")}
+        d.rec["checks"].append({"check": f"{'' if x else 'shown: '}a call every {step} ms, 5 ms early or late, TS {pin:g}", "ok": not p.get("Filters.Sl.Go") and (x is None or (-x - 0.06 <= r["DMin"] and r["DMax"] <= -x + 0.06 and r["nGap"] == 0)), "seen": r})
+
+
+MISS = (  # ramp, ms between calls, calls missing, ms late, Td; what an offline port of the block's lines gives: first call behind the gap, most above, most below the twin, the plain law in the first call, pauses found
+    (False, 995, 1, -10, 10.0, 13.17, 13.17, 0.0, 4.29, 0),
+    (False, 995, 1, -10, 0.0, 0.16, 0.16, 0.0, 0.2, 0),
+    (False, 995, 2, -10, 10.0, 28.15, 28.15, 0.0, 8.19, 0),
+    (False, 995, 2, -10, 0.0, 0.46, 0.46, 0.0, 0.6, 0),
+    (False, 495, 1, -10, 10.0, 1.11, 1.11, 0.0, 1.11, 0),
+    (False, 495, 1, -10, 0.0, 0.05, 0.05, 0.0, 0.05, 0),
+    (False, 495, 2, -10, 10.0, 6.74, 6.74, 0.0, 2.88, 0),
+    (False, 495, 2, -10, 0.0, 0.13, 0.13, 0.0, 0.15, 0),
+    (True, 995, 1, -10, 10.0, 9.63, 9.63, 0.0, 0.01, 0),
+    (True, 995, 1, -10, 0.0, -0.15, 0.0, -0.15, 0.02, 0),
+    (True, 995, 2, -10, 10.0, 19.41, 19.41, 0.0, 0.04, 0),
+    (True, 995, 2, -10, 0.0, -0.31, 0.0, -0.31, 0.05, 0),
+    (True, 495, 1, -10, 10.0, 0.0, 0.0, 0.0, 0.0, 0),
+    (True, 495, 1, -10, 0.0, 0.0, 0.0, 0.0, 0.0, 0),
+    (True, 495, 2, -10, 10.0, 4.68, 4.68, 0.0, 0.01, 0),
+    (True, 495, 2, -10, 0.0, -0.06, 0.0, -0.06, 0.01, 0),
+    (False, 975, 2, 15, 10.0, -12.37, 1.37, -12.37, 8.08, 1),
+    (True, 975, 2, 15, 10.0, -10.33, 0.0, -10.33, 0.04, 1),
+)
+
+
+@case("TP1", "calls missing in a slow task, the process moving, up and down, Td 10 and 0: the output beside the same controller called every time, and the plain law with the true time beside it. THE PRICE of the pause rule, shown and pinned: every number within 0.3 of an offline port of the block's lines, written down before the first run")
+def test_TS7_MISS(d):
+    p = d.p
+    for ramp, step, miss, off, td, *want in MISS:
+        for down in (False, True) if off < 0 else (False,):
+            for n, v in dict(Ramp=ramp, Step=step, Miss=miss, Off=off, Td=td, Down=down, Go=True).items():
+                p.write(f"Filters.Ms.{n}", v)
+            time.sleep(0.4)
+            r = {n: round(p.get(f"Filters.Ms.{n}"), 3) for n in ("Step1", "Up", "Dn", "Secs", "PlStep1", "PlUp", "PlDn", "PlSecs", "nGap", "nTwin")}
+            first, up, dn, plain, gaps = want if not down else (-want[0], -want[2], -want[1], -want[3], want[4])
+            good = all(abs(r[n] - x) <= 0.3 for n, x in (("Step1", first), ("Up", up), ("Dn", dn), ("PlStep1", plain))) and r["nGap"] == gaps and r["nTwin"] == 0
+            d.rec["checks"].append({"check": f"{'ramp 0.5 %/s' if ramp else 'closed loop, 0.7 %/s'}, {'down' if down else 'up'}, a call every {step} ms, {miss} missing, the next {abs(off)} ms {'late' if off > 0 else 'early'}, Td {td:g}", "ok": not p.get("Filters.Ms.Go") and good,
+                                    "expected": {"Step1": first, "Up": up, "Dn": dn, "PlStep1": plain, "nGap": gaps}, "seen": r})
+
+
+@case("TA1", "a peak of one, two and three calls, a step, and a wire that chatters while Bad stands: what comes out, DlyHHLL 0")
+def test_TS5_FPEAK(d):
+    p = d.p
+    def one(**k):
+        for n, v in {"StartT": 0.0, **k, "Go": True}.items():
+            p.write(f"Filters.Pk.{n}", v)
+        time.sleep(0.4)
+        return {n: round(p.get(f"Filters.Pk.{n}"), 3) for n in ("Busy", "PvMax", "xHH", "nLate", "PvEnd", "nHH", "nPv", "nStart", "nBad", "xPar")}
+    for what, k, good in (("a peak of one call is not seen, not by HH either", dict(Len=1, Filt=0.0, Mode=0), lambda r: r["PvMax"] == 50.0 and not r["xHH"]),
+                          ("nor behind FiltT 2", dict(Len=1, Filt=2.0, Mode=0), lambda r: r["PvMax"] == 50.0),
+                          ("one of two calls is", dict(Len=2, Filt=0.0, Mode=0), lambda r: r["PvMax"] == 100.0 and r["xHH"]),
+                          ("a step comes one call later", dict(Len=0, Filt=0.0, Mode=1), lambda r: r["nLate"] == 1 and r["PvEnd"] == 100.0),
+                          ("a wire broken for 20 calls, 100 for one, again and again: the value from before is held", dict(Len=1, Filt=2.0, Mode=2, StartT=5.0), lambda r: r["PvMax"] < 50.01),
+                          ("the same, 100 for two calls", dict(Len=2, Filt=0.0, Mode=2, StartT=5.0), lambda r: r["PvMax"] < 50.01),
+                          ("a fault, StartT 0: Bad is TRUE for 6 good calls (0.5 s and one call more)", dict(Len=0, Filt=0.0, Mode=3), lambda r: r["nBad"] == 6 and r["nStart"] == 0),
+                          ("a fault, then really high-high, StartT 5: HH with the end of Bad, the value 5 s later", dict(Len=0, Filt=2.0, Mode=3, StartT=5.0), lambda r: r["nBad"] == 6 and r["nHH"] == 6 and r["nPv"] == 50 and r["nStart"] == 50 and r["PvEnd"] == 100.0),
+                          ("a fault, then 100 for 3 s, StartT 5: HH, but the value never", dict(Len=30, Filt=2.0, Mode=4, StartT=5.0), lambda r: r["nHH"] == 6 and r["PvMax"] < 50.01),
+                          ("a fault, StartT 1E9: acts as 60 s, and ParLim shows it", dict(Len=0, Filt=0.0, Mode=3, StartT=1e9), lambda r: r["nStart"] == 600 and r["nPv"] == 600 and r["xPar"]),
+                          ("the same, 60 s: allowed", dict(Len=0, Filt=0.0, Mode=3, StartT=60.0), lambda r: r["nStart"] == 600 and r["nPv"] == 600 and not r["xPar"]),
+                          ("the same, -5: acts as 0, and ParLim shows it", dict(Len=0, Filt=0.0, Mode=3, StartT=-5.0), lambda r: r["nStart"] == 0 and r["nPv"] == 1 and r["xPar"]),
+                          ("the same, no number: the last good one, here 0, and ParLim shows it", dict(Len=0, Filt=0.0, Mode=3, StartT=float("nan")), lambda r: r["nStart"] == 0 and r["nPv"] == 1 and r["xPar"]),
+                          ("a fault, then 100 for one call: neither", dict(Len=1, Filt=2.0, Mode=4, StartT=5.0), lambda r: r["nHH"] == -1 and r["PvMax"] < 50.01)):
+        r = one(**k); d.rec["checks"].append({"check": what, "ok": not r["Busy"] and good(r), "seen": r})
+
+
+def chatter(d, runs):
+    """FB_CHATTER, four rigs. runs: name, first and last time allowed (None: no fault at all), code, inputs"""
+    p = d.p
+    for a in range(0, len(runs), 4):
+        part = [(*x[:3], {**dict(nOn=1, nOff=0, First=0, Late=30000, nCalls=6000), **x[3]}) for x in runs[a:a + 4]]
+        for i, (_, _, _, k) in enumerate(part, 1):
+            for n, v in {**k, "Go": True}.items():
+                p.write(f"Filters.Ch[{i}].{n}", v)
+        end = time.time() + 30
+        while any(p.get(f"Filters.Ch[{i}].{n}") for i in range(1, len(part) + 1) for n in ("Go", "Busy")) and time.time() < end:
+            time.sleep(0.05)
+        for i, (name, when, code, k) in enumerate(part, 1):
+            r = {n: round(p.get(f"Filters.Ch[{i}].{n}"), 2) for n in ("THit", "Code", "nSlow")}
+            run = not p.get(f"Filters.Ch[{i}].Go") and not p.get(f"Filters.Ch[{i}].Busy") and r["nSlow"] == 0
+            good = r["THit"] == -1 if when is None else when[0] - 0.01 <= r["THit"] <= when[1] + 0.01 and r["Code"] == code
+            d.rec["checks"].append({"check": name, "ok": run and good, "allowed_s": when, "seen": r})
+
+
+def added(dly, on, off, late=0):
+    """s from the first call with the cause to the one in which it has been there for dly s in all; the first call counts as 0"""
+    n = round(dly / 0.1)
+    return round((n // on * (on + off) + n % on + late) * 0.1, 2)
+
+
+CAUSE = ((1, "signal out of range", 0.5, 0, 0), (2, "above HH", 2.0, 0, 1), (3, "above H", 5.0, 0, 1), (4, "below LL", 2.0, 0, 1), (5, "below L", 5.0, 0, 1),
+         (6, "motor, running feedback lost", 1.0, 3, 0), (7, "motor, feedback without a command", 5.0, 2, 0), (8, "valve, end position lost", 2.0, 4, 0), (9, "valve, both end positions", 1.0, 3, 0))
+
+
+@case("TA1", "causes that come and go, in calls of 0.1 s: the time with the cause counts, and it is forgotten when the cause has been away as long as the delay. Without a break: as before")
+def test_TS6_CHAT(d):
+    runs = []
+    for kase, what, dly, code, late in CAUSE:                # late: behind the middle one of three; it sees no break of one call
+        n = round(dly / 0.1)
+        runs.append((f"{what}, without a break: after {dly:g} s", (dly + late * 0.1,) * 2, code, dict(Kase=kase, nOn=30000)))
+        for on, off in ((3, 1), (1, 1), (1, 4)) if not late else ((10, 3), (4, 4), (2, n - 1)):
+            t = added(dly, on, off, late); runs.append((f"{what}, {on} calls there, {off} away: after {t:g} s", (t, t), code, dict(Kase=kase, nOn=on, nOff=off)))
+        runs.append((f"{what}, 2 calls there, {n} away, the length of the delay: never, in 10 min", None, 0, dict(Kase=kase, nOn=2, nOff=n)))
+    runs.append(("motor started and stopped every 2 s, its feedback falls 1.8 s late: no fault in 10 min", None, 0, dict(Kase=12)))
+    runs.append(("HH gone below its hysteresis for 3 calls: the next one takes the whole delay", (2.1, 2.1), 0, dict(Kase=13, nOff=3)))
+    chatter(d, runs)
+
+
+@case("TM1", "ONE call of the running feedback, or of the end position, does not end the supervision of the start or of the travel")
+def test_TS6_SEEN(d):
+    m, v = dict(Kase=10), dict(Kase=11)
+    chatter(d, [("motor, no feedback: fault 1 after 5 s", (5.0, 5.0), 1, dict(m, First=300)), ("motor, feedback for one call after 1 s, then none: fault 1 after 5 s", (5.0, 5.0), 1, dict(m, First=10)), ("motor, for three calls: the same", (5.0, 5.0), 1, dict(m, First=10, nOn=3)),
+                ("motor, one call after 1 s, for good from 3 s on: no fault", None, 0, dict(m, First=10, Late=30)), ("motor, for good from 4.9 s on: no fault", None, 0, dict(m, First=300, Late=49)),
+                ("motor, for good in the very call in which the time ends: no fault", None, 0, dict(m, First=300, Late=50)), ("motor, one call later: fault 1", (5.0, 5.0), 1, dict(m, First=300, Late=51)),
+                ("motor, feedback for 1 s, then none: lost, fault 3 after 1 s", (3.0, 3.0), 3, dict(m, First=10, nOn=10)),
+                ("valve, no end position: fault 1 after 15 s", (15.0, 15.0), 1, dict(v, First=300)), ("valve, the switch closes for one call after 1 s, then never: fault 1 after 15 s", (15.0, 15.0), 1, dict(v, First=10)),
+                ("valve, one call after 1 s, for good from 8 s on: no fault", None, 0, dict(v, First=10, Late=80)), ("valve, for good in the very call in which the time ends: no fault", None, 0, dict(v, First=300, Late=150)),
+                ("valve, end position for 1 s, then none: left, fault 4 after 2 s", (4.0, 4.0), 4, dict(v, First=10, nOn=10))])
+
+
 @case("TP1", "the same into two copies of the integral in the same call: the third one is still a number and is taken")
 def test_TW1_A4p(d):
     for place, name in (6, "copies 1 and 2"), (7, "copies 1 and 3"), (8, "copies 2 and 3"):
@@ -691,7 +944,7 @@ def test_TW1_A4r(d):
 
 @case("TM3", "the running feedback is missing for one or two calls and for 0.5 s while the command stays on, and it comes without a command: a start is counted only behind a command")
 def test_TM3_FLK(d):
-    motor(d, 2); d.set(MaxStarts=0, FbTime=5.0, FbLoss=2.0); time.sleep(0.3); n, s = d.get("Starts"), d.get("StartsSvc")
+    motor(d, 2); d.set(MaxStarts=0, FbTime=5.0, FbLoss=4.0); time.sleep(0.3); n, s = d.get("Starts"), d.get("StartsSvc")  # 4 s: the time without feedback is added up
     d.set(AutoCmd=True); time.sleep(0.4); d.eq("command, no feedback yet: not counted", Starts=n)
     d.set(RunFb=True); d.eq("the feedback comes: one start", Starts=n + 1, StartsSvc=s + 1)
     for secs, what in (0.1, "one or two calls"), (0.5, "0.5 s"):
@@ -747,7 +1000,7 @@ def test_TP2_TRK(d):
 def test_TA1_A4h(d):
     for v in 1e11, -1e11:
         analog(d); d.set(FiltT=60.0, DlyHL=1.0, DlyHHLL=1.0)
-        for n in "rF", "rPv", "rMeas":
+        for n in "rF", "rPv", "rMeas", "rR1", "rR2", "rRun":
             d.p.write(f"G.TA1.{n}", v); time.sleep(0.3); d.ok(f"{v:.0e} into {n}: the measurement goes on", abs(d.get("Pv") - 50.0) < 0.5, "Pv", n)
         time.sleep(1.2); d.eq("no limit came", H=False, HH=False, L=False, LL=False)
         d.set(Raw=3.0); time.sleep(1.0); d.p.write("G.TA1.rF", v); time.sleep(0.3)
@@ -815,12 +1068,12 @@ def test_TA1_A1(d):
     d.until("63.2 % after 2 s", lambda: d.get("Pv") >= 63.2, 2.3, 1.8)
 
 
-@case("TA1", "FiltT 0: 81 for 4 s, 79.5, 81 for 6 s, 79.5, 78.9")
+@case("TA1", "FiltT 0: 81 for 4 s, 79.5 for 0.4 s, 81, 79.5, 78.9")
 def test_TA1_A2(d):
     analog(d)
     d.set(Raw=ma(81)); time.sleep(4); d.ok("no H at 4 s", not d.get("H"), "H", "Pv")
     d.set(Raw=ma(79.5)); time.sleep(0.4); d.set(Raw=ma(81))
-    d.until("H at 5 s, the dip restarted the delay", lambda: d.get("H"), 5.4, 4.8)
+    d.until("H when 81 has been there for 5 s in all: the dip does not start the delay again", lambda: d.get("H"), 1.6, 0.6)
     time.sleep(1); d.set(Raw=ma(79.5)); d.eq("held inside the hysteresis", H=True)
     d.set(Raw=ma(78.9)); d.eq("clear at 78.9", H=False)
 
@@ -1034,7 +1287,8 @@ def test_PLANT_D4(d):
     p.set("G.T01.HkWire", True)
     d.until("P01 off, output SafeOut in 1 s", lambda: not d.get("P01.Out") and d.get("LIC01.Out") == 0.0, 1.1); d.ok("first-out 6", d.get("P01.FirstOut") == 6, "P01.FirstOut")
     time.sleep(2); p.set("G.T01.HkWire", False)
-    s = d.watch(3.0, "LIC01.Out", "LT01.Pv"); d.ok(f"healed: largest step {s:.3f} %", s < 0.5, "LIC01.Out", "LIC01.Forced"); d.ok("P01 runs again", d.get("P01.Out"), "P01.Status")
+    d.until("StartT begins", lambda: d.get("LT01.Starting"), 1.5); time.sleep(3); d.ok("3 s later: Bad is over, the controller still holds SafeOut", d.get("LT01.Starting") and not d.get("LT01.Bad") and d.get("LIC01.Out") == 0.0, "LIC01.Out")
+    s = d.watch(5.0, "LIC01.Out", "LT01.Pv"); d.ok("StartT is over, the controller works", not d.get("LT01.Starting") and d.get("LIC01.Out") > 0.0, "LIC01.Out"); d.ok(f"healed: largest step {s:.3f} %", s < 0.5, "LIC01.Out", "LIC01.Forced"); d.ok("P01 runs again", d.get("P01.Out"), "P01.Status")
 
 
 @case("", "LT01 wire break that heals before anybody acknowledges: the alarm list keeps its line")

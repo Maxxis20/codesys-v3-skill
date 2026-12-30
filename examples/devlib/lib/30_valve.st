@@ -50,8 +50,9 @@ VAR
     fbAck : LibEdge;
     fbSim : LibDelay;
     fbTrav : LibDelay;
-    fbLeft : LibDelay;
-    fbBoth : LibDelay;
+    fbLeft : LibStand; // these two count the time with the cause: a switch that chatters does not hold them off
+    fbBoth : LibStand;
+    fbCame : LibDelay; // the end position stands
     xInit : BOOL;
     xRst : BOOL;
     xIlk : BOOL;
@@ -160,6 +161,7 @@ xIlk := tIlk1 AND tIlk2 AND tIlk3 AND tIlk4;
 // a new command, or Sim on or off, starts the travel again: both timers see one cycle without their condition
 IF tOpenCmd <> xCmdOld OR tSim <> xSimOld THEN
     xReached := FALSE;
+    fbCame(X := FALSE, DLY := 0.3, TS := tCyc);
     fbTrav(X := FALSE, DLY := MAX(tTravTime, tCyc), TS := tCyc);
     fbSim(X := FALSE, DLY := 5.0, TS := tCyc);
     xCmdOld := tOpenCmd;
@@ -179,14 +181,16 @@ tMode := tOpMode;
 
 // supervision of the command of the last cycle
 xAt := SEL(tOpenCmd, xC, xO);
-xReached := xReached OR xAt;
+fbCame(X := xAt, DLY := 0.3, TS := tCyc); // one call of the limit switch does not end the supervision of the travel: it must stand for 0.3 s
+xReached := xReached OR fbCame.Q;
 fbTrav(X := NOT xReached, DLY := MAX(tTravTime, tCyc), TS := tCyc);
-fbLeft(X := xReached AND NOT xAt, DLY := 2.0, TS := tCyc);
-fbBoth(X := xO AND xC, DLY := 1.0, TS := tCyc);
+xReached := xReached OR (fbTrav.Q AND xAt); // there when the time ends: in time
+fbLeft(X := xReached AND NOT xAt, Rst := NOT xReached, DLY := 2.0, TS := tCyc);
+fbBoth(X := xO AND xC, Rst := FALSE, DLY := 1.0, TS := tCyc);
 nCode := 0;
 IF fbBoth.Q THEN
     nCode := 3;
-ELSIF fbTrav.Q THEN
+ELSIF fbTrav.Q AND NOT xAt THEN
     nCode := SEL(tOpenCmd, 2, 1);
 ELSIF fbLeft.Q THEN
     nCode := 4;
@@ -199,7 +203,8 @@ IF xRst THEN
     IF NOT (tFaultCode = 3 AND xO AND xC) THEN
         IF tFault THEN // the supervision starts again
             fbTrav(X := FALSE, DLY := MAX(tTravTime, tCyc), TS := tCyc);
-            fbLeft(X := FALSE, DLY := 2.0, TS := tCyc);
+            fbLeft(X := FALSE, Rst := TRUE, DLY := 2.0, TS := tCyc);
+            fbBoth(X := FALSE, Rst := TRUE, DLY := 1.0, TS := tCyc);
         END_IF
         tFault := FALSE;
         tFaultCode := 0;

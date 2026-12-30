@@ -71,6 +71,7 @@ A.BadLo := 3.6;
 A.BadHi := 21.0;
 A.BadDly := 0.5;
 A.FiltT := Filt;
+A.StartT := 0.0;
 A.LimHH := HH;
 A.LimH := H;
 A.LimL := L;
@@ -308,7 +309,7 @@ VAR
     aR : ARRAY[0..2] OF REAL := [4.0, 4.0, 4.0]; // the last three good signals, mA
     rIn : REAL;
 END_VAR
-// One reading that stands alone is no weight: of the last three the middle one counts, 0.1 s late. FB_FEED reckons with that. No signal goes straight on
+// One reading that stands alone is no weight: of the last three the middle one counts, 0.1 s late; FB_FEED reckons with that. From DevLib 1.0.13 on LibAnalog does it for Kg. Here it is for Jump, which looks at the weight before the filter
 xRaw := F_InLim(Raw, 3.6, 21.0);
 rIn := Raw;
 IF xRaw THEN
@@ -324,7 +325,7 @@ IF xRaw THEN
     rIn := MAX(MIN(aR[0], aR[1]), MIN(MAX(aR[0], aR[1]), aR[2]));
 END_IF
 F_AnaPins(A := Wt, Hi_ := 1500.0, Filt := 1.0, HH := 1000.0, H := 950.0, L := -20.0, LL := -30.0, Hy := 5.0);
-Wt(Raw := rIn, TS := TS);
+Wt(Raw := Raw, TS := TS);
 Kg := Wt.Pv;
 F_Fix(ADR(tGood), 0.0, 100.0, 0.0);
 tGood := SEL(xRaw, 0.0, MIN(tGood + TS, 100.0));
@@ -341,7 +342,7 @@ FOR i := 0 TO 127 DO
     F_Fix(ADR(aM[i]), -1.0E5, 1.0E5, Kg);
 END_FOR
 aF[k] := Kg;
-aM[k] := SEL(xRaw, Kg, Wt.PvMeas);
+aM[k] := SEL(xRaw, Kg, (rIn - 4.0) * 1500.0 / 16.0);
 Jump := xRaw AND ABS(aM[k] - aM[(k + 123) MOD 128]) > 10.0;
 METHOD Mean : REAL // of the measured weight over the last Secs, 0.1 to 12 s
 VAR_INPUT

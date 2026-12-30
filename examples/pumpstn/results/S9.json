@@ -1,19 +1,19 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "03:00, from a run and from a standing well",
  "checks": [
   {
    "check": "from 1.15 m: down to 0.35 +- 0.03 m",
    "ok": true,
-   "level": 0.351,
-   "run_s": 251.5
+   "level": 0.348,
+   "run_s": 252.5
   },
   {
    "check": "from 1.15 m: not before 03:00",
    "ok": true,
-   "at_s": 360.0
+   "at_s": 361.5
   },
   {
    "check": "no other alarm",
@@ -23,18 +23,18 @@
   {
    "check": "from 0.9 m: down to 0.35 +- 0.03 m",
    "ok": true,
-   "level": 0.351,
-   "run_s": 159.0
+   "level": 0.349,
+   "run_s": 159.5
   },
   {
    "check": "from 0.9 m: not before 03:00",
    "ok": true,
-   "at_s": 339.0
+   "at_s": 339.5
   },
   {
    "check": "within 180 s",
    "ok": true,
-   "run_s": 159.0
+   "run_s": 159.5
   },
   {
    "check": "no other alarm",
@@ -44,11 +44,11 @@
  ],
  "log": [
   "   180.0 s  0.984 m  start Pump01",
-  "   339.0 s  0.351 m  stop Pump01",
-  "  2462.5 s  1.200 m  start Pump02",
-  "  2654.5 s  0.597 m  stop Pump02",
-  "  4162.0 s  1.200 m  start Pump03",
-  "  4313.0 s  0.596 m  stop Pump03"
+  "   339.5 s  0.349 m  stop Pump01",
+  "  2468.5 s  1.200 m  start Pump02",
+  "  2661.0 s  0.596 m  stop Pump02",
+  "  4172.0 s  1.201 m  start Pump03",
+  "  4323.5 s  0.594 m  stop Pump03"
  ],
  "verdict": "pass"
 }

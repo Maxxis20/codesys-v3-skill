@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:34",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-30 23:38",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "N4",
  "what": "a dosing valve does not shut: after a HOLD, a STOP, at the end of a dose; nothing is final while the weight moves",
  "pass": true,
@@ -22,7 +22,7 @@
   {
    "check": "coarse, STOP: used by the total, 115.0 kg have left the tank",
    "expected": "115.002 +- 6",
-   "got": 114.934,
+   "got": 114.93,
    "ok": true
   },
   {
@@ -52,7 +52,7 @@
   {
    "check": "coarse, ABORT: used by the total, 115.0 kg have left the tank",
    "expected": "115.04 +- 6",
-   "got": 114.968,
+   "got": 114.964,
    "ok": true
   },
   {
@@ -91,7 +91,7 @@
   {
    "check": "fine, HOLD then STOP: used by the total, 111.0 kg have left the tank",
    "expected": "110.975 +- 6",
-   "got": 110.942,
+   "got": 110.941,
    "ok": true
   },
   {
@@ -119,7 +119,7 @@
   {
    "check": "fine at the end: used by the total, 300.4 kg have left the tank",
    "expected": "300.372 +- 6",
-   "got": 300.367,
+   "got": 300.366,
    "ok": true
   },
   {

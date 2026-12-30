@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 11:58",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "8fbb1b4eaa",
+ "date": "2026-12-31 00:06",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "5795f7b8d8",
  "test": "S14",
  "what": "TEMP: the sensor 10 K wrong in the very call in which the controller is let go, after a hold with the heating off and at the start of the soak; 5 s later for comparison",
  "pass": true,
@@ -29,10 +29,10 @@
    "check": "after a hold, +10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
-    0.015,
+    0.004,
     0,
-    0.0,
-    -0.002
+    0.001,
+    0.0
    ],
    "ok": true
   },
@@ -49,10 +49,10 @@
    "check": "after a hold, -10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
-    0.015,
+    0.012,
     0,
     0.0,
-    -0.002
+    -0.001
    ],
    "ok": true
   },
@@ -69,9 +69,9 @@
    "check": "after a hold, +10 K 5 s later: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
-    0.803,
+    0.818,
     0,
-    0.105,
+    0.107,
     0.0
    ],
    "ok": true
@@ -80,10 +80,10 @@
    "check": "start of the soak, +10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
-    0.047,
+    0.0,
     0,
-    0.003,
-    -0.001
+    0.0,
+    -0.0
    ],
    "ok": true
   },
@@ -91,10 +91,10 @@
    "check": "start of the soak, -10 K in that call: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
-    0.047,
+    0.0,
     0,
-    0.003,
-    -0.001
+    0.0,
+    -0.0
    ],
    "ok": true
   },
@@ -102,10 +102,10 @@
    "check": "start of the soak, +10 K 5 s later: output, s with more than 5 %, vessel above and below the twin",
    "expected": "<= 60 s, 0.5 K",
    "got": [
-    0.761,
+    0.738,
     0,
     0.067,
-    -0.015
+    -0.013
    ],
    "ok": true
   }

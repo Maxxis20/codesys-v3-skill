@@ -906,9 +906,13 @@ def R12(r):
             r.run(H)
             good += r.st("LtOk")
         r.ok(f"{off} m: stays doubted until the operator resets", good == 0, hours_believed=good)
+        for _ in range(60):                                  # while the low float is down the station believes it again, a known limit in the README
+            if r.st("Io.LowOk") and r.st("nRun") == 0:
+                break
+            r.run(60)
         r.hk(LtOff=0.0)
         r.run(300)
-        r.ok(f"{off} m: also when it reads right again", not r.st("LtOk"))
+        r.ok(f"{off} m: also when it reads right again, with the low float up", not r.st("LtOk"))
         r.put("Sta.OpReset", True)
         r.run(5)
         r.ok(f"{off} m: the reset frees it", r.st("LtOk"))
@@ -1491,7 +1495,7 @@ def B11(r):
 @case(6, "inputs of the library blocks that the station does not use, written once and left so: simulation, local mode, interlocks, a set value from outside")
 def B12(r):
     r.fresh(q=20.0)
-    for k, v in (("Ltx.Sim", True), ("Ltx.SimVal", 1.0), ("Ltx.FiltT", 1e9), ("Ltx.DlyHHLL", 1e9), ("Ltx.SubstMode", 1), ("Pid.Sim", True), ("Pid.BadAct", 0), ("Pid.SafeOut", 50.0), ("Pid.SpExt", 3.0)):
+    for k, v in (("Ltx.Sim", True), ("Ltx.SimVal", 1.0), ("Ltx.FiltT", 1e9), ("Ltx.StartT", 1e9), ("Ltx.DlyHHLL", 1e9), ("Ltx.SubstMode", 1), ("Pid.Sim", True), ("Pid.PvStart", True), ("Pid.BadAct", 0), ("Pid.SafeOut", 50.0), ("Pid.SpExt", 3.0)):
         r.put("Sta." + k, v)
     for i in (1, 2, 3):
         for k, v in (("Sim", True), ("LocRem", False), ("SafIlk1", False), ("SafIlk4", False), ("Perm4", False), ("StartWin", 1e9)):
@@ -1848,6 +1852,27 @@ def B26(r):
             r.ok(f"{what}: dry run is watched again after the limit", wait > 0.0, waits_s=wait)
         r.run(30)
         r.ok(f"{what}: after the writes no cleaning and nothing backwards", not r.st("P[1].Busy") and not r.st("P[1].Cmd.Rev"))
+        r.run(H)
+        r.ok(f"{what}: an hour later the well is under control", r.st("L") < 1.6, level=r.st("L"))
+
+
+@case(5, "the cleaning is held in Backwards until its time limit, and FALSE is written before every call into ONE copy of the memory 'it cleaned in the last call': the stop between backwards and forwards stays")
+def B28(r):
+    for no in 3, 4:
+        what = f"FALSE into xBusy{no - 2}"
+        r.fresh(q=20.0)
+        for k in 2, 3:
+            r.put(f"Sta.P[{k}].OpMode", 0)
+        r.run(H, kind=1)
+        r.run(60)
+        r.put("ClearLog", True)
+        r.settle()
+        r.put("HoldStep", no)
+        r.run(900)
+        back, flip, writes = r.get("tBack"), r.get("nFlip"), r.get("nHold")
+        r.put("HoldStep", 0)
+        r.ok(f"{what}: written before each call of these 15 min, and the pump turned backwards until the limit", writes == 1800 and 100.0 < back <= 132.0, writes=writes, backwards_s=back)
+        r.ok(f"{what}: never from backwards to forwards without a stop", flip == 0, times=flip)
         r.run(H)
         r.ok(f"{what}: an hour later the well is under control", r.st("L") < 1.6, level=r.st("L"))
 

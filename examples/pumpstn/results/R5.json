@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "hold while the fixed pump runs by hand",
  "checks": [
   {
@@ -14,7 +14,7 @@
  "log": [
   "     5.5 s  0.933 m  alarm hold",
   "    17.5 s  1.005 m  start Pump03",
-  "   604.5 s  1.801 m  start Pump01"
+  "   605.0 s  1.802 m  start Pump01"
  ],
  "verdict": "pass"
 }

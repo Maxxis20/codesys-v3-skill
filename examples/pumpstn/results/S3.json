@@ -1,24 +1,24 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "start limit 1 in an hour",
  "checks": [
   {
    "check": "three starts, no fourth below 2.0 m",
    "ok": true,
    "starts": [
-    141.5,
-    914.0,
-    1452.5
+    142.0,
+    917.5,
+    1459.0
    ],
-   "highest": 2.0
+   "highest": 2.001
   },
   {
    "check": "the fourth at 2.10 m, or an hour after the first",
    "ok": true,
    "level": 2.104,
-   "after_s": 2507.5
+   "after_s": 2515.5
   },
   {
    "check": "alarm start limit",
@@ -31,15 +31,15 @@
   }
  ],
  "log": [
-  "   141.5 s  1.202 m  start Pump02",
-  "   631.5 s  0.599 m  stop Pump02",
-  "   914.0 s  1.202 m  start Pump03",
-  "  1169.5 s  0.598 m  stop Pump03",
-  "  1452.5 s  1.202 m  start Pump01",
-  "  1943.5 s  0.599 m  stop Pump01",
-  "  2286.5 s  1.331 m  alarm start limit",
-  "  2648.5 s  2.103 m  gone  start limit",
-  "  2649.0 s  2.104 m  start Pump02"
+  "   142.0 s  1.203 m  start Pump02",
+  "   634.0 s  0.599 m  stop Pump02",
+  "   917.5 s  1.203 m  start Pump03",
+  "  1174.5 s  0.596 m  stop Pump03",
+  "  1459.0 s  1.203 m  start Pump01",
+  "  1951.5 s  0.598 m  stop Pump01",
+  "  2295.0 s  1.331 m  alarm start limit",
+  "  2657.0 s  2.103 m  gone  start limit",
+  "  2657.5 s  2.104 m  start Pump02"
  ],
  "verdict": "pass"
 }

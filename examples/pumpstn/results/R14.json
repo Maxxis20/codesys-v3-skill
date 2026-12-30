@@ -1,29 +1,29 @@
 {
- "date": "2026-12-30 10:56",
- "library": "DevLib, 1.0.11 (Examples)",
- "sources": "c079d40543",
+ "date": "2026-12-30 23:05",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "045f700091",
  "stimulus": "cleaning on the generator",
  "checks": [
   {
    "check": "backwards 15 s after the stop, then full speed 15 s later",
    "ok": true,
    "starts": [
-    1422.0,
-    1437.0
+    1424.0,
+    1439.0
    ],
-   "cleaning": 1406.0
+   "cleaning": 1408.0
   }
  ],
  "log": [
   "    10.5 s  0.928 m  alarm mains",
   "   122.0 s  1.225 m  start Pump01",
-  "  1118.5 s  0.599 m  stop Pump01",
-  "  1345.0 s  1.203 m  start Pump02",
-  "  1406.0 s  1.278 m  stop Pump02",
-  "  1406.0 s  1.278 m  cleaning Pump02",
-  "  1422.0 s  1.321 m  start Pump02",
-  "  1432.0 s  1.348 m  stop Pump02",
-  "  1437.0 s  1.361 m  start Pump02"
+  "  1120.0 s  0.599 m  stop Pump01",
+  "  1347.0 s  1.204 m  start Pump02",
+  "  1408.0 s  1.279 m  stop Pump02",
+  "  1408.0 s  1.279 m  cleaning Pump02",
+  "  1424.0 s  1.322 m  start Pump02",
+  "  1434.0 s  1.349 m  stop Pump02",
+  "  1439.0 s  1.362 m  start Pump02"
  ],
  "verdict": "pass"
 }
