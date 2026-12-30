@@ -19,7 +19,7 @@ xEn1 := P1_RUN AND NOT xLost1;
 fbPI1(PV := rT1, SP := DHW_SP, EN_CTRL := xEn1, PBAND := DHW_PID_P, TI := DHW_PID_I, DZ := 0.5, TS := TS, Y => TV1);
 fbAlm1(X := xEn1 AND NOT (TE1 >= DHW_LO_LIM AND TE1 <= DHW_HI_LIM), DELAY := DHW_ALM_DLY, TS := TS, Q => DHW_TEMP_ALM);
 
-// heating TC2. Summer stop: reset dominant, overlapping limits give heating. A fault of P2 closes TV2 when it has been there for 1 s in all: a single wrong call of the contact would clear the integral, and one that chatters may not keep TV2 open
+// heating TC2. Summer stop: reset dominant, overlapping limits give heating. A fault of P2 shuts TV2 in the same call (HOLD) and keeps the integral: a single wrong call of the contact costs nothing. When it has been there for 1 s in all, the integral is cleared too
 fbTe2a(X := TE2A, LOW := -20.0, HIGH := 120.0, DELAY := 2.0, TS := TS, Y => rT2, FAULT => TE2A_FAULT, LOST => xLost2);
 fbSumDly(X := NOT (TE2B_F <= SUM_STOP), DELAY := SUM_DLY, TS := TS);
 fbSummer(SET := fbSumDly.Q, RESET1 := TE2B_F < SUM_START, Q1 => SUMMER);
@@ -28,7 +28,7 @@ P2_FAULT := SIM_P2_TRIP;
 fbCurve(X := TE2B_F, YN20 := CRV_N20, Y0 := CRV_0, YP20 := CRV_P20, TSMIN := TS_MIN, TSMAX := TS_MAX, Y => HEAT_SP);
 fbP2Dly(X := P2_FAULT, DELAY := 1.0, CLEAR := 1.0, TS := TS, Q => xP2Off);
 xEn2 := P2_RUN AND NOT xLost2 AND NOT xP2Off;
-fbPI2(PV := rT2, SP := HEAT_SP, EN_CTRL := xEn2, PBAND := HEAT_PID_P, TI := HEAT_PID_I, DZ := 0.5, TS := TS, Y => TV2);
+fbPI2(PV := rT2, SP := HEAT_SP, EN_CTRL := xEn2, PBAND := HEAT_PID_P, TI := HEAT_PID_I, DZ := 0.5, TS := TS, HOLD := P2_FAULT, Y => TV2);
 fbAlm2(X := NOT (TE2A >= HEAT_LO_LIM AND TE2A <= HEAT_HI_LIM), DELAY := HEAT_ALM_DLY, TS := TS, Q => HEAT_TEMP_ALM);
 
 // common alarm: no latching, no acknowledgement

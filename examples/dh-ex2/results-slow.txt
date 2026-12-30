@@ -1,8 +1,8 @@
-2026-12-30, sources 27419bf9d5 (cat src/* | shasum), soft PLC Control Win V3 x64; for the first part
+2026-12-30, sources d32541e284 (cat src/* | shasum), soft PLC Control Win V3 x64; for the first part
    cycle 20 ms: filter 25.0 to 15.5: +0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
    cycle 10 ms: filter 25.0 to 15.5: +0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
    cycle 1 ms: filter 25.0 to 15.5: +0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
-test_1_after_summer                     30.0 s  PASS
+test_1_after_summer                     29.9 s  PASS
    cycle 20 ms: filter 0.0 to 18.5: -0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
    cycle 10 ms: filter 0.0 to 18.5: -0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
    cycle 1 ms: filter 0.0 to 18.5: -0.0000 off after 4 h; delay of 3600 s: 3600.0 s; PI, 0.5 off for one TI of 3600 s: +0.500 (right: +0.500)
@@ -11,11 +11,22 @@ test_2_up                               29.9 s  PASS
    band 60 K, TI 15 s, one sample -60 K off: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %
    band 40 K, TI 60 s, one sample +60 K off: output 49.17 % before; 1 s after it 50.61 %, plain law 50.61 %; largest difference in 40 min 0.0 %
    band 40 K, TI 60 s, one sample -60 K off: output 49.17 % before; 1 s after it 49.17 %, plain law 49.17 %; largest difference in 40 min 0.0 %
-test_3_bad_sample                        2.2 s  PASS
+test_3_bad_sample                        2.3 s  PASS
    band 60 K, TI 15 s, 4000 into the integral: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %
    band 40 K, TI 60 s, 4000 into the integral: output 49.17 % before; 1 s after it 49.17 %, plain law 49.17 %; largest difference in 40 min 0.0 %
 test_4_spoiled                           1.1 s  PASS
-4 of 4 passed
+   band 60 K, TI 15 s, hold of 0.5 s, nothing written: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 60 K, TI 15 s, hold of 0.5 s, one copy written: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 60 K, TI 15 s, hold of 0.5 s, two copies written: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 60 K, TI 15 s, hold of 0.5 s, three copies written: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 60 K, TI 15 s, hold of 0.5 s, PV is no number: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 40 K, TI 60 s, hold of 0.5 s, nothing written: output 49.17 % before; 1 s after it 51.58 %, plain law 51.58 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 40 K, TI 60 s, hold of 0.5 s, one copy written: output 49.17 % before; 1 s after it 51.58 %, plain law 51.58 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 40 K, TI 60 s, hold of 0.5 s, two copies written: output 49.17 % before; 1 s after it 49.11 %, plain law 51.58 %; largest difference in 40 min 2.47 %; highest during the hold 0.0 %
+   band 40 K, TI 60 s, hold of 0.5 s, three copies written: output 49.17 % before; 1 s after it 49.11 %, plain law 51.58 %; largest difference in 40 min 2.47 %; highest during the hold 0.0 %
+   band 40 K, TI 60 s, hold of 0.5 s, PV is no number: output 49.17 % before; 1 s after it 51.58 %, plain law 51.58 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+test_5_hold                              5.6 s  PASS
+5 of 5 passed
 
 Tests 3 and 4 with the PI controller before (integral set from the limit and P, one copy); tests 1 and 2 pass there too
    band 60 K, TI 15 s, one sample +60 K off: output 50.15 % before; 1 s after it 100.0 %, plain law 50.15 %; largest difference in 40 min 49.85 %
@@ -27,3 +38,17 @@ test_3_bad_sample                        2.2 s  ERROR AssertionError: see the li
    band 40 K, TI 60 s, 4000 into the integral: output 49.17 % before; 1 s after it 100.0 %, plain law 49.17 %; largest difference in 40 min 50.83 %
 test_4_spoiled                           1.1 s  ERROR AssertionError: see the lines above
 2 of 4 passed
+
+Test 5 with one line of FB_PI changed: the integral worked out again from the output Y, which is 0 during a hold, and not from rLast; tests 1 to 4 pass there too
+   band 60 K, TI 15 s, hold of 0.5 s, nothing written: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 60 K, TI 15 s, hold of 0.5 s, one copy written: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 60 K, TI 15 s, hold of 0.5 s, two copies written: output 50.15 % before; 1 s after it 0.0 %, plain law 50.15 %; largest difference in 40 min 50.15 %; highest during the hold 0.0 %
+   band 60 K, TI 15 s, hold of 0.5 s, three copies written: output 50.15 % before; 1 s after it 0.0 %, plain law 50.15 %; largest difference in 40 min 50.15 %; highest during the hold 0.0 %
+   band 60 K, TI 15 s, hold of 0.5 s, PV is no number: output 50.15 % before; 1 s after it 50.15 %, plain law 50.15 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 40 K, TI 60 s, hold of 0.5 s, nothing written: output 49.17 % before; 1 s after it 51.58 %, plain law 51.58 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 40 K, TI 60 s, hold of 0.5 s, one copy written: output 49.17 % before; 1 s after it 51.58 %, plain law 51.58 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+   band 40 K, TI 60 s, hold of 0.5 s, two copies written: output 49.17 % before; 1 s after it 0.0 %, plain law 51.58 %; largest difference in 40 min 51.64 %; highest during the hold 0.0 %
+   band 40 K, TI 60 s, hold of 0.5 s, three copies written: output 49.17 % before; 1 s after it 0.0 %, plain law 51.58 %; largest difference in 40 min 51.64 %; highest during the hold 0.0 %
+   band 40 K, TI 60 s, hold of 0.5 s, PV is no number: output 49.17 % before; 1 s after it 51.58 %, plain law 51.58 %; largest difference in 40 min 0.0 %; highest during the hold 0.0 %
+test_5_hold                              5.6 s  ERROR AssertionError: see the lines above
+4 of 5 passed

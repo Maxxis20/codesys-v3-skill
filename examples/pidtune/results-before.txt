@@ -16,3 +16,15 @@ test_8_T14                               1.2 s  FAIL  pump trip of one call: the
 test_8_X13                               3.8 s  FAIL  the controller goes on: valve, %: 0.0, expected 5 to 100
 0 of 1 passed
 0 tests passed, 0 failed before a lost connection, 1 lanes, exit code 1
+
+T14 and X15 with src/45_dh.st and 46_dh_blocks.st of the version just before (a trip of the heating pump shut valve 2 only after 1 s in all)
+2026-12-30 14:56, DevLib, 1.0.11 (Examples), sources f76d1cf278, soft PLC Control Win V3 x64
+--- T14
+test_8_T14                               1.4 s  FAIL  pump trip of one call: valve of TC2 in it, %: 23.706, expected 0.0
+0 of 1 passed
+0 tests passed, 0 failed before a lost connection, 1 lanes, exit code 1
+2026-12-30 14:56, DevLib, 1.0.11 (Examples), sources f76d1cf278, soft PLC Control Win V3 x64
+--- X15
+test_8_X15                               6.5 s  FAIL  controller, 0.5 s: highest valve 2 in the 5 calls of the trip, %: 23.706, expected 0.0; controller, 0.5 s: the valve on the page, %: 23.706, expected 0.0; 0.5 s while it settles: highest valve 2 in the 5 calls of the trip, %: 23.706, expected 0.0; 0.5 s while it settles: the valve on the page, %: 23.706, expected 0.0; 0.5 s in the relay: highest valve 2 in the 5 calls of the trip, %: 33.706, expected 0.0; 0.5 s in the relay: the valve on the page, %: 33.706, expected 0.0; 0.9 s in the relay: highest valve 2 in the 9 calls of the trip, %: 33.706, expected 0.0; 0.9 s in the relay: the valve on the page, %: 33.706, expected 0.0; first 0.5 s: highest valve 2 in the 5 calls of the trip, %: 33.706, expected 0.0; first 0.5 s: the valve on the page, %: 33.706, expected 0.0; after 1.0 s in all in one test: reason: 0, expected 6; the valve in that call, %: 33.706, expected 0.0
+0 of 1 passed
+0 tests passed, 0 failed before a lost connection, 1 lanes, exit code 1

@@ -8,10 +8,10 @@ NAMES = ("V1", "V2", "T1", "T2", "SP")
 STEP = {"V1": (-1.5, 1.5), "V2": (-1.5, 1.5), "T1": (-0.3, 0.3), "T2": (-0.3, 0.3)}          # nothing but the step at the edge of the dead band
 
 
-def case(p, what, lim, fault=None, edges=None, shut=None, at=None, opened=None, reach=None, **kw):
+def case(p, what, lim, fault=None, edges=None, shut=None, at=None, opened=None, reach=None, two=None, off2=None, **kw):
     """fault: False none, True one. edges: changes of the fault. shut: changes of "both valves are shut", 0 = the controllers go on; without it a fault must shut them. at: (least, greatest) s
-    until the fault. opened: (least, greatest) s with valve 2 open while P2 trips. reach: (name, value) that must
-    be seen, else the case tests nothing. Returns what is wrong"""
+    until the fault. opened: (least, greatest) s with valve 2 open in calls with P2 tripped. reach: (name, value) that must
+    be seen, else the case tests nothing. two: {name: ((least, greatest) of the lowest difference, the same of the highest)}. off2: (least, greatest) s with valve 2 more than 2 % off. Returns what is wrong"""
     for k, v in (ZERO | kw).items():
         p.write("B.C." + k, v)
     p.write("B.C.GO", True)
@@ -21,7 +21,7 @@ def case(p, what, lim, fault=None, edges=None, shut=None, at=None, opened=None, 
         time.sleep(0.05)
     r, bad = [], []
     for i in 1, 2, 3:
-        x = {k: p.get(f"B.Res[{i}].{k}") for k in ("aLo", "aHi", "aOff", "aSp", "tFlt", "nEdge", "xShut", "nShut", "tOpen")}
+        x = {k: p.get(f"B.Res[{i}].{k}") for k in ("aLo", "aHi", "aOff", "aSp", "tFlt", "nEdge", "xShut", "nShut", "tOpen", "tOff2")}
         r.append(x)
         for j, n in enumerate(NAMES):
             if n in lim and not (lim[n][0] <= x["aLo"][j] and x["aHi"][j] <= lim[n][1]):
@@ -32,6 +32,12 @@ def case(p, what, lim, fault=None, edges=None, shut=None, at=None, opened=None, 
             j = NAMES.index(reach[0])
             if not (x["aHi"][j] >= reach[1] if reach[1] > 0 else x["aLo"][j] <= reach[1]):
                 bad.append(f"language {i}: {reach} not reached, the wrong value did not arrive")
+        for n, (lo, hi) in (two or {}).items():
+            j = NAMES.index(n)
+            if not (lo[0] <= x["aLo"][j] <= lo[1] and hi[0] <= x["aHi"][j] <= hi[1]):
+                bad.append(f"language {i}: {n} {x['aLo'][j]:+.2f} to {x['aHi'][j]:+.2f}, expected {lo} to {hi}")
+        if off2 and not off2[0] <= x["tOff2"] <= off2[1]:
+            bad.append(f"language {i}: valve 2 more than 2 % off for {x['tOff2']:.1f} s, expected {off2}")
         if fault is not None and ((x["tFlt"] >= 0) != fault or (fault and shut is None and kw.get("nSens", 6) == 6 and not x["xShut"])):
             bad.append(f"language {i}: fault after {x['tFlt']:.2f} s, shut {x['xShut']}")
         if edges is not None and x["nEdge"] != edges:
@@ -41,14 +47,14 @@ def case(p, what, lim, fault=None, edges=None, shut=None, at=None, opened=None, 
         if at and not at[0] <= x["tFlt"] <= at[1]:
             bad.append(f"language {i}: fault after {x['tFlt']:.2f} s, allowed {at}")
         if opened and not opened[0] <= x["tOpen"] <= opened[1]:
-            bad.append(f"language {i}: valve 2 open for {x['tOpen']:.1f} s of the trip, allowed {opened}")
+            bad.append(f"language {i}: valve 2 open for {x['tOpen']:.2f} s while P2 was tripped, allowed {opened}")
     a = r[0]
     same = max(abs(x[k][j] - a[k][j]) for x in r for k in ("aLo", "aHi") for j in range(5))
     if same > 0.3:
         bad.append(f"the languages differ by {same:.2f}")
     sp = f"; set value of the heating {a['aSp'][0]:+.1f}, {a['aSp'][1]:+.1f}, {a['aSp'][2]:+.1f} K after 1, 5 and 15 min" if "SP300" in lim else ""
     print(f"   {what}: " + ("no fault" if a["tFlt"] < 0 else f"fault after {a['tFlt']:.2f} s, {a['nEdge']} changes") + f"; valve 1 {a['aLo'][0]:+.1f} to {a['aHi'][0]:+.1f} %, valve 2 {a['aLo'][1]:+.1f} to {a['aHi'][1]:+.1f} %"
-          f", more than 1 % off for {a['aOff'][0]:.1f} and {a['aOff'][1]:.1f} s; hot water {a['aLo'][2]:+.1f} to {a['aHi'][2]:+.1f} K, heating {a['aLo'][3]:+.1f} to {a['aHi'][3]:+.1f} K{sp}" + (f"; the valves went shut and open {a['nShut']} times" if shut is not None else "") + (f"; valve 2 open for {a['tOpen']:.1f} s of the trip" if opened else "") + "".join(f"\n      WRONG {b}" for b in bad))
+          f", more than 1 % off for {a['aOff'][0]:.1f} and {a['aOff'][1]:.1f} s; hot water {a['aLo'][2]:+.1f} to {a['aHi'][2]:+.1f} K, heating {a['aLo'][3]:+.1f} to {a['aHi'][3]:+.1f} K{sp}" + (f"; the valves went shut and open {a['nShut']} times" if shut is not None else "") + (f"; valve 2 open for {a['tOpen']:.2f} s while P2 was tripped, more than 2 % off for {a['tOff2']:.1f} s" if opened else "") + "".join(f"\n      WRONG {b}" for b in bad))
     return [what] * bool(bad)
 
 
@@ -116,15 +122,19 @@ def test_6_start(p):
 
 
 def test_7_pump_trip(p):
-    bad = case(p, "P2 trips for one call", STEP, False, nTrip=1)
-    bad += case(p, "P2 trips for 5 s", {"V2": (-25, 5), "T2": (-7, 1)}, False, nTrip=250)
-    for d, v in (30.0, -5.0), (-30.0, 50.0):                 # the delay lets go 1 s after the trip, in call 300: the controller begins with the wrong value
+    """valve 2 is never open in a call in which P2 is tripped, whatever the pattern; what the trips cost the heating, limits on both sides. The numbers expected are those of a model"""
+    bad = []
+    for what, n, per, ok, v, off, lo, hi in (
+            ("for one call", 1, 0, 0, 1.3, 0, 0.0, 0.0), ("for 0.5 s", 25, 0, 0, 2.3, 3.3, -0.4, 0.2), ("for 0.98 s", 49, 0, 0, 3.2, 11.2, -0.8, 0.3), ("for 3 s", 150, 0, 0, 1.2, 90.6, -4.7, 0.0),
+            ("for 5 s", 250, 0, 0, 1.2, 90.0, -4.9, 0.0), ("for 60 s, away for one call every 0.5 s", 3000, 25, 1, 30.6, 93.1, -21.2, 0.0), ("for 60 s, away for one call every 0.98 s", 3000, 49, 1, 30.8, 93.3, -21.3, 0.0),
+            ("for 60 s, away for one call every 1.04 s", 3000, 52, 1, 30.9, 93.3, -21.3, 0.0), ("in every second call for 60 s", 3000, 2, 1, 25.6, 88.5, -19.2, 0.0),
+            ("for 0.9 s and not for 1.1 s by turns, 60 s", 3000, 100, 55, 22.3, 199.3, -5.8, 2.0), ("for 0.98 s and not for 1.02 s by turns, 60 s", 3000, 100, 51, 24.6, 206.3, -6.7, 2.1),
+            ("for 0.9 s and not for 10 s by turns, 60 s", 3000, 545, 500, 4.8, 123.7, -0.9, 1.0), ("for one call every 1.1 s, 60 s", 3000, 55, 54, 1.8, 1.1, 0.0, 0.3)):
+        t = 0.1 if n == 1 else 0.4
+        bad += case(p, f"P2 trips {what}", {}, False, opened=(0, 0), off2=(max(0, off - 5), off + 5), two={"V2": ((-25, -22), (v - 1.5, v + 1.5)), "T2": ((lo - t, min(0, lo + t)), (max(0, hi - t), hi + t))},
+                    nTrip=n, nTripPer=per, nTripOk=ok, nEnd=n + 20000)
+    for d, v in (30.0, -5.0), (-30.0, 50.0):                 # the integral is let go 1 s after the trip, in call 300: the controller begins with the wrong value
         bad += case(p, f"P2 trips for 5 s in both, the first heating value of the controller after it {d:+.0f} K", {"T2": (-0.3, 0.3)}, False, reach=("V2", v), nTrip=250, xTwin=True, nSens=4, kFirst=300, nWild=1, rWild=d)
-    off = {"V2": (-25, 35), "T2": (-23, 1)}
-    for per, ok, what, opened in (25, 1, "one call away every 0.5 s", (0.9, 1.3)), (49, 1, "one call away every 0.98 s", (0.9, 1.3)), (52, 1, "one call away every 1.04 s", (0.9, 1.3)), (2, 1, "every second call away", (1.8, 2.3)):
-        bad += case(p, f"the contact of P2 chatters for 60 s, {what}", off, False, opened=opened, nTrip=3000, nTripPer=per, nTripOk=ok, nEnd=12000)
-    bad += case(p, "the contact of P2 is there for 0.9 s and away for 1.1 s by turns, 60 s (not covered: valve 2 stays open)", {"V2": (-1, 30), "T2": (-7, 4)}, False, opened=(59, 61), nTrip=3000, nTripPer=100, nTripOk=55, nEnd=12000)
-    bad += case(p, "P2 trips for one call every 1.1 s, 60 s", {"V2": (-1, 3), "T2": (-0.5, 0.5)}, False, opened=(59, 61), nTrip=3000, nTripPer=55, nTripOk=54, nEnd=12000)
     assert not bad, bad
 
 

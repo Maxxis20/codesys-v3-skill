@@ -20,6 +20,10 @@ Part of the function block diagram and of the ladder in the CODESYS editor (not 
 ![FBD](shot-fbd.png)
 ![ladder](shot-ld.png)
 
+The outdoor sensor out of its range for more than 2 s, lamp and "fallback":
+
+![sensor lost](shot-lost.png)
+
 | File | What |
 |---|---|
 | `vars.st` | the variables, the same for all three |
@@ -27,8 +31,8 @@ Part of the function block diagram and of the ladder in the CODESYS editor (not 
 | `gen.py` | the controller as 24 networks; writes `src/20_controllers.st`, `src/dh_fbd.json`, `src/dh_ld.json` |
 | `src/10_blocks.st` | filter, delay, sensor check, PI controller, heating curve, plant model |
 | `dh_tests.py` | the tests, about 5 minutes, plant and controllers at ten times real speed |
-| `slow_tests.py`, `slow.sh`, `slow/slow.st` | filter, delay and PI controller alone at cycles of 20, 10 and 1 ms and at full length, about 90 s, in a project of its own (`results-slow.txt`) |
-| `sensor.sh`, `sensor/` | sensors wrong, out of range, flickering, late at the start, pump trips of one call and from a chattering contact: each controller beside a twin, many calls in each task cycle, about 3 minutes, in a project of its own (`results-sensor.txt`; the version before: `results-sensor-before.txt`) |
+| `slow_tests.py`, `slow.sh`, `slow/slow.st` | filter, delay and PI controller alone at cycles of 20, 10 and 1 ms and at full length, a hold of the PI, about 90 s, in a project of its own (`results-slow.txt`) |
+| `sensor.sh`, `sensor/` | sensors wrong, out of range, flickering, late at the start, pump trips of one call and from a chattering contact: each controller beside a twin, many calls in each task cycle, about 3 minutes, in a project of its own (`results-sensor.txt`; the versions before: `results-sensor-before.txt`) |
 | `gap.sh`, `gap/` | NaN written while the controllers work, about 3 minutes, in a project of its own (`results-gap.txt`) |
 | `page.py` | the operator page, one panel for each controller |
 | `page.steps` | the page test, at real speed |
@@ -53,7 +57,7 @@ User and password come from the environment (`CDS_PLC_USER`, `CDS_PLC_PASSWORD`)
 - **The alarm (`FAULT`) and the stop are two things.** The alarm counts the bad time less the good time and comes at 2 s; it goes when good time has made up for it, up to 2 s after the sensor is good again. A sensor that is dead for more than half of the
   time gives the alarm, **and the controllers go on**, as long as a good value comes at least every 2 s. Eight patterns, 120 s each, from 1 good call of 95 to 50 of 101: one alarm, no valve moved, 0.0 K; while 10 or 30 l/min are tapped, 3 good calls a second: hot water at most 0.8 K off (`sensor.sh`, test 5).
   With only one good call every 1.9 s while 10 l/min are tapped the hot water is up to 5.5 K too cold, the same as in the version before (offline, a model).
-  **The page shows the alarm only**: its sensor lamp is the same whether the controller goes on or has stopped. A stop shows in the valve, which goes to 0.
+  **The page shows both**: the red lamp is the alarm; the red field "stopped" beside it (outdoor sensor: "fallback") says that there was no good value for 2 s and the controller has stopped. The lamp alone: alarm, and the controller goes on.
   Neither the alarm nor the stop can come and go faster than every 2 s.
 
   What the block does more, each because the version before did it wrong. Measured in the PLC, each controller beside a twin that nobody disturbs, the same in all three languages
@@ -87,12 +91,30 @@ User and password come from the environment (`CDS_PLC_USER`, `CDS_PLC_PASSWORD`)
   0.0 K after one minute in all three cases (`sensor.sh`, test 6; the 11.9 K and 101 s in its first line come from the plant model, whose lag takes the first valve position as its start). Wrong for longer is not covered so well: 3 s, 20 K wrong, are 1 K after one minute and 0.2 K after five (offline, a model).
   The price: until the filter time is over, the set value follows a real change of the outdoor temperature much faster than the filter would. 10 K warmer 2 min after a start: the set value up to 4.1 K, TV2 up to 7 % from what the plain filter gives, more than 1 % for 32 min (offline, a model).
 - **The PI controller starts from an integral of 0**, after a start, a fault or a pump trip. So one wrong value in its first call moves the valve in that call only (tests 6 and 7), it does not stay in the integral.
-- A fault of P1 is an alarm only: hot water flows through the exchanger without it. A fault of P2 is an alarm at once and closes TV2 when it has been there for 1 s in all (`FB_STAND`). Before, a single call of the contact cleared the integral: valve 2 23.6 % off, more than 1 % for 129 s, the heating 4.5 K too cold; now only the step of 1.3 % at the edge of the dead band (`sensor.sh`, test 7).
-  **A contact that chatters cannot hold that off**: the time stands still while the contact is away and is forgotten only after 1 s away without a break. Tripped for 60 s and away for one call every 0.5 to 1 s: TV2 open for 1.0 s of it; away in every second call: 2.0 s.
-  **The price: TV2 is open for the first 1 s of every trip, while the pump stands. The version before shut it at once.** And a contact that is away for 1 s or longer each time starts the time again: when it is there for less than 1 s each time, TV2 never shuts (the alarm comes each time).
-  There for 0.9 s and away for 1.1 s by turns, for 60 s: TV2 open all the time, 27 s of it while the pump stands (before: 0 s), by up to 26 % more than without the trips. The integral grows meanwhile, so the heating is up to 2.8 K too warm afterwards (before: never too warm, but up to 10.1 K too cold; now 5.5 K),
-  and TV2 is more than 1 % off for 342 s in all (before: 156 s). The worst pattern found, there for 0.98 s and away for 1.02 s: 29.4 s open while the pump stands, TV2 up to 29.6 % more, the heating up to 3.1 K too warm. The seconds while the pump stands and what comes afterwards are from offline models, the rest is test 7.
-  TV2 also stays shut for 1 s after a trip that has closed it. Single calls less than 1 s apart add up: one every 0.5 s closes TV2 after 25 s (offline, a model).
+- A fault of P1 is an alarm only: hot water flows through the exchanger without it. **A fault of P2 is an alarm and shuts TV2 in the same call** (`HOLD` of `FB_PI`), so TV2 is never open in a call in which the contact says that the pump stands. The integral stands still meanwhile
+  and is kept; it is cleared when the contact has been there for 1 s in all (`FB_STAND`: the time stands still while the contact is away and is forgotten only after 1 s away without a break, so a contact that chatters cannot hold it off). After that TV2 stays shut for 1 s more when the trip has gone.
+  So a single wrong call of the contact costs the heating nothing, and no pattern leaves the valve open while the pump stands. Measured beside a twin whose pump never trips, 13 patterns in three languages (`sensor.sh`, test 7), with the two versions before (the one before measured on the same bench, `results-sensor-before.txt`; the first one offline, in a model that gives the measured numbers of the two others):
+
+  | P2 trips | TV2 open while it is tripped: first version / the one before / now | heating against the twin, K: first / before / now | TV2 more than 2 % off, s: first / before / now |
+  |---|---|---|---|
+  | one call | 0 / 0.02 / **0 s** | -4.5 / 0.0 / 0.0 | 92 / 0 / 0 |
+  | 0.5 s | 0 / 0.5 / **0 s** | -4.5 / -0.4 and +0.2 / -0.4 and +0.2 | 91 / 3 / 3 |
+  | 3 s | 0 / 1.0 / **0 s** | -4.6 / -4.7 / -4.7 | 91 / 90 / 91 |
+  | every second call, 60 s | 0 / 1.0 / **0 s** | -10.6 / -19.2 / -19.2 | 104 / 88 / 89 |
+  | 0.9 s there, 1.1 s away, 60 s | 0 / 27.0 / **0 s** | -10.1 / -5.5 and +2.8 / -5.8 and +2.0 | 99 / 234 / 199 |
+  | 0.98 s there, 1.02 s away, 60 s | 0 / 29.4 / **0 s** | -10.6 / -6.3 and +3.1 / -6.7 and +2.1 | 102 / 245 / 206 |
+  | 1.5 s there, 1.5 s away, 60 s * | 0 / 20.0 / **0 s** | -10.9 / -15.8 / -15.8 | 101 / 77 / 79 |
+  | one call every 0.5 s, 60 s * | 0 / 1.0 / **0 s** | -5.8 / -13.8 / -13.8 | 140 / 51 / 52 |
+  | 0.9 s there, 10 s away, 60 s | 0 / 5.4 / **0 s** | -6.1 / -0.8 and +1.0 / -0.9 and +1.0 | 136 / 127 / 124 |
+
+  \* offline in all three columns, not among the 13 patterns.
+
+  **Where it is worse.** Than the version before: with 0.9 or 0.98 s there and about 1 s away the heating gets 0.3 to 0.4 K colder, because the valve is really shut while the pump stands. Than the first version: a contact that chatters all the time counts as tripped, so the heating gets as cold as
+  with a pump that stands (every second call: -19.2 against -10.6 K; one call every 0.5 s: -13.8 against -5.8 K), and trips of 1.5 s with 1.5 s between them keep TV2 shut for 1 s more each time (-15.8 against -10.9 K); and with less than 1 s there and at least 1 s away the integral is never cleared and grows between the trips, so TV2 is up to 24.6 % further open afterwards, the heating up to 2.1 K too warm (the first version: 4.3 %, never too warm).
+  After these three patterns the loop comes to rest at the other edge of its dead band and stays there: TV2 +1.7 %, the heating +1.0 K, also 10 min later (offline, a model).
+  **The command steps to 0 and back even for one call**, 24 % here. A valve with a stroke of 60 s moves 0.03 % in the 20 ms; a fast valve, a relay or a contactor behind this output follows every call of a contact that chatters. The version before gave no step for a single call.
+  Where `FB_PI` is used alone: an input that is no number in the first call after a `HOLD` keeps the output at 0 as long as it lasts, not at the value from before the hold. In this program `F_GOOD` and the sensor block stop such a value before the controller, except one that a client writes in the middle of a pass, for that call (by reading).
+  Single calls less than 1 s apart add up: one every 0.5 s clears the integral after 25 s (offline, a model).
 - **The delays of the temperature alarms and of the summer stop (`FB_DELAY`) start again with every call in which their cause is away.** For a slow temperature that is meant so. A sensor whose readings jump over the limit and back at least once in 300 or 600 s gives no temperature alarm.
 - A loop rests anywhere inside the 0.5 degree dead band of its controller. The tests take 0.8 degrees as "at the set value".
 - The three are compared when settled (0.5 degrees, 2 %), not in the middle of a change: the test writes to them one after the other. After different
@@ -114,7 +136,8 @@ User and password come from the environment (`CDS_PLC_USER`, `CDS_PLC_PASSWORD`)
   | `FB_SENSOR`: 0 into `rT` and `rOld` at least every 2 s | a dead sensor is never a fault: the value stays held, only the temperature alarms come, after 300 and 600 s. Into `rT` alone: alarm and stop come; into `rOld` alone: the alarm comes, the stop does not |
   | `FB_SENSOR`: 0 into `nGood` just before a bad call | alarm and stop from that one call; the stop ends with the third good value. TRUE into `xLost` or `xFlt` while the sensor is good: nothing, but when the next call after a write into `xLost` is a bad one, the controller stops at once and not after 2 s |
   | `FB_SENSOR`: 3 into `nGood` during a stop | it ends with the next good value, and the controller begins with old kept values, for one call |
-  | `FB_STAND`: 0 into `rOn` more than once a second | a trip of P2 does not close TV2; the alarm stands |
+  | `FB_STAND`: 0 into `rOn` more than once a second | a trip of P2 does not clear the integral; TV2 is shut all the same, the alarm stands |
+  | `FB_PI`: a different number into each of two or three copies of the integral at once | the output goes on from its last value; during a `HOLD` from the last one before it, not from the 0 (`slow_tests.py`, test 5). A write into `rLast` in the same moment decides that value |
   | `FB_LAG1`: 0 into `rRun` | the outdoor filter takes the next value whole, right or wrong; it is right again after about 1 min |
   | `FB_LAG1`: 1E11 into `rY` | the outdoor temperature is far out and the set value of the heating at the end of its curve, 20 degC, for about 5.5 h: the filter starts again only when its memory is no number |
 

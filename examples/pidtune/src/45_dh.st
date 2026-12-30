@@ -17,9 +17,12 @@ END_VAR
 VAR
     fbDead1 : FB_Dead;
     fbDead2 : FB_Dead;
+    rU2 : REAL; // valve 2 as controller or tuner want it: a trip of P2 shorter than 1 s does not show here
+    rTrip2 : LREAL; // s with P2 tripped in this tuning test: 1 s ends it, Ku would be wrong
 END_VAR
 VAR_TEMP
     tVal : REAL;
+    tHold : BOOL;
 END_VAR
 VAR_INPUT
     TS : REAL := 0.1; // s since the last call
@@ -92,7 +95,7 @@ VAR
     xLost2 : BOOL;
     xEn1 : BOOL;
     xEn2 : BOOL;
-    xP2Off : BOOL; // P2 has been tripped for 1 s in all
+    xP2Off : BOOL; // P2 has been tripped for 1 s in all: the integral of TC2 is cleared
     fbTe2b : FB_SENSOR;
     fbTe1 : FB_SENSOR;
     fbTe2a : FB_SENSOR;
@@ -187,7 +190,7 @@ IF T1.Drv AND_THEN F_In(tVal, 0.0, 100.0) THEN
 END_IF
 fbAlm1(X := xEn1 AND NOT (TE1 >= DHW_LO_LIM AND TE1 <= DHW_HI_LIM), DELAY := DHW_ALM_DLY, TS := TS, Q => DHW_TEMP_ALM);
 
-// heating TC2. Summer stop: reset dominant, overlapping limits give heating. A fault of P2 closes TV2 when it has been there for 1 s in all: a single wrong call of the contact would clear the integral, and one that chatters may not keep TV2 open
+// heating TC2. Summer stop: reset dominant, overlapping limits give heating. A fault of P2 shuts TV2 in the same call (HOLD) and keeps the integral: a single wrong call of the contact costs nothing. When it has been there for 1 s in all, the integral is cleared too
 fbTe2a(X := TE2A, LOW := -20.0, HIGH := 120.0, DELAY := 2.0, TS := TS, Y => rT2, FAULT => TE2A_FAULT, LOST => xLost2);
 fbSumDly(X := NOT (TE2B_F <= SUM_STOP), DELAY := SUM_DLY, TS := TS);
 fbSummer(SET := fbSumDly.Q, RESET1 := TE2B_F < SUM_START, Q1 => SUMMER);
@@ -196,14 +199,29 @@ P2_FAULT := SIM_P2_TRIP;
 fbCurve(X := TE2B_F, YN20 := CRV_N20, Y0 := CRV_0, YP20 := CRV_P20, TSMIN := TS_MIN, TSMAX := TS_MAX, Y => HEAT_SP);
 fbP2Dly(X := P2_FAULT, DELAY := 1.0, CLEAR := 1.0, TS := TS, Q => xP2Off);
 xEn2 := P2_RUN AND NOT xLost2 AND NOT xP2Off;
-T2(Pv := rT2, Bad := TE2A_FAULT, Sp := HEAT_SP, En := P2_RUN, U := TV2, Held := xP2Off, Span := 100.0, Dz := 0.5, TS := TS, Par := Par2, PBand := HEAT_PID_P, Ti := HEAT_PID_I, H := H2, Keep := Keep2, Grp := Grp, Evt := Evt);
+tHold := P2_FAULT; // once: a client may write it between two looks
+IF NOT T2.Core.Live THEN
+    rTrip2 := 0.0;
+ELSIF tHold THEN
+    rTrip2 := rTrip2 + TS;
+END_IF
+T2(Pv := rT2, Bad := TE2A_FAULT, Sp := HEAT_SP, En := P2_RUN, U := rU2, Held := xP2Off OR NOT F_InL(rTrip2, 0.0, 0.999), Span := 100.0, Dz := 0.5, TS := TS, Par := Par2, PBand := HEAT_PID_P, Ti := HEAT_PID_I, H := H2, Keep := Keep2, Grp := Grp, Evt := Evt);
 IF T2.Pre THEN
     fbPI2.Preset(I := T2.PreI);
 END_IF
-fbPI2(PV := T2.PvPi, SP := T2.SpPi, EN_CTRL := xEn2 AND T2.Ok, PBAND := HEAT_PID_P, TI := HEAT_PID_I, DZ := 0.5, TS := TS, Y => TV2);
+fbPI2(PV := T2.PvPi, SP := T2.SpPi, EN_CTRL := xEn2 AND T2.Ok, PBAND := HEAT_PID_P, TI := HEAT_PID_I, DZ := 0.5, TS := TS, HOLD := tHold, Y => TV2);
 tVal := T2.Val;
 IF T2.Drv AND_THEN F_In(tVal, 0.0, 100.0) THEN
-    TV2 := tVal;
+    rU2 := tVal;
+    IF NOT tHold THEN
+        TV2 := tVal;
+    END_IF
+ELSIF NOT tHold OR xP2Off THEN
+    rU2 := TV2;
+END_IF
+IF tHold THEN
+    H2.Out := TV2; // the page shows the valve
+    H2.OpOut := TV2;
 END_IF
 fbAlm2(X := NOT (TE2A >= HEAT_LO_LIM AND TE2A <= HEAT_HI_LIM), DELAY := HEAT_ALM_DLY, TS := TS, Q => HEAT_TEMP_ALM);
 

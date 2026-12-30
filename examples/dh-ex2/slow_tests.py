@@ -40,16 +40,16 @@ def test_2_up(p):
     check(p, 0.0, 18.5)
 
 
-def side(p, what, band, ti, off, spoil):
-    for n, v in ("OFF", off), ("SPOIL", spoil), ("PBAND", band), ("TI", ti), ("GO", True):
+def side(p, what, band, ti, off, spoil, hold=0, wr=0, most=0.05):
+    for n, v in ("HOLD", hold), ("WR", wr), ("OFF", off), ("SPOIL", spoil), ("PBAND", band), ("TI", ti), ("GO", True):
         p.write("G.Side." + n, v)
     end = time.time() + 60
     while p.get("G.Side.GO") or p.get("G.Side.BUSY"):
         assert time.time() < end, "not done in 60 s"
         time.sleep(0.05)
-    r = {n: round(p.get("G.Side." + n), 2) for n in ("Y0", "YA", "YB", "DIFF")}
-    print(f"   band {band:.0f} K, TI {ti:.0f} s, {what}: output {r['Y0']} % before; 1 s after it {r['YA']} %, plain law {r['YB']} %; largest difference in 40 min {r['DIFF']} %")
-    return [(band, what, r)] * (r["DIFF"] > 0.05)
+    r = {n: round(p.get("G.Side." + n), 2) for n in ("Y0", "YA", "YB", "DIFF", "YH")}
+    print(f"   band {band:.0f} K, TI {ti:.0f} s, {what}: output {r['Y0']} % before; 1 s after it {r['YA']} %, plain law {r['YB']} %; largest difference in 40 min {r['DIFF']} %" + (f"; highest during the hold {r['YH']} %" if hold else ""))
+    return [(band, what, r)] * (r["DIFF"] > most or r["YH"] != 0 or not 20 < r["Y0"] < 80)
 
 
 def test_3_bad_sample(p):
@@ -64,4 +64,14 @@ def test_3_bad_sample(p):
 def test_4_spoiled(p):
     """4000 written into one copy of the integral between two calls: as if nobody had written"""
     bad = side(p, "4000 into the integral", 60.0, 15.0, 0.0, True) + side(p, "4000 into the integral", 40.0, 60.0, 0.0, True)
+    assert not bad, bad
+
+
+def test_5_hold(p):
+    """HOLD for 0.5 s: the output is 0 in every call of it, and afterwards the controller goes on from where it was, beside a plain law the integral of which stood still. Also when a client wrote into one, two or all
+    three copies of the integral during it (two or three: the output goes on from its last value, not from the 0 of the hold), and when PV was no number"""
+    bad = []
+    for band, ti in (60.0, 15.0), (40.0, 60.0):
+        for wr, what, most in (0, "nothing written", 0.05), (1, "one copy written", 0.05), (2, "two copies written", 3), (3, "three copies written", 3), (4, "PV is no number", 0.05):
+            bad += side(p, f"hold of 0.5 s, {what}", band, ti, 0.0, False, 5, wr, most)
     assert not bad, bad

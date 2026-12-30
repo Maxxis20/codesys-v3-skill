@@ -94,7 +94,7 @@ def once(text, old, new):
     return text.replace(old, new)
 
 
-def tuner(k, pv, bad, sp, en, held, p, i, out):
+def tuner(k, pv, bad, sp, en, held, p, i, out):                 # out: what the tuner sees as the output
     return (f"T{k}(Pv := {pv}, Bad := {bad}, Sp := {sp}, En := {en}, U := {out}, Held := {held}, Span := 100.0, Dz := 0.5, TS := TS, "
             f"Par := Par{k}, PBand := {p}, Ti := {i}, H := H{k}, Keep := Keep{k}, Grp := Grp, Evt := Evt);\n")
 
@@ -103,15 +103,21 @@ def heating():
     src = (DH / "20_controllers.st").read_text()
     t = src[src.index("FUNCTION_BLOCK FB_DhSt"):src.index("END_FUNCTION_BLOCK")]
     pi = {1: "fbPI1(PV := rT1, SP := DHW_SP, EN_CTRL := xEn1, PBAND := DHW_PID_P, TI := DHW_PID_I, DZ := 0.5, TS := TS, Y => TV1);\n",
-          2: "fbPI2(PV := rT2, SP := HEAT_SP, EN_CTRL := xEn2, PBAND := HEAT_PID_P, TI := HEAT_PID_I, DZ := 0.5, TS := TS, Y => TV2);\n"}
+          2: "fbPI2(PV := rT2, SP := HEAT_SP, EN_CTRL := xEn2, PBAND := HEAT_PID_P, TI := HEAT_PID_I, DZ := 0.5, TS := TS, HOLD := P2_FAULT, Y => TV2);\n"}
 
     def bound(k, pv, sp, call):
         c = pi[k].replace(f"PV := {pv}", f"PV := T{k}.PvPi").replace(f"SP := {sp}", f"SP := T{k}.SpPi").replace(f"xEn{k}", f"xEn{k} AND T{k}.Ok")
-        return call + f"IF T{k}.Pre THEN\n    fbPI{k}.Preset(I := T{k}.PreI);\nEND_IF\n" + c + f"tVal := T{k}.Val;\nIF T{k}.Drv AND_THEN F_In(tVal, 0.0, 100.0) THEN\n    TV{k} := tVal;\nEND_IF\n"
+        if k == 2:                                           # a trip of the pump: the valve is shut, the tuner is told what it would get, and its value stays off the valve
+            c = c.replace("HOLD := P2_FAULT", "HOLD := tHold")
+            call = ("tHold := P2_FAULT; // once: a client may write it between two looks\nIF NOT T2.Core.Live THEN\n    rTrip2 := 0.0;\nELSIF tHold THEN\n    rTrip2 := rTrip2 + TS;\nEND_IF\n"
+                    + call)
+        drive = f"    TV{k} := tVal;\n" if k == 1 else "    rU2 := tVal;\n    IF NOT tHold THEN\n        TV2 := tVal;\n    END_IF\nELSIF NOT tHold OR xP2Off THEN\n    rU2 := TV2;\n"
+        end = "" if k == 1 else "IF tHold THEN\n    H2.Out := TV2; // the page shows the valve\n    H2.OpOut := TV2;\nEND_IF\n"
+        return call + f"IF T{k}.Pre THEN\n    fbPI{k}.Preset(I := T{k}.PreI);\nEND_IF\n" + c + f"tVal := T{k}.Val;\nIF T{k}.Drv AND_THEN F_In(tVal, 0.0, 100.0) THEN\n{drive}END_IF\n" + end
     inout = "".join(f"    Par{k} : ST_TunePar;\n    H{k} : ST_TuneHmi;\n    Keep{k} : ST_TuneKeep;\n" for k in (1, 2))
     BIND = [
         ("FUNCTION_BLOCK FB_DhSt\nVAR_INPUT", "FUNCTION_BLOCK FB_DhTuned\nVAR_IN_OUT\n" + inout + "    Grp : INT;\n    Evt : ST_TuneEvt;\nEND_VAR\nVAR_OUTPUT\n    T1 : FB_TuneBand;\n    T2 : FB_TuneBand;\nEND_VAR\n"
-         "VAR\n    fbDead1 : FB_Dead;\n    fbDead2 : FB_Dead;\nEND_VAR\nVAR_TEMP\n    tVal : REAL;\nEND_VAR\nVAR_INPUT\n    TS : REAL := 0.1; // s since the last call\n"
+         "VAR\n    fbDead1 : FB_Dead;\n    fbDead2 : FB_Dead;\n    rU2 : REAL; // valve 2 as controller or tuner want it: a trip of P2 shorter than 1 s does not show here\n    rTrip2 : LREAL; // s with P2 tripped in this tuning test: 1 s ends it, Ku would be wrong\nEND_VAR\nVAR_TEMP\n    tVal : REAL;\n    tHold : BOOL;\nEND_VAR\nVAR_INPUT\n    TS : REAL := 0.1; // s since the last call\n"
          f"    DEAD1 : REAL := {r(HEAT[1]['dead'])}; // dead time of sensor and pipe that the plant model of dh-ex2 does not have, s\n    DEAD2 : REAL := {r(HEAT[2]['dead'])};\n    BRK1 : BOOL; // test: the sensor TE1 is broken\n    ONE1 : REAL; // test: TE1 reads so much too much\nEND_VAR\nVAR_INPUT"),
         ("    SIM_TAP : REAL := 0.0;", "    SIM_TAP : REAL := 6.0;"),
         ("    TS : REAL; // seconds since the last cycle\n", ""),
@@ -120,7 +126,7 @@ def heating():
         ("TE1 := fbPlant.TE1;\n", "fbDead1(X := fbPlant.TE1, Dead := DEAD1, TS := TS);\nTE1 := SEL(BRK1, fbDead1.Y + ONE1, 500.0);\n"),
         ("TE2A := fbPlant.TE2A;\n", "fbDead2(X := fbPlant.TE2A, Dead := DEAD2, TS := TS);\nTE2A := fbDead2.Y;\n"),
         (pi[1], bound(1, "rT1", "DHW_SP", tuner(1, "rT1", "TE1_FAULT", "DHW_SP", "P1_RUN", "FALSE", "DHW_PID_P", "DHW_PID_I", "TV1"))),
-        (pi[2], bound(2, "rT2", "HEAT_SP", tuner(2, "rT2", "TE2A_FAULT", "HEAT_SP", "P2_RUN", "xP2Off", "HEAT_PID_P", "HEAT_PID_I", "TV2")))]
+        (pi[2], bound(2, "rT2", "HEAT_SP", tuner(2, "rT2", "TE2A_FAULT", "HEAT_SP", "P2_RUN", "xP2Off OR NOT F_InL(rTrip2, 0.0, 0.999)", "HEAT_PID_P", "HEAT_PID_I", "rU2")))]
     for old, new in BIND:
         t = once(t, old, new)
     # every REAL input keeps its last good number: one NaN would stay in the filters of the plant for ever. Band and Ti are guarded by the binding

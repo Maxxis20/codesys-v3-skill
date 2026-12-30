@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 13:53",
+ "date": "2026-12-30 14:52",
  "library": "DevLib, 1.0.11 (Examples)",
- "sources": "f76d1cf278",
+ "sources": "b4f84c4101",
  "test": "M8",
  "what": "the step number, the time in the step and the flag 'a test runs', written once by a client: the chart must not wait for ever, a step that is not there must not show, the next test works",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",

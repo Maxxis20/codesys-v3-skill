@@ -1,18 +1,18 @@
-2026-12-30, sources 27419bf9d5 (cat src/* | shasum), soft PLC Control Win V3 x64; for the first part
-test_0_settle                           32.1 s  PASS
+2026-12-30, sources d32541e284 (cat src/* | shasum), soft PLC Control Win V3 x64; for the first part
+test_0_settle                           31.3 s  PASS
 1 of 1 passed
-   DhSt: 7584 writes of NaN, the passes fill 16.9 of 20 ms; passes gone wrong (all three controllers): none
-test_1_structured_text                  45.2 s  PASS
-   DhFbd: 7680 writes of NaN, the passes fill 16.8 of 20 ms; passes gone wrong (all three controllers): none
-test_2_function_blocks                  45.5 s  PASS
-   DhLd: 7680 writes of NaN, the passes fill 16.5 of 20 ms; passes gone wrong (all three controllers): none
-test_3_ladder                           45.3 s  PASS
-   DhSt: 1480 writes of 1E11 and -1E11 into TS; summer stop still waits
-test_4_step_st                          40.2 s  PASS
-   DhFbd: 6340 writes of 1E11 and -1E11 into TS; summer stop still waits
-test_5_step_fbd                         40.3 s  PASS
-   DhLd: 6260 writes of 1E11 and -1E11 into TS; summer stop still waits
-test_6_step_ld                          39.8 s  PASS
+   DhSt: 7872 writes of NaN, the passes fill 16.9 of 20 ms; passes gone wrong (all three controllers): none
+test_1_structured_text                  45.5 s  PASS
+   DhFbd: 7872 writes of NaN, the passes fill 16.4 of 20 ms; passes gone wrong (all three controllers): none
+test_2_function_blocks                  45.2 s  PASS
+   DhLd: 7872 writes of NaN, the passes fill 16.7 of 20 ms; passes gone wrong (all three controllers): none
+test_3_ladder                           45.4 s  PASS
+   DhSt: 6100 writes of 1E11 and -1E11 into TS; summer stop still waits
+test_4_step_st                          39.8 s  PASS
+   DhFbd: 6240 writes of 1E11 and -1E11 into TS; summer stop still waits
+test_5_step_fbd                         39.8 s  PASS
+   DhLd: 6240 writes of 1E11 and -1E11 into TS; summer stop still waits
+test_6_step_ld                          39.9 s  PASS
 6 of 6 passed
 
 The same rig on the blocks before (they checked a pin in place, the block read it again)

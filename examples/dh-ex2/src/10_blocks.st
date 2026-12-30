@@ -395,6 +395,7 @@ VAR_INPUT
     TI : REAL; // integral time, s; 0 = P only
     DZ : REAL; // dead band, degC
     TS : REAL;
+    HOLD : BOOL; // TRUE: output 0 % at once, the integral stands still and stays: afterwards the controller goes on from where it was
 END_VAR
 VAR_OUTPUT
     Y : REAL; // 0...100 %
@@ -403,6 +404,7 @@ VAR
     rI : LREAL; // in REAL a small error with a long integral time adds nothing
     rI2 : LREAL; // the same twice more: when they differ, a client wrote one of them, and the two that agree are right
     rI3 : LREAL;
+    rLast : REAL; // the output of the last call without HOLD: Y is 0 during one
 END_VAR
 VAR_TEMP
     tPv : REAL;
@@ -417,6 +419,7 @@ VAR_TEMP
     xN1 : BOOL; // the copies are numbers
     xN2 : BOOL;
     xN3 : BOOL;
+    xSame : BOOL; // two of them agree
     tOld : REAL;
     rErr : REAL;
     rKp : REAL;
@@ -438,11 +441,31 @@ tInt3 := rI3;
 xN1 := F_FINITE(ADR(tInt));
 xN2 := F_FINITE(ADR(tInt2));
 xN3 := F_FINITE(ADR(tInt3));
-tOld := Y;
+tOld := rLast;
 IF NOT EN_CTRL THEN
     rI := 0.0;
     rI2 := 0.0;
     rI3 := 0.0;
+    rLast := 0.0;
+    Y := 0.0;
+    RETURN;
+END_IF
+xSame := TRUE;
+IF (xN1 AND xN2) AND_THEN tInt = tInt2 THEN
+    ;
+ELSIF (xN1 AND xN3) AND_THEN tInt = tInt3 THEN
+    ;
+ELSIF (xN2 AND xN3) AND_THEN tInt2 = tInt3 THEN
+    tInt := tInt2;
+ELSE
+    xSame := FALSE;
+END_IF
+IF HOLD THEN // before the inputs are looked at: one that is no number may not keep the valve open
+    IF xSame THEN // a copy that a client wrote is put right in every call here too
+        rI := tInt;
+        rI2 := tInt;
+        rI3 := tInt;
+    END_IF
     Y := 0.0;
     RETURN;
 END_IF
@@ -453,6 +476,7 @@ IF tBand <= 0.000001 THEN
     rI := 0.0;
     rI2 := 0.0;
     rI3 := 0.0;
+    rLast := 0.0;
     Y := 0.0;
     RETURN;
 END_IF
@@ -461,13 +485,7 @@ IF ABS(rErr) < tDz THEN
     rErr := 0.0;
 END_IF
 rKp := 100.0 / tBand;
-IF (xN1 AND xN2) AND_THEN tInt = tInt2 THEN
-    ;
-ELSIF (xN1 AND xN3) AND_THEN tInt = tInt3 THEN
-    ;
-ELSIF (xN2 AND xN3) AND_THEN tInt2 = tInt3 THEN
-    tInt := tInt2;
-ELSE // no two agree: on from the present output
+IF NOT xSame THEN // on from the last output, that from before the hold if there was one
     IF NOT F_NUM(tOld) THEN
         tOld := 0.0;
     END_IF
@@ -484,6 +502,7 @@ rOut := LIMIT(0.0, rKp * rErr + tInt, 100.0);
 rI := tInt;
 rI2 := tInt;
 rI3 := tInt;
+rLast := LREAL_TO_REAL(rOut);
 Y := LREAL_TO_REAL(rOut);
 
 // For a selector or a tuner behind the controller: the integral that keeps Y where it is. Called before the controller in the same pass

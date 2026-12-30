@@ -63,7 +63,7 @@ VAR
     xLost2 : BOOL;
     xEn1 : BOOL;
     xEn2 : BOOL;
-    xP2Off : BOOL; // P2 has been tripped for 1 s in all
+    xP2Off : BOOL; // P2 has been tripped for 1 s in all: the integral of TC2 is cleared
     fbCycle : FB_CYCLE;
     fbTe2b : FB_SENSOR;
     fbTe1 : FB_SENSOR;

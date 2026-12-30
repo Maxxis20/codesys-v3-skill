@@ -1,0 +1,249 @@
+{
+ "date": "2026-12-30 14:52",
+ "library": "DevLib, 1.0.11 (Examples)",
+ "sources": "b4f84c4101",
+ "test": "X15",
+ "what": "the heating pump trips for less than 1 s: valve 2 is shut in every call of it, a tuning test goes on; 1 s in all in one test ends it",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "controller, 0.5 s: highest valve 2 in the 5 calls of the trip, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "controller, 0.5 s: the valve on the page, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "controller, 0.5 s: valve 2 open again in the call after it, %",
+   "expected": "5 to 100",
+   "got": 23.706,
+   "ok": true
+  },
+  {
+   "check": "controller, 0.5 s: valve after it minus before, %",
+   "expected": "-0.5 to 3",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "a new band during a trip of 0.5 s: valve in the call after it minus before the trip, %",
+   "expected": "-2 to 2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "and it was open before, %",
+   "expected": "5 to 100",
+   "got": 23.706,
+   "ok": true
+  },
+  {
+   "check": "undisturbed: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "0.5 s while it settles: highest valve 2 in the 5 calls of the trip, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.5 s while it settles: the valve on the page, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.5 s while it settles: valve 2 open again in the call after it, %",
+   "expected": "5 to 100",
+   "got": 23.706,
+   "ok": true
+  },
+  {
+   "check": "0.5 s while it settles: the test goes on, step",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "0.5 s while it settles: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "0.5 s in the relay: highest valve 2 in the 5 calls of the trip, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.5 s in the relay: the valve on the page, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.5 s in the relay: valve 2 open again in the call after it, %",
+   "expected": "5 to 100",
+   "got": 33.706,
+   "ok": true
+  },
+  {
+   "check": "0.5 s in the relay: the test goes on, step",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "0.5 s in the relay: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the relay: highest valve 2 in the 9 calls of the trip, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the relay: the valve on the page, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the relay: valve 2 open again in the call after it, %",
+   "expected": "5 to 100",
+   "got": 33.706,
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the relay: the test goes on, step",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the relay: last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "0.5 s while it settles: Ku / Ku undisturbed",
+   "expected": "0.9 to 1.1",
+   "got": 0.96244,
+   "ok": true
+  },
+  {
+   "check": "0.5 s while it settles: Tu / Tu undisturbed",
+   "expected": "0.9 to 1.1",
+   "got": 1.0904,
+   "ok": true
+  },
+  {
+   "check": "0.5 s in the relay: Ku / Ku undisturbed",
+   "expected": "0.9 to 1.1",
+   "got": 0.99,
+   "ok": true
+  },
+  {
+   "check": "0.5 s in the relay: Tu / Tu undisturbed",
+   "expected": "0.9 to 1.1",
+   "got": 1.0159,
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the relay: Ku / Ku undisturbed",
+   "expected": "0.9 to 1.1",
+   "got": 1.0002,
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the relay: Tu / Tu undisturbed",
+   "expected": "0.9 to 1.1",
+   "got": 1.0,
+   "ok": true
+  },
+  {
+   "check": "first 0.5 s: highest valve 2 in the 5 calls of the trip, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "first 0.5 s: the valve on the page, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "first 0.5 s: valve 2 open again in the call after it, %",
+   "expected": "5 to 100",
+   "got": 33.706,
+   "ok": true
+  },
+  {
+   "check": "after 0.5 s: reason",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "after 0.9 s in all: reason",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "after 1.0 s in all in one test: reason",
+   "expected": 6,
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "the valve in that call, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "the controller goes on in the next call: valve, %",
+   "expected": "5 to 100",
+   "got": 28.964,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "undisturbed: Ku, Tu in s, hysteresis in %": [
+   6.2775,
+   43.9,
+   0.5
+  ],
+  "0.5 s while it settles: Ku, Tu in s, hysteresis in %": [
+   6.0417,
+   47.867,
+   0.76934
+  ],
+  "0.5 s in the relay: Ku, Tu in s, hysteresis in %": [
+   6.2148,
+   44.6,
+   0.5
+  ],
+  "0.9 s in the relay: Ku, Tu in s, hysteresis in %": [
+   6.2786,
+   43.9,
+   0.5
+  ]
+ }
+}

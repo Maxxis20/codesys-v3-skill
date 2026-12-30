@@ -121,7 +121,7 @@ def test_8_no_number(p):
 def test_9_memory(p):
     """a client can write the memory of the blocks too: NaN and infinite there are gone by themselves"""
     start(p)
-    inner = ("fbOutFilt.rY", "fbPI1.rI", "fbPI2.rI", "fbPlant.fbTe1.rY", "fbPlant.fbTe2.rY") + tuple(f"{s}.{m}" for s in ("fbTe2b", "fbTe1", "fbTe2a") for m in ("rN1", "rN2", "rN3", "rG1", "rG2", "rG3", "rAge", "rT", "rOld")) + ("fbOutFilt.rRun", "fbP2Dly.rOn", "fbP2Dly.rOff")
+    inner = ("fbOutFilt.rY", "fbPI1.rI", "fbPI2.rI", "fbPlant.fbTe1.rY", "fbPlant.fbTe2.rY") + tuple(f"{s}.{m}" for s in ("fbTe2b", "fbTe1", "fbTe2a") for m in ("rN1", "rN2", "rN3", "rG1", "rG2", "rG3", "rAge", "rT", "rOld")) + ("fbOutFilt.rRun", "fbP2Dly.rOn", "fbP2Dly.rOff", "fbPI1.rLast", "fbPI2.rLast")
     for bad in (float("nan"), float("inf")):
         for g in PROGS:
             for n in inner:

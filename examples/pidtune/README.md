@@ -8,7 +8,7 @@ with `LibPid` of the library [devlib](../devlib/README.md) (version 1.0.11), and
 [PROMPT.md](PROMPT.md) says the task in a user's words.
 
 
-**Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 69 of 69 tests, one of them (T12) a restart of the PLC
+**Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 70 of 70 tests, one of them (T12) a restart of the PLC
 (`results.txt`, `results-restart.txt` and one record each in `results/`, with date, library version and a checksum of the sources), and the pages by mouse in both styles, two browsers at the same time (`results-page.txt`). No I/O, no real valve, no real plant.
 
 ![Result with the proposal](img/dark-result.png)
@@ -88,7 +88,9 @@ The PV stops up to 0.5 K beside the set value because the controller of that exa
 
 **A sensor of dh-ex2 out of its range**: the last good value goes on for 2 s, for controller and tuner alike, and a tuning test goes on with it: `Ku` and `Tu` are the same with 1 s of it in the relay test as without. Then it is a fault: the valve shuts and the test ends (X13). A sensor that is bad for more than half of the time, with a good value at least every 2 s, gives the alarm and ends the test too, but the controller goes on (X13).
 
-**A trip of the heating pump** ends a tuning test when the contact has been there for 1 s in all; a single call does nothing (T14).
+**A trip of the heating pump** shuts valve 2 in the same call, in a tuning test too (T14, X15). The test goes on when the trip was shorter than 1 s: the tuner is told the value that the valve would have, and gets the valve back in the call after the trip. A trip in the relay test, 0.5 or 0.9 s: `Ku` and `Tu` within 2 % of those without it. A trip of 0.5 s while it settles: `Ku` 4 % lower, `Tu` 9 % longer, because the dip counts as noise and the hysteresis grows from 0.5 to 0.77 %.
+**The worst case of a trip inside a test is not known**: X15 has these three positions; not tested are 0.9 s while it settles and a trip at the hand-over. **A result that a trip has disturbed carries no mark and can be applied**: after a trip of the pump repeat the test. The version before had the same dip and did not say so: the same test gave the same `Ku` and `Tu` there in all three positions (measured; no record of it is shipped), because the dip comes from the pump that stands, not from the valve.
+When the trips of one test add up to 1 s, the test ends ("interlocked, or tracked by something else"): the relay did not reach the valve, and `Ku` would be wrong. A new band or `Ti` given during such a trip acts after it, without a jump of the valve (X15). One exception, by reading, not tested: a band or `Ti` changed in the call in which 1 s in all ends the test, or later while that same trip still stands, is made from the last level of the relay. After the trip the valve is then up to one relay step off and comes back with `Ti`.
 
 **The end of a tuning test hands the output back to the controller.** `LibPid` begins with the middle one of three measured values (from DevLib 1.0.10 on), so one wrong value there does nothing; what is not covered stands in [devlib](../devlib/README.md). The two loops of dh-ex2 have a PI of their own. A new band or `Ti`, from the pop-up or from Apply, gives it a new I part so that the valve does not move; that too is made from the middle one of three values now. A hot water value 30 K wrong in exactly that call: before, valve 1 was up to 56.5 % too far open or 39.1 % too far shut afterwards, beside the same wrong value one call later; now there is no difference to that (X14, `results-before.txt`).
 
@@ -176,9 +178,10 @@ Measured values in `results/<test>.json`. T1 to T14 test the functions, G1 to G1
 | DN | the measured dead time against the model's: 1, 2, 3 and 10 times the lag, noise 0, ±0.6 and ±1.2 % | 0.1 to 0.9 s too long. `Td` kept at 1 lag, 0 at 3 and 10; at 2 lags it is 0, but with ±1.2 % noise it is kept (0.338 `Tu`, just below the bound). At 1 lag and ±1.2 % the test ends without a result: swing no wider than the hysteresis |
 | D1, D4, D6, D10 | dead time 1, 4, 6 and 10 times the lag, each rule applied, set value step of 5 % | no overshoot, the last third steady within 0.6 %. PID rule: `Td` 2.5 s at 1 lag, 0 at the others. The tuner before this repair, with its D part, swung by 52 and 62 % at 6 and 10 lags and passed at 1 and 4 (measured in the same tests; no record of it is shipped) |
 | T13a, T13, T14 | district heating; group lock | above; the other loop does not move |
+| X15 | trips of the heating pump shorter than 1 s, with and without a tuning test; 1 s in all in one test | above |
 | G1 to G12 | the twelve faults of another build | none is here |
 | A4c, A4cb, A4cd | NaN, both infinities and 3E38 into every REAL parameter, at rest and in the relay; A4c also from the first call on | the last good value comes back, the test gives its result |
-| X1 to X13, Y1 to Y7 | own ones | in `results/` |
+| X1 to X14, Y1 to Y7 | own ones | in `results/` |
 | M1 to M12 | what a client can write into the memory, next section | in `results/` |
 
 ## What a client can write into the memory

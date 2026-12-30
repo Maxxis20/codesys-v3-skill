@@ -65,6 +65,8 @@ FUNCTION_BLOCK FB_SIDE
 VAR_INPUT
     OFF : REAL; // K that this sample is off
     SPOIL : BOOL; // instead of it: 4000 written into the integral of the block, as a client could
+    HOLD : INT; // instead of both: calls with HOLD, 0.1 s each
+    WR : INT; // in the third of them: so many copies of the integral written, each with another number; 4: PV is no number in all of them
     PBAND : REAL;
     TI : REAL;
     GO : BOOL; // the block clears it
@@ -75,6 +77,7 @@ VAR_OUTPUT
     Y0 : REAL; // output before the sample
     YA : REAL; // the block and the plain law 1 s after it
     YB : REAL;
+    YH : REAL; // highest output during the hold
 END_VAR
 VAR
     fbPi : FB_PI;
@@ -88,10 +91,14 @@ VAR_TEMP
     e : LREAL;
     rPv : REAL;
     pI : POINTER TO LREAL;
+    xHold : BOOL;
+    rPvB : REAL; // what the block gets
+    pN : POINTER TO DWORD;
 END_VAR
 IF GO THEN
     GO := FALSE;
     BUSY := TRUE;
+    YH := 0.0;
     DIFF := 0.0;
     n := 0;
     x := 0.0;
@@ -115,16 +122,37 @@ FOR k := 1 TO 1000 DO
             rPv := rPv + OFF;
         END_IF
     END_IF
-    fbPi(PV := rPv, SP := 58.0, EN_CTRL := TRUE, PBAND := PBAND, TI := TI, DZ := 0.5, TS := 0.1);
+    xHold := n >= 12000 AND n < 12000 + HOLD;
+    rPvB := rPv;
+    IF xHold AND WR = 4 THEN
+        pN := ADR(rPvB);
+        pN^ := 16#7FC00000;
+    END_IF
+    IF n = 12002 AND HOLD > 0 AND WR >= 1 AND WR <= 3 THEN
+        pI := ADR(fbPi.rI);
+        pI^ := 4000.0;
+        IF WR >= 2 THEN
+            pI := ADR(fbPi.rI2);
+            pI^ := -300.0;
+        END_IF
+        IF WR >= 3 THEN
+            pI := ADR(fbPi.rI3);
+            pI^ := 70.0;
+        END_IF
+    END_IF
+    fbPi(PV := rPvB, SP := 58.0, EN_CTRL := TRUE, PBAND := PBAND, TI := TI, DZ := 0.5, TS := 0.1, HOLD := xHold);
+    IF xHold THEN
+        YH := MAX(YH, fbPi.Y);
+    END_IF
     e := REAL#58.0 - rPv;
     IF ABS(e) < 0.5 THEN
         e := 0.0;
     END_IF
     rOut := 100.0 / PBAND * e + rI;
-    IF NOT (rOut >= 100.0 AND e > 0.0) AND NOT (rOut <= 0.0 AND e < 0.0) THEN
+    IF NOT xHold AND NOT (rOut >= 100.0 AND e > 0.0) AND NOT (rOut <= 0.0 AND e < 0.0) THEN
         rI := rI + 100.0 / PBAND * e * 0.1 / TI;
     END_IF
-    rOut := LIMIT(0.0, 100.0 / PBAND * e + rI, 100.0);
+    rOut := SEL(xHold, LIMIT(0.0, 100.0 / PBAND * e + rI, 100.0), 0.0);
     DIFF := MAX(DIFF, ABS(fbPi.Y - LREAL_TO_REAL(rOut)));
     IF n = 12010 THEN
         YA := fbPi.Y;

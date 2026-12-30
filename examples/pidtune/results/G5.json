@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 13:53",
+ "date": "2026-12-30 14:52",
  "library": "DevLib, 1.0.11 (Examples)",
- "sources": "f76d1cf278",
+ "sources": "b4f84c4101",
  "test": "G5",
  "what": "Abort, Man and a manual output in the same pass; PV bad and Man in the same pass",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",

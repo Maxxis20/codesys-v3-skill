@@ -110,3 +110,91 @@ click 1407 765
 until G.DhSt.SIM_TAP=0.0 2
 until G.DhFbd.SIM_TAP=0.0 2
 until G.DhLd.SIM_TAP=0.0 2
+# outdoor sensor out of its range (below -45): the lamp and, 2 s later, the field 'fallback' beside it
+click 357 719
+click 357 719
+click 357 719
+click 357 719
+click 357 719
+click 357 719
+click 357 719
+click 357 719
+click 357 719
+until G.DhSt.SIM_TOUT=-50.0 2
+click 882 719
+click 882 719
+click 882 719
+click 882 719
+click 882 719
+click 882 719
+click 882 719
+click 882 719
+click 882 719
+until G.DhFbd.SIM_TOUT=-50.0 2
+click 1407 719
+click 1407 719
+click 1407 719
+click 1407 719
+click 1407 719
+click 1407 719
+click 1407 719
+click 1407 719
+click 1407 719
+until G.DhLd.SIM_TOUT=-50.0 2
+until G.DhSt.xLost0=TRUE 4
+until G.DhSt.TE2B_FAULT=TRUE 2
+colour 46 546 c0392b
+colour 217 540 c0392b
+until G.DhFbd.xLost0=TRUE 4
+until G.DhFbd.TE2B_FAULT=TRUE 2
+colour 571 546 c0392b
+colour 742 540 c0392b
+until G.DhLd.xLost0=TRUE 4
+until G.DhLd.TE2B_FAULT=TRUE 2
+colour 1096 546 c0392b
+colour 1267 540 c0392b
+wait 1
+shot shot-lost.png
+# back in the range: the field goes at once, the lamp up to 2 s later: red alone = alarm, and the controller works with the sensor
+click 463 719
+colour 217 540 ffffff
+colour 46 546 c0392b
+until G.DhSt.TE2B_FAULT=FALSE 4
+colour 46 546 c3cbd3
+click 988 719
+colour 742 540 ffffff
+colour 571 546 c0392b
+until G.DhFbd.TE2B_FAULT=FALSE 4
+colour 571 546 c3cbd3
+click 1513 719
+colour 1267 540 ffffff
+colour 1096 546 c0392b
+until G.DhLd.TE2B_FAULT=FALSE 4
+colour 1096 546 c3cbd3
+click 463 719
+click 463 719
+click 463 719
+click 463 719
+click 463 719
+click 463 719
+click 463 719
+click 463 719
+until G.DhSt.SIM_TOUT=-5.0 2
+click 988 719
+click 988 719
+click 988 719
+click 988 719
+click 988 719
+click 988 719
+click 988 719
+click 988 719
+until G.DhFbd.SIM_TOUT=-5.0 2
+click 1513 719
+click 1513 719
+click 1513 719
+click 1513 719
+click 1513 719
+click 1513 719
+click 1513 719
+click 1513 719
+until G.DhLd.SIM_TOUT=-5.0 2

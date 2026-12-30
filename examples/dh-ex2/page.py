@@ -92,7 +92,11 @@ def panel(x, title, inst):
                                 ('P2_FAULT', 'Pump P2 motor protection'))):
         cx, cy = x + (18 if i < 4 else 252), 534 + (i % 4) * 28
         p.ellipse(cx, cy + 4, 16, 16, OFF, when=v + n, on=RED)
-        p.text(cx + 26, cy, 206, 24, t, size=15)
+        p.text(cx + 26, cy, 148 if i < 3 else 206, 24, t, size=15)
+        if i < 3:                                            # the lamp is the alarm; the field: no good value for 2 s, the controller has stopped (outdoor: works with the fallback)
+            lost = '%sxLost%d' % (v, i)
+            p.rect(cx + 176, cy + 3, 56, 18, CARD, when=lost, on=RED)
+            p.text(cx + 177, cy + 4, 54, 16, 'fallback' if i == 0 else 'stopped', size=12, color=CARD, bold=True, align='HCENTER', bg=RED, show=lost)
     # ---- the plant model of this controller
     p.rect(x + 18, 656, 474, 1, LINE)
     p.text(x + 18, 664, 400, 28, 'Plant model of this controller (test)', size=17, bold=True)

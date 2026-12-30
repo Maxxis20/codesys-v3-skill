@@ -41,7 +41,8 @@ STRUCT
     xOld : BOOL;
     nShut : INT; // changes of "both valves are shut"
     xShutOld : BOOL;
-    tOpen : REAL; // s with valve 2 open while P2 trips again and again
+    tOpen : REAL; // s with valve 2 open in calls in which P2 is tripped
+    tOff2 : REAL; // s with more than 2 % between the valves 2
 END_STRUCT
 END_TYPE
 
@@ -108,6 +109,9 @@ FOR i := 1 TO 2 DO
         Res.aOff[i] := Res.aOff[i] + 0.02;
     END_IF
 END_FOR
+IF ABS(D[2]) > 2.0 THEN
+    Res.tOff2 := Res.tOff2 + 0.02;
+END_IF
 IF k = 3000 THEN
     Res.aSp[1] := D[5];
 ELSIF k = 15000 THEN
@@ -308,6 +312,6 @@ for n, i in L:
     g, w = f"G.Dh{n}", f"B.Tw{n}"
     prog += "".join(f"        D[{m}] := {g}.{v} - {w}.{v};\n" for m, v in enumerate(("TV1", "TV2", "fbPlant.TE1", "fbPlant.TE2A", "HEAT_SP"), 1))
     prog += f"        F_Cmp(Res := B.Res[{i}], k := k, D := D, xF := {g}.TE1_FAULT OR {g}.TE2A_FAULT OR {g}.TE2B_FAULT, xShut := {g}.TV1 = 0.0 AND {g}.TV2 = 0.0);\n"
-    prog += f"        IF k < B.C.nTrip AND {g}.TV2 > 0.5 THEN\n            B.Res[{i}].tOpen := B.Res[{i}].tOpen + 0.02;\n        END_IF\n"
+    prog += f"        IF {g}.SIM_P2_TRIP AND {g}.TV2 > 0.0 THEN\n            B.Res[{i}].tOpen := B.Res[{i}].tOpen + 0.02;\n        END_IF\n"
 prog += "    END_IF\n    k := k + 1;\n    B.C.BUSY := k < B.C.nEnd;\nEND_FOR\nEND_PROGRAM\n"
 open(sys.argv[1], "w", encoding="utf-8").write(HEAD + "".join(f"    {{attribute 'symbol' := 'readwrite'}}\n    Tw{n} : FB_Dh{n};\n" for n, _ in L) + prog)
