@@ -190,7 +190,8 @@ Other agents read the blocks three times, and the faults found in another build 
 ## Known limits
 
 - **A running feedback that is missing for a moment** is no start any more (up to `LibMotor` 1.0.7 it counted one more in the display; test FLK of [devlib](../devlib/README.md)), and the level control goes on (B24). Longer than 4 s is a fault of the drive.
-- The level controller begins with the middle one of three good levels when it takes over. What that does not cover (a level that is wrong for two calls or longer): "What it does not cover" in [devlib](../devlib/README.md).
+- The level controller begins with the middle one of three good levels when it takes over. What that does not cover: a level that is wrong for two calls or longer, and here also ONE wrong level one or two calls before a pump starts,
+  because the filter of 1 s in front of the controller spreads it over all three. Offline model, not run in the PLC: wrong by 30 % of the span (1.2 m), 2.6 % of span is left in the middle one, 20.7 % of output before the limits of the speed, and it goes with `Ti` (600 s). After a restart the first reading has faded: no pump runs in the first 60 s. See "What it does not cover" in [devlib](../devlib/README.md).
 - **A transmitter that reads too little** is found only when a float or the weir contradicts it: at 1.0 m too little the pumps start at a true 2.2 m, and
   nothing reports it until the high float lifts at 2.3 m.
 - A broken wire of the low float locks the pumps at once, but is reported as such only when the reading has moved 0.1 m (87 s at 10 l/s, longer at night).
