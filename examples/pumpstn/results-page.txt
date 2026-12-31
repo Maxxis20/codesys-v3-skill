@@ -1,4 +1,4 @@
-2026-12-30 23:11, DevLib, 1.0.13 (Examples), sources 045f700091, soft PLC Control Win V3 x64
+2026-12-31 02:43, DevLib, 1.0.13 (Examples), sources 7ab8e9d9b4, soft PLC Control Win V3 x64
 ok    colour 10 590 12181F
 ok    click 1474 662
 ok    until G.Link[1].Cut=TRUE 3  after 0.0 s
@@ -51,11 +51,11 @@ ok    click 69 25
 ok    wait 3
 ok    colour 10 590 EEF2F5
 ok    click 1474 662
-ok    until G.Link[1].Cut=TRUE 3  after 0.0 s
+ok    until G.Link[1].Cut=TRUE 3  after 0.1 s
 ok    click 1474 662
 ok    until G.Link[1].Cut=FALSE 3  after 0.0 s
 ok    click 1264 627
-ok    until G.Alarms.nUnack<1 5  after 0.0 s
+ok    until G.Alarms.nUnack<1 5  after 0.1 s
 ok    click 819 104
 ok    wait 3
 ok    click 1360 219

@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 23:16",
+ "date": "2026-12-31 02:12",
  "library": "DevLib, 1.0.13 (Examples)",
- "sources": "b4f84c4101",
+ "sources": "54398c530c",
  "test": "M2b",
  "what": "the flags 'settled' and 'has a result' and the test itself declared by a client",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",

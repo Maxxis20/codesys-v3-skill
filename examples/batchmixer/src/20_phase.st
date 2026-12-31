@@ -375,10 +375,18 @@ END_IF
 END_METHOD
 // Parameters that are no number go back to the last good one; frozen ones too. A phase calls it before it looks at P1 to P3.
 METHOD Guard
+VAR
+    t1 : REAL;
+    t2 : REAL;
+    t3 : REAL;
+END_VAR
+t1 := P1;
+t2 := P2;
+t3 := P3;
 IF State = 0 OR Live THEN
-    aOk[1] := F_Num(P1, aOk[1]);
-    aOk[2] := F_Num(P2, aOk[2]);
-    aOk[3] := F_Num(P3, aOk[3]);
+    aOk[1] := F_Num(t1, aOk[1]);
+    aOk[2] := F_Num(t2, aOk[2]);
+    aOk[3] := F_Num(t3, aOk[3]);
 END_IF
 F_Fix(ADR(aOk[1]), -1.0E9, 1.0E9, 0.0);
 F_Fix(ADR(aOk[2]), -1.0E9, 1.0E9, 0.0);
@@ -393,8 +401,8 @@ F_Fix(ADR(Used), 0.0, 1.0E5, 0.0);
 IF DecOpen < 0 OR DecOpen > 4 OR State = 0 THEN // put away: an answer from a run without a batch belongs into no later report
     DecOpen := 0;
 END_IF
-P1 := aOk[1];
-P2 := aOk[2];
-P3 := aOk[3];
+F_Back(ADR(P1), t1, aOk[1]);
+F_Back(ADR(P2), t2, aOk[2]);
+F_Back(ADR(P3), t3, aOk[3]);
 END_METHOD
 END_FUNCTION_BLOCK

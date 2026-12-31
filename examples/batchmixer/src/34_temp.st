@@ -117,9 +117,9 @@ F_Fix(ADR(rP2Old), 0.0, 1000.0, 0.0);
 F_Fix(ADR(rP3Old), 0.0, 1000.0, 0.0);
 rP1Old := F_Num(rP1Old, 0.0);
 IF Ph.Active THEN // typed while it works: START is not asked again, so the limits hold here
-    Ph.P1 := LIMIT(10.0, Ph.P1, 85.0);
-    Ph.P2 := LIMIT(0.2, Ph.P2, 2.0);
-    Ph.P3 := LIMIT(0.0, Ph.P3, 120.0);
+    F_Back(ADR(Ph.P1), Ph.P1, LIMIT(10.0, Ph.P1, 85.0));
+    F_Back(ADR(Ph.P2), Ph.P2, LIMIT(0.2, Ph.P2, 2.0));
+    F_Back(ADR(Ph.P3), Ph.P3, LIMIT(0.0, Ph.P3, 120.0));
 END_IF
 IF Ph.State = 1 THEN // another set value is a new ramp and a new soak, also without the command
     IF Ph.P1 <> rP1Old AND rP1Old > 0.0 AND Ph.PrCmd = 0 THEN // PrCmd: a HOLD or an ABORT of the operator stays where it is
@@ -238,7 +238,9 @@ Ph.StepNo := Seq.nStep;
 
 // controller
 Ctl := Ph.State >= 1 AND Ph.State <= 4 AND Ph.HoldCause <> 7 AND Ph.HoldCause <> 10 AND Ph.HoldCause <> 4 AND AgOk AND NOT Tt.Bad AND NOT Trip AND NOT Ph.PwrHeld;
-Tic.OpMode := SEL(Tic.OpMode = 3 OR Ph.Held OR (NOT Ph.Active AND NOT Owned), 3, Tic.OpMode);
+IF Tic.OpMode <> 3 AND NOT Ph.Held AND (Ph.Active OR Owned) THEN // else nothing is written: a mode pressed just now is not lost
+    Tic.OpMode := 3;
+END_IF
 Tic.Sim := FALSE; // what is not used here: set in every call as well
 Tic.Td := 0.0;
 Tic.Dir := FALSE;
@@ -280,18 +282,24 @@ xHeatOn := Ctl AND (rHeat > 0.0 OR xHeatOn) AND rCool <= 0.0 AND NOT fbIdle.Q AN
 fbHShut(X := NOT HeatOpen, DLY := 1.0, TS := Tm.TS);
 fbHOff(X := NOT HeatOpen, DLY := 5.0, TS := Tm.TS);
 OwnC(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := TcvC.OpMode, Want := TcvC.ManOpen, Healthy := fbHShut.Q, Dev := CFG.dvCool, MT := Tm.MT, Evt := Evt);
-TcvC.OpMode := SEL(Trip, OwnC.Q, 2);
+IF Trip OR OwnC.Lock THEN
+    TcvC.OpMode := SEL(Trip, OwnC.Q, 2);
+END_IF
 TcvC(AutoPos := SEL(fbHOff.Q OR Trip, 0.0, rCool), PosFb := CoolFb, Ilk1 := fbHShut.Q, Ilk2 := TRUE, Ilk3 := TRUE, DevLim := 10.0, DevTime := 15.0, TS := Tm.TS);
 fbCSure(X := TcvC.PosAct <= 1.0, Stay := TcvC.Pos <= 0.0, TS := Tm.TS);
 CoolOpen := TcvC.Pos > 0.0 OR NOT fbCSure.Q;
 fbCOff(X := NOT CoolOpen, DLY := 5.0, TS := Tm.TS);
 xHIlk := NOT CoolOpen AND AgOk AND NOT Trip AND NOT Tt.Bad;
 OwnS(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := XvSt.OpMode, Want := XvSt.OpOpen, Healthy := xHIlk, Dev := CFG.dvSteam, MT := Tm.MT, Evt := Evt);
-XvSt.OpMode := OwnS.Q;
+IF OwnS.Lock THEN
+    XvSt.OpMode := OwnS.Q;
+END_IF
 F_VlvPins(V := XvSt, Trav := 15.0);
 XvSt(AutoCmd := xHeatOn AND fbCOff.Q, ZSO := StZso, ZSC := StZsc, Ilk1 := NOT CoolOpen, Ilk2 := AgOk, Ilk3 := NOT Trip, Ilk4 := NOT Tt.Bad, TS := Tm.TS);
 OwnH(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := TcvH.OpMode, Want := TcvH.ManOpen, Healthy := xHIlk, Dev := CFG.dvHeat, MT := Tm.MT, Evt := Evt);
-TcvH.OpMode := OwnH.Q;
+IF OwnH.Lock THEN
+    TcvH.OpMode := OwnH.Q;
+END_IF
 TcvH(AutoPos := SEL(xHeatOn AND fbCOff.Q, 0.0, rHeat), PosFb := HeatFb, Ilk1 := NOT CoolOpen, Ilk2 := AgOk, Ilk3 := NOT Trip AND NOT Tt.Bad, DevLim := 10.0, DevTime := 15.0, TS := Tm.TS);
 fbHSure(X := TcvH.PosAct <= 1.0, Stay := TcvH.Pos <= 0.0, TS := Tm.TS);
 fbSSure(X := StZsc, Stay := NOT XvSt.OpenCmd, TS := Tm.TS);

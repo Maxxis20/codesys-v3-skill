@@ -1,0 +1,440 @@
+{
+ "date": "2026-12-31 02:12",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "54398c530c",
+ "test": "X16",
+ "what": "a trip of the heating pump shorter than 1 s shortly before the start, while it settles, at the hand-over and in the relay: the places that a model found worst; the mark",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "undisturbed: last step, mark",
+   "expected": [
+    4,
+    false
+   ],
+   "got": [
+    4,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 12 s before the start: last step, mark",
+   "expected": [
+    4,
+    false
+   ],
+   "got": [
+    4,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 12 s before the start: Ku / Ku undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 1.0151,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 12 s before the start: Tu / Tu undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 0.98861,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 12 s before the start: hysteresis, %",
+   "expected": "0.5 to 0.55",
+   "got": 0.5,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 12 s before the start: valve 2 until the relay begins, greatest difference to the same trip without a test, %",
+   "expected": "0 to 0.01",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.7 s, 2 s before the start: last step, mark",
+   "expected": [
+    4,
+    false
+   ],
+   "got": [
+    4,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.7 s, 2 s before the start: Ku / Ku undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 1.0097,
+   "ok": true
+  },
+  {
+   "check": "0.7 s, 2 s before the start: Tu / Tu undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 0.99317,
+   "ok": true
+  },
+  {
+   "check": "0.7 s, 2 s before the start: hysteresis, %",
+   "expected": "0.5 to 0.55",
+   "got": 0.5,
+   "ok": true
+  },
+  {
+   "check": "0.7 s, 2 s before the start: valve 2 until the relay begins, greatest difference to the same trip without a test, %",
+   "expected": "0 to 0.01",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 6 s after it: last step, mark",
+   "expected": [
+    4,
+    false
+   ],
+   "got": [
+    4,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 6 s after it: Ku / Ku undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 1.0151,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 6 s after it: Tu / Tu undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 0.98861,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 6 s after it: hysteresis, %",
+   "expected": "0.5 to 0.55",
+   "got": 0.5,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 6 s after it: valve 2 until the relay begins, greatest difference to the same trip without a test, %",
+   "expected": "0 to 0.01",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, 18 s after it: last step, mark",
+   "expected": [
+    4,
+    false
+   ],
+   "got": [
+    4,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.5 s, 18 s after it: Ku / Ku undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 1.0074,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, 18 s after it: Tu / Tu undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 0.99393,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, 18 s after it: hysteresis, %",
+   "expected": "0.5 to 0.55",
+   "got": 0.5,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, 18 s after it: valve 2 until the relay begins, greatest difference to the same trip without a test, %",
+   "expected": "0 to 0.01",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the last second of the settling: last step, mark",
+   "expected": [
+    4,
+    false
+   ],
+   "got": [
+    4,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the last second of the settling: Ku / Ku undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 1.0151,
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the last second of the settling: Tu / Tu undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 0.98861,
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the last second of the settling: hysteresis, %",
+   "expected": "0.5 to 0.55",
+   "got": 0.5,
+   "ok": true
+  },
+  {
+   "check": "0.9 s in the last second of the settling: valve 2 until the relay begins, greatest difference to the same trip without a test, %",
+   "expected": "0 to 0.01",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.4 and 0.5 s, 0 and 4 s after it: last step, mark",
+   "expected": [
+    4,
+    false
+   ],
+   "got": [
+    4,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.4 and 0.5 s, 0 and 4 s after it: Ku / Ku undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 1.0153,
+   "ok": true
+  },
+  {
+   "check": "0.4 and 0.5 s, 0 and 4 s after it: Tu / Tu undisturbed",
+   "expected": "0.95 to 1.05",
+   "got": 0.98861,
+   "ok": true
+  },
+  {
+   "check": "0.4 and 0.5 s, 0 and 4 s after it: hysteresis, %",
+   "expected": "0.5 to 0.55",
+   "got": 0.5,
+   "ok": true
+  },
+  {
+   "check": "0.4 and 0.5 s, 0 and 4 s after it: valve 2 until the relay begins, greatest difference to the same trip without a test, %",
+   "expected": "0 to 0.01",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 1 s after the hand-over: last step, mark",
+   "expected": [
+    4,
+    true
+   ],
+   "got": [
+    4,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 1 s after the hand-over: Ku / Ku undisturbed",
+   "expected": "0.92 to 1.08",
+   "got": 1.0,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 1 s after the hand-over: Tu / Tu undisturbed",
+   "expected": "0.92 to 1.08",
+   "got": 1.0,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 1 s after the hand-over: hysteresis, %",
+   "expected": "0.5 to 0.55",
+   "got": 0.5,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, 126 s after the start: last step, mark",
+   "expected": [
+    4,
+    true
+   ],
+   "got": [
+    4,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.5 s, 126 s after the start: Ku / Ku undisturbed",
+   "expected": "0.92 to 1.08",
+   "got": 0.9997,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, 126 s after the start: Tu / Tu undisturbed",
+   "expected": "0.92 to 1.08",
+   "got": 1.0,
+   "ok": true
+  },
+  {
+   "check": "0.5 s, 126 s after the start: hysteresis, %",
+   "expected": "0.5 to 0.55",
+   "got": 0.5,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 198 s after it: last step, mark",
+   "expected": [
+    4,
+    true
+   ],
+   "got": [
+    4,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 198 s after it: Ku / Ku undisturbed",
+   "expected": "0.92 to 1.08",
+   "got": 0.975,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 198 s after it: Tu / Tu undisturbed",
+   "expected": "0.92 to 1.08",
+   "got": 1.0281,
+   "ok": true
+  },
+  {
+   "check": "0.9 s, 198 s after it: hysteresis, %",
+   "expected": "0.5 to 0.55",
+   "got": 0.5,
+   "ok": true
+  },
+  {
+   "check": "0.4 and 0.5 s, 132 and 168 s after it: last step, mark",
+   "expected": [
+    4,
+    true
+   ],
+   "got": [
+    4,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "0.4 and 0.5 s, 132 and 168 s after it: Ku / Ku undisturbed",
+   "expected": "0.92 to 1.08",
+   "got": 0.99997,
+   "ok": true
+  },
+  {
+   "check": "0.4 and 0.5 s, 132 and 168 s after it: Tu / Tu undisturbed",
+   "expected": "0.92 to 1.08",
+   "got": 1.0,
+   "ok": true
+  },
+  {
+   "check": "0.4 and 0.5 s, 132 and 168 s after it: hysteresis, %",
+   "expected": "0.5 to 0.55",
+   "got": 0.5,
+   "ok": true
+  },
+  {
+   "check": "a marked result: it waits for Apply, the mark",
+   "expected": [
+    true,
+    true
+   ],
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "the next test, undisturbed: last step, mark",
+   "expected": [
+    4,
+    false
+   ],
+   "got": [
+    4,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": {
+  "undisturbed: Ku, Tu in s, hysteresis in %": [
+   6.2775,
+   43.9,
+   0.5
+  ],
+  "0.9 s, 12 s before the start: Ku, Tu in s, hysteresis in %": [
+   6.3726,
+   43.4,
+   0.5
+  ],
+  "0.7 s, 2 s before the start: Ku, Tu in s, hysteresis in %": [
+   6.3386,
+   43.6,
+   0.5
+  ],
+  "0.9 s, 6 s after it: Ku, Tu in s, hysteresis in %": [
+   6.3726,
+   43.4,
+   0.5
+  ],
+  "0.5 s, 18 s after it: Ku, Tu in s, hysteresis in %": [
+   6.324,
+   43.633,
+   0.5
+  ],
+  "0.9 s in the last second of the settling: Ku, Tu in s, hysteresis in %": [
+   6.3726,
+   43.4,
+   0.5
+  ],
+  "0.4 and 0.5 s, 0 and 4 s after it: Ku, Tu in s, hysteresis in %": [
+   6.3736,
+   43.4,
+   0.5
+  ],
+  "0.9 s, 1 s after the hand-over: Ku, Tu in s, hysteresis in %": [
+   6.2778,
+   43.9,
+   0.5
+  ],
+  "0.5 s, 126 s after the start: Ku, Tu in s, hysteresis in %": [
+   6.2756,
+   43.9,
+   0.5
+  ],
+  "0.9 s, 198 s after it: Ku, Tu in s, hysteresis in %": [
+   6.1206,
+   45.133,
+   0.5
+  ],
+  "0.4 and 0.5 s, 132 and 168 s after it: Ku, Tu in s, hysteresis in %": [
+   6.2774,
+   43.9,
+   0.5
+  ]
+ }
+}

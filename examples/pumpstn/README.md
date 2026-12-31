@@ -4,7 +4,7 @@ One pump type, one station type, three stations in a chain with telemetry, a pla
 level measurement and the level controller are built on the library of [devlib](../devlib/README.md), version 1.0.13 (`LibMotor`, `LibAnalog`, `LibPid`). `StartT` of `LibAnalog` stays 0 here and `Starting` is not wired: the filter begins as with DevLib 1.0.11, one call later; what that call costs in a few cases stands in a table in [devlib](../devlib/README.md).
 A project keeps the version it was made with: after an update of the library run `./build.sh new`. `./build.sh load` prints the version in use.
 
-**Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 84 of 84 tests of one station, 5 of 5 of the chain, a restart during an overflow (`results.txt`, one record a test in
+**Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 85 of 85 tests of one station, 5 of 5 of the chain, a restart during an overflow (`results.txt`, one record a test in
 `results/`, each with date, version of the library and checksum of the sources), and the pages operated by mouse in both styles (`results-page.txt`).
 **Bench only.** The low float locks the pumps in the program here. In a real station it is wired to the starters, and the float backup is a relay circuit.
 
@@ -74,7 +74,8 @@ python3 results.py table                 # results.txt from the records; stops w
 | N1 to N3 | the chain: link cut, station below full, storm and one day's balance | pass |
 | F1 to F15 | faults known from an earlier build of such a station. F14 is part of S9 | pass |
 | E1 | tariff: starts at 1.40 m in dear hours for at most 2 h, not in a storm | pass |
-| X1, R1 to R15 | faults that other readers found in this build, in three rounds | pass |
+| X1, R1 to R15 | faults that other readers found in this build, in three rounds. R12 was changed together with the low float (2026-12-31): it no longer waits for the low float to be up before the transmitter comes right. The float was up in both of its rows all the same, so only R16 tests the case with the float down | pass |
+| R16 | a doubted transmitter comes right in the moment when the low float is down, four ways: not believed, the float not called bad; a jump of 3 s neither; a broken wire of the float is still found. On the version before 11 of its 18 rows fail (`results-before.txt`) | pass |
 | K1 to K14, K15 | faults that readers found in the same station on another controller, tried here; K1 is part of the restart test, K7b of the chain | pass |
 | B1 to B10 | faults of the fifth reading, see below | pass |
 | B11 to B23, B25 to B28 | what a client can write, see below | pass |
@@ -84,7 +85,8 @@ python3 results.py table                 # results.txt from the records; stops w
 Some values: Station 1 starts at 1.202 m and stops at 0.597 m. Day with storm: the station's own totals agree with the model within 0.2 %. Five dry
 days without an alarm. Energy 0.096, 0.066 and 0.061 to 0.062 (it differs from run to run) kWh/m3 for the three stations.
 
-**The tariff saves only 0.6 %** (72.80 against 73.26 for the day, Station 1): between 1.20 and 1.40 m lie 1.5 m3, that is little to shift.
+**The tariff saves only 0.3 to 0.7 %** (four days, seven different levels at the start, Station 1): between 1.20 and 1.40 m lie 1.5 m3, that is little to shift. In a single day it is -0.9 to +0.2 %, for what is left in the well at its end is
+worth more. **E1 compared single days until 2026-12-31 and missed once (73.05 against 72.96 EUR); the test was changed after that and compares four days now.** On the block before, two of seven single days cost more as well. The failed record and the seven starts are in `results-before.txt`.
 
 ## What the readers found
 
@@ -192,11 +194,12 @@ Other agents read the blocks three times, and the faults found in another build 
 - **A running feedback that is missing for a moment** is no start any more (up to `LibMotor` 1.0.7 it counted one more in the display; test FLK of [devlib](../devlib/README.md)), and the level control goes on (B24). Longer than 4 s is a fault of the drive.
 - **One wrong level is not seen**, not by the display, not by the controller and not by the alarms (from DevLib 1.0.13 on: `LibAnalog` passes on the middle one of the last three). The price is one call. Two wrong ones in a row are not covered, nor is a level that stays wrong:
   see "What it does not cover" in [devlib](../devlib/README.md). The same loop in the PLC with one level 30 % of the span wrong just before the controller takes over: tests FONE and FSIDE there. After a restart no pump runs in the first 60 s.
-- **A transmitter that is doubted and comes right in the moment when the low float is down is believed again without a reset, and the low float is reported as bad** until it has been up for 10 s. The reading then slides through the band above the float, and the station takes that for a living transmitter
-  beside a hanging float. With an error of +0.5 m: seen in the PLC with the well at 0.30 m, not at 0.32 and 0.48 m, the same with DevLib 1.0.11 and with the middle one of three behind it. The reading is right at that time; a transmitter that comes and goes is doubted again at its next contradiction. Not repaired yet.
+- **A doubted transmitter against a low float that is down**: only a reading that has risen by 0.1 m and stands there for 5 s proves the float bad, in the signal and behind its filter; with the float down no pump runs, so a true level can only rise.
+  Before, a reading that came right slid down through the band above the float and was taken for that proof (R16; a jump of 3 s still was in the first repair, `results-before.txt`). What stays: a wrong transmitter that itself rises by 0.1 m and stays there for 5 s is believed.
 - **A transmitter that reads too little** is found only when a float or the weir contradicts it: at 1.0 m too little the pumps start at a true 2.2 m, and
   nothing reports it until the high float lifts at 2.3 m.
-- A broken wire of the low float locks the pumps at once, but is reported as such only when the reading has moved 0.1 m (87 s at 10 l/s, longer at night).
+- A broken wire of the low float locks the pumps at once, but is reported as such only when the reading has risen by 0.1 m and stood there for 5 s (91.5 s at 10 l/s, before 86.5 s: R16, `results-before.txt`; longer at night).
+  A reading that falls proves nothing any more: behind a broken wire that can only be a level that falls over the weir, and then the wire is reported only when the level rises again (by reading). The pumps are locked in both cases, before and now; only the report is later.
 - An impeller half blocked (`Rag` = 0.4) at an inflow near its capacity: the pump may run for hours at its lowest speed and never start again, so
   no capacity is measured in that time. The start of the next flush measures it.
 - Without a licence the soft PLC stops after 2 hours.

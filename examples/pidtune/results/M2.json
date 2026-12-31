@@ -1,14 +1,14 @@
 {
- "date": "2026-12-30 23:16",
+ "date": "2026-12-31 02:12",
  "library": "DevLib, 1.0.13 (Examples)",
- "sources": "b4f84c4101",
+ "sources": "54398c530c",
  "test": "M2",
  "what": "the same while the loop settles",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
  "pass": true,
  "checks": [
   {
-   "check": "11 values, 3 each: RunT, rSpan0, Settle.rSum, Settle.rT, Settle.rSlow, Settle.rHi, Settle.rLo, Settle.Out0, Settle.Hz, Settle.Dz, Settle.Sp0",
+   "check": "12 values, 3 each: RunT, rSpan0, rCalm, Settle.rSum, Settle.rT, Settle.rSlow, Settle.rHi, Settle.rLo, Settle.Out0, Settle.Hz, Settle.Dz, Settle.Sp0",
    "expected": [],
    "got": [],
    "ok": true
@@ -22,6 +22,9 @@
    "rSpan0 nan": "reason 20",
    "rSpan0 100000000000.0": "reason 20",
    "rSpan0 -100000000000.0": "reason 20",
+   "rCalm nan": "Ku 6.69",
+   "rCalm 100000000000.0": "Ku 6.69",
+   "rCalm -100000000000.0": "Ku 6.69",
    "Settle.rSum nan": "Ku 6.69",
    "Settle.rSum 100000000000.0": "Ku 6.69",
    "Settle.rSum -100000000000.0": "Ku 6.69",

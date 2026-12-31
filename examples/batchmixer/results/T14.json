@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 23:45",
+ "date": "2026-12-31 04:55",
  "library": "DevLib, 1.0.13 (Examples)",
- "sources": "5795f7b8d8",
+ "sources": "a34baff7f7",
  "test": "T14",
  "what": "a whole batch LIGHT-BLEND, 600 kg; numbers and the ring of reports",
  "pass": true,
@@ -64,7 +64,7 @@
    "check": "report",
    "expected": "every step done, number, start and end, no hold",
    "got": [
-    "B20261230-001",
+    "B20261231-001",
     "LIGHT-BLEND",
     5,
     [
@@ -202,7 +202,7 @@
    "check": "report",
    "expected": "every step done, number, start and end, no hold",
    "got": [
-    "B20261230-002",
+    "B20261231-002",
     "LIGHT-BLEND",
     5,
     [
@@ -287,8 +287,8 @@
    "check": "batch numbers",
    "expected": "one after the other",
    "got": [
-    "B20261230-001",
-    "B20261230-002"
+    "B20261231-001",
+    "B20261231-002"
    ],
    "ok": true
   },
@@ -296,8 +296,8 @@
    "check": "the ring of the last ten",
    "expected": "both",
    "got": [
-    "B20261230-001",
-    "B20261230-002"
+    "B20261231-001",
+    "B20261231-002"
    ],
    "ok": true
   }

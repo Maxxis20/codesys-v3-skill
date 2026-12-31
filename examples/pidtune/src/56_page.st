@@ -24,7 +24,7 @@ CASE H.nStep OF
     1: F_StepText := '1  Check';
     2: F_StepText := '2  Settle';
     3: F_StepText := CONCAT(CONCAT('3  Relay: cycle ', INT_TO_STRING(H.Cycle)), CONCAT(CONCAT(', alike ', INT_TO_STRING(H.Good)), ' of 3'));
-    4: F_StepText := '4  Result';
+    4: F_StepText := SEL(H.Upset, '4  Result', '4  Result, disturbed');
     9: F_StepText := '9  Aborted';
 END_CASE
 IF H.Ask THEN
@@ -43,11 +43,11 @@ ELSIF H.Info <> '' THEN
     F_StepNext := H.Info;
 ELSE
     CASE H.nStep OF
-        0: F_StepNext := SEL(H.Fresh, 'next: Start. The loop must be steady and in Auto', 'the result still waits for Apply');
+        0: F_StepNext := SEL(H.Fresh, 'next: Start. The loop must be steady and in Auto', SEL(H.Upset, 'the result still waits for Apply', 'the result still waits for Apply; a trip disturbed it'));
         1: F_StepNext := 'next: loop in Auto, PV good, room for the relay';
         2: F_StepNext := 'next: PV steady at the set value';
         3: F_StepNext := 'next: three cycles alike';
-        4: F_StepNext := 'next: apply the proposal, or discard it';
+        4: F_StepNext := SEL(H.Upset, 'next: apply the proposal, or discard it', 'a trip disturbed the relay test: better discard it and repeat');
         9: F_StepNext := 'next: close';
     END_CASE
 END_IF

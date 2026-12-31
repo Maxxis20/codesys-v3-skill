@@ -86,6 +86,7 @@ VAR_OUTPUT
 END_VAR
 VAR_TEMP
     rF : REAL;
+    tSize : REAL;
     xOpDeliv : BOOL;
     xOpLoad : BOOL;
     xOpToMst : BOOL;
@@ -158,8 +159,9 @@ F_Fix(ADR(EdLo3), -1.0E9, 1.0E9, 0.0);
 F_Fix(ADR(EdHi1), -1.0E9, 1.0E9, 0.0);
 F_Fix(ADR(EdHi2), -1.0E9, 1.0E9, 0.0);
 F_Fix(ADR(EdHi3), -1.0E9, 1.0E9, 0.0);
-OpSize := F_Num(OpSize, rSizeOk);
-rSizeOk := OpSize;
+tSize := OpSize;
+rSizeOk := F_Num(tSize, rSizeOk);
+F_Back(ADR(OpSize), tSize, rSizeOk);
 CtlSize := F_Num(CtlSize, 0.0);
 F_Fix(ADR(rSizeOk), 0.0, 1.0E5, 800.0);
 IF nCtl < 0 OR nCtl > CFG.nRcp THEN

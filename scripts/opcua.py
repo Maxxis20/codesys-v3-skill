@@ -76,6 +76,8 @@ class Plc:
         try:
             yield
         except Exception as e:
+            if type(e).__name__.startswith("BadSession"):    # the server has dropped or not yet activated the session: says nothing about the variable
+                raise ConnectionError(f"the server refused the session ({type(e).__name__})") from e
             if getattr(self.client.aio_obj.uaclient.protocol, "state", None) != "open":
                 raise ConnectionError(f"the OPC UA connection is closed ({type(e).__name__})") from e
             raise
@@ -171,6 +173,10 @@ def run(p, tests):
             res = "ERROR " + traceback.format_exception_only(type(e), e)[-1].strip()
         try:
             p.restore()
+        except ConnectionError:                              # a FAIL seen before the loss stays a result; a PASS is not one while the values are not back
+            print(f"{name:36} {time.monotonic() - t0:7.1f} s  {res if res != 'PASS' else 'not judged'}", flush=True)
+            put_back(p)
+            raise
         except Exception as e:
             res = f"ERROR values not restored: {e}" if res == "PASS" else f"{res} (values not restored: {e})"
         bad += res != "PASS"

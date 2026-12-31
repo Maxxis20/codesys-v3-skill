@@ -32,6 +32,7 @@ STRUCT
     Auto : BOOL; // the controller controls, with its own set value
     PvBad : BOOL;
     Held : BOOL; // an interlock owns the output
+    Upset : BOOL; // in this call something disturbs the plant that U does not show: a short trip of the pump
     ManSet : BOOL; // not in Auto: the output has an owner already, a manual output of the operator or the controller's own rule for off
     KeepOut : BOOL; // with a bad PV the controller holds its last output
     HasTd : BOOL; // the controller has a D part
@@ -74,6 +75,7 @@ STRUCT
     rLag : REAL; // apparent dead time of the result, s: for the D part of the PID rule
     xDrv : BOOL; // the relay has the output, and the output from before the test: for a start after a restart in the test
     rOut0 : REAL;
+    xUpset : BOOL; // the result was measured with such a trip in the relay test
 END_STRUCT
 END_TYPE
 
@@ -116,6 +118,7 @@ STRUCT
     Fault : BOOL; // Info is such a reason
     Fresh : BOOL; // the result is new and waits for Apply
     Valid : BOOL;
+    Upset : BOOL; // a trip in the relay test disturbed this result
     Ku : REAL;
     Tu : REAL;
     Amp : REAL;

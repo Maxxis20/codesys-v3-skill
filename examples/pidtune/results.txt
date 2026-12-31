@@ -1,6 +1,6 @@
-2026-12-30, one build, DevLib, 1.0.13 (Examples), sources b4f84c4101, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).
+2026-12-31, one build, DevLib, 1.0.13 (Examples), sources 54398c530c, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).
 
-70 of 70 passed
+71 of 71 passed
   A4c   pass   7 checks  NaN, both infinities and 3E38 into every parameter of the tuner, at rest and in the test
   A4cb  pass   3 checks  the same into the data of the loop and the plant model
   A4cd  pass  12 checks  no number into every input of the district heating and every parameter of its tuner
@@ -64,6 +64,7 @@
   X13   pass  11 checks  sensor of the hot water fails in the test: 1 s does nothing, after 2 s the valve closes
   X14   pass   4 checks  a new band given to the PI of dh-ex2 in the call in which the hot water sensor reads one wrong value
   X15   pass  36 checks  the heating pump trips for less than 1 s: valve 2 is shut in every call of it, a tuning test goes on; 1 s in all in one test ends it
+  X16   pass  49 checks  a trip of the heating pump shorter than 1 s shortly before the start, while it settles, at the hand-over and in the relay: the places that a model found worst; the mark
   Y1    pass  10 checks  span or direction changed while a result waits, and before Undo: neither is taken
   Y2    pass  26 checks  no number or nonsense in the kept values, then Undo and Apply: nothing of it reaches the controller
   Y3    pass  21 checks  band and Ti of the district heating PI changed at an error of 5 K: the valve does not jump

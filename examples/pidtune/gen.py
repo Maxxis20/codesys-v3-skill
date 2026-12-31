@@ -94,8 +94,8 @@ def once(text, old, new):
     return text.replace(old, new)
 
 
-def tuner(k, pv, bad, sp, en, held, p, i, out):                 # out: what the tuner sees as the output
-    return (f"T{k}(Pv := {pv}, Bad := {bad}, Sp := {sp}, En := {en}, U := {out}, Held := {held}, Span := 100.0, Dz := 0.5, TS := TS, "
+def tuner(k, pv, bad, sp, en, held, p, i, out, upset):          # out: what the tuner sees as the output; upset: a trip that out does not show
+    return (f"T{k}(Pv := {pv}, Bad := {bad}, Sp := {sp}, En := {en}, U := {out}, Held := {held}, Upset := {upset}, Span := 100.0, Dz := 0.5, TS := TS, "
             f"Par := Par{k}, PBand := {p}, Ti := {i}, H := H{k}, Keep := Keep{k}, Grp := Grp, Evt := Evt);\n")
 
 
@@ -125,8 +125,8 @@ def heating():
         ("fbCycle(SPEED := SIM_SPEED, TS => TS);\n", ""),
         ("TE1 := fbPlant.TE1;\n", "fbDead1(X := fbPlant.TE1, Dead := DEAD1, TS := TS);\nTE1 := SEL(BRK1, fbDead1.Y + ONE1, 500.0);\n"),
         ("TE2A := fbPlant.TE2A;\n", "fbDead2(X := fbPlant.TE2A, Dead := DEAD2, TS := TS);\nTE2A := fbDead2.Y;\n"),
-        (pi[1], bound(1, "rT1", "DHW_SP", tuner(1, "rT1", "TE1_FAULT", "DHW_SP", "P1_RUN", "FALSE", "DHW_PID_P", "DHW_PID_I", "TV1"))),
-        (pi[2], bound(2, "rT2", "HEAT_SP", tuner(2, "rT2", "TE2A_FAULT", "HEAT_SP", "P2_RUN", "xP2Off OR NOT F_InL(rTrip2, 0.0, 0.999)", "HEAT_PID_P", "HEAT_PID_I", "rU2")))]
+        (pi[1], bound(1, "rT1", "DHW_SP", tuner(1, "rT1", "TE1_FAULT", "DHW_SP", "P1_RUN", "FALSE", "DHW_PID_P", "DHW_PID_I", "TV1", "FALSE"))),
+        (pi[2], bound(2, "rT2", "HEAT_SP", tuner(2, "rT2", "TE2A_FAULT", "HEAT_SP", "P2_RUN", "xP2Off OR NOT F_InL(rTrip2, 0.0, 0.999)", "HEAT_PID_P", "HEAT_PID_I", "rU2", "tHold")))]
     for old, new in BIND:
         t = once(t, old, new)
     # every REAL input keeps its last good number: one NaN would stay in the filters of the plant for ever. Band and Ti are guarded by the binding

@@ -116,6 +116,9 @@ VAR
     rOk : REAL := 50.0;
     rTgt : REAL;
 END_VAR
+VAR_TEMP
+    tSeen : REAL;
+END_VAR
 VAR RETAIN
     xSet : BOOL; // the first values of retained pins are set
 END_VAR
@@ -132,9 +135,10 @@ END_IF
 F_MotPins(M := M);
 M(AutoCmd := AutoCmd, RunFb := RunFb, OvlOk := OvlOk, PrcIlk1 := Ilk1, PrcIlk2 := Ilk2, PrcIlk3 := Ilk3, Perm1 := Perm1, TS := TS);
 F_Fix(ADR(rOk), 0.0, 100.0, 50.0);
-rOk := LIMIT(SpdMin, F_Num(OpSpd, rOk), 100.0);
-OpSpd := rOk;
-rTgt := LIMIT(SpdMin, SEL(M.Mode = 1, F_Num(AutoSpd, SpdMin), OpSpd), 100.0);
+tSeen := OpSpd;
+rOk := LIMIT(SpdMin, F_Num(tSeen, rOk), 100.0);
+F_Back(ADR(OpSpd), tSeen, rOk);
+rTgt := LIMIT(SpdMin, SEL(M.Mode = 1, F_Num(AutoSpd, SpdMin), rOk), 100.0);
 IF NOT M.RunCmd THEN
     Spd := 0.0;
 ELSIF Ramp > 0.0 THEN
@@ -182,20 +186,32 @@ VAR
     xRst : BOOL;
     xAck : BOOL;
 END_VAR
+VAR_TEMP
+    tPos : REAL; // the three pins and the mode as they were read, once in a call
+    tLim : REAL;
+    tTime : REAL;
+    tMode : INT;
+END_VAR
 F_Fix(ADR(aOk[1]), 0.0, 100.0, 0.0);
 F_Fix(ADR(aOk[2]), 1.0, 1.0E9, 10.0);
 F_Fix(ADR(aOk[3]), 1.0, 1.0E9, 15.0);
-aOk[1] := LIMIT(0.0, F_Num(OpPos, aOk[1]), 100.0);
-aOk[2] := MAX(F_Num(DevLim, aOk[2]), 1.0);
-aOk[3] := MAX(F_Num(DevTime, aOk[3]), 1.0);
-OpPos := aOk[1];
-DevLim := aOk[2];
-DevTime := aOk[3];
+tPos := OpPos;
+tLim := DevLim;
+tTime := DevTime;
+aOk[1] := LIMIT(0.0, F_Num(tPos, aOk[1]), 100.0);
+aOk[2] := MAX(F_Num(tLim, aOk[2]), 1.0);
+aOk[3] := MAX(F_Num(tTime, aOk[3]), 1.0);
+F_Back(ADR(DevLim), tLim, aOk[2]);
+F_Back(ADR(DevTime), tTime, aOk[3]);
 F_Fix(ADR(Pos), 0.0, 100.0, 0.0);
 F_Fix(ADR(PosAct), -1000.0, 1000.0, 0.0);
 PosAct := F_Num(PosFb, PosAct);
-IF OpMode < 1 OR OpMode > 2 THEN
-    OpMode := 2;
+tMode := OpMode;
+IF tMode < 1 OR tMode > 2 THEN
+    IF OpMode = tMode THEN
+        OpMode := 2;
+    END_IF
+    tMode := 2;
 END_IF
 xRst := OpReset; // taken once: a press that comes later in this pass counts in the next one
 IF xRst THEN
@@ -211,41 +227,42 @@ END_IF
 IF xRst THEN
     Fault := FALSE;
     FirstOut := 0;
-    fbDev(X := FALSE, DLY := DevTime, TS := TS);
+    fbDev(X := FALSE, DLY := aOk[3], TS := TS);
 END_IF
-fbDev(X := ABS(Pos - PosAct) > DevLim, DLY := DevTime, TS := TS);
+fbDev(X := ABS(Pos - PosAct) > aOk[2], DLY := aOk[3], TS := TS);
 IF fbDev.Q AND NOT Fault THEN
     Fault := TRUE;
     Unack := TRUE;
 END_IF
 IlkAct := NOT (Ilk1 AND Ilk2 AND Ilk3);
-ManOpen := OpMode = 1 AND OpPos > 0.0;
+ManOpen := tMode = 1 AND aOk[1] > 0.0;
 IF IlkAct AND FirstOut = 0 AND Pos > 0.0 THEN
     FirstOut := SEL(Ilk1, 1, SEL(Ilk2, 2, 3));
 END_IF
 IF IlkAct OR Fault THEN
     Pos := 0.0;
-    OpPos := 0.0; // by hand it waits for the operator
-ELSIF OpMode = 1 THEN
-    Pos := OpPos;
+    aOk[1] := 0.0; // by hand it waits for the operator
+ELSIF tMode = 1 THEN
+    Pos := aOk[1];
 ELSE
     Pos := LIMIT(0.0, F_Num(AutoPos, 0.0), 100.0);
-    OpPos := Pos; // to Man without a jump
+    aOk[1] := Pos; // to Man without a jump
     IF Pos > 0.0 THEN
         FirstOut := 0;
     END_IF
 END_IF
-aOk[1] := OpPos;
+F_Back(ADR(OpPos), tPos, aOk[1]);
 Status := 0;
 Status.0 := PosAct > 1.0;
 Status.1 := Fault;
 Status.2 := IlkAct;
-Status.3 := OpMode = 1;
+Status.3 := tMode = 1;
 Status.6 := Unack;
 END_FUNCTION_BLOCK
 
 // The rule for a device of a phase: it stays in Auto while its phase is active; by hand only in HELD, and that is logged. Without an
-// active phase the operator is free. Logs a command that meets an interlock too. Called before the device; Q goes into its OpMode.
+// active phase the operator is free. Logs a command that meets an interlock too. Called before the device; Q goes into its OpMode when Lock is TRUE. Without Lock Q is what the pin holds: nothing is
+// written then, so that a mode pressed just now is not lost.
 FUNCTION_BLOCK FB_OWN
 VAR_INPUT
     Active : BOOL; // an owner is not IDLE
@@ -261,6 +278,7 @@ VAR_IN_OUT
 END_VAR
 VAR_OUTPUT
     Q : INT;
+    Lock : BOOL; // the phase has the device: Auto, whatever is pressed
     Acts : INT; // operations by hand in HELD since the phase started
 END_VAR
 VAR
@@ -268,6 +286,7 @@ VAR
     xMetOld : BOOL;
 END_VAR
 Q := Mode;
+Lock := Active AND NOT Held;
 IF NOT Active THEN
     Acts := 0;
 ELSIF Mode <> 2 THEN

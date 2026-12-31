@@ -124,6 +124,7 @@ X.Dir := Pid.Dir;
 X.Auto := Pid.OpMode = 2;
 X.PvBad := xBad;
 X.Held := Held;
+X.Upset := FALSE; // no such trip here: every interlock of these loops goes in as Held
 X.ManSet := fbOut.Got OR F_IsNum(ADR(Pid.OpOut)) AND ABS(tOpOut - tOut) > 0.001; // a manual output equal to the relay's present level cannot be told from it
 X.KeepOut := Pid.BadAct <> 1;
 X.HasTd := TRUE;
@@ -181,6 +182,7 @@ VAR_INPUT
     En : BOOL; // the controller is on
     U : REAL; // output of the last cycle, %
     Held : BOOL; // an interlock closes the valve
+    Upset : BOOL; // in this call something disturbs the plant that U does not show: a short trip of the pump
     Span : REAL := 100.0; // of the PV, in its unit
     Dz : REAL; // dead band of the controller, in the unit of the PV
     TS : REAL := 0.1; // s since the last call, 0 to 1
@@ -318,6 +320,7 @@ X.Dir := FALSE;
 X.Auto := En;
 X.PvBad := Bad OR NOT xOk;
 X.Held := Held;
+X.Upset := Upset;
 X.ManSet := TRUE; // off means closed here
 X.KeepOut := FALSE;
 X.HasTd := FALSE;

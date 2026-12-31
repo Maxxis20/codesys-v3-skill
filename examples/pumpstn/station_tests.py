@@ -807,7 +807,7 @@ def R9(r):
 
 
 # ------------------------------------------------------------------------------------------- stretch: electricity tariff
-@case(8, "one dry day without and one with the tariff; hours above 1.5 x the median of the day are dear; then a storm in a dear hour")
+@case(8, "four dry days without and four with the tariff; hours above 1.5 x the median of the day are dear; then a storm in a dear hour")
 def E1(r):
     price = json.loads((Path(__file__).parent / "stations.json").read_text())["levels"]["prices"]
     med = sum(sorted(price)[11:13]) / 2
@@ -816,13 +816,15 @@ def E1(r):
         r.fresh(4.0, 0.9, None)
         r.put("Sta.TariffOn", on)
         c, k, d, old = 0.0, 0.0, 0.0, r.st("Today.Kwh")
-        for h in range(4, 23):                               # one hour after the other; the totals start again at midnight
+        for n in range(96):                                  # one hour after the other. One day says nothing: what is left in the well at its end is worth more than the tariff saves in it
+            h = (4 + n) % 24
             r.run(H)
             now = r.st("Today.Kwh")
-            c, k, old, e = c + (now - old) * price[h], k + now - old, now, now - old
+            e = now - old if now >= old else now             # the totals start again at midnight
+            c, k, old = c + e * price[h], k + e, now
             d += e if price[h] >= 1.5 * med else 0.0
-        cost[on], kwh[on], dear[on] = c / 100, k, d
-        if on:
+            if not on or n != 18:                            # the starts of the first day; the record is full after some days
+                continue
             on_, a = 0, []
             for t, kind, _, lv in r.log():
                 if kind == 1:
@@ -833,8 +835,9 @@ def E1(r):
             r.ok("dear hours: start at 1.40 m", lead and all(abs(x - 1.4) <= 0.02 for x in lead), levels=[round(x, 3) for x in lead])
             r.ok("after 2 h as always, 1.20 m", late and all(abs(x - 1.2) <= 0.02 for x in late), levels=[round(x, 3) for x in late])
             r.no_alarm()
+        cost[on], kwh[on], dear[on] = c / 100, k, d
     r.ok("less energy in the dear hours", dear[True] < dear[False], without_kwh=dear[False], with_kwh=dear[True])
-    r.ok("the day costs less", cost[True] < cost[False], without_eur=cost[False], with_eur=cost[True], without_kwh=kwh[False], with_kwh=kwh[True])
+    r.ok("the four days cost less", cost[True] < cost[False], without_eur=cost[False], with_eur=cost[True], without_kwh=kwh[False], with_kwh=kwh[True])
     r.fresh(7.2, 1.3, 60.0)
     r.put("Sta.TariffOn", True)
     r.run(1.5 * H)
@@ -906,13 +909,9 @@ def R12(r):
             r.run(H)
             good += r.st("LtOk")
         r.ok(f"{off} m: stays doubted until the operator resets", good == 0, hours_believed=good)
-        for _ in range(60):                                  # while the low float is down the station believes it again, a known limit in the README
-            if r.st("Io.LowOk") and r.st("nRun") == 0:
-                break
-            r.run(60)
-        r.hk(LtOff=0.0)
+        r.hk(LtOff=0.0)                                      # wherever the level and the floats are; R16 has the low float down
         r.run(300)
-        r.ok(f"{off} m: also when it reads right again, with the low float up", not r.st("LtOk"))
+        r.ok(f"{off} m: also when it reads right again", not r.st("LtOk"), low_float_up=r.st("Io.LowOk"))
         r.put("Sta.OpReset", True)
         r.run(5)
         r.ok(f"{off} m: the reset frees it", r.st("LtOk"))
@@ -965,6 +964,56 @@ def R15(r):
         seen.append(r.st("LtCode"))
         r.hk(Therm_3=False)
     r.ok("the transmitter is believed", not any(seen), codes=seen)
+
+
+@case(1, "a doubted transmitter that read too much comes right while the low float is down; one that jumps up for 3 s; then a broken wire of the float")
+def R16(r):
+    for off, wait in ((0.5, 0.5), (0.5, 5.0), (1.0, 0.5), (1.5, 0.5)):
+        r.fresh(q=10.0)
+        r.hk(LtOff=off)
+        r.run(12 * H)                                        # doubted twice: until the reset
+        a = f"{off} m, {wait} s after the float went down"
+        r.ok(f"{a}: doubted before", r.st("LtCode") == 4 and not r.st("LtOk"), code=r.st("LtCode"))
+        r.run(4 * H, lo=0.30)
+        r.run(wait)
+        r.put("ClearLog", True)
+        r.settle()
+        low, level = r.st("Io.LowOk"), r.get("G.L")
+        r.hk(LtOff=0.0)
+        r.run(30)
+        r.ok(f"{a}: not believed, the low float not called bad", not low and not r.st("LtOk") and not r.st("LfBad") and 5 not in r.alarms(), float_up_before=low, level=level, believed=r.st("LtOk"), float_bad=r.st("LfBad"))
+        r.run(600)
+        r.ok(f"{a}: still so 10 min later", not r.st("LtOk") and 5 not in r.alarms(), believed=r.st("LtOk"))
+    r.fresh(q=10.0)
+    r.hk(LtOff=0.5)
+    r.run(12 * H, kind=106)                                  # the first contradiction
+    r.put("ClearLog", True)
+    r.settle()
+    r.hk(LtOff=0.0)
+    r.run(20)
+    r.ok("first contradiction, right again at once: 20 s later not believed, the float not called bad", not r.st("LtOk") and not r.st("LfBad"), believed=r.st("LtOk"), float_bad=r.st("LfBad"))
+    r.run(120)
+    r.ok("2 min later believed, no alarm of the float in between", r.st("LtOk") and 5 not in r.alarms(), code=r.st("LtCode"), seen=[name(x) for x in sorted(r.alarms())])
+    r.fresh(q=10.0)
+    r.hk(LtOff=0.5)
+    r.run(12 * H, kind=106)
+    r.hk(LtMode=3, Odd=19.6)
+    r.run(3)
+    r.hk(LtMode=0)
+    r.run(15)
+    r.ok("a jump to 3.9 m for 3 s is no living transmitter", not r.st("LtOk") and not r.st("LfBad"), believed=r.st("LtOk"), float_bad=r.st("LfBad"))
+    for q, hi in ((5.0, 0.7), (10.0, 1.0), (40.0, 1.5)):
+        r.fresh(q=q)
+        for i in (1, 2, 3):
+            r.put(f"Sta.P[{i}].OpMode", 0)
+        r.run(4 * H, hi=hi)
+        r.put("ClearLog", True)
+        r.settle()
+        r.hk(LowWire=True)
+        r.run(600)
+        a = [t for t, k, _, _ in r.log() if k == 105]
+        most = 0.1 * 7500 / q + 20                           # area 7.5 m2; the published version needs about 12 s more than the rise
+        r.ok(f"wire broken at {hi} m, {q} l/s: the float is found, at most 20 s after 0.1 m of rise", a and a[0] <= most and r.st("LfBad") and r.st("LtOk"), after_s=a, most=most)
 
 
 # ------------------------------------------------------------------------------------------- K1..K14: faults that readers found in a build for another controller

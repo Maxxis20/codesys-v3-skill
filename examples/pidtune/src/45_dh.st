@@ -179,7 +179,7 @@ fbTe1(X := TE1, LOW := -20.0, HIGH := 120.0, DELAY := 2.0, TS := TS, Y => rT1, F
 P1_RUN := DHW_ENABLE;
 P1_FAULT := SIM_P1_TRIP;
 xEn1 := P1_RUN AND NOT xLost1;
-T1(Pv := rT1, Bad := TE1_FAULT, Sp := DHW_SP, En := P1_RUN, U := TV1, Held := FALSE, Span := 100.0, Dz := 0.5, TS := TS, Par := Par1, PBand := DHW_PID_P, Ti := DHW_PID_I, H := H1, Keep := Keep1, Grp := Grp, Evt := Evt);
+T1(Pv := rT1, Bad := TE1_FAULT, Sp := DHW_SP, En := P1_RUN, U := TV1, Held := FALSE, Upset := FALSE, Span := 100.0, Dz := 0.5, TS := TS, Par := Par1, PBand := DHW_PID_P, Ti := DHW_PID_I, H := H1, Keep := Keep1, Grp := Grp, Evt := Evt);
 IF T1.Pre THEN
     fbPI1.Preset(I := T1.PreI);
 END_IF
@@ -205,7 +205,7 @@ IF NOT T2.Core.Live THEN
 ELSIF tHold THEN
     rTrip2 := rTrip2 + TS;
 END_IF
-T2(Pv := rT2, Bad := TE2A_FAULT, Sp := HEAT_SP, En := P2_RUN, U := rU2, Held := xP2Off OR NOT F_InL(rTrip2, 0.0, 0.999), Span := 100.0, Dz := 0.5, TS := TS, Par := Par2, PBand := HEAT_PID_P, Ti := HEAT_PID_I, H := H2, Keep := Keep2, Grp := Grp, Evt := Evt);
+T2(Pv := rT2, Bad := TE2A_FAULT, Sp := HEAT_SP, En := P2_RUN, U := rU2, Held := xP2Off OR NOT F_InL(rTrip2, 0.0, 0.999), Upset := tHold, Span := 100.0, Dz := 0.5, TS := TS, Par := Par2, PBand := HEAT_PID_P, Ti := HEAT_PID_I, H := H2, Keep := Keep2, Grp := Grp, Evt := Evt);
 IF T2.Pre THEN
     fbPI2.Preset(I := T2.PreI);
 END_IF

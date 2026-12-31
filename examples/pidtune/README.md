@@ -8,7 +8,7 @@ with `LibPid` of the library [devlib](../devlib/README.md) (version 1.0.13), and
 [PROMPT.md](PROMPT.md) says the task in a user's words.
 
 
-**Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 70 of 70 tests, one of them (T12) a restart of the PLC
+**Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 71 of 71 tests, one of them (T12) a restart of the PLC
 (`results.txt`, `results-restart.txt` and one record each in `results/`, with date, library version and a checksum of the sources), and the pages by mouse in both styles, two browsers at the same time (`results-page.txt`). No I/O, no real valve, no real plant.
 
 ![Result with the proposal](img/dark-result.png)
@@ -88,8 +88,18 @@ The PV stops up to 0.5 K beside the set value because the controller of that exa
 
 **A sensor of dh-ex2 out of its range**: the last good value goes on for 2 s, for controller and tuner alike, and a tuning test goes on with it: `Ku` and `Tu` are the same with 1 s of it in the relay test as without. Then it is a fault: the valve shuts and the test ends (X13). A sensor that is bad for more than half of the time, with a good value at least every 2 s, gives the alarm and ends the test too, but the controller goes on (X13).
 
-**A trip of the heating pump** shuts valve 2 in the same call, in a tuning test too (T14, X15). The test goes on when the trip was shorter than 1 s: the tuner is told the value that the valve would have, and gets the valve back in the call after the trip. A trip in the relay test, 0.5 or 0.9 s: `Ku` and `Tu` within 2 % of those without it. A trip of 0.5 s while it settles: `Ku` 4 % lower, `Tu` 9 % longer, because the dip counts as noise and the hysteresis grows from 0.5 to 0.77 %.
-**The worst case of a trip inside a test is not known**: X15 has these three positions; not tested are 0.9 s while it settles and a trip at the hand-over. **A result that a trip has disturbed carries no mark and can be applied**: after a trip of the pump repeat the test. The version before had the same dip and did not say so: the same test gave the same `Ku` and `Tu` there in all three positions (measured; no record of it is shipped), because the dip comes from the pump that stands, not from the valve.
+**A trip of the heating pump** shuts valve 2 in the same call, in a tuning test too (T14, X15). The test goes on when the trip was shorter than 1 s: the tuner is told the value that the valve would have, and gets the valve back in the call after the trip.
+
+| Trip, together shorter than 1 s | What the tuner does | Effect on the result |
+|---|---|---|
+| in the 30 s before the start, or while it settles | the settling begins again and waits until 30 s (`TSet`) have passed since the last trip: the dip comes only after the dead time | PLC (X16, six rows): `Ku` +0.7 to +1.5 %, `Tu` -0.6 to -1.1 %; the test takes longer: up to 61 s with one trip and 96 s with two, more with more, for each begins the wait again (calculated, the model below; X16 does not record the time) |
+| in the relay test | the test goes on, and **the result gets a mark**: "4 Result, disturbed" on the pop-up, "disturbed by a trip" in the log | PLC (X15, X16, six rows): `Ku` at most 2.5 % off, `Tu` 2.8 % |
+
+**The worst case comes from a calculation**, a model of this loop that gives the undisturbed test within 0.5 %: one or two trips of 0.1 to 0.9 s at every second or third second, three set values, dead time 3 to 20 s. With a trip before the relay `Ku` is -0.5 to +4.6 % off
+and `Tu` -2.1 to +0.5 %; with one in the relay test `Ku` -4.2 to +5.3 % and `Tu` -3.2 to +3.6 %. A marked result can be applied: the operator decides, repeating the test is better.
+**The version before** let the dip count as noise: with 0.9 s of trip while it settled `Ku` was 9.9 % lower and `Tu` 28 % longer (hysteresis 1.26 instead of 0.5 %), a trip 2 s before the start did nearly the same, and nothing said so (measured, `results-before.txt`).
+Not covered, by reading: a dead time near `TSet` or longer. The dip then comes after the wait and counts as noise as before: set `settle` in `loops.json` to more than the dead time. The binding `FB_TuneBand` has the input `Upset` for it; `LibTune` has none, there an interlock goes in as `Held` and ends the test.
+
 When the trips of one test add up to 1 s, the test ends ("interlocked, or tracked by something else"): the relay did not reach the valve, and `Ku` would be wrong. A new band or `Ti` given during such a trip acts after it, without a jump of the valve (X15). One exception, by reading, not tested: a band or `Ti` changed in the call in which 1 s in all ends the test, or later while that same trip still stands, is made from the last level of the relay. After the trip the valve is then up to one relay step off and comes back with `Ti`.
 
 **The end of a tuning test hands the output back to the controller.** `LibPid` begins with the middle one of three measured values (from DevLib 1.0.10 on), so one wrong value there does nothing; what is not covered stands in [devlib](../devlib/README.md). The two loops of dh-ex2 have a PI of their own. A new band or `Ti`, from the pop-up or from Apply, gives it a new I part so that the valve does not move; that too is made from the middle one of three values now. A hot water value 30 K wrong in exactly that call: before, valve 1 was up to 56.5 % too far open or 39.1 % too far shut afterwards, beside the same wrong value one call later; now there is no difference to that (X14, `results-before.txt`).
@@ -104,7 +114,7 @@ So the copy here delays the measured value for controller and tuner alike.
 block with retained pins pulls everything around it into the retain memory.
 
 **Another controller**: a binding like `FB_TuneBand`. It gives the tuner PV and set value in % of span, the output and its limits, Auto and a bad PV, drives the
-output while `Drv` is TRUE, and converts `Kp` and `Ti` both ways.
+output while `Drv` is TRUE, and converts `Kp` and `Ti` both ways. `Upset` is TRUE in every call in which something disturbs the plant that the output does not show, such as a short trip of the pump.
 
 **Call it in every cycle.** A tuner that is no longer called in the middle of a test leaves the output at the last level of the relay.
 
@@ -179,6 +189,7 @@ Measured values in `results/<test>.json`. T1 to T14 test the functions, G1 to G1
 | D1, D4, D6, D10 | dead time 1, 4, 6 and 10 times the lag, each rule applied, set value step of 5 % | no overshoot, the last third steady within 0.6 %. PID rule: `Td` 2.5 s at 1 lag, 0 at the others. The tuner before this repair, with its D part, swung by 52 and 62 % at 6 and 10 lags and passed at 1 and 4 (measured in the same tests; no record of it is shipped) |
 | T13a, T13, T14 | district heating; group lock | above; the other loop does not move |
 | X15 | trips of the heating pump shorter than 1 s, with and without a tuning test; 1 s in all in one test | above |
+| X16 | such a trip 12 and 2 s before the start, at three places while it settles, two trips, 1 s after the hand-over, and in the relay; the mark; valve 2 until the relay begins | above; the valve is that of the same trip without a test |
 | G1 to G12 | the twelve faults of another build | none is here |
 | A4c, A4cb, A4cd | NaN, both infinities and 3E38 into every REAL parameter, at rest and in the relay; A4c also from the first call on | the last good value comes back, the test gives its result |
 | X1 to X14, Y1 to Y7 | own ones | in `results/` |
@@ -218,6 +229,7 @@ What stays open:
 | possible numbers into all of `Settle.Out0`, `Dz`, `Hz`, `SetT`, and then `Settle.Done` | a relay around that output, and that output after the test |
 | the remembered step of the chart (`nSteps`) together with the step flags | the check sees no difference: the relay starts again from its first cycle. The valve does not stay at a level of the relay |
 | the dead time written small during a test (`Relay.aL`, `rLagC`, or `Relay.Lag` just before the result) | the PID rule keeps its D part on a loop with a long dead time |
+| the time since the last trip (`rCalm`), or the mark (`xUpset`) | the settling waits longer or not at all; a mark too much or missing |
 | the measured dead time (`Keep.rLag`) of a result that waits | the PID rule with a D part that the loop does not stand, or without one that it could have |
 
 A press of a button is cleared only when the block has seen it; a typed value or a mode that comes just after the look counts in the next call (M12; the four buttons of the tuner by reading only).

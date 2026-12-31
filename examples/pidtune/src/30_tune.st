@@ -52,6 +52,8 @@ VAR
     nEnd : INT;
     rSpan0 : REAL; // of the start of the test
     xDir0 : BOOL;
+    rCalm : REAL := 90000.0; // s since the last call with X.Upset, also outside a test
+    xUpset : BOOL; // there was one in this relay test
 END_VAR
 VAR_TEMP
     tStep : INT;
@@ -68,6 +70,7 @@ VAR_TEMP
     tSp0 : REAL;
     tCtr : REAL;
     tVal : REAL;
+    tCalm : REAL;
     tKu : REAL;
     tTu : REAL;
     tA : REAL;
@@ -278,10 +281,22 @@ IF tLive AND nEnd = 0 THEN
     END_IF
 END_IF
 
+// ---- a disturbance that the output does not show. Its dip comes after the dead time and would count as noise: the settling begins when TSet has passed since the last one, before the start or after it
+tCalm := rCalm;
+IF X.Upset OR_ELSE NOT F_In(tCalm, 0.0, 90000.0) THEN // spoiled: only a longer settling
+    tCalm := 0.0;
+ELSE
+    tCalm := MIN(tCalm + tTs, 90000.0);
+END_IF
+rCalm := tCalm;
+IF tLive AND tStep = 3 AND X.Upset THEN // the relay has begun: the result gets a mark
+    xUpset := TRUE;
+END_IF
+
 // ---- the measurement of the step
 IF tLive AND nEnd = 0 THEN
     IF tStep = 2 AND NOT tSettled THEN
-        Settle(RST := FALSE, X := X, P := P, TS := tTs);
+        Settle(RST := tCalm < P.TSet, X := X, P := P, TS := tTs);
         nEnd := Settle.Fail;
         tSettled := Settle.Done;
     ELSIF tStep = 3 THEN
@@ -319,9 +334,10 @@ IF tLive AND (nEnd <> 0 OR tSwung) THEN
         Keep.rLag := Relay.Lag;
         Keep.rHz := tHz;
         Keep.rDz := tDz;
+        Keep.xUpset := xUpset;
         Keep.sRes := Evt.sNow;
         F_Propose(nRule := Keep.nRule, xValid := Keep.xValid, rKu := tKu, rTu := tTu, rLag := Keep.rLag, P := P, rKp => rPKp, rTi => rPTi, rTd => rPTd, xClamp => tClamp, xNoD => tNoD);
-        F_Note(Evt := Evt, sTag := P.Tag, sWhat := 'result', sText := CONCAT(CONCAT('Ku ', F_Dec(tKu, 2)), CONCAT(CONCAT(', Tu ', F_Dec(tTu, 1)), ' s')));
+        F_Note(Evt := Evt, sTag := P.Tag, sWhat := 'result', sText := CONCAT(CONCAT('Ku ', F_Dec(tKu, 2)), CONCAT(CONCAT(', Tu ', F_Dec(tTu, 1)), SEL(Keep.xUpset, ' s', ' s, disturbed by a trip'))));
     END_IF
 END_IF
 
@@ -368,6 +384,7 @@ IF tStep <> nStepOld THEN
                 nId := P.Id;
                 Grp := nId;
                 RunT := 0.0;
+                xUpset := FALSE;
                 Keep.xFresh := FALSE;
                 rSpan0 := X.Span;
                 xDir0 := X.Dir;
@@ -449,6 +466,7 @@ H.Fault := Reason <> 0 OR Refused <> 0;
 H.Info := F_TuneText(SEL(Refused <> 0, Reason, Refused));
 H.Fresh := Keep.xFresh;
 H.Valid := Keep.xValid;
+H.Upset := Keep.xUpset AND Keep.xValid;
 H.Ku := tKu;
 H.Tu := tTu;
 H.Amp := Keep.rAmp;

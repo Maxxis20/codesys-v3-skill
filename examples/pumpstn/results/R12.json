@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 23:05",
+ "date": "2026-12-31 03:06",
  "library": "DevLib, 1.0.13 (Examples)",
- "sources": "045f700091",
+ "sources": "7ab8e9d9b4",
  "stimulus": "transmitter reads 0.5 m too much; then 1.0 m too little",
  "checks": [
   {
@@ -20,8 +20,9 @@
    "hours_believed": 0
   },
   {
-   "check": "0.5 m: also when it reads right again, with the low float up",
-   "ok": true
+   "check": "0.5 m: also when it reads right again",
+   "ok": true,
+   "low_float_up": true
   },
   {
    "check": "0.5 m: the reset frees it",
@@ -43,8 +44,9 @@
    "hours_believed": 0
   },
   {
-   "check": "-1.0 m: also when it reads right again, with the low float up",
-   "ok": true
+   "check": "-1.0 m: also when it reads right again",
+   "ok": true,
+   "low_float_up": true
   },
   {
    "check": "-1.0 m: the reset frees it",
@@ -52,8 +54,8 @@
   }
  ],
  "log": [
-  "  7500.5 s  0.345 m  stop Pump02",
-  "  7500.5 s  0.345 m  gone  transmitter"
+  "  3900.5 s  0.345 m  stop Pump03",
+  "  3900.5 s  0.345 m  gone  transmitter"
  ],
  "verdict": "pass"
 }

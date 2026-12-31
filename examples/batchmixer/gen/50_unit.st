@@ -59,6 +59,7 @@ VAR
     xTotRst : BOOL;
     aBusy : ARRAY[1..CFG.nMat] OF BOOL;
     rHrsOk : REAL := 24.0;
+    tHrs : REAL;
     xOutHeld : BOOL;
     xWall : BOOL;
     xCleaned : BOOL; // since the start of the controller
@@ -92,8 +93,9 @@ fbOutC(X := F.OutZsc, Stay := NOT XvOut.OpenCmd, TS := Tm.TS);
 OutClosed := fbOutC.Q AND NOT XvOut.OpenCmd;
 CipOn := Cip.CipOn;
 F_Fix(ADR(rHrsOk), 0.0, 1000.0, 24.0);
-rHrsOk := LIMIT(0.0, F_Num(CleanHrs, rHrsOk), 1000.0);
-CleanHrs := rHrsOk;
+tHrs := CleanHrs;
+rHrsOk := LIMIT(0.0, F_Num(tHrs, rHrsOk), 1000.0);
+F_Back(ADR(CleanHrs), tHrs, rHrsOk);
 F_FixL(ADR(CleanAt), -1.0E10, 1.0E10, -1.0E10); // spoiled: too long ago
 
 // the batch: what START needs, then the procedure, which gives its commands before the phases are called
@@ -208,7 +210,9 @@ END_IF
 // one of them is held, and the other one is not at work: COMPLETE and not yet reset does not count
 xOutHeld := (Trf.Ph.Held OR Cip.Ph.Held) AND (NOT Trf.Ph.Active OR Trf.Ph.Held OR Trf.Ph.State = 5) AND (NOT Cip.Ph.Active OR Cip.Ph.Held OR Cip.Ph.State = 5);
 OwnOut(Active := Trf.Ph.Active OR Cip.Ph.Active OR xOwned, Held := xOutHeld, Mode := XvOut.OpMode, Want := XvOut.OpOpen, Healthy := NOT DoseOn, Dev := CFG.dvOut, MT := Tm.MT, Evt := Evt);
-XvOut.OpMode := OwnOut.Q;
+IF OwnOut.Lock THEN
+    XvOut.OpMode := OwnOut.Q;
+END_IF
 F_VlvPins(V := XvOut, Trav := 15.0);
 XvOut(AutoCmd := Trf.OutWant OR Cip.OutWant, ZSO := F.OutZso, ZSC := F.OutZsc, Ilk1 := NOT DoseOn, TS := Tm.TS);
 Cmd.Outlet := XvOut.Out;

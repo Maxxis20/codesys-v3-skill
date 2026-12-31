@@ -615,16 +615,20 @@ END_IF
 xHandOk := NOT Ph.Held OR nHand > 0 OR (nHold = 2 AND Settled);
 IF Mat.Pump THEN
     OwnC(Active := Ph.Active OR Owned, Held := Ph.Held AND nHold <> 3, Mode := Pmp.M.OpMode, Want := xWantF OR Pmp.M.OpStart, Healthy := xIlk AND NOT Soiled AND xHandOk, Dev := No * 2 - 1, MT := Tm.MT, Evt := Evt);
-    Pmp(SetMode := OwnC.Q, AutoCmd := xWantF, AutoSpd := SEL(xWantC, 100.0 * Mat.RateF / Mat.RateC, 100.0), RunFb := F.PRun, OvlOk := F.POvl, SpdFb := F.PSpd, Ilk1 := OutClosed,
+    Pmp(SetMode := SEL(OwnC.Lock, 0, OwnC.Q), AutoCmd := xWantF, AutoSpd := SEL(xWantC, 100.0 * Mat.RateF / Mat.RateC, 100.0), RunFb := F.PRun, OvlOk := F.POvl, SpdFb := F.PSpd, Ilk1 := OutClosed,
         Ilk2 := NOT Cip AND NOT Other AND NOT Soiled, Ilk3 := xKgOk AND xSrc, Perm1 := xHandOk, SpdMin := 10.0, Ramp := 0.0, TS := Tm.TS);
     OutC := FALSE;
     OutF := Pmp.Out;
     OutSpd := Pmp.Spd;
 ELSE
     OwnC(Active := Ph.Active OR Owned, Held := Ph.Held AND nHold <> 3, Mode := XvC.OpMode, Want := xWantC OR XvC.OpOpen, Healthy := xIlk AND NOT Soiled AND xHandOk, Dev := No * 2 - 1, MT := Tm.MT, Evt := Evt);
-    XvC.OpMode := OwnC.Q;
+    IF OwnC.Lock THEN
+        XvC.OpMode := OwnC.Q;
+    END_IF
     OwnF(Active := Ph.Active OR Owned, Held := Ph.Held AND nHold <> 3, Mode := XvF.OpMode, Want := xWantF OR XvF.OpOpen, Healthy := xIlk AND NOT Soiled AND xHandOk, Dev := No * 2, MT := Tm.MT, Evt := Evt);
-    XvF.OpMode := OwnF.Q;
+    IF OwnF.Lock THEN
+        XvF.OpMode := OwnF.Q;
+    END_IF
     F_VlvPins(V := XvC, Trav := 8.0);
     F_VlvPins(V := XvF, Trav := 8.0);
     XvC(AutoCmd := xWantC, ZSO := F.CZso, ZSC := F.CZsc, Ilk1 := OutClosed, Ilk2 := NOT Cip AND NOT Other AND NOT Soiled, Ilk3 := xKgOk, Ilk4 := xHandOk, TS := Tm.TS);

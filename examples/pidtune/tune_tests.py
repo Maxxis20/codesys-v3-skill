@@ -1322,10 +1322,70 @@ def test_8_X15(p):
     b.done()
 
 
+def test_8_X16(p):
+    b = Bench(p, 8, "X16", "a trip of the heating pump shorter than 1 s shortly before the start, while it settles, at the hand-over and in the relay: the places that a model found worst; the mark")
+    b.use(2)
+
+    def mark():
+        try:
+            return b.h("Upset")
+        except Exception:                                    # the version before has no mark
+            return None
+
+    def one(trips, start=True, fresh=True, most=2000):
+        """trips: (s after the start, may be before it; length in s). Runs to the end of the test; without a start for as long as the settling can last"""
+        if fresh:
+            b.cold()
+        b.run(870)
+        now = -30.0
+        todo = sorted([(t, 1, True) for t, _ in trips] + [(round(t + n, 1), 0, False) for t, n in trips] + [(0.0, 2, None)], key=lambda x: (x[0], x[1]))
+        for t, _, what in todo:
+            if t - now > 0.05:
+                b.run(round(t - now, 1))
+                now = t
+            if what is None:
+                b.clear()
+                if start:
+                    b.press("Start")
+            else:
+                b.put("Dh.SIM_P2_TRIP", what)
+        if not start:
+            b.run(100 - now)
+            return [x[2] for x in b.trace()]
+        b.run(0.5)
+        b.halt(99, most)
+        return [x[2] for x in b.trace() if x[3] < 3 and not x[4]]
+    one([])
+    ref = b.h("Ku"), b.h("Tu")
+    b.notes["undisturbed: Ku, Tu in s, hysteresis in %"] = [*ref, b.h("Hz")]
+    b.check("undisturbed: last step, mark", [b.h("nStep"), mark()], [4, False])
+    for name, trips, hit in (("0.9 s, 12 s before the start", [(-12.0, 0.9)], False), ("0.7 s, 2 s before the start", [(-2.0, 0.7)], False), ("0.9 s, 6 s after it", [(6.0, 0.9)], False),
+                             ("0.5 s, 18 s after it", [(18.0, 0.5)], False), ("0.9 s in the last second of the settling", [(29.0, 0.9)], False), ("0.4 and 0.5 s, 0 and 4 s after it", [(0.0, 0.4), (4.0, 0.5)], False),
+                             ("0.9 s, 1 s after the hand-over", [(31.0, 0.9)], True), ("0.5 s, 126 s after the start", [(126.0, 0.5)], True), ("0.9 s, 198 s after it", [(198.0, 0.9)], True),
+                             ("0.4 and 0.5 s, 132 and 168 s after it", [(132.0, 0.4), (168.0, 0.5)], True)):
+        valve = one(trips)
+        ku, tu, h, lo, hi = b.h("Ku"), b.h("Tu"), b.h("Hz"), *((0.92, 1.08) if hit else (0.95, 1.05))
+        b.notes[f"{name}: Ku, Tu in s, hysteresis in %"] = [ku, tu, h]
+        b.check(f"{name}: last step, mark", [b.h("nStep"), mark()], [4, hit])
+        b.check(f"{name}: Ku / Ku undisturbed", ku / ref[0], lo, hi)
+        b.check(f"{name}: Tu / Tu undisturbed", tu / ref[1], lo, hi)
+        b.check(f"{name}: hysteresis, %", h, 0.5, 0.55)
+        if not hit:
+            alone = one(trips, start=False)[:len(valve)]
+            b.check(f"{name}: valve 2 until the relay begins, greatest difference to the same trip without a test, %", max((abs(x - y) for x, y in zip(valve, alone)), default=99.0), 0, 0.01)
+    one([(126.0, 0.5)])
+    b.check("a marked result: it waits for Apply, the mark", [b.h("Fresh"), mark()], [True, True])
+    b.press("Abort")
+    b.run(1)
+    one([], fresh=False)
+    b.check("the next test, undisturbed: last step, mark", [b.h("nStep"), mark()], [4, False])
+    b.done()
+
+
 # ------------------------------------------------------------------------------------ the memory of the tuner, which a client can write too
 CORE = ("RunT", "Val", "rSpan0", "rCtr", "Settle.Out0", "Settle.Dz", "Settle.Hz", "Settle.Sp0")
 RELAY = ("Relay.rT", "Relay.rTSw", "Relay.rTUp", "Relay.rHi", "Relay.rLo", "Relay.aP[1]", "Relay.aA[1]", "Relay.Amp", "Relay.HalfMin", "Relay.rExt", "Relay.rLagH", "Relay.rLagC", "Relay.aL[1]")
-SETTLE = ("RunT", "rSpan0", "Settle.rSum", "Settle.rT", "Settle.rSlow", "Settle.rHi", "Settle.rLo", "Settle.Out0", "Settle.Hz", "Settle.Dz", "Settle.Sp0")
+SETTLE = ("RunT", "rSpan0", "rCalm", "Settle.rSum", "Settle.rT", "Settle.rSlow", "Settle.rHi", "Settle.rLo", "Settle.Out0", "Settle.Hz", "Settle.Dz", "Settle.Sp0")
 
 
 def spoil(b, names, bring, values=(NAN, 1e11, -1e11)):

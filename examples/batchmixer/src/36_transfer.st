@@ -179,16 +179,22 @@ Waiting := Seq.nStep = 1 AND NOT RouteMine;
 xOpen := RouteMine AND ((Ph.Going AND Seq.nStep >= 2 AND Seq.nStep <= 5) OR (Ph.State = 2 AND PmpRun)); // on a hold the valves wait for the pump
 OutWant := xOpen;
 Own1(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := XvP1.OpMode, Want := XvP1.OpOpen, Healthy := NOT xFull1 AND RetShut AND NOT Soiled AND NOT xLock, Dev := CFG.dvRoute1, MT := Tm.MT, Evt := Evt);
-XvP1.OpMode := Own1.Q;
+IF Own1.Lock THEN
+    XvP1.OpMode := Own1.Q;
+END_IF
 Own2(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := XvP2.OpMode, Want := XvP2.OpOpen, Healthy := NOT xFull2 AND RetShut AND NOT Soiled AND NOT xLock, Dev := CFG.dvRoute2, MT := Tm.MT, Evt := Evt);
-XvP2.OpMode := Own2.Q;
+IF Own2.Lock THEN
+    XvP2.OpMode := Own2.Q;
+END_IF
 F_VlvPins(V := XvP1, Trav := 15.0);
 F_VlvPins(V := XvP2, Trav := 15.0);
 XvP1(AutoCmd := xOpen AND Ph.P1 = 1.0, ZSO := F1o, ZSC := F1c, Ilk1 := RetShut, Ilk2 := NOT Soiled AND NOT xLock, Ilk3 := NOT xFull1, TS := Tm.TS);
 XvP2(AutoCmd := xOpen AND Ph.P1 = 2.0, ZSO := F2o, ZSC := F2c, Ilk1 := RetShut, Ilk2 := NOT Soiled AND NOT xLock, Ilk3 := NOT xFull2, TS := Tm.TS);
 Shut := fb1c.Q AND fb2c.Q AND NOT XvP1.OpenCmd AND NOT XvP2.OpenCmd;
 OwnP(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := Pmp.OpMode, Want := Pmp.OpStart, Healthy := OutOpen AND (fb1o.Q OR fb2o.Q) AND tDry <= 0.0 AND (fb1c.Q OR NOT xFull1) AND (fb2c.Q OR NOT xFull2), Dev := CFG.dvPump, MT := Tm.MT, Evt := Evt);
-Pmp.OpMode := OwnP.Q;
+IF OwnP.Lock THEN
+    Pmp.OpMode := OwnP.Q;
+END_IF
 F_MotPins(M := Pmp);
 Pmp(AutoCmd := Ph.State = 1 AND (Seq.nStep = 4 OR Seq.nStep = 5), RunFb := PmpRun, OvlOk := TRUE, PrcIlk1 := OutOpen AND (fb1o.Q OR fb2o.Q), PrcIlk2 := tDry <= 0.0, PrcIlk3 := (fb1c.Q OR NOT xFull1) AND (fb2c.Q OR NOT xFull2), TS := Tm.TS);
 Ph.Target := 5.0;

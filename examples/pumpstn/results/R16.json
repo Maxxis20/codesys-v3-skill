@@ -1,0 +1,131 @@
+{
+ "date": "2026-12-31 03:06",
+ "library": "DevLib, 1.0.13 (Examples)",
+ "sources": "7ab8e9d9b4",
+ "stimulus": "a doubted transmitter that read too much comes right while the low float is down; one that jumps up for 3 s; then a broken wire of the float",
+ "checks": [
+  {
+   "check": "0.5 m, 0.5 s after the float went down: doubted before",
+   "ok": true,
+   "code": 4
+  },
+  {
+   "check": "0.5 m, 0.5 s after the float went down: not believed, the low float not called bad",
+   "ok": true,
+   "float_up_before": false,
+   "level": 0.3,
+   "believed": false,
+   "float_bad": false
+  },
+  {
+   "check": "0.5 m, 0.5 s after the float went down: still so 10 min later",
+   "ok": true,
+   "believed": false
+  },
+  {
+   "check": "0.5 m, 5.0 s after the float went down: doubted before",
+   "ok": true,
+   "code": 4
+  },
+  {
+   "check": "0.5 m, 5.0 s after the float went down: not believed, the low float not called bad",
+   "ok": true,
+   "float_up_before": false,
+   "level": 0.306,
+   "believed": false,
+   "float_bad": false
+  },
+  {
+   "check": "0.5 m, 5.0 s after the float went down: still so 10 min later",
+   "ok": true,
+   "believed": false
+  },
+  {
+   "check": "1.0 m, 0.5 s after the float went down: doubted before",
+   "ok": true,
+   "code": 4
+  },
+  {
+   "check": "1.0 m, 0.5 s after the float went down: not believed, the low float not called bad",
+   "ok": true,
+   "float_up_before": false,
+   "level": 0.3,
+   "believed": false,
+   "float_bad": false
+  },
+  {
+   "check": "1.0 m, 0.5 s after the float went down: still so 10 min later",
+   "ok": true,
+   "believed": false
+  },
+  {
+   "check": "1.5 m, 0.5 s after the float went down: doubted before",
+   "ok": true,
+   "code": 4
+  },
+  {
+   "check": "1.5 m, 0.5 s after the float went down: not believed, the low float not called bad",
+   "ok": true,
+   "float_up_before": false,
+   "level": 0.3,
+   "believed": false,
+   "float_bad": false
+  },
+  {
+   "check": "1.5 m, 0.5 s after the float went down: still so 10 min later",
+   "ok": true,
+   "believed": false
+  },
+  {
+   "check": "first contradiction, right again at once: 20 s later not believed, the float not called bad",
+   "ok": true,
+   "believed": false,
+   "float_bad": false
+  },
+  {
+   "check": "2 min later believed, no alarm of the float in between",
+   "ok": true,
+   "code": 0,
+   "seen": []
+  },
+  {
+   "check": "a jump to 3.9 m for 3 s is no living transmitter",
+   "ok": true,
+   "believed": false,
+   "float_bad": false
+  },
+  {
+   "check": "wire broken at 0.7 m, 5.0 l/s: the float is found, at most 20 s after 0.1 m of rise",
+   "ok": true,
+   "after_s": [
+    167.0
+   ],
+   "most": 170.0
+  },
+  {
+   "check": "wire broken at 1.0 m, 10.0 l/s: the float is found, at most 20 s after 0.1 m of rise",
+   "ok": true,
+   "after_s": [
+    91.5
+   ],
+   "most": 95.0
+  },
+  {
+   "check": "wire broken at 1.5 m, 40.0 l/s: the float is found, at most 20 s after 0.1 m of rise",
+   "ok": true,
+   "after_s": [
+    35.5
+   ],
+   "most": 38.75
+  }
+ ],
+ "log": [
+  "     3.5 s  1.521 m  alarm transmitter",
+  "    27.5 s  1.649 m  gone  transmitter",
+  "    35.5 s  1.692 m  alarm low float",
+  "   143.5 s  2.268 m  alarm high level",
+  "   149.5 s  2.300 m  alarm high float",
+  "   235.0 s  2.745 m  alarm overflow"
+ ],
+ "verdict": "pass"
+}

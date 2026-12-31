@@ -28,3 +28,28 @@ test_8_T14                               1.4 s  FAIL  pump trip of one call: val
 test_8_X15                               6.5 s  FAIL  controller, 0.5 s: highest valve 2 in the 5 calls of the trip, %: 23.706, expected 0.0; controller, 0.5 s: the valve on the page, %: 23.706, expected 0.0; 0.5 s while it settles: highest valve 2 in the 5 calls of the trip, %: 23.706, expected 0.0; 0.5 s while it settles: the valve on the page, %: 23.706, expected 0.0; 0.5 s in the relay: highest valve 2 in the 5 calls of the trip, %: 33.706, expected 0.0; 0.5 s in the relay: the valve on the page, %: 33.706, expected 0.0; 0.9 s in the relay: highest valve 2 in the 9 calls of the trip, %: 33.706, expected 0.0; 0.9 s in the relay: the valve on the page, %: 33.706, expected 0.0; first 0.5 s: highest valve 2 in the 5 calls of the trip, %: 33.706, expected 0.0; first 0.5 s: the valve on the page, %: 33.706, expected 0.0; after 1.0 s in all in one test: reason: 0, expected 6; the valve in that call, %: 33.706, expected 0.0
 0 of 1 passed
 0 tests passed, 0 failed before a lost connection, 1 lanes, exit code 1
+
+X16 with src/10_types.st, 30_tune.st, 40_bind.st, 45_dh.st and 56_page.st of the version before (a trip near the settling widened the hysteresis; no mark)
+2026-12-31 02:18, DevLib, 1.0.13 (Examples), sources b4f84c4101, soft PLC Control Win V3 x64
+26 of 49 checks passed; 13 failed because there is no mark; the others:
+  FAIL  0.7 s, 2 s before the start: Ku / Ku undisturbed: 0.91749, expected 0.95 to 1.05
+  FAIL  0.7 s, 2 s before the start: Tu / Tu undisturbed: 1.2278, expected 0.95 to 1.05
+  FAIL  0.7 s, 2 s before the start: hysteresis, %: 1.1183, expected 0.5 to 0.55
+  FAIL  0.9 s, 6 s after it: Ku / Ku undisturbed: 0.90119, expected 0.95 to 1.05
+  FAIL  0.9 s, 6 s after it: Tu / Tu undisturbed: 1.2847, expected 0.95 to 1.05
+  FAIL  0.9 s, 6 s after it: hysteresis, %: 1.2631, expected 0.5 to 0.55
+  FAIL  0.5 s, 18 s after it: hysteresis, %: 0.58109, expected 0.5 to 0.55
+  FAIL  0.4 and 0.5 s, 0 and 4 s after it: Ku / Ku undisturbed: 0.92201, expected 0.95 to 1.05
+  FAIL  0.4 and 0.5 s, 0 and 4 s after it: Tu / Tu undisturbed: 1.2255, expected 0.95 to 1.05
+  FAIL  0.4 and 0.5 s, 0 and 4 s after it: hysteresis, %: 1.1117, expected 0.5 to 0.55
+  undisturbed: Ku, Tu in s, hysteresis in % [6.277, 43.9, 0.5]
+  0.9 s, 12 s before the start: Ku, Tu in s, hysteresis in % [6.501, 43.267, 0.5]
+  0.7 s, 2 s before the start: Ku, Tu in s, hysteresis in % [5.76, 53.9, 1.118]
+  0.9 s, 6 s after it: Ku, Tu in s, hysteresis in % [5.657, 56.4, 1.263]
+  0.5 s, 18 s after it: Ku, Tu in s, hysteresis in % [6.168, 45.2, 0.581]
+  0.9 s in the last second of the settling: Ku, Tu in s, hysteresis in % [6.277, 43.9, 0.5]
+  0.4 and 0.5 s, 0 and 4 s after it: Ku, Tu in s, hysteresis in % [5.788, 53.8, 1.112]
+  0.9 s, 1 s after the hand-over: Ku, Tu in s, hysteresis in % [6.278, 43.9, 0.5]
+  0.5 s, 126 s after the start: Ku, Tu in s, hysteresis in % [6.276, 43.9, 0.5]
+  0.9 s, 198 s after it: Ku, Tu in s, hysteresis in % [6.121, 45.133, 0.5]
+  0.4 and 0.5 s, 132 and 168 s after it: Ku, Tu in s, hysteresis in % [6.277, 43.9, 0.5]

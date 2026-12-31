@@ -83,7 +83,7 @@ ELSIF Ph.State = 0 THEN
 END_IF
 xRun := Ph.Going OR ((Ph.State = 2 OR Ph.State = 3) AND Ph.HoldCause <> 3 AND Ph.HoldCause <> 4 AND Ph.HoldCause <> 7 AND Ph.HoldCause <> 8 AND NOT Ph.PwrHeld);
 Own(Active := Ph.Active OR Owned, Held := Ph.Held, Mode := Ag.M.OpMode, Want := Ag.M.OpStart, Healthy := Kg >= 130.0 AND NOT KgBad, Dev := CFG.dvAg, MT := Tm.MT, Evt := Evt);
-Ag(SetMode := Own.Q, AutoCmd := xRun, AutoSpd := Ph.P1, RunFb := RunFb, OvlOk := Ovl, SpdFb := Spd, Ilk1 := Kg >= 130.0, Ilk2 := NOT KgBad, Ilk3 := TRUE, Perm1 := Kg >= 150.0, SpdMin := 10.0, Ramp := 20.0, TS := Tm.TS);
+Ag(SetMode := SEL(Own.Lock, 0, Own.Q), AutoCmd := xRun, AutoSpd := Ph.P1, RunFb := RunFb, OvlOk := Ovl, SpdFb := Spd, Ilk1 := Kg >= 130.0, Ilk2 := NOT KgBad, Ilk3 := TRUE, Perm1 := Kg >= 150.0, SpdMin := 10.0, Ramp := 20.0, TS := Tm.TS);
 fbSlow(X := NOT (Ag.M.Running AND Spd >= 20.0), DLY := 1.0, TS := Tm.TS);
 IF NOT fbSlow.X THEN
     Ok20 := TRUE;

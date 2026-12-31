@@ -1,14 +1,14 @@
 {
- "date": "2026-12-30 23:05",
+ "date": "2026-12-31 03:06",
  "library": "DevLib, 1.0.13 (Examples)",
- "sources": "045f700091",
+ "sources": "7ab8e9d9b4",
  "stimulus": "wire of the low float broken, at 1.0 m and while a pump runs",
  "checks": [
   {
    "check": "alarm of priority 1 as soon as the reading has moved 0.1 m, here within 100 s",
    "ok": true,
    "after_s": [
-    87.0
+    92.0
    ]
   },
   {
@@ -23,7 +23,7 @@
    "check": "alarm of priority 1 as soon as the reading has moved 0.1 m, here within 100 s",
    "ok": true,
    "after_s": [
-    86.5
+    91.5
    ]
   },
   {
@@ -38,8 +38,8 @@
  "log": [
   "     0.5 s  1.169 m  stop Pump03",
   "     3.5 s  1.173 m  alarm transmitter",
-  "    78.5 s  1.273 m  gone  transmitter",
-  "    86.5 s  1.284 m  alarm low float",
+  "    83.5 s  1.280 m  gone  transmitter",
+  "    91.5 s  1.290 m  alarm low float",
   "   730.5 s  2.142 m  alarm high level",
   "   849.0 s  2.300 m  alarm high float",
   "  1159.0 s  2.712 m  alarm overflow",

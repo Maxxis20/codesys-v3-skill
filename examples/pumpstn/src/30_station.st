@@ -165,6 +165,7 @@ VAR
     fbBal : FB_Balance;
     fbHiContra : FB_Dly;
     fbLoContra : FB_Dly;
+    fbLfWire : FB_Dly;
     fbHfOk : FB_Dly;
     fbLfOk : FB_Dly;
     fbOvfOn : FB_Dly;
@@ -237,6 +238,7 @@ VAR_TEMP
     rHour : LREAL;
     rShut : REAL;
     rMa : REAL;
+    xRise : BOOL;
     rStag : LREAL; // s between two starts
     rMaxSpd : REAL;
     xShut : BOOL;
@@ -456,7 +458,12 @@ IF tLtCode = 3 AND NOT Ltx.Bad AND NOT tIo.LowOk AND tIo.HighFloat AND tL < tSet
     tHfBad := TRUE;
     tLtCode := 0;
 END_IF
-IF tLtCode = 4 AND NOT tIo.LowOk AND ABS(tL - rContra) > 0.1 AND tL > C.low_float + 0.1 THEN // the reading lives and is above the float: the low float or its wire is the fault
+// The reading lives and is above the float: the low float or its wire is the fault. Only a rise tells it: with the float down no pump runs, so the level can only rise.
+// A fall is a wrong transmitter that comes right, sliding through the band above the float. A jump up is no proof before it has stood for 5 s: in the signal itself too, the filter
+// makes a jump of 3 s longer than that
+xRise := F_Num(ADR(rMa)) AND_THEN C.lt_lo + (rMa - 4.0) / 16.0 * (C.lt_hi - C.lt_lo) > rContra + 0.1;
+fbLfWire(X := tLtCode = 4 AND NOT tIo.LowOk AND NOT Ltx.Bad AND xRise AND tL > rContra + 0.1 AND tL > C.low_float + 0.1, DLY := 5.0, TS := tTS);
+IF fbLfWire.Q THEN
     tLfBad := TRUE;
     tLtCode := 0;
 END_IF

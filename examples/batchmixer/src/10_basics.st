@@ -76,6 +76,26 @@ IF F_IsNum(ADR(X)) THEN
 END_IF
 END_FUNCTION
 
+// Puts a corrected value into a pin that clients write: only when it differs from what was read there, and only while the pin still holds that. A value that a client types
+// meanwhile stays for the next pass. The bits are compared: one of the two may be no number
+FUNCTION F_Back : BOOL
+VAR_INPUT
+    pPin : POINTER TO DWORD;
+    Seen : REAL; // read from the pin before Now was worked out from it
+    Now : REAL;
+END_VAR
+VAR
+    pSeen : POINTER TO DWORD;
+    pNow : POINTER TO DWORD;
+END_VAR
+pSeen := ADR(Seen);
+pNow := ADR(Now);
+F_Back := pNow^ <> pSeen^ AND_THEN pPin^ = pSeen^;
+IF F_Back THEN
+    pPin^ := pNow^;
+END_IF
+END_FUNCTION
+
 // A number that a block remembers: outside its limits or no number, it becomes Def. TRUE = it was repaired
 FUNCTION F_Fix : BOOL
 VAR_INPUT

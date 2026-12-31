@@ -1,7 +1,7 @@
 {
- "date": "2026-12-30 23:05",
+ "date": "2026-12-31 03:06",
  "library": "DevLib, 1.0.13 (Examples)",
- "sources": "045f700091",
+ "sources": "7ab8e9d9b4",
  "stimulus": "a client writes the flags of the steps of a cleaning before EVERY call, for 15 min: turning backwards, flushing, and flushing with a pump that runs dry",
  "checks": [
   {
@@ -27,7 +27,7 @@
   {
    "check": "held in Backwards: an hour later the well is under control",
    "ok": true,
-   "level": 0.679
+   "level": 0.677
   },
   {
    "check": "held in FlushIt: the flags were written before each call of these 15 min",
@@ -52,7 +52,7 @@
   {
    "check": "held in FlushIt: an hour later the well is under control",
    "ok": true,
-   "level": 1.075
+   "level": 1.079
   },
   {
    "check": "held in FlushIt, dry: the flags were written before each call of these 15 min",
@@ -82,7 +82,7 @@
   {
    "check": "held in FlushIt, dry: an hour later the well is under control",
    "ok": true,
-   "level": 0.723
+   "level": 0.722
   }
  ],
  "log": [
@@ -90,7 +90,7 @@
   "   141.0 s  0.854 m  stop Pump01",
   "   141.0 s  0.854 m  alarm Pump01 dry run",
   "   146.5 s  0.869 m  alarm no pump",
-  "   639.5 s  2.183 m  alarm high level",
+  "   640.0 s  2.185 m  alarm high level",
   "   683.5 s  2.301 m  alarm high float",
   "   741.0 s  2.454 m  gone  Pump01 dry run",
   "   741.5 s  2.455 m  start Pump01",
@@ -107,8 +107,8 @@
   "  1685.5 s  2.047 m  gone  high level",
   "  2402.5 s  0.597 m  stop Pump01",
   "  2630.0 s  1.204 m  start Pump01",
-  "  3593.0 s  0.599 m  stop Pump01",
-  "  3820.0 s  1.204 m  start Pump01"
+  "  3592.0 s  0.599 m  stop Pump01",
+  "  3818.5 s  1.203 m  start Pump01"
  ],
  "verdict": "pass"
 }
