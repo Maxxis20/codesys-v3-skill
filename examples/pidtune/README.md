@@ -223,7 +223,7 @@ What stays open:
 | a possible number into the result that waits (`Ku`, `Tu`) or into the kept old tuning | not recognised: Apply or Undo takes it. The pop-up shows the proposal before the click |
 | a possible number into a time or a peak of the relay during a test | a wrong half cycle; three cycles must agree, so mostly a longer test. Three written alike give a wrong result |
 | `Ti` or a gain straight into the controller | the client's own value: nobody can tell it from an operator's |
-| the same in the very call in which another of the three is typed on the page, or in which the tuner writes its result or puts the old values back | lost: `Kp`, `Ti` and `Td` are written together, from the values read at the start of that call. In every other call nothing writes them back (by reading) |
+| the same in the very call in which another of the three is typed on the page, or in which the tuner writes its result or puts the old values back | lost: `Kp`, `Ti` and `Td` are written together, from the values read at the start of that call. In every other call nothing writes them back (by reading). `PBand` and `Ti` of the district heating loops are written back in every call, see "Limits" |
 | `Relay.High` in a test | the output changes between its two levels early |
 | `RunT` set back to 0 again and again | the time limit never comes. With a valve that sticks the relay never switches, and the output stays at one level of the relay as long as the writes go on |
 | possible numbers into all of `Settle.Out0`, `Dz`, `Hz`, `SetT`, and then `Settle.Done` | a relay around that output, and that output after the test |
@@ -236,6 +236,9 @@ A press of a button is cleared only when the block has seen it; a typed value or
 
 ## Limits
 
+- **A client that writes `Kp` of `LibPid` directly, past the pop-up, gets a step of the output at that moment while the loop is in Auto: the change of `Kp` times the error. Known fault, not repaired in this version; by reading, not run.** Example: `Kp` from 2 to 4 with an error of 5 % moves the output by 10 %. Only for a value typed in the pop-up, and for Apply and Undo, does the controller track its own output for one call and go on without a step.
+- **A client's direct write to a tuning value can be lost. Known fault, not repaired in this version; by reading, not run.** `Kp`, `Ti` and `Td` of `LibPid`: in the one pass in which a value typed in the pop-up or a tuning result is handed over, for all three are written then. `PBand` and `Ti` of the two district heating loops: in any pass, when the write comes while the tuner works, for it writes both back every time.
+  A value typed in the pop-up is safe: one that comes while the tuner looks counts in the next pass. A client that must write directly reads the value back a second later and writes it again if it is gone.
 - **The PID rule and long dead time**: above 0.34 `Tu` of apparent dead time it is a PI (above). The bound is calculated for one and two lags with a gain of 0.5 to 2; other plants were not looked at.
 - A manual output written exactly at the relay's present level is not seen as the operator's own: the output goes to its value before the test.
 - **Users and roles are not set up**: anybody who can sign in can start a test and apply. The name of the user is kept with Apply and Undo. On a plant give these buttons to
