@@ -5,7 +5,8 @@
 //     Pid(TS := ...);
 // The tracking pins of the controller belong to the tuner: an interlock goes in here as Held and HeldVal, and is stronger than a test.
 // No conversion: Kp of LibPid is % output per % of span already.
-// A client may write Kp, Ti and Td of the controller itself: the tuner writes only what it changes, and takes back no write that came meanwhile. A new Kp, whoever
+// A client may write Kp, Ti and Td of the controller itself: the tuner writes only what the operator changes, by typing, Apply or Undo. These are written whatever stands
+// in the pin by then: a client's write to the same pin in the middle of this call loses, one that comes after it stays. A new Kp, whoever
 // wrote it, does not step the output: the controller holds it for one call. Not more than five in a row: a program that changes Kp in every call does not stop its controller.
 FUNCTION_BLOCK LibTune
 VAR_INPUT
@@ -50,9 +51,6 @@ END_VAR
 VAR_TEMP
     P : ST_TunePar;
     X : ST_TuneIn;
-    sKp : REAL; // the three pins as they were read
-    sTi : REAL;
-    sTd : REAL;
     tKp : REAL;
     xNew : BOOL; // the controller gets another Kp than in the last call
     xEdit : BOOL;
@@ -76,12 +74,9 @@ tHeld := LIMIT(0.0, F_Read(ADR(HeldVal), ADR(gHeld)), 100.0);
 tSp := F_Read(ADR(Pid.Sp), ADR(gSp));
 tOut := LIMIT(0.0, F_Read(ADR(Pid.Out), ADR(gOut)), 100.0);
 P := F_SanePar(Par := Par, Good := Keep.Good);
-sKp := Pid.Kp;
-sTi := Pid.Ti;
-sTd := Pid.Td;
-X.Kp := F_Read(ADR(sKp), ADR(gKp));
-X.Ti := F_Read(ADR(sTi), ADR(gTi));
-X.Td := F_Read(ADR(sTd), ADR(gTd));
+X.Kp := F_Read(ADR(Pid.Kp), ADR(gKp)); // each pin once
+X.Ti := F_Read(ADR(Pid.Ti), ADR(gTi));
+X.Td := F_Read(ADR(Pid.Td), ADR(gTd));
 
 // ---- typed values, each one alone, none while a test runs; the mode at any time
 xEdit := FALSE;
@@ -91,21 +86,15 @@ fbTd(Field := H.Td, Have := X.Td, Lo := 0.0, Hi := P.TiMax, Allow := NOT Core.Li
 IF fbKp.Got OR fbTi.Got OR fbTd.Got THEN
     IF fbKp.Got THEN
         X.Kp := LIMIT(P.KpMin, F_Read(ADR(fbKp.V), ADR(X.Kp)), P.KpMax);
-        IF F_Put(ADR(Pid.Kp), sKp, X.Kp) THEN
-            sKp := X.Kp;
-        END_IF
+        Pid.Kp := X.Kp;
     END_IF
     IF fbTi.Got THEN
         X.Ti := LIMIT(P.TiMin, F_Read(ADR(fbTi.V), ADR(X.Ti)), P.TiMax);
-        IF F_Put(ADR(Pid.Ti), sTi, X.Ti) THEN
-            sTi := X.Ti;
-        END_IF
+        Pid.Ti := X.Ti;
     END_IF
     IF fbTd.Got THEN
         X.Td := LIMIT(0.0, F_Read(ADR(fbTd.V), ADR(X.Td)), P.TiMax);
-        IF F_Put(ADR(Pid.Td), sTd, X.Td) THEN
-            sTd := X.Td;
-        END_IF
+        Pid.Td := X.Td;
     END_IF
     xEdit := TRUE;
 END_IF
@@ -155,9 +144,9 @@ X.Kp := Core.WKp;
 X.Ti := Core.WTi;
 X.Td := Core.WTd;
 IF Core.Wr AND_THEN F_IsTune(X.Kp, X.Ti, X.Td) THEN
-    F_Put(ADR(Pid.Kp), sKp, X.Kp);
-    F_Put(ADR(Pid.Ti), sTi, X.Ti);
-    F_Put(ADR(Pid.Td), sTd, X.Td);
+    Pid.Kp := X.Kp; // all three: a tuning belongs together
+    Pid.Ti := X.Ti;
+    Pid.Td := X.Td;
     xEdit := TRUE;
 END_IF
 xDrv := Core.Drv;
@@ -264,8 +253,10 @@ VAR_TEMP
     sBand : REAL; // the two pins as they were read
     sTi : REAL;
     tPin : REAL;
-    tBand : REAL; // band and Ti of this call. The pins are written only when the tuner changes them, and only while they hold what was read
+    tBand : REAL; // band and Ti of this call. What the operator typed, applied or undid is written in any case, all else only while the pin holds what was read
     tTi : REAL;
+    xBandNew : BOOL; // the operator changes it in this call
+    xTiNew : BOOL;
     tVal : REAL;
     tPvPi : REAL;
     xOk : BOOL;
@@ -327,15 +318,19 @@ xInit := TRUE;
 fbKp(Field := H.Kp, Have := X.Span / tBand, Lo := P.KpMin, Hi := P.KpMax, Allow := NOT Core.Live);
 fbTi(Field := H.Ti, Have := tTi, Lo := P.TiMin, Hi := P.TiMax, Allow := NOT Core.Live);
 fbTd(Field := H.Td, Have := 0.0, Lo := 0.0, Hi := 0.0, Allow := FALSE);
+xBandNew := FALSE;
+xTiNew := FALSE;
 X.Kp := X.Span / tBand;
 X.Ti := tTi;
 IF fbKp.Got THEN
     X.Kp := LIMIT(P.KpMin, F_Read(ADR(fbKp.V), ADR(X.Kp)), P.KpMax);
     tBand := MAX(X.Span / X.Kp, 0.001);
+    xBandNew := TRUE;
 END_IF
 IF fbTi.Got THEN
     X.Ti := LIMIT(P.TiMin, F_Read(ADR(fbTi.V), ADR(X.Ti)), P.TiMax);
     tTi := X.Ti;
+    xTiNew := TRUE;
 END_IF
 H.OpMode := 0;
 H.Refused := fbKp.Bad OR fbTi.Bad OR fbTd.Bad;
@@ -367,9 +362,19 @@ X.Ti := Core.WTi;
 IF Core.Wr AND_THEN (F_IsTune(X.Kp, X.Ti, 0.0) AND_THEN X.Ti >= 0.001) THEN
     tBand := MAX(X.Span / MAX(X.Kp, 0.001), 0.001);
     tTi := X.Ti;
+    xBandNew := TRUE; // both: a tuning belongs together
+    xTiNew := TRUE;
 END_IF
-F_Put(ADR(PBand), sBand, tBand);
-F_Put(ADR(Ti), sTi, tTi);
+IF xBandNew THEN
+    PBand := tBand;
+ELSE
+    F_Put(ADR(PBand), sBand, tBand);
+END_IF
+IF xTiNew THEN
+    Ti := tTi;
+ELSE
+    F_Put(ADR(Ti), sTi, tTi);
+END_IF
 xDrv := Core.Drv;
 tVal := Core.Val;
 IF NOT F_In(tVal, 0.0, 100.0) THEN

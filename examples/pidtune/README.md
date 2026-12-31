@@ -196,6 +196,8 @@ Measured values in `results/<test>.json`. T1 to T14 test the functions, G1 to G1
 | M1 to M12 | what a client can write into the memory, next section | in `results/` |
 | W1 | `Kp` written straight into the controller, 2 to 4 and back, with an error of 5 %, heating and cooling: step of the output at most 0.5 % | 0.0 %; before the repair 10.0 and 9.9 % (`results-before.txt`) |
 
+**No test here guards the repair of Apply, Undo and typed values against a client's write in the same call** ("Limits"): `tests.sh` would pass without it, for M12 hits those few microseconds by chance only. What shows it is the author's bench, which puts a call into a copy of the source; its rows are in `results-act.txt`.
+
 ## What a client can write into the memory
 
 Everything here is served for reading and writing, because the tests need it: a test setup only. In a plant clients get the buttons and the set values, nothing else.
@@ -224,9 +226,10 @@ What stays open:
 | a possible number into the result that waits (`Ku`, `Tu`) or into the kept old tuning | not recognised: Apply or Undo takes it. The pop-up shows the proposal before the click |
 | a possible number into a time or a peak of the relay during a test | a wrong half cycle; three cycles must agree, so mostly a longer test. Three written alike give a wrong result |
 | `Ti` or a gain straight into the controller | the client's own value: nobody can tell it from an operator's |
-| the same in the very call in which another of the three is typed on the page, or in which the tuner writes its result or puts the old values back | taken (up to 2026-12-31 it could be lost, see "Limits"). On the SAME pin the later one stands: a client's write that comes while the block works stays, and the typed value or the tuner's result is dropped; one that came before the call is overwritten by them. **See the known fault under "Limits"** |
+| the same in the very call in which one of them is typed on the page | into another pin than the typed one: taken (it could be lost up to the version with DevLib 2.0.0, see "Limits"). Into the typed one: the operator's value stands, unless the client writes after the tuner in that call. For a district heating loop a typed `Kp` is a write to `PBand` |
+| the same in the very call of Apply or Undo | **lost, into whichever tuning value of that loop**, for both write them all; only a write after the tuner's own stays. Undo does not bring it back (by reading). See "Limits" |
 | the value that already stands in the pin | cannot be told from no write; nothing is lost, for it is the same number |
-| a number that is none (NaN) into `Kp`, `Ti` or `Td` of `LibPid` | the controller goes on with its last good value and shows `ParLim`; the pin keeps the NaN until somebody writes or types that value. Up to 2026-12-31 typing another of the three put it right by the way (by reading) |
+| a number that is none (NaN) into `Kp`, `Ti` or `Td` of `LibPid` | the controller goes on with its last good value and shows `ParLim`; the pin keeps the NaN until somebody writes or types that value. Up to the version with DevLib 2.0.0 typing another of the three put it right by the way (by reading) |
 | `Relay.High` in a test | the output changes between its two levels early |
 | `RunT` set back to 0 again and again | the time limit never comes. With a valve that sticks the relay never switches, and the output stays at one level of the relay as long as the writes go on |
 | possible numbers into all of `Settle.Out0`, `Dz`, `Hz`, `SetT`, and then `Settle.Done` | a relay around that output, and that output after the test |
@@ -239,22 +242,24 @@ A press of a button is cleared only when the block has seen it; a typed value or
 
 ## Limits
 
-- **A client's direct write to a tuning value, past the pop-up: repaired on 2026-12-31.** The tuner now writes only the value that it changes, and only while the pin still holds what it had read. It looks at the pin once more just before the controller is called. Measured on the soft PLC with a client on OPC UA, before and after:
+- **A client's direct write to a tuning value, past the pop-up: lost now and then up to the version with DevLib 2.0.0, repaired in the one with 2.0.1.** The tuner now writes only the value that the operator changes and leaves the others alone. It looks at the pin once more just before the controller is called. Measured on the soft PLC with a client on OPC UA, before and after:
 
-  | Written while the tuner works all the time | before: lost | now: lost |
+  | Written while the tuner works all the time | version with DevLib 2.0.0: lost | this version, with DevLib 2.1.0: lost |
   |---|---|---|
-  | `Kp`, `Ti`, `Td` of `LibPid`, while another of the three is typed on the page in every pass | 23 of 1370, 32 of 1354, 35 of 1370 | 0 of 1362, 0 of 1362, 0 of 1362 |
-  | `PBand` and `Ti` of the district heating loops, nothing typed | 155 of 1370, 175 of 1354 | 0 of 1362, 0 of 1362 |
-  | a number that no block writes, for comparison | 0 of 1370 | 0 of 1362 |
+  | `Kp`, `Ti`, `Td` of `LibPid`, while another of the three is typed on the page in every pass | 23 of 1370, 32 of 1354, 35 of 1370 | 0 of 1509, 0 of 1464, 0 of 1509 |
+  | `PBand` and `Ti` of the district heating loops, nothing typed | 155 of 1370, 175 of 1354 | 0 of 1509, 0 of 1464 |
+  | a number that no block writes, for comparison | 0 of 1370 | 0 of 1509 |
 
   **What these numbers count:** the bench calls tuner and controller in a loop for 15 ms of each 20 ms, about 7500 passes of 2 µs in each cycle, so that about three of four writes meet a pass. A plant calls them once a cycle. There the same share of a pass is met far less often: by calculation, in a task of 100 ms on this PC, 0.5 to 3.5 writes in a million were lost before, and about 1 in a million still steps the output (next point). A slower controller needs longer for a pass, and it is more by that factor. "Typed on the page in every pass" was a program that wrote the field of the pop-up in every pass, not a hand on the page. The bench is not in this repository; its result is in `results-before.txt`. Test W1 is, and shows the step of the next point.
-- **Known fault, by reading, not run: a client's write can make Apply, Undo or a typed value skip one value without a word.** The tuner writes a pin only while it still holds what was read at the start of the call. A client's write to `Kp`, `Ti` or `Td` (`PBand`, `Ti` of the district heating loops) that lands inside that call therefore wins, and the tuner's own number for that pin is dropped.
-  - What the operator sees: the event list says "applied" or "undone" with all the numbers of the tuner, the pop-up shows the client's number in that one field. The tuning is mixed: for example `Kp` from the client, `Ti` and `Td` from the tuner. After a skipped Undo there is no second one; after a skipped Apply, Undo still puts the old values back. A typed value is gone and the field shows the client's.
-  - What to do: **after Apply or Undo compare the values in the pop-up with those in the event list**, and type the one that differs.
-  - It needs a client that writes tuning values, and a write that falls into the few millionths of a second of just this call.
-  - The other way round: a client's write that came before the call is overwritten when the operator types the same value, or Apply or Undo writes it, in that call. The last one wins, as with two operators.
+- **Repaired here, a known fault of the versions with DevLib 2.0.1 and 2.1.0 before: a client's write could make Apply, Undo or a typed value skip one value without a word.** The tuner wrote a pin only while it still held what was read at the start of the call. A client's write to the same pin inside that call won, the event list said "applied" or "undone" all the same, and the tuning was mixed.
+  Now what the operator does is written whatever stands in the pin by then: Apply and Undo write all their values, a typed value its own pin. Pins that the operator did not change are left alone as before.
+  - Shown on the soft PLC with a write placed exactly between the reading and the writing (`results-act.txt`, all 40 rows before and now; the bench is not in this repository): Apply, Undo and a typed value, each pin of both kinds of loop, 17 cases. Before, the client's number stood in the pin in all 17; now the operator's does in all 17. In 23 more cases (no client, a write after the tuner, into another pin, or with nothing typed or applied) the result is the same before and after.
+    The first run of that bench judged none of the rows with Apply, Undo or a typed value: it had left the direction of the loop at its default, and the tuner refused the prepared result. The next two, before and after the repair, ran on a build of DevLib 2.1.0 that was not published; both were run again on the published one, with the same rows.
+  - **The price: a client's write that falls into that one call, between the tuner's reading and its writing, is lost, and with Apply and Undo that goes for every tuning value of the loop**, not only for one: both write them all (`Kp`, `Ti`, `Td`; `PBand` and `Ti` of a district heating loop). With a typed value only the typed pin is written, and a client's write into another one stays. Before the repair the client's number stood in all these cases. A write that comes after the tuner's own stays, in any pin. Shown for the pin that the client writes, one at a time.
+  - **Undo does not bring such a lost value back** (by reading): Apply keeps the values that it read at the start of the call, so Undo puts back what stood there before the client's write.
+  - A client's write that came before the call is overwritten too, when the operator types the same value, or Apply or Undo writes it, in that call. The last one wins, as with two operators.
 - **A direct write to `Kp` in Auto no longer steps the output** (test W1). `Kp` from 2 to 4 with an error of 5 % moved it by 10 %. Now the controller tracks its own output for that one call, as with a typed value. It does so for five changes in a row at most: a program that changes `Kp` in every call does not stop its controller. The sixth change in a row steps again.
-  A write in the few microseconds between the last look and the controller's own reading still steps: 46 of 1339 writes in the loop of the bench above, not of the cycles of a plant. `PBand` of the district heating loops has the same small window: 8 of 1362 writes, before the repair 19 of 1370.
+  A write in the few microseconds between the last look and the controller's own reading still steps: 65 of 1437 writes in the loop of the bench above (46 of 1339 on the version with DevLib 2.0.1), not of the cycles of a plant. `PBand` of the district heating loops has the same small window, and the repair did not make it smaller: 24 of 1509 writes; 8 of 1362 on the version with DevLib 2.0.1, 19 of 1370 before it.
   In the first call of the tuner after a download there is no `Kp` of a call before to compare with, so a write just before it is not seen as a change (by reading).
 - **A client that writes `Td` 0 in Auto takes the D part away in one call**: the output steps by what the D part is at that moment, by nothing while the measured value stands still. By reading, not run. A `Td` typed in the pop-up does not step.
 - **The PID rule and long dead time**: above 0.34 `Tu` of apparent dead time it is a PI (above). The bound is calculated for one and two lags with a gain of 0.5 to 2; other plants were not looked at.

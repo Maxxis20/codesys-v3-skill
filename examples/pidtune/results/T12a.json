@@ -1,7 +1,7 @@
 {
- "date": "2026-12-31 17:12",
+ "date": "2026-12-31 19:01",
  "library": "DevLib, 2.1.0 (Examples)",
- "sources": "fe98340b3e",
+ "sources": "5456e93e2d",
  "test": "T12a",
  "what": "output at 95 %: d is cut to 5 %; at 99 %: refused",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",

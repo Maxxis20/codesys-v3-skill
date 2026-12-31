@@ -69,3 +69,27 @@ X16 with src/10_types.st, 30_tune.st, 40_bind.st, 45_dh.st and 56_page.st of the
   Ti of the heating loop                               175 of 1354                      0 of 1362
   a number that no block writes                        0 of 1370                        0 of 1362
   Kp of LibPid, nothing typed: steps of the output     1335 of 1335                     46 of 1339
+The same with the binding of this folder (what the operator does is written in any case), 19:10, DevLib 2.1.0: Kp, Td, PBand 0 of 1509 lost, both Ti 0 of 1464, the number that no block writes 0 of 1509.
+Steps of the output there: Kp written, nothing typed, 65 of 1437. PBand written: 24 of 1509; before 19 of 1370, with DevLib 2.0.1 8 of 1362.
+
+2026-12-31, 19:15 (before) and 19:08 (now), DevLib 2.1.0, soft PLC Control Win V3 x64: a client's write to the same pin between the tuner's reading and its writing, in the call in which the operator applies, undoes or types.
+The write is placed by a call put into a copy of src/40_bind.st at that line. On the binding before (sources fe98340b3e) all 17 fail; with the binding of this folder all 17 give the number in brackets.
+All 40 rows of that bench, before and now, and its first runs: `results-act.txt`.
+A = the tuner's number is new, B = it is the one that was in force. PBand and BTi: band and Ti of a district heating loop.
+  FAIL  A Apply, client writes Pid.Kp: Pid.Kp 7 (must be 1.195), Pid.Ti 43.56, Pid.Td 3.143
+  FAIL  A Apply, client writes Pid.Ti: Pid.Kp 1.195, Pid.Ti 700 (must be 43.56), Pid.Td 3.143
+  FAIL  A Apply, client writes Pid.Td: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 7 (must be 3.143)
+  FAIL  A Apply, client writes PBand: PBand 70 (must be 84.5), BTi 16.5
+  FAIL  A Apply, client writes BTi: PBand 84.5, BTi 700 (must be 16.5)
+  FAIL  A Undo, client writes Pid.Kp: Pid.Kp 7 (must be 4), Pid.Ti 250, Pid.Td 3
+  FAIL  A Undo, client writes Pid.Ti: Pid.Kp 4, Pid.Ti 700 (must be 250), Pid.Td 3
+  FAIL  A Undo, client writes Pid.Td: Pid.Kp 4, Pid.Ti 250, Pid.Td 7 (must be 3)
+  FAIL  A Undo, client writes PBand: PBand 70 (must be 25), BTi 250
+  FAIL  A Undo, client writes BTi: PBand 25, BTi 700 (must be 250)
+  FAIL  A Pid.Kp typed, client writes it: Pid.Kp 7 (must be 3), Pid.Ti 100, Pid.Td 1
+  FAIL  A Pid.Ti typed, client writes it: Pid.Kp 2, Pid.Ti 700 (must be 200), Pid.Td 1
+  FAIL  A Pid.Td typed, client writes it: Pid.Kp 2, Pid.Ti 100, Pid.Td 7 (must be 2)
+  FAIL  A PBand typed, client writes it: PBand 70 (must be 33.33), BTi 100
+  FAIL  A BTi typed, client writes it: PBand 40, BTi 700 (must be 200)
+  FAIL  B Apply of the Pid.Kp in force, client writes it: Pid.Kp 7 (must be 1.195), Pid.Ti 43.56, Pid.Td 3.143
+  FAIL  B Apply of the PBand in force, client writes it: PBand 70 (must be 84.5), BTi 16.5

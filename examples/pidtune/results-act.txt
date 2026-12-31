@@ -1,0 +1,91 @@
+2026-12-31, 19:15 (before) and 19:08 (now), DevLib 2.1.0 as published, soft PLC Control Win V3 x64: a client's write placed at a chosen line of the tuner's own call. A call put into a COPY of src/40_bind.st places the write; that bench is not in this repository.
+Each row gives the pins when the tuner returns. The client writes 7 (Kp, Td), 700 (Ti) or 70 (PBand). Pid.Kp, Pid.Ti, Pid.Td: LibTune with LibPid. PBand, BTi: band and Ti of a district heating loop, FB_TuneBand.
+A: the client writes the pin after the tuner has read it and before it writes its own number. B: the same, and the tuner's number is the one in force. C: no client. D: the client writes after the tuner. E: another pin than the typed one. F: nobody typed, applied or undid.
+Right in A to C: the operator's number. In D to F: the client's number in the pin that it wrote.
+First runs: at 16:04, on the binding before, A to D judged nothing, for the bench had left Dir at TRUE and the tuner refused the prepared result; the bench was corrected, not what is expected. The runs of 16:06 (before) and 16:07 (now) were on a build of DevLib 2.1.0 that was not published; run again on the published one, with the same rows: those stand here.
+
+## Before: sources fe98340b3e, the version with DevLib 2.1.0 before the repair: 23 of 40 right
+
+  FAIL  A Apply, client writes Pid.Kp: Pid.Kp 7 (must be 1.195), Pid.Ti 43.56, Pid.Td 3.143
+  FAIL  A Apply, client writes Pid.Ti: Pid.Kp 1.195, Pid.Ti 700 (must be 43.56), Pid.Td 3.143
+  FAIL  A Apply, client writes Pid.Td: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 7 (must be 3.143)
+  FAIL  A Apply, client writes PBand: PBand 70 (must be 84.5), BTi 16.5
+  FAIL  A Apply, client writes BTi: PBand 84.5, BTi 700 (must be 16.5)
+  FAIL  A Undo, client writes Pid.Kp: Pid.Kp 7 (must be 4), Pid.Ti 250, Pid.Td 3
+  FAIL  A Undo, client writes Pid.Ti: Pid.Kp 4, Pid.Ti 700 (must be 250), Pid.Td 3
+  FAIL  A Undo, client writes Pid.Td: Pid.Kp 4, Pid.Ti 250, Pid.Td 7 (must be 3)
+  FAIL  A Undo, client writes PBand: PBand 70 (must be 25), BTi 250
+  FAIL  A Undo, client writes BTi: PBand 25, BTi 700 (must be 250)
+  FAIL  A Pid.Kp typed, client writes it: Pid.Kp 7 (must be 3), Pid.Ti 100, Pid.Td 1
+  FAIL  A Pid.Ti typed, client writes it: Pid.Kp 2, Pid.Ti 700 (must be 200), Pid.Td 1
+  FAIL  A Pid.Td typed, client writes it: Pid.Kp 2, Pid.Ti 100, Pid.Td 7 (must be 2)
+  FAIL  A PBand typed, client writes it: PBand 70 (must be 33.33), BTi 100
+  FAIL  A BTi typed, client writes it: PBand 40, BTi 700 (must be 200)
+  FAIL  B Apply of the Pid.Kp in force, client writes it: Pid.Kp 7 (must be 1.195), Pid.Ti 43.56, Pid.Td 3.143
+  FAIL  B Apply of the PBand in force, client writes it: PBand 70 (must be 84.5), BTi 16.5
+  ok    C Apply, block 1: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 3.143
+  ok    C Apply, block 2: PBand 84.5, BTi 16.5
+  ok    C Undo, block 1: Pid.Kp 4, Pid.Ti 250, Pid.Td 3
+  ok    C Undo, block 2: PBand 25, BTi 250
+  ok    C Pid.Kp typed: Pid.Kp 3, Pid.Ti 100, Pid.Td 1
+  ok    C Pid.Ti typed: Pid.Kp 2, Pid.Ti 200, Pid.Td 1
+  ok    C Pid.Td typed: Pid.Kp 2, Pid.Ti 100, Pid.Td 2
+  ok    C PBand typed: PBand 33.33, BTi 100
+  ok    C BTi typed: PBand 40, BTi 200
+  ok    D Apply, client writes Pid.Kp after the tuner: Pid.Kp 7, Pid.Ti 43.56, Pid.Td 3.143
+  ok    D Apply, client writes Pid.Ti after the tuner: Pid.Kp 1.195, Pid.Ti 700, Pid.Td 3.143
+  ok    D Apply, client writes Pid.Td after the tuner: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 7
+  ok    D Apply, client writes PBand after the tuner: PBand 70, BTi 16.5
+  ok    D Apply, client writes BTi after the tuner: PBand 84.5, BTi 700
+  ok    E Pid.Kp typed, client writes Pid.Ti: Pid.Kp 3, Pid.Ti 700, Pid.Td 1
+  ok    E Pid.Ti typed, client writes Pid.Kp: Pid.Kp 7, Pid.Ti 200, Pid.Td 1
+  ok    E PBand typed, client writes BTi: PBand 33.33, BTi 700
+  ok    E BTi typed, client writes PBand: PBand 70, BTi 200
+  ok    F no act, client writes Pid.Kp: Pid.Kp 7, Pid.Ti 100, Pid.Td 1
+  ok    F no act, client writes Pid.Ti: Pid.Kp 2, Pid.Ti 700, Pid.Td 1
+  ok    F no act, client writes Pid.Td: Pid.Kp 2, Pid.Ti 100, Pid.Td 7
+  ok    F no act, client writes PBand: PBand 70, BTi 100
+  ok    F no act, client writes BTi: PBand 40, BTi 700
+
+## Now: sources 5456e93e2d, this folder: 40 of 40 right
+
+  ok    A Apply, client writes Pid.Kp: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 3.143
+  ok    A Apply, client writes Pid.Ti: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 3.143
+  ok    A Apply, client writes Pid.Td: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 3.143
+  ok    A Apply, client writes PBand: PBand 84.5, BTi 16.5
+  ok    A Apply, client writes BTi: PBand 84.5, BTi 16.5
+  ok    A Undo, client writes Pid.Kp: Pid.Kp 4, Pid.Ti 250, Pid.Td 3
+  ok    A Undo, client writes Pid.Ti: Pid.Kp 4, Pid.Ti 250, Pid.Td 3
+  ok    A Undo, client writes Pid.Td: Pid.Kp 4, Pid.Ti 250, Pid.Td 3
+  ok    A Undo, client writes PBand: PBand 25, BTi 250
+  ok    A Undo, client writes BTi: PBand 25, BTi 250
+  ok    A Pid.Kp typed, client writes it: Pid.Kp 3, Pid.Ti 100, Pid.Td 1
+  ok    A Pid.Ti typed, client writes it: Pid.Kp 2, Pid.Ti 200, Pid.Td 1
+  ok    A Pid.Td typed, client writes it: Pid.Kp 2, Pid.Ti 100, Pid.Td 2
+  ok    A PBand typed, client writes it: PBand 33.33, BTi 100
+  ok    A BTi typed, client writes it: PBand 40, BTi 200
+  ok    B Apply of the Pid.Kp in force, client writes it: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 3.143
+  ok    B Apply of the PBand in force, client writes it: PBand 84.5, BTi 16.5
+  ok    C Apply, block 1: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 3.143
+  ok    C Apply, block 2: PBand 84.5, BTi 16.5
+  ok    C Undo, block 1: Pid.Kp 4, Pid.Ti 250, Pid.Td 3
+  ok    C Undo, block 2: PBand 25, BTi 250
+  ok    C Pid.Kp typed: Pid.Kp 3, Pid.Ti 100, Pid.Td 1
+  ok    C Pid.Ti typed: Pid.Kp 2, Pid.Ti 200, Pid.Td 1
+  ok    C Pid.Td typed: Pid.Kp 2, Pid.Ti 100, Pid.Td 2
+  ok    C PBand typed: PBand 33.33, BTi 100
+  ok    C BTi typed: PBand 40, BTi 200
+  ok    D Apply, client writes Pid.Kp after the tuner: Pid.Kp 7, Pid.Ti 43.56, Pid.Td 3.143
+  ok    D Apply, client writes Pid.Ti after the tuner: Pid.Kp 1.195, Pid.Ti 700, Pid.Td 3.143
+  ok    D Apply, client writes Pid.Td after the tuner: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 7
+  ok    D Apply, client writes PBand after the tuner: PBand 70, BTi 16.5
+  ok    D Apply, client writes BTi after the tuner: PBand 84.5, BTi 700
+  ok    E Pid.Kp typed, client writes Pid.Ti: Pid.Kp 3, Pid.Ti 700, Pid.Td 1
+  ok    E Pid.Ti typed, client writes Pid.Kp: Pid.Kp 7, Pid.Ti 200, Pid.Td 1
+  ok    E PBand typed, client writes BTi: PBand 33.33, BTi 700
+  ok    E BTi typed, client writes PBand: PBand 70, BTi 200
+  ok    F no act, client writes Pid.Kp: Pid.Kp 7, Pid.Ti 100, Pid.Td 1
+  ok    F no act, client writes Pid.Ti: Pid.Kp 2, Pid.Ti 700, Pid.Td 1
+  ok    F no act, client writes Pid.Td: Pid.Kp 2, Pid.Ti 100, Pid.Td 7
+  ok    F no act, client writes PBand: PBand 70, BTi 100
+  ok    F no act, client writes BTi: PBand 40, BTi 700
