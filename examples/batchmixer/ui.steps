@@ -118,7 +118,6 @@ click 1466 329
 until G.U.Late.Alarm=TRUE 30
 click 283 25
 wait 3
-shot img/late-light.png
 click 1160 841
 until G.U.Late.Alarm=FALSE 3
 # the coarse valve of A opens by itself (model): the alarm in the head of the page, its own key, then the vessel gets too full; valve shut, vessel emptied, acknowledged
