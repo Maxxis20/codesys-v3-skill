@@ -1,0 +1,11 @@
+2026-12-31 13:07, soft PLC Control Win V3 x64: online change of DevLib from 2.0.0 to 2.0.1 with a loop in Auto. The PLC took it as an online change, the program went on.
+LibPid, Kp 4, Ti 120, Td 10, span 0 to 100, TS 1, one call in each cycle of 20 ms, on a process of 1 % for each %, 60 s, with a wave of 15 % as load. The measured value never stands still: it moves by up to 0.13 % between two calls.
+Measured from: the same call of an instance on 2.0.0 that made all 12000 calls before the change. Counted: calls whose output is not equal to the last bit.
+
+| read | calls made | plain instance, not equal | instance in VAR_GLOBAL RETAIN, not equal |
+|---|---|---|---|
+| before the change, 2.0.0 | 2289 | 0 | 0 |
+| after it, 2.0.1 | 3819 | 0 | 0 |
+| at the end | 12000 | 0 | 0 |
+
+The new copies could be read after the change and held a measured value of the loop (48.8130, all four alike). An instance in a PERSISTENT list was not tried. The bench is not in this repository.

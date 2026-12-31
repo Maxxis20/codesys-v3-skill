@@ -1,0 +1,374 @@
+{
+ "date": "2026-12-31 12:44",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "0a45a0ea88",
+ "lib_sources_sha256": "cab9be7e869d1d3e",
+ "stimulus": "one possible number written into one copy of the last measured value, in steady Auto and while the plant moves, Td 10 and 30, calls of 0.1 and 1 s, heating and cooling, beside a twin without the write: not one bit of difference. Different numbers into two copies: at most the derivative of one call. The same number into two copies: not covered, what it costs",
+ "samples": [],
+ "checks": [
+  {
+   "check": "200 into copy 1, steady, heating, Td 10, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 1, moving, cooling, Td 10, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 2, steady, heating, Td 10, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 2, moving, cooling, Td 10, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 3, steady, heating, Td 10, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 3, moving, cooling, Td 10, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 2 and -200 into copy 3, moving, Td 10, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.407,
+    "DiffDn": -0.007,
+    "PvOff": 0.0,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "200 into copies 1 and 2, steady, Td 10, calls of 0.1 s: not covered, shown",
+   "ok": true,
+   "seen": {
+    "AtLim": 4.0,
+    "DiffUp": 65.0,
+    "DiffDn": -8.397,
+    "PvOff": 4.596,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "200 into copy 1, steady, heating, Td 10, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 1, moving, cooling, Td 10, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 2, steady, heating, Td 10, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 2, moving, cooling, Td 10, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 3, steady, heating, Td 10, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 3, moving, cooling, Td 10, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 2 and -200 into copy 3, moving, Td 10, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 2.242,
+    "DiffDn": -0.073,
+    "PvOff": 0.002,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "200 into copies 1 and 2, steady, Td 10, calls of 1 s: not covered, shown",
+   "ok": true,
+   "seen": {
+    "AtLim": 5.0,
+    "DiffUp": 65.0,
+    "DiffDn": -10.447,
+    "PvOff": 5.656,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "200 into copy 1, steady, heating, Td 30, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 1, moving, cooling, Td 30, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 2, steady, heating, Td 30, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 2, moving, cooling, Td 30, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 3, steady, heating, Td 30, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 3, moving, cooling, Td 30, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 2 and -200 into copy 3, moving, Td 30, calls of 0.1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.254,
+    "DiffDn": -0.002,
+    "PvOff": 0.0,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "200 into copies 1 and 2, steady, Td 30, calls of 0.1 s: not covered, shown",
+   "ok": true,
+   "seen": {
+    "AtLim": 10.1,
+    "DiffUp": 65.0,
+    "DiffDn": -6.737,
+    "PvOff": 10.501,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "200 into copy 1, steady, heating, Td 30, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 1, moving, cooling, Td 30, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 2, steady, heating, Td 30, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 2, moving, cooling, Td 30, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 3, steady, heating, Td 30, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "-150 into copy 3, moving, cooling, Td 30, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 1
+   }
+  },
+  {
+   "check": "200 into copy 2 and -200 into copy 3, moving, Td 30, calls of 1 s",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 1.928,
+    "DiffDn": -0.023,
+    "PvOff": 0.002,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "200 into copies 1 and 2, steady, Td 30, calls of 1 s: not covered, shown",
+   "ok": true,
+   "seen": {
+    "AtLim": 11.0,
+    "DiffUp": 65.0,
+    "DiffDn": -7.264,
+    "PvOff": 11.29,
+    "nHit": 2
+   }
+  },
+  {
+   "check": "nothing written, moving",
+   "ok": true,
+   "seen": {
+    "AtLim": 0.0,
+    "DiffUp": 0.0,
+    "DiffDn": 0.0,
+    "PvOff": 0.0,
+    "nHit": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

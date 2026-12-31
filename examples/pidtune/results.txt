@@ -1,6 +1,6 @@
-2026-12-31, one build, DevLib, 2.0.0 (Examples), sources 54398c530c, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).
+2026-12-31, one build, DevLib, 2.0.1 (Examples), sources fe98340b3e, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).
 
-71 of 71 passed
+72 of 72 passed
   A4c   pass   7 checks  NaN, both infinities and 3E38 into every parameter of the tuner, at rest and in the test
   A4cb  pass   3 checks  the same into the data of the loop and the plant model
   A4cd  pass  12 checks  no number into every input of the district heating and every parameter of its tuner
@@ -52,6 +52,7 @@
   T13   pass  13 checks  district heating with 3 s and 10 s of dead time: both loops tuned, 5 K steps before and after
   T13a  pass   4 checks  district heating as it is, without dead time: nothing to measure
   T14   pass  10 checks  two loops of one plant: one tuner at a time, the other loop is left alone
+  W1    pass  12 checks  a client writes Kp straight into the controller, past the pop-up, in Auto with an error of 5 %: the output does not step
   X1    pass  14 checks  Apply only from a new result and only once, without a jump; Undo; who applied
   X2    pass   6 checks  Man pressed in the test, no manual output given: not the last level of the relay
   X3    pass   7 checks  interlock in the test; the output driven by something else

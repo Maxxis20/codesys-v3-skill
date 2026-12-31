@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 07:36",
- "library": "DevLib, 2.0.0 (Examples)",
- "sources": "9b9857832f",
- "lib_sources_sha256": "d2a6fa5c9d7ac336",
+ "date": "2026-12-31 12:44",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "0a45a0ea88",
+ "lib_sources_sha256": "cab9be7e869d1d3e",
  "stimulus": "three different numbers in three of the four copies of the integral, 0.2 s after a jump of the measurement of 1 or 10 %, Td 10 and 0: no two agree, the integral starts again from the output; what that costs",
  "samples": [],
  "checks": [

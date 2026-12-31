@@ -1,7 +1,7 @@
 {
- "date": "2026-12-31 08:02",
- "library": "DevLib, 2.0.0 (Examples)",
- "sources": "54398c530c",
+ "date": "2026-12-31 11:25",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "fe98340b3e",
  "test": "DN",
  "what": "the measured dead time against the known one of the model: 1, 2, 3 and 10 times the lag of 5 s, noise of 0, +-0.6 and +-1.2 % on the PV; Td of the PID rule",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",

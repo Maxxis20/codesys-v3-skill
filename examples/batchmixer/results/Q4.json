@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 08:18",
- "library": "DevLib, 2.0.0 (Examples)",
+ "date": "2026-12-31 11:41",
+ "library": "DevLib, 2.0.1 (Examples)",
  "sources": "a34baff7f7",
  "test": "Q4",
  "what": "STOP with the question open, ABORT 0.5 s later: one record; empty tank with a tight tolerance: no question without cause",

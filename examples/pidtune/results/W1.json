@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-31 11:25",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "fe98340b3e",
+ "test": "W1",
+ "what": "a client writes Kp straight into the controller, past the pop-up, in Auto with an error of 5 %: the output does not step",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "heating, Kp 2 to 4: step of the output in that pass, from the output of the pass before, %",
+   "expected": "-0.5 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Kp in the controller",
+   "expected": 4.0,
+   "got": 4.0,
+   "ok": true
+  },
+  {
+   "check": "400 s later: PV beside the new set value, %",
+   "expected": "-0.5 to 0.5",
+   "got": -0.16222,
+   "ok": true
+  },
+  {
+   "check": "heating, Kp 4 to 2: step of the output in that pass, from the output of the pass before, %",
+   "expected": "-0.5 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Kp in the controller",
+   "expected": 2.0,
+   "got": 2.0,
+   "ok": true
+  },
+  {
+   "check": "400 s later: PV beside the new set value, %",
+   "expected": "-0.5 to 0.5",
+   "got": 0.24758,
+   "ok": true
+  },
+  {
+   "check": "cooling, Kp 2 to 4: step of the output in that pass, from the output of the pass before, %",
+   "expected": "-0.5 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Kp in the controller",
+   "expected": 4.0,
+   "got": 4.0,
+   "ok": true
+  },
+  {
+   "check": "400 s later: PV beside the new set value, %",
+   "expected": "-0.5 to 0.5",
+   "got": -0.16222,
+   "ok": true
+  },
+  {
+   "check": "cooling, Kp 4 to 2: step of the output in that pass, from the output of the pass before, %",
+   "expected": "-0.5 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Kp in the controller",
+   "expected": 2.0,
+   "got": 2.0,
+   "ok": true
+  },
+  {
+   "check": "400 s later: PV beside the new set value, %",
+   "expected": "-0.5 to 0.5",
+   "got": 0.24758,
+   "ok": true
+  }
+ ]
+}

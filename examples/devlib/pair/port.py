@@ -1,4 +1,5 @@
 """port.py : an offline copy of the lines of LibCycle, of the value path of LibAnalog and of LibPid (P, I, D), for 1.0.13 and 2.0.0, and the plain law of a PID with the true time.
+It stands for 2.0.1 too as long as nothing is written into the memory of the block and the measured value stays within 100 spans of PvLo: only there do the two differ.
 pair_tests.py plays its calls again in the PLC and compares each output; level.py makes the comparisons with it that need thousands of loops.
 Not in it: the rounding of REAL, cascade, Sim, the ramp of the set value, the votes over spoiled memory, alarms."""
 import math

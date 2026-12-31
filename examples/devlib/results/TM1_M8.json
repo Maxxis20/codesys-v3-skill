@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 07:36",
- "library": "DevLib, 2.0.0 (Examples)",
- "sources": "9b9857832f",
- "lib_sources_sha256": "d2a6fa5c9d7ac336",
+ "date": "2026-12-31 12:44",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "0a45a0ea88",
+ "lib_sources_sha256": "cab9be7e869d1d3e",
  "stimulus": "old feedback that drops and stays away; a short stop in between; a welded contactor behind an overload",
  "samples": [],
  "checks": [
@@ -19,7 +19,7 @@
   {
    "check": "fault at 3 s from the start, not from the drop",
    "ok": true,
-   "after_s": 3.2,
+   "after_s": 3.1,
    "allowed_s": [
     2.7,
     3.5

@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 07:36",
- "library": "DevLib, 2.0.0 (Examples)",
- "sources": "9b9857832f",
- "lib_sources_sha256": "d2a6fa5c9d7ac336",
+ "date": "2026-12-31 12:44",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "0a45a0ea88",
+ "lib_sources_sha256": "cab9be7e869d1d3e",
  "stimulus": "numbers inside and just outside of what the output range allows, written into the integral",
  "samples": [],
  "checks": [
@@ -27,7 +27,7 @@
    "check": "and answers the next error at once",
    "ok": true,
    "seen": {
-    "Out": 29.958250045776367
+    "Out": 29.96666717529297
    }
   },
   {
@@ -51,7 +51,7 @@
    "check": "and answers the next error at once",
    "ok": true,
    "seen": {
-    "Out": 29.96666717529297
+    "Out": 29.95833396911621
    }
   },
   {
@@ -75,7 +75,7 @@
    "check": "and answers the next error at once",
    "ok": true,
    "seen": {
-    "Out": 29.95833396911621
+    "Out": 29.96666717529297
    }
   },
   {
@@ -99,7 +99,7 @@
    "check": "and answers the next error at once",
    "ok": true,
    "seen": {
-    "Out": 29.96666717529297
+    "Out": 29.95833396911621
    }
   },
   {
@@ -171,7 +171,7 @@
    "check": "and answers the next error at once",
    "ok": true,
    "seen": {
-    "Out": 50.04166793823242
+    "Out": 50.03333282470703
    }
   },
   {

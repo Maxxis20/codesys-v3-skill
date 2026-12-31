@@ -1,0 +1,36 @@
+2026-12-31 12:50, DevLib, 2.0.1 (Examples), soft PLC Control Win V3 x64: which gap counts as a pause.
+Sources: lib/ of this version, sha256 cab9be7e869d1d3e over its files in the order of their names; demo sources fdeb80a9ff. The bench is FB_SLOW of demo/22_filter.st with one input more, the length of one gap; that input is not in this version, it comes with the next one.
+LibPid in Auto, 100 calls the given time apart, one gap before call 80. The time of the last call is written into the block, and the block says how many ms it measured: exactly these.
+
+| TS, s | calls every, ms | one gap, ms | gap in steps | a pause | ParLim |
+|---|---|---|---|---|---|
+| not given | 1000 | 3000 | 3.000 | no | off |
+| not given | 999 | 3000 | 3.003 | yes | off |
+| not given | 998 | 3000 | 3.006 | yes | off |
+| not given | 99 | 300 | 3.030 | yes | off |
+| not given | 98 | 300 | 3.061 | yes | off |
+| not given | 19 | 60 | 3.158 | yes | off |
+| not given | 1000 | 3499 | 3.499 | yes | off |
+| not given | 1000 | 3501 | 3.501 | yes | off |
+| not given | 100 | 349 | 3.490 | yes | off |
+| not given | 100 | 351 | 3.510 | yes | off |
+| not given | 1000 | 4000 | 4.000 | yes | off |
+| not given | 100 | 400 | 4.000 | yes | off |
+| not given | 20 | 80 | 4.000 | yes | off |
+| not given | 10 | 40 | 4.000 | no | off |
+| not given | 10 | 50 | 5.000 | no | off |
+| not given | 10 | 51 | 5.100 | yes | off |
+| 0.02 | 20 | 39 | 1.950 | no | off |
+| 0.02 | 20 | 40 | 2.000 | yes | on, one call |
+| 0.02 | 20 | 41 | 2.050 | yes | on, one call |
+| 0.02 | 20 | 69 | 3.450 | yes | on, one call |
+| 0.02 | 20 | 71 | 3.550 | yes | on, one call |
+| 0.01 | 10 | 20 | 2.000 | yes | on, one call |
+| 0.01 | 10 | 51 | 5.100 | yes | on, one call |
+| 0.7 | 700 | 1400 | 2.000 | yes | on, one call |
+| 0.7 | 700 | 2449 | 3.499 | yes | on, one call |
+| 0.7 | 700 | 2451 | 3.501 | yes | on, one call |
+| 0.1 | 100 | 300 | 3.000 | yes | on, one call |
+| 0.1 | 100 | 400 | 4.000 | yes | on, one call |
+
+Left out: two rows with calls every 2000 ms, for DevDly was shorter than the task there and ParLim on for that; and gaps of 20 to 30 days, all found as pauses. By the rule of this version a pause is more than twice a given TS, or more than three steps when TS is not given. Rows with exactly 2 or 3.00x steps are the ones to look at.

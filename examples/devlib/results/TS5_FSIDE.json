@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 07:36",
- "library": "DevLib, 2.0.0 (Examples)",
- "sources": "9b9857832f",
- "lib_sources_sha256": "d2a6fa5c9d7ac336",
+ "date": "2026-12-31 12:44",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "0a45a0ea88",
+ "lib_sources_sha256": "cab9be7e869d1d3e",
  "stimulus": "nothing wrong: each loop of the examples behind LibAnalog beside the same loop behind the plain filter of 1.0.11, 2000 s after a real change. Limits from an offline model, set before the first run",
  "samples": [],
  "checks": [

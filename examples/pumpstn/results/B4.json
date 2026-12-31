@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 07:50",
- "library": "DevLib, 2.0.0 (Examples)",
+ "date": "2026-12-31 11:13",
+ "library": "DevLib, 2.0.1 (Examples)",
  "sources": "7ab8e9d9b4",
  "stimulus": "the main is shut for 25 min at 10 l/s, then open again; with a good and with a dead transmitter",
  "checks": [

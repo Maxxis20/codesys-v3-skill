@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 08:59",
- "library": "DevLib, 2.0.0 (Examples)",
+ "date": "2026-12-31 12:17",
+ "library": "DevLib, 2.0.1 (Examples)",
  "sources": "a34baff7f7",
  "test": "P24",
  "what": "a batch is stopped with an open weight question, and the power goes in the one pass before the batch report has the entry",

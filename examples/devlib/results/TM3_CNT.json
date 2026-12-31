@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 07:36",
- "library": "DevLib, 2.0.0 (Examples)",
- "sources": "9b9857832f",
- "lib_sources_sha256": "d2a6fa5c9d7ac336",
+ "date": "2026-12-31 12:44",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "0a45a0ea88",
+ "lib_sources_sha256": "cab9be7e869d1d3e",
  "stimulus": "a client writes FALSE into the memory 'a start whose feedback has not come yet', once into each copy, between the command and the feedback; and a feedback that comes 2 s after the fault 'no feedback': the start is counted",
  "samples": [],
  "checks": [

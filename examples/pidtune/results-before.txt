@@ -53,3 +53,19 @@ X16 with src/10_types.st, 30_tune.st, 40_bind.st, 45_dh.st and 56_page.st of the
   0.5 s, 126 s after the start: Ku, Tu in s, hysteresis in % [6.276, 43.9, 0.5]
   0.9 s, 198 s after it: Ku, Tu in s, hysteresis in % [6.121, 45.133, 0.5]
   0.4 and 0.5 s, 132 and 168 s after it: Ku, Tu in s, hysteresis in % [6.277, 43.9, 0.5]
+
+2026-12-31, DevLib 2.0.1, soft PLC Control Win V3 x64: test W1 on the binding before (sources 54398c530c): Kp written straight into the controller with an error of 5 %. All four steps must fail there (limit 0.5 %).
+  FAIL  heating, Kp 2 to 4: step of the output 10.017 %
+  FAIL  heating, Kp 4 to 2: step of the output -9.9286 %
+  FAIL  cooling, Kp 2 to 4: step of the output -10.017 %
+  FAIL  cooling, Kp 4 to 2: step of the output 9.9286 %
+
+2026-12-31, soft PLC Control Win V3 x64: writes of a client over OPC UA into the tuning values while the tuner works all the time (the passes fill 15 of 20 ms). Lost: another number stands there at least 8 ms later.
+  written                                              binding before, DevLib 2.0.0     now, DevLib 2.0.1
+  Kp of LibPid, Ti typed on the page in every pass     23 of 1370                       0 of 1362
+  Td of LibPid, the same                               35 of 1370                       0 of 1362
+  Ti of LibPid, Kp typed in every pass                 32 of 1354                       0 of 1362
+  PBand of the heating loop                            155 of 1370                      0 of 1362
+  Ti of the heating loop                               175 of 1354                      0 of 1362
+  a number that no block writes                        0 of 1370                        0 of 1362
+  Kp of LibPid, nothing typed: steps of the output     1335 of 1335                     46 of 1339

@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 07:36",
- "library": "DevLib, 2.0.0 (Examples)",
- "sources": "9b9857832f",
- "lib_sources_sha256": "d2a6fa5c9d7ac336",
+ "date": "2026-12-31 12:44",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "0a45a0ea88",
+ "lib_sources_sha256": "cab9be7e869d1d3e",
  "stimulus": "level loop of the demo: the open limit switch of the outlet valve is wrong for one call and 2 s, beside a twin: nothing; for 10 s: the valve trips; and both valves shut for 10 min, then open",
  "samples": [],
  "checks": [

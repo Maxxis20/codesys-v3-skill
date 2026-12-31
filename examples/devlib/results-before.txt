@@ -562,3 +562,49 @@ BAD after a fault, the level moved by +0 %: -1.2 % of output   Up 0.0 Dn 0.0 PlU
 BAD after a fault, the level moved by +5 %: -1.3 % of output   Up 0.0 Dn 0.0 PlUp 2.083 PlDn -0.337 PlSecs 10.0 SdUp 0.337 SdDn -2.083 SdSecs 10.0 PvUp 0.229 PvDn -0.104
 BAD after a fault, the level moved by +20 %: -1.5 % of output   Up 0.0 Dn 0.0 PlUp 2.333 PlDn -0.21 PlSecs 14.0 SdUp 0.21 SdDn -2.333 SdSecs 14.0 PvUp 0.193 PvDn -0.068
 BAD after a fault, the level moved by -20 %: -0.9 % of output   Up 0.0 Dn 0.0 PlUp 1.666 PlDn -0.246 PlSecs 1.0 SdUp 0.246 SdDn -1.666 SdSecs 1.0 PvUp 0.167 PvDn -0.081
+
+
+2026-12-31, DevLib, 2.0.0.0 (Examples), soft PLC Control Win V3 x64: the new rows of 2.0.1 on the version before. Each write that 2.0.0 has a memory for must fail there.
+DiffUp, DiffDn (A4z: Up, Dn): most that the output stood above and below the twin without a write, %; AtLim: s in which it was at 0 or 100 % and the twin was not; PvOff: how much further its process went from the set value, %.
+Left out: rows that write into copies which 2.0.0 does not have.
+
+LAST, one write into the measured value of the last call, `rXOld`
+  FAIL  200 into it, steady, heating, Td 10, calls of 0.1 s: AtLim 4.0, DiffUp 65.0, DiffDn -8.397, PvOff 4.596
+  FAIL  -150 into it, moving, cooling, Td 10, calls of 0.1 s: AtLim 4.8, DiffUp 42.397, DiffDn -6.289, PvOff 0.082
+  FAIL  200 into it, steady, heating, Td 10, calls of 1 s: AtLim 5.0, DiffUp 65.0, DiffDn -10.447, PvOff 5.656
+  FAIL  -150 into it, moving, cooling, Td 10, calls of 1 s: AtLim 6.0, DiffUp 42.189, DiffDn -7.887, PvOff 0.457
+  FAIL  200 into it, steady, heating, Td 30, calls of 0.1 s: AtLim 10.1, DiffUp 65.0, DiffDn -6.737, PvOff 10.501
+  FAIL  -150 into it, moving, cooling, Td 30, calls of 0.1 s: AtLim 12.4, DiffUp 39.446, DiffDn -4.932, PvOff 4.128
+  FAIL  200 into it, steady, heating, Td 30, calls of 1 s: AtLim 11.0, DiffUp 65.0, DiffDn -7.264, PvOff 11.29
+  FAIL  -150 into it, moving, cooling, Td 30, calls of 1 s: AtLim 14.0, DiffUp 39.326, DiffDn -5.371, PvOff 4.667
+
+A4z, both start values of the D part, `rNew1` and `rNew2`
+  pass  nothing written: Up 7.186, Dn -2.439
+  pass  behind a pause of 5 s, disturbance +40 %, nothing written: Up 7.186, Dn -2.439
+  FAIL  behind a pause, +40 %: 1E11 into both before the third call: Up 70.467, Dn -2.606
+  FAIL  behind a pause, +40 %: -1E11 into both: Up 7.933, Dn -29.533
+  FAIL  behind a pause, +40 %: 1E11 into rNew1 before the second and before the third call: Up 70.467, Dn -2.606
+  FAIL  behind a pause, +40 %: -1E11, the same: Up 7.933, Dn -29.533
+  FAIL  behind a pause, +40 %: 200 into both, inside of 100 spans: Up 72.621, Dn -11.216
+  FAIL  behind a pause, +40 %: -200 into both: Up 7.933, Dn -29.533
+  pass  behind a pause of 5 s, disturbance -40 %, nothing written: Up 2.44, Dn -7.186
+  FAIL  behind a pause, -40 %: 1E11 into both before the third call: Up 29.533, Dn -7.933
+  FAIL  behind a pause, -40 %: -1E11 into both: Up 2.606, Dn -70.467
+  FAIL  behind a pause, -40 %: 1E11 into rNew1 before the second and before the third call: Up 29.533, Dn -7.933
+  FAIL  behind a pause, -40 %: -1E11, the same: Up 2.606, Dn -70.467
+  FAIL  behind a pause, -40 %: 200 into both, inside of 100 spans: Up 29.533, Dn -7.186
+  FAIL  behind a pause, -40 %: -200 into both: Up 2.606, Dn -70.467
+  pass  behind a fault of 5 s, disturbance +40 %, nothing written: Up 20.344, Dn 0.0
+  FAIL  behind a fault, +40 %: 1E11 into both before the third call: Up 70.467, Dn 0.0
+  FAIL  behind a fault, +40 %: -1E11 into both: Up 20.918, Dn -29.533
+  FAIL  behind a fault, +40 %: 1E11 into rNew1 before the second and before the third call: Up 70.467, Dn 0.0
+  FAIL  behind a fault, +40 %: -1E11, the same: Up 20.918, Dn -29.533
+  FAIL  behind a fault, +40 %: 200 into both, inside of 100 spans: Up 72.674, Dn -4.483
+  FAIL  behind a fault, +40 %: -200 into both: Up 20.918, Dn -29.533
+  pass  behind a fault of 5 s, disturbance -40 %, nothing written: Up 0.0, Dn -20.344
+  FAIL  behind a fault, -40 %: 1E11 into both before the third call: Up 29.533, Dn -20.918
+  FAIL  behind a fault, -40 %: -1E11 into both: Up 0.0, Dn -70.467
+  FAIL  behind a fault, -40 %: 1E11 into rNew1 before the second and before the third call: Up 29.533, Dn -20.918
+  FAIL  behind a fault, -40 %: -1E11, the same: Up 0.0, Dn -70.467
+  FAIL  behind a fault, -40 %: 200 into both, inside of 100 spans: Up 29.533, Dn -20.344
+  FAIL  behind a fault, -40 %: -200 into both: Up 0.0, Dn -70.467

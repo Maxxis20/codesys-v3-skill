@@ -4,7 +4,7 @@ FUNCTION_BLOCK FB_PAUSE
 VAR_INPUT
     Go : BOOL;
     Pause : INT; // cycles without a call; the release is the first call behind them
-    Kase : INT; // 1 Man to Auto, 2 end of tracking, 3 in Auto before and after, 4 no controller: LibAnalog, two good calls behind the pause, then the signal breaks. No call is left out: 5 Sim is switched off, 6 it is switched on, both before Man goes to Auto
+    Kase : INT; // 1 Man to Auto, 2 end of tracking, 3 in Auto before and after, 4 no controller: LibAnalog, two good calls behind the pause, then the signal breaks. No call is left out: 5 Sim is switched off, 6 it is switched on, both before Man goes to Auto. 7 in Auto before and after, and instead of the pause a fault of the measurement, output held; the twin has none
     Late : INT; // kase 5 and 6: calls between that switch and the release
     Dist : REAL; // %, a disturbance of the process that comes with the pause
     Cool : BOOL;
@@ -12,7 +12,7 @@ VAR_INPUT
     TsPin : REAL; // the pin TS
     Every : INT := 1; // called in each n-th cycle, the twin too
     Tail : INT := 300; // cycles behind the release
-    Spoil : INT; // one write into the memory of the pause just before the release: 1 Gap TRUE, 2 Gap FALSE, 3 and 4 one copy of 'it waited' TRUE, 5 both, 6 the step before 1 ms, 7 the step before 1 h, 8 the time of the last call = now, 9 and 10 one copy of 'Sim in the last call' = the new state, 11 and 12 one copy of 'calls were missing before' TRUE; 13 and 14 the same of the LibAnalog (kase 4). Before the second call behind the pause: 15 and 16 one copy of 'begin at once' TRUE, 17 and 18 0 and 30000 into the number of values still to come, 19 and 20 90 into the two values kept for the D part, 21 no number into the first
+    Spoil : INT; // one write into the memory of the pause just before the release: 1 Gap TRUE, 2 Gap FALSE, 3 and 4 one copy of 'it waited' TRUE, 5 both, 6 the step before 1 ms, 7 the step before 1 h, 8 the time of the last call = now, 9 and 10 one copy of 'Sim in the last call' = the new state, 11 and 12 one copy of 'calls were missing before' TRUE; 13 and 14 the same of the LibAnalog (kase 4). Before the second call behind the pause: 15 and 16 one copy of 'begin at once' TRUE, 17 and 18 0 and 30000 into the number of values still to come, 19 and 20 90 into the two values kept for the D part, 21 no number into the first. Before the third call: 22 and 23 1E11 and -1E11 into both of these two; 24 and 25 the same with rNew1 alone, written before the second and before the third call; 26 and 27 200 and -200 into both, inside of 100 spans; 28 200 into both copies of both; 29 and 30 200 and -200 into both copies of rNew1
 END_VAR
 VAR_OUTPUT
     Busy : BOOL;
@@ -58,6 +58,8 @@ VAR_TEMP
     pCyc : POINTER TO CycleImage;
     pInt : POINTER TO INT;
     pBits : POINTER TO DWORD;
+    pReal : POINTER TO REAL;
+    pTwo : POINTER TO REAL;
 END_VAR
 VAR CONSTANT
     START : INT := 40;
@@ -92,7 +94,7 @@ END_IF
 n := n + 1;
 xPause := n > START AND n <= START + Pause AND Kase < 5;
 xSw := n > START + Pause - Late;
-xAway := n <= START + Pause AND Kase <> 3 OR n <= 20;
+xAway := n <= START + Pause AND Kase <> 3 AND Kase <> 7 OR n <= 20;
 xRel := n > START + Pause;
 rD := SEL(n > START, REAL#0.0, Dist);
 rL := rL + (50.0 + SEL(Cool, REAL#1.0, REAL#-1.0) * (Lib.Out - 50.0) + rD - rL) * 0.1 / 60.0;
@@ -132,7 +134,7 @@ IF Kase = 4 THEN
     END_IF
 END_IF
 IF n MOD MAX(Every, 1) = 0 THEN
-    PauseCall(C := Twin, rPv := LREAL_TO_REAL(rT), xAway := xAway, xTrk := Kase = 2 AND n > 20, xCool := Cool, rTd := Td, rTs := TsPin, xSim := Kase = 6 AND n > START); // from there on its simulated value is the 50 % that it has as output
+    PauseCall(C := Twin, rPv := LREAL_TO_REAL(rT), xAway := xAway, xTrk := Kase = 2 AND n > 20, xCool := Cool, rTd := Td, rTs := TsPin, xSim := Kase = 6 AND n > START, xBad := FALSE); // from there on its simulated value is the 50 % that it has as output
     IF NOT xPause THEN
         r0 := Lib.Out;
         // NEW-1.0.11 begin: these memories are not in an older library (a script of the lab leaves the lines out)
@@ -173,7 +175,7 @@ IF n MOD MAX(Every, 1) = 0 THEN
         END_IF
         // NEW-1.0.11 end
         // NEW-2.0.0 begin: these memories are not in an older library
-        IF n = START + Pause + 2 AND Spoil >= 15 THEN
+        IF n = START + Pause + 2 AND Spoil >= 15 AND Spoil <= 21 THEN
             nHit := nHit + 1;
             IF Spoil <= 16 THEN
                 pFlag := SEL(Spoil = 15, ADR(Lib.xSoon2), ADR(Lib.xSoon));
@@ -186,9 +188,31 @@ IF n MOD MAX(Every, 1) = 0 THEN
                 pBits^ := SEL(Spoil = 21, DWORD#16#42B40000, DWORD#16#7FC00000); // 90, or no number
             END_IF
         END_IF
+        IF Spoil >= 22 AND (n = START + Pause + 3 OR (n = START + Pause + 2 AND (Spoil = 24 OR Spoil = 25))) THEN
+            nHit := nHit + 1;
+            pReal := ADR(Lib.rNew1);
+            pReal^ := SEL(Spoil >= 26, REAL#1.0E11, REAL#200.0) * SEL(Spoil = 29 OR (Spoil MOD 2 = 0 AND Spoil <> 30), REAL#-1.0, REAL#1.0);
+            IF Spoil <> 24 AND Spoil <> 25 AND Spoil < 29 THEN
+                nHit := nHit + 1;
+                pTwo := ADR(Lib.rNew2);
+                pTwo^ := pReal^;
+            END_IF
+            // NEW-2.0.1 begin: the second copies are not in an older library
+            IF Spoil >= 28 THEN
+                nHit := nHit + 1;
+                pTwo := ADR(Lib.rNew1b);
+                pTwo^ := pReal^;
+            END_IF
+            IF Spoil = 28 THEN
+                nHit := nHit + 1;
+                pTwo := ADR(Lib.rNew2b);
+                pTwo^ := pReal^;
+            END_IF
+            // NEW-2.0.1 end
+        END_IF
         // NEW-2.0.0 end
-        PauseCall(C := Lib, rPv := LREAL_TO_REAL(rL), xAway := xAway, xTrk := Kase = 2 AND n > 20, xCool := Cool, rTd := Td, rTs := TsPin, xSim := (Kase = 5 AND n > START AND NOT xSw) OR (Kase = 6 AND xSw));
-        Plain(Pv := LREAL_TO_REAL(rP), Sp := 50.0, Bad := FALSE, Auto := NOT xAway, OutMan := 50.0, Hold := TRUE, Safe := 0.0, Cool := Cool, Kp := 4.0, Ti := 120.0, Td := Td, Ts_ := 0.1 * INT_TO_REAL(MAX(Every, 1)));
+        PauseCall(C := Lib, rPv := LREAL_TO_REAL(rL), xAway := xAway, xTrk := Kase = 2 AND n > 20, xCool := Cool, rTd := Td, rTs := TsPin, xSim := (Kase = 5 AND n > START AND NOT xSw) OR (Kase = 6 AND xSw), xBad := Kase = 7 AND n > START AND n <= START + Pause);
+        Plain(Pv := LREAL_TO_REAL(rP), Sp := 50.0, Bad := Kase = 7 AND n > START AND n <= START + Pause, Auto := NOT xAway, OutMan := 50.0, Hold := TRUE, Safe := 0.0, Cool := Cool, Kp := 4.0, Ti := 120.0, Td := Td, Ts_ := 0.1 * INT_TO_REAL(MAX(Every, 1)));
         IF xRel THEN
             nCall := nCall + 1;
             IF nCall = 1 THEN
@@ -252,6 +276,7 @@ VAR_INPUT
     rTd : REAL;
     rTs : REAL;
     xSim : BOOL;
+    xBad : BOOL;
 END_VAR
 C.PvLo := 0.0;
 C.PvHi := 100.0;
@@ -265,12 +290,12 @@ C.Kp := 4.0;
 C.Ti := 120.0;
 C.Td := rTd;
 C.OpSp := 50.0;
-C.BadAct := 1;
+C.BadAct := SEL(xBad, 1, 0);
 C.OpMode := SEL(xAway AND NOT xTrk, 2, 1);
 IF xAway AND NOT xTrk THEN
     C.OpOut := 50.0;
 END_IF
-C(Pv := rPv, PvBad := FALSE, TrkOn := xAway AND xTrk, TrkVal := 50.0, Sim := xSim, TS := rTs);
+C(Pv := rPv, PvBad := xBad, TrkOn := xAway AND xTrk, TrkVal := 50.0, Sim := xSim, TS := rTs);
 PauseCall := TRUE;
 END_FUNCTION
 

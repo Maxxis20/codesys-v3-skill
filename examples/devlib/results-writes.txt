@@ -1,0 +1,30 @@
+DevLib 2.0.1, 2026-12-31: a client writes into the start values of the D part (rNew1, rNew2 and their copies) just before the third good call behind a pause or a fault.
+192 beginnings: 16 states a controller can begin from, LibPid alone and behind LibAnalog with FiltT 0 and 2 s, calls of 0.1 and 1 s, heating and cooling. Kp 4, Ti 120, Td 10, span 0 to 100, process 1 % for each %, 60 s, a load of 15 %.
+Each number with + and -. "2.0.0" has no second copies, so "all copies" is the same there as without these words. Made with the offline port; then every call again in the PLC, 2.0.0 and 2.0.1 side by side in one task: 6528 runs, at most 0.0006 % apart from the port. The rows without a write (192 in each version) are equal to the last bit there. The bench is not in this repository
+
+Measured from the SAME version in the same loop without a write; the level by its largest distance from the SET VALUE
+
+| written | version | rows where it can reach the output | at a limit | most calls | longest, s | output, most, % | peak of the level, % |
+|---|---|---|---|---|---|---|---|
+| 1E11 both | 2.0.0 | 232 | 232 | 5 | 3.0 | 99.54 | +0.933 |
+| 1E11 both | new | 232 | 0 | 0 | 0.0 | 25.32 | +0.158 |
+| 1E11 twice | 2.0.0 | 232 | 232 | 5 | 3.0 | 99.54 | +0.933 |
+| 1E11 twice | new | 232 | 0 | 0 | 0.0 | 25.32 | +0.158 |
+| 1E11 rNew1 | 2.0.0 | 232 | 2 | 2 | 1.0 | 31.63 | +0.158 |
+| 1E11 rNew1 | new | 232 | 4 | 2 | 1.0 | 31.63 | +0.000 |
+| 1E11 rNew2 | 2.0.0 | 232 | 0 | 0 | 0.0 | 25.32 | +0.158 |
+| 1E11 rNew2 | new | 232 | 0 | 0 | 0.0 | 0.00 | +0.000 |
+| 200 both | 2.0.0 | 232 | 232 | 103 | 14.0 | 100.00 | +5.583 |
+| 200 both | new | 232 | 0 | 0 | 0.0 | 25.32 | +0.158 |
+| 5000 both | 2.0.0 | 232 | 232 | 5 | 3.0 | 99.54 | +0.933 |
+| 5000 both | new | 232 | 0 | 0 | 0.0 | 25.32 | +0.158 |
+| 200 both, all copies | 2.0.0 | 232 | 232 | 103 | 14.0 | 100.00 | +5.583 |
+| 200 both, all copies | new | 232 | 232 | 103 | 14.0 | 100.00 | +5.583 |
+| 200 rNew1, all copies | 2.0.0 | 232 | 2 | 2 | 1.0 | 31.63 | +0.158 |
+| 200 rNew1, all copies | new | 232 | 2 | 2 | 1.0 | 31.63 | +0.158 |
+
+
+What it says:
+- With rNew1 alone spoiled 2.0.1 reaches a limit in 4 rows, 2.0.0 in 2: the other value stands for it, and that one is a call older. The level is nearer to the set value there (+0.000 against +0.158 %).
+- "all copies" is not covered: the same number into rNew1, rNew1b, rNew2 and rNew2b between two calls does what one number into both did on 2.0.0.
+- Up to 25.3 % (one value alone: 31.6 %) in one call stays: without a start value the derivative begins with a step. The level is at most 0.158 % further from its set value for it.

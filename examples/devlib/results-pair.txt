@@ -1,5 +1,6 @@
-2026-12-31 09:17
-library in use: DevLib, 2.0.0.0 (Examples)
+2026-12-31 13:13
+library in use: DevLib, 2.0.1 (Examples)
+POld: 1.0.13, sources pair/1*.st to 5*.st. PNew: the library in use, named above. PPl: the plain law. The port (pair/port.py) models 1.0.13 and 2.0.0
 | D1 motor, no feedback, 5 s, P1 | the same | [5.0] | the same | [5.0] | ok |
 | D1 motor, no feedback, 5 s, P2 | (7,) | [7.0] | (5,) | [5.0] | ok |
 | D1 motor, no feedback, 5 s, P3 | (8,) | [8.0] | (8,) | [8.0] | ok |
@@ -84,7 +85,7 @@ library in use: DevLib, 2.0.0.0 (Examples)
 | T11 tStep2 1 ms written: run time of that call, way of the output, calls with a fault or ParLim | (0.4, 0.004, 0) | [0.4, 0.004, 0.0] | (0.4, 0.004, 0) | [0.4, 0.004, 0.0] | ok |
 | T11 tStep2 1 h written: run time of that call, way of the output, calls with a fault or ParLim | (0.4, 0.004, 0) | [0.4, 0.004, 0.0] | (0.4, 0.004, 0) | [0.4, 0.004, 0.0] | ok |
 rows: 83 of 83 as expected
-test_rows                                7.3 s  PASS
+test_rows                                7.5 s  PASS
 1 of 1 passed
 play lane 0 part 0: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 6446, 'PNew': 6446, 'PPl': 3676}; largest difference {'POld': 0.0003, 'PNew': 0.0003, 'PPl': 0.0002}; 0 calls made again for the clock
 play lane 0 part 1: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 5755, 'PNew': 5755, 'PPl': 2715}; largest difference {'POld': 0.0003, 'PNew': 0.0003, 'PPl': 0.0001}; 0 calls made again for the clock
@@ -95,20 +96,20 @@ play lane 0 part 4: 15 rows, 0 not as the port, 1 runs left out; calls {'POld': 
 play lane 0 part 5: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 6156, 'PNew': 6156, 'PPl': 4601}; largest difference {'POld': 0.0002, 'PNew': 0.0002, 'PPl': 0.0002}; 0 calls made again for the clock
 play lane 0 part 6: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 5063, 'PNew': 5063, 'PPl': 3263}; largest difference {'POld': 0.0003, 'PNew': 0.0003, 'PPl': 0.0002}; 0 calls made again for the clock
 play lane 0 part 7: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 5581, 'PNew': 5581, 'PPl': 3741}; largest difference {'POld': 0.0002, 'PNew': 0.0002, 'PPl': 0.0002}; 0 calls made again for the clock
-CONVERSION 2 s, Td 10, FiltT 2: 2.0.0 with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
+CONVERSION 2 s, Td 10, FiltT 2: the library in use with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
 play lane 1 part 0: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 6446, 'PNew': 6446, 'PPl': 2976}; largest difference {'POld': 0.0003, 'PNew': 0.0003, 'PPl': 0.0001}; 0 calls made again for the clock
-CONVERSION 5 s, Td 0, FiltT 2: 2.0.0 with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
+CONVERSION 5 s, Td 0, FiltT 2: the library in use with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
 play lane 1 part 1: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 5755, 'PNew': 5755, 'PPl': 2435}; largest difference {'POld': 0.0003, 'PNew': 0.0003, 'PPl': 0.0001}; 0 calls made again for the clock
-CONVERSION 5 s, Td 10, FiltT 2: 2.0.0 with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
+CONVERSION 5 s, Td 10, FiltT 2: the library in use with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
 play lane 1 part 2: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 5519, 'PNew': 5519, 'PPl': 3309}; largest difference {'POld': 0.0003, 'PNew': 0.0003, 'PPl': 0.0002}; 0 calls made again for the clock
-CONVERSION 20 s, Td 0, FiltT 2: 2.0.0 with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
-play lane 1 part 3: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 4943, 'PNew': 4943, 'PPl': 3133}; largest difference {'POld': 0.0003, 'PNew': 0.0002, 'PPl': 0.0001}; 0 calls made again for the clock
-left out: CONVERSION 20 s, Td 10, FiltT 2: 2.0.0 with every time x T, POld: the signal leaves the transmitter
-left out: CONVERSION 20 s, Td 10, FiltT 2: 2.0.0 with every time x T, PNew: the signal leaves the transmitter
+CONVERSION 20 s, Td 0, FiltT 2: the library in use with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
+play lane 1 part 3: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 4943, 'PNew': 4943, 'PPl': 3133}; largest difference {'POld': 0.0003, 'PNew': 0.0002, 'PPl': 0.0001}; 3 calls made again for the clock
+left out: CONVERSION 20 s, Td 10, FiltT 2: the library in use with every time x T, POld: the signal leaves the transmitter
+left out: CONVERSION 20 s, Td 10, FiltT 2: the library in use with every time x T, PNew: the signal leaves the transmitter
 play lane 1 part 4: 15 rows, 0 not as the port, 2 runs left out; calls {'POld': 5364, 'PNew': 5364, 'PPl': 3619}; largest difference {'POld': 0.0003, 'PNew': 0.0003, 'PPl': 0.0002}; 0 calls made again for the clock
 play lane 1 part 5: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 6156, 'PNew': 6156, 'PPl': 4601}; largest difference {'POld': 0.0003, 'PNew': 0.0003, 'PPl': 0.0001}; 0 calls made again for the clock
 play lane 1 part 6: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 5063, 'PNew': 5063, 'PPl': 3263}; largest difference {'POld': 0.0002, 'PNew': 0.0002, 'PPl': 0.0001}; 0 calls made again for the clock
-CONVERSION 2 s, Td 0, FiltT 2: 2.0.0 with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
+CONVERSION 2 s, Td 0, FiltT 2: the library in use with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
 play lane 1 part 7: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 5581, 'PNew': 5581, 'PPl': 3041}; largest difference {'POld': 0.0002, 'PNew': 0.0002, 'PPl': 0.0002}; 0 calls made again for the clock
 play lane 2 part 0: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 5620, 'PNew': 5620, 'PPl': 3590}; largest difference {'POld': 0.0002, 'PNew': 0.0002, 'PPl': 0.0001}; 0 calls made again for the clock
 play lane 2 part 1: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 6024, 'PNew': 6024, 'PPl': 3254}; largest difference {'POld': 0.0002, 'PNew': 0.0002, 'PPl': 0.0002}; 0 calls made again for the clock
@@ -118,18 +119,18 @@ play lane 2 part 4: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 
 play lane 2 part 5: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 4858, 'PNew': 4858, 'PPl': 4258}; largest difference {'POld': 0.0004, 'PNew': 0.0003, 'PPl': 0.0002}; 0 calls made again for the clock
 play lane 2 part 6: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 5615, 'PNew': 5615, 'PPl': 3075}; largest difference {'POld': 0.0001, 'PNew': 0.0002, 'PPl': 0.0002}; 0 calls made again for the clock
 play lane 2 part 7: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 5876, 'PNew': 5876, 'PPl': 4036}; largest difference {'POld': 0.0002, 'PNew': 0.0002, 'PPl': 0.0002}; 0 calls made again for the clock
-CONVERSION 5 s, Td 0, alone: 2.0.0 with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
+CONVERSION 5 s, Td 0, alone: the library in use with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
 play lane 3 part 0: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 5620, 'PNew': 5620, 'PPl': 3310}; largest difference {'POld': 0.0004, 'PNew': 0.0003, 'PPl': 0.0002}; 0 calls made again for the clock
-CONVERSION 5 s, Td 10, alone: 2.0.0 with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
+CONVERSION 5 s, Td 10, alone: the library in use with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
 play lane 3 part 1: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 6024, 'PNew': 6024, 'PPl': 2974}; largest difference {'POld': 0.0002, 'PNew': 0.0002, 'PPl': 0.0001}; 0 calls made again for the clock
-CONVERSION 20 s, Td 0, alone: 2.0.0 with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
+CONVERSION 20 s, Td 0, alone: the library in use with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
 play lane 3 part 2: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 5428, 'PNew': 5428, 'PPl': 2418}; largest difference {'POld': 0.0002, 'PNew': 0.0002, 'PPl': 0.0002}; 0 calls made again for the clock
-CONVERSION 20 s, Td 10, alone: 2.0.0 with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
+CONVERSION 20 s, Td 10, alone: the library in use with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
 play lane 3 part 3: 15 rows, 0 not as the port, 0 runs left out; calls {'POld': 5294, 'PNew': 5294, 'PPl': 3484}; largest difference {'POld': 0.0004, 'PNew': 0.0002, 'PPl': 0.0001}; 0 calls made again for the clock
 play lane 3 part 4: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 6226, 'PNew': 6226, 'PPl': 4671}; largest difference {'POld': 0.0004, 'PNew': 0.0003, 'PPl': 0.0001}; 0 calls made again for the clock
 play lane 3 part 5: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 4858, 'PNew': 4858, 'PPl': 4258}; largest difference {'POld': 0.0002, 'PNew': 0.0003, 'PPl': 0.0002}; 0 calls made again for the clock
-CONVERSION 2 s, Td 0, alone: 2.0.0 with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
+CONVERSION 2 s, Td 0, alone: the library in use with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
 play lane 3 part 6: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 5615, 'PNew': 5615, 'PPl': 2375}; largest difference {'POld': 0.0002, 'PNew': 0.0002, 'PPl': 0.0001}; 0 calls made again for the clock
-CONVERSION 2 s, Td 10, alone: 2.0.0 with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
+CONVERSION 2 s, Td 10, alone: the library in use with every time x T: 1.0.13 with the old numbers beside it in the PLC, largest difference of the output 0.0000 %
 play lane 3 part 7: 14 rows, 0 not as the port, 0 runs left out; calls {'POld': 5876, 'PNew': 5876, 'PPl': 3336}; largest difference {'POld': 0.0003, 'PNew': 0.0002, 'PPl': 0.0001}; 0 calls made again for the clock
 33 of 33 parts passed

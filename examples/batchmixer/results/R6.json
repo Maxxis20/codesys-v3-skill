@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 08:18",
- "library": "DevLib, 2.0.0 (Examples)",
+ "date": "2026-12-31 11:41",
+ "library": "DevLib, 2.0.1 (Examples)",
  "sources": "a34baff7f7",
  "test": "R6",
  "what": "1 kg poured in while the operator thinks about a dose out of tolerance: outside the band, a question",

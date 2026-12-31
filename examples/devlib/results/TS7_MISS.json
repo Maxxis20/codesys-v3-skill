@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 07:36",
- "library": "DevLib, 2.0.0 (Examples)",
- "sources": "9b9857832f",
- "lib_sources_sha256": "d2a6fa5c9d7ac336",
+ "date": "2026-12-31 12:44",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "0a45a0ea88",
+ "lib_sources_sha256": "cab9be7e869d1d3e",
  "stimulus": "calls missing in a slow task, the process moving, up and down, Td 10 and 0: the output beside the same controller called every time, and the plain law with the true time beside it. From 2.0.0 on up to three steps are the plain law; a call that comes later is a pause, its price is shown and pinned: every number within 0.3 of an offline port of the block's lines, written down before the first run",
  "samples": [],
  "checks": [

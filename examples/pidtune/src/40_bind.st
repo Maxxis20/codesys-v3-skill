@@ -5,6 +5,8 @@
 //     Pid(TS := ...);
 // The tracking pins of the controller belong to the tuner: an interlock goes in here as Held and HeldVal, and is stronger than a test.
 // No conversion: Kp of LibPid is % output per % of span already.
+// A client may write Kp, Ti and Td of the controller itself: the tuner writes only what it changes, and takes back no write that came meanwhile. A new Kp, whoever
+// wrote it, does not step the output: the controller holds it for one call. Not more than five in a row: a program that changes Kp in every call does not stop its controller.
 FUNCTION_BLOCK LibTune
 VAR_INPUT
     Held : BOOL;
@@ -41,10 +43,18 @@ VAR
     gOpOut : REAL;
     gSp : REAL;
     gOut : REAL;
+    xSeen : BOOL;
+    rKpPid : REAL; // the Kp that the controller got in the last call
+    nHeld : INT; // calls in a row with another Kp than in the call before
 END_VAR
 VAR_TEMP
     P : ST_TunePar;
     X : ST_TuneIn;
+    sKp : REAL; // the three pins as they were read
+    sTi : REAL;
+    sTd : REAL;
+    tKp : REAL;
+    xNew : BOOL; // the controller gets another Kp than in the last call
     xEdit : BOOL;
     xBad : BOOL;
     xDrv : BOOL;
@@ -66,9 +76,12 @@ tHeld := LIMIT(0.0, F_Read(ADR(HeldVal), ADR(gHeld)), 100.0);
 tSp := F_Read(ADR(Pid.Sp), ADR(gSp));
 tOut := LIMIT(0.0, F_Read(ADR(Pid.Out), ADR(gOut)), 100.0);
 P := F_SanePar(Par := Par, Good := Keep.Good);
-X.Kp := F_Read(ADR(Pid.Kp), ADR(gKp));
-X.Ti := F_Read(ADR(Pid.Ti), ADR(gTi));
-X.Td := F_Read(ADR(Pid.Td), ADR(gTd));
+sKp := Pid.Kp;
+sTi := Pid.Ti;
+sTd := Pid.Td;
+X.Kp := F_Read(ADR(sKp), ADR(gKp));
+X.Ti := F_Read(ADR(sTi), ADR(gTi));
+X.Td := F_Read(ADR(sTd), ADR(gTd));
 
 // ---- typed values, each one alone, none while a test runs; the mode at any time
 xEdit := FALSE;
@@ -78,16 +91,22 @@ fbTd(Field := H.Td, Have := X.Td, Lo := 0.0, Hi := P.TiMax, Allow := NOT Core.Li
 IF fbKp.Got OR fbTi.Got OR fbTd.Got THEN
     IF fbKp.Got THEN
         X.Kp := LIMIT(P.KpMin, F_Read(ADR(fbKp.V), ADR(X.Kp)), P.KpMax);
+        IF F_Put(ADR(Pid.Kp), sKp, X.Kp) THEN
+            sKp := X.Kp;
+        END_IF
     END_IF
     IF fbTi.Got THEN
         X.Ti := LIMIT(P.TiMin, F_Read(ADR(fbTi.V), ADR(X.Ti)), P.TiMax);
+        IF F_Put(ADR(Pid.Ti), sTi, X.Ti) THEN
+            sTi := X.Ti;
+        END_IF
     END_IF
     IF fbTd.Got THEN
         X.Td := LIMIT(0.0, F_Read(ADR(fbTd.V), ADR(X.Td)), P.TiMax);
+        IF F_Put(ADR(Pid.Td), sTd, X.Td) THEN
+            sTd := X.Td;
+        END_IF
     END_IF
-    Pid.Kp := X.Kp;
-    Pid.Ti := X.Ti;
-    Pid.Td := X.Td;
     xEdit := TRUE;
 END_IF
 tMode := H.OpMode; // cleared only when it was seen
@@ -136,9 +155,9 @@ X.Kp := Core.WKp;
 X.Ti := Core.WTi;
 X.Td := Core.WTd;
 IF Core.Wr AND_THEN F_IsTune(X.Kp, X.Ti, X.Td) THEN
-    Pid.Kp := X.Kp;
-    Pid.Ti := X.Ti;
-    Pid.Td := X.Td;
+    F_Put(ADR(Pid.Kp), sKp, X.Kp);
+    F_Put(ADR(Pid.Ti), sTi, X.Ti);
+    F_Put(ADR(Pid.Td), sTd, X.Td);
     xEdit := TRUE;
 END_IF
 xDrv := Core.Drv;
@@ -146,15 +165,11 @@ tVal := Core.Val;
 IF NOT F_In(tVal, 0.0, 100.0) THEN
     tVal := tOut;
 END_IF
-// new values in a loop that controls: one cycle of tracking its own output, so the controller sets its I part anew and does not jump
-xEdit := (xEdit AND Pid.OpMode >= 2 AND NOT xBad);
 IF X.Held THEN
     tVal := tHeld;
 ELSIF NOT xDrv THEN
     tVal := tOut;
 END_IF
-Pid.TrkVal := tVal;
-Pid.TrkOn := X.Held OR xDrv OR xEdit;
 
 H.HasMan := TRUE;
 H.PBand := 0.0;
@@ -163,6 +178,19 @@ H.Mode := Pid.OpMode;
 H.Pv := rPv;
 H.Sp := tSp;
 H.Out := tVal;
+
+// new values in a loop that controls: one cycle of tracking its own output, so the controller sets its I part anew and does not jump.
+// The last look at Kp stands here, just before the controller: a client may have written it since the look at the top
+Pid.TrkVal := tVal;
+tKp := Pid.Kp;
+xNew := F_IsNum(ADR(tKp)) AND_THEN (xSeen AND tKp <> rKpPid); // no number: the controller goes on with its last good one
+IF F_IsNum(ADR(tKp)) THEN
+    rKpPid := tKp;
+    xSeen := TRUE;
+END_IF
+xEdit := (xEdit OR (xNew AND nHeld < 5)) AND Pid.OpMode >= 2 AND NOT xBad;
+nHeld := SEL(xNew, 0, LIMIT(0, nHeld, 5) + 1);
+Pid.TrkOn := X.Held OR xDrv OR xEdit;
 END_FUNCTION_BLOCK
 
 // The tuner for a PI controller with a proportional band and without a tracking input: FB_PI of the example dh-ex2. The tuner sits as a selector
@@ -233,7 +261,10 @@ VAR_TEMP
     tU : REAL;
     tDz : REAL;
     tSp : REAL;
-    tBand : REAL; // band and Ti of this call: read once, written back when they changed
+    sBand : REAL; // the two pins as they were read
+    sTi : REAL;
+    tPin : REAL;
+    tBand : REAL; // band and Ti of this call. The pins are written only when the tuner changes them, and only while they hold what was read
     tTi : REAL;
     tVal : REAL;
     tPvPi : REAL;
@@ -252,8 +283,10 @@ tU := LIMIT(0.0, F_Read(ADR(U), ADR(gU)), 100.0);
 tDz := F_Read(ADR(Dz), ADR(gDz));
 P := F_SanePar(Par := Par, Good := Keep.Good);
 X.Span := MAX(F_Read(ADR(Span), ADR(gSpan)), 0.001);
-tBand := PBand;
-tTi := Ti;
+sBand := PBand;
+sTi := Ti;
+tBand := sBand;
+tTi := sTi;
 IF NOT Keep.xBand THEN // the first call after a full download: the controller's own values
     Keep.xBand := TRUE;
     Keep.rPBand := X.Span / P.KpMin;
@@ -335,32 +368,22 @@ IF Core.Wr AND_THEN (F_IsTune(X.Kp, X.Ti, 0.0) AND_THEN X.Ti >= 0.001) THEN
     tBand := MAX(X.Span / MAX(X.Kp, 0.001), 0.001);
     tTi := X.Ti;
 END_IF
-PBand := tBand;
-Ti := tTi;
-Keep.rPBand := tBand;
-Keep.rTi := tTi;
-rBandNow := tBand;
-rTiNow := tTi;
+F_Put(ADR(PBand), sBand, tBand);
+F_Put(ADR(Ti), sTi, tTi);
 xDrv := Core.Drv;
 tVal := Core.Val;
 IF NOT F_In(tVal, 0.0, 100.0) THEN
     tVal := tU;
 END_IF
 tPvPi := SEL(xDrv, rPv, tSp);
-xHeld := (tBand <> rBandOld OR tTi <> rTiOld) AND nHeld < 5 AND NOT xDrv AND X.Auto AND NOT X.Held AND xOk; // also with the alarm of the sensor: the controller may go on then
-nHeld := SEL(xHeld, 0, LIMIT(0, nHeld, 5) + 1);
 tPv1 := F_Read(ADR(rPv1), ADR(gPv1));
 tPv2 := F_Read(ADR(rPv2), ADR(gPv2));
 rPv2 := tPv1;
 rPv1 := rPv;
-IF xHeld THEN
-    rErr := tSp - MAX(MIN(rPv, tPv1), MIN(MAX(rPv, tPv1), tPv2)); // the middle one of three: a single wrong value would stay in the I part for the time of Ti
-    IF ABS(rErr) < tDz THEN
-        rErr := 0.0;
-    END_IF
-    PreI := tU - REAL_TO_LREAL(100.0 / tBand * rErr);
+rErr := tSp - MAX(MIN(rPv, tPv1), MIN(MAX(rPv, tPv1), tPv2)); // the middle one of three: a single wrong value would stay in the I part for the time of Ti
+IF ABS(rErr) < tDz THEN
+    rErr := 0.0;
 END_IF
-Pre := xHeld;
 Ok := xOk;
 SpPi := tSp;
 PvPi := tPvPi;
@@ -370,8 +393,32 @@ Drv := xDrv;
 H.HasMan := FALSE;
 H.Mode := SEL(X.Auto, 0, 2);
 H.OpOut := tU;
-H.PBand := tBand;
 H.PPBand := X.Span / MAX(H.PKp, 0.001);
 H.Pv := rPv;
 H.Sp := tSp;
+
+// The last look, just before the controller: it works with what stands in the pins now. A client may have written them since the look at the top; one that cannot be goes back
+tPin := PBand;
+IF F_In(tPin, 0.001, 1.0E9) THEN
+    tBand := tPin;
+ELSE
+    F_Put(ADR(PBand), tPin, tBand);
+END_IF
+tPin := Ti;
+IF F_In(tPin, 0.001, 1.0E9) THEN
+    tTi := tPin;
+ELSE
+    F_Put(ADR(Ti), tPin, tTi);
+END_IF
+xHeld := (tBand <> rBandOld OR tTi <> rTiOld) AND nHeld < 5 AND NOT xDrv AND X.Auto AND NOT X.Held AND xOk; // also with the alarm of the sensor: the controller may go on then
+nHeld := SEL(xHeld, 0, LIMIT(0, nHeld, 5) + 1);
+IF xHeld THEN
+    PreI := tU - REAL_TO_LREAL(100.0 / tBand * rErr);
+END_IF
+Pre := xHeld;
+Keep.rPBand := tBand;
+Keep.rTi := tTi;
+rBandNow := tBand;
+rTiNow := tTi;
+H.PBand := tBand;
 END_FUNCTION_BLOCK

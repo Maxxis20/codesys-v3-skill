@@ -67,6 +67,8 @@ VAR
     xBad : BOOL;
     xBadOld : BOOL;
     rXOld : REAL; // the PV of the last call
+    rXOl2 : REAL := 1.0E30; // its second and third copy; 1E30 = not written yet
+    rXOl3 : REAL := 1.0E30;
     rLast : REAL; // the output of the last call. The pins are written at the end and never read back: a client may have written them
     rLast2 : REAL := -1.0; // its second and third copy; -1 = not written yet
     rLast3 : REAL := -1.0;
@@ -99,6 +101,8 @@ VAR
     nNew : INT; // good values still to come behind a fault or a pause: the D part stands still for two of them and starts from the middle one with the third
     rNew1 : REAL := 1.0E30; // the last two of them, 1E30 = none
     rNew2 : REAL := 1.0E30;
+    rNew1b : REAL := 1.0E30; // a second copy of each; 1E30 = none, or not written yet
+    rNew2b : REAL := 1.0E30;
 END_VAR
 VAR RETAIN
     aGood : ARRAY[1..16] OF REAL := [0.0, 0.0, 0.0, 2.0, 120.0, 0.0, 0.0, 100.0, 10.0, 90.0, 10.0, 0.0, 100.0, 0.0, 10.0, 60.0]; // the last good number of each REAL parameter
@@ -148,6 +152,8 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     xDer : BOOL; // the D part works in this call
     tNew1 : REAL;
     tNew2 : REAL;
+    xNew1 : BOOL; // they can be measured values
+    xNew2 : BOOL;
     tNew : INT;
     tLast : REAL; // output of the last call
     tOut1 : REAL;
@@ -159,6 +165,9 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     tSp : REAL;
     tPvUsed : REAL;
     tXOld : REAL;
+    tXOl2 : REAL;
+    tXOl3 : REAL;
+    tCopy : REAL;
     tSimX : LREAL;
     tInt : LREAL;
     tInt2 : LREAL;
@@ -253,6 +262,20 @@ tDer := rD;
 tSimX := rSimX;
 tXOld := rXOld;
 tRamp := rSp;
+tXOl2 := rXOl2;
+tXOl3 := rXOl3;
+xN1 := LibNum(ADR(tXOld));
+xN2 := LibNum(ADR(tXOl2)) AND_THEN tXOl2 <> 1.0E30;
+xN3 := LibNum(ADR(tXOl3)) AND_THEN tXOl3 <> 1.0E30;
+IF (xN1 AND xN2) AND_THEN tXOld = tXOl2 THEN
+    ;
+ELSIF (xN1 AND xN3) AND_THEN tXOld = tXOl3 THEN
+    ;
+ELSIF (xN2 AND xN3) AND_THEN tXOl2 = tXOl3 THEN
+    tXOld := tXOl2;
+ELSIF tXOl2 <> 1.0E30 OR tXOl3 <> 1.0E30 THEN // no two agree: the present value, the only one that no client can have written into the memory
+    tXOld := 1.0E30; // the check against the span below puts it in
+END_IF
 tOut2 := rLast2;
 tOut3 := rLast3;
 xN1 := LibNum(ADR(tOut)) AND_THEN tOut >= 0.0 AND_THEN tOut <= 100.0;
@@ -378,6 +401,14 @@ xDer := TRUE;
 tNew := LIMIT(0, nNew, 3);
 tNew1 := rNew1;
 tNew2 := rNew2;
+tCopy := rNew1b;
+IF tCopy <> 1.0E30 AND tCopy <> tNew1 THEN // the block writes both alike: one of them was written from outside, and nothing says which
+    tNew1 := 1.0E30;
+END_IF
+tCopy := rNew2b;
+IF tCopy <> 1.0E30 AND tCopy <> tNew2 THEN
+    tNew2 := 1.0E30;
+END_IF
 IF xBehind THEN
     tNew := 3;
 END_IF
@@ -386,9 +417,16 @@ IF tNew > 0 AND NOT xBad THEN
     IF tNew > 0 THEN
         xDer := FALSE;
     ELSE
+        // one that is no number, or as far away from the span as no last PV can be, was written from outside: the other one stands for it, for both the present value
         tXOld := tPvUsed;
-        IF LibNum(ADR(tNew1)) AND LibNum(ADR(tNew2)) THEN
+        xNew1 := LibNum(ADR(tNew1)) AND_THEN ABS(tNew1 - tPvLo) <= 100.0 * rSpan;
+        xNew2 := LibNum(ADR(tNew2)) AND_THEN ABS(tNew2 - tPvLo) <= 100.0 * rSpan;
+        IF xNew1 AND xNew2 THEN
             tXOld := LREAL_TO_REAL(LibMid(tPvUsed, tNew1, tNew2));
+        ELSIF xNew1 THEN
+            tXOld := tNew1;
+        ELSIF xNew2 THEN
+            tXOld := tNew2;
         END_IF
     END_IF
     tNew2 := tNew1;
@@ -401,6 +439,8 @@ END_IF
 nNew := tNew;
 rNew1 := tNew1;
 rNew2 := tNew2;
+rNew1b := tNew1;
+rNew2b := tNew2;
 xGapOld := fbTs.Gap;
 xGapOl2 := fbTs.Gap;
 xBadOld := xBad;
@@ -532,6 +572,8 @@ Sp := tSp;
 Err := tErr;
 PvUsed := tPvUsed;
 rXOld := tXOld;
+rXOl2 := tXOld;
+rXOl3 := tXOld;
 rSimX := tSimX;
 rI := tInt;
 rI2 := tInt;

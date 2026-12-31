@@ -4,11 +4,11 @@
 proposes: the controller keeps its tuning until somebody presses Apply, and Undo puts back the values from before the last Apply.
 
 One block, `FB_Tune`, measures a loop with a relay test (Åström and Hägglund) and works out `Kp`, `Ti` and `Td`. Five loops use it here: three plant models
-with `LibPid` of the library [devlib](../devlib/README.md) (version 2.0.0), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them. There is no `LibAnalog` in front of the controllers here, and `PvStart` of `LibPid` is not wired: after a bad PV the controller begins at once, on the first good value (up to 1.0.13 two calls later), so a wrong one there counts: numbers in [devlib](../devlib/README.md), "What is new in 2.0.0", point 1. From 1.0.13 to 2.0.0 nothing was changed in this example, and every test passed again; measured values differ within the scatter from run to run.
+with `LibPid` of the library [devlib](../devlib/README.md) (version 2.0.1), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them. There is no `LibAnalog` in front of the controllers here, and `PvStart` of `LibPid` is not wired: after a bad PV the controller begins at once, on the first good value (up to 1.0.13 two calls later), so a wrong one there counts: numbers in [devlib](../devlib/README.md), "What is new in 2.0.0", point 1. With 2.0.1 the binding of the tuner was changed (`src/40_bind.st`): what a client writes past the pop-up is no longer lost, see "Limits".
 [PROMPT.md](PROMPT.md) says the task in a user's words.
 
 
-**Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 71 of 71 tests, one of them (T12) a restart of the PLC
+**Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 72 of 72 tests, one of them (T12) a restart of the PLC
 (`results.txt`, `results-restart.txt` and one record each in `results/`, with date, library version and a checksum of the sources), and the pages by mouse in both styles, two browsers at the same time (`results-page.txt`). No I/O, no real valve, no real plant.
 
 ![Result with the proposal](img/dark-result.png)
@@ -194,6 +194,7 @@ Measured values in `results/<test>.json`. T1 to T14 test the functions, G1 to G1
 | A4c, A4cb, A4cd | NaN, both infinities and 3E38 into every REAL parameter, at rest and in the relay; A4c also from the first call on | the last good value comes back, the test gives its result |
 | X1 to X14, Y1 to Y7 | own ones | in `results/` |
 | M1 to M12 | what a client can write into the memory, next section | in `results/` |
+| W1 | `Kp` written straight into the controller, 2 to 4 and back, with an error of 5 %, heating and cooling: step of the output at most 0.5 % | 0.0 %; before the repair 10.0 and 9.9 % (`results-before.txt`) |
 
 ## What a client can write into the memory
 
@@ -223,7 +224,9 @@ What stays open:
 | a possible number into the result that waits (`Ku`, `Tu`) or into the kept old tuning | not recognised: Apply or Undo takes it. The pop-up shows the proposal before the click |
 | a possible number into a time or a peak of the relay during a test | a wrong half cycle; three cycles must agree, so mostly a longer test. Three written alike give a wrong result |
 | `Ti` or a gain straight into the controller | the client's own value: nobody can tell it from an operator's |
-| the same in the very call in which another of the three is typed on the page, or in which the tuner writes its result or puts the old values back | lost: `Kp`, `Ti` and `Td` are written together, from the values read at the start of that call. In every other call nothing writes them back (by reading). `PBand` and `Ti` of the district heating loops are written back in every call, see "Limits" |
+| the same in the very call in which another of the three is typed on the page, or in which the tuner writes its result or puts the old values back | taken (up to 2026-12-31 it could be lost, see "Limits"). On the SAME pin the later one stands: a client's write that comes while the block works stays, and the typed value or the tuner's result is dropped; one that came before the call is overwritten by them. **See the known fault under "Limits"** |
+| the value that already stands in the pin | cannot be told from no write; nothing is lost, for it is the same number |
+| a number that is none (NaN) into `Kp`, `Ti` or `Td` of `LibPid` | the controller goes on with its last good value and shows `ParLim`; the pin keeps the NaN until somebody writes or types that value. Up to 2026-12-31 typing another of the three put it right by the way (by reading) |
 | `Relay.High` in a test | the output changes between its two levels early |
 | `RunT` set back to 0 again and again | the time limit never comes. With a valve that sticks the relay never switches, and the output stays at one level of the relay as long as the writes go on |
 | possible numbers into all of `Settle.Out0`, `Dz`, `Hz`, `SetT`, and then `Settle.Done` | a relay around that output, and that output after the test |
@@ -236,9 +239,24 @@ A press of a button is cleared only when the block has seen it; a typed value or
 
 ## Limits
 
-- **A client that writes `Kp` of `LibPid` directly, past the pop-up, gets a step of the output at that moment while the loop is in Auto: the change of `Kp` times the error. Known fault, not repaired in this version; by reading, not run.** Example: `Kp` from 2 to 4 with an error of 5 % moves the output by 10 %. Only for a value typed in the pop-up, and for Apply and Undo, does the controller track its own output for one call and go on without a step.
-- **A client's direct write to a tuning value can be lost. Known fault, not repaired in this version; by reading, not run.** `Kp`, `Ti` and `Td` of `LibPid`: in the one pass in which a value typed in the pop-up or a tuning result is handed over, for all three are written then. `PBand` and `Ti` of the two district heating loops: in any pass, when the write comes while the tuner works, for it writes both back every time.
-  A value typed in the pop-up is safe: one that comes while the tuner looks counts in the next pass. A client that must write directly reads the value back a second later and writes it again if it is gone.
+- **A client's direct write to a tuning value, past the pop-up: repaired on 2026-12-31.** The tuner now writes only the value that it changes, and only while the pin still holds what it had read. It looks at the pin once more just before the controller is called. Measured on the soft PLC with a client on OPC UA, before and after:
+
+  | Written while the tuner works all the time | before: lost | now: lost |
+  |---|---|---|
+  | `Kp`, `Ti`, `Td` of `LibPid`, while another of the three is typed on the page in every pass | 23 of 1370, 32 of 1354, 35 of 1370 | 0 of 1362, 0 of 1362, 0 of 1362 |
+  | `PBand` and `Ti` of the district heating loops, nothing typed | 155 of 1370, 175 of 1354 | 0 of 1362, 0 of 1362 |
+  | a number that no block writes, for comparison | 0 of 1370 | 0 of 1362 |
+
+  **What these numbers count:** the bench calls tuner and controller in a loop for 15 ms of each 20 ms, about 7500 passes of 2 µs in each cycle, so that about three of four writes meet a pass. A plant calls them once a cycle. There the same share of a pass is met far less often: by calculation, in a task of 100 ms on this PC, 0.5 to 3.5 writes in a million were lost before, and about 1 in a million still steps the output (next point). A slower controller needs longer for a pass, and it is more by that factor. "Typed on the page in every pass" was a program that wrote the field of the pop-up in every pass, not a hand on the page. The bench is not in this repository; its result is in `results-before.txt`. Test W1 is, and shows the step of the next point.
+- **Known fault, by reading, not run: a client's write can make Apply, Undo or a typed value skip one value without a word.** The tuner writes a pin only while it still holds what was read at the start of the call. A client's write to `Kp`, `Ti` or `Td` (`PBand`, `Ti` of the district heating loops) that lands inside that call therefore wins, and the tuner's own number for that pin is dropped.
+  - What the operator sees: the event list says "applied" or "undone" with all the numbers of the tuner, the pop-up shows the client's number in that one field. The tuning is mixed: for example `Kp` from the client, `Ti` and `Td` from the tuner. After a skipped Undo there is no second one; after a skipped Apply, Undo still puts the old values back. A typed value is gone and the field shows the client's.
+  - What to do: **after Apply or Undo compare the values in the pop-up with those in the event list**, and type the one that differs.
+  - It needs a client that writes tuning values, and a write that falls into the few millionths of a second of just this call.
+  - The other way round: a client's write that came before the call is overwritten when the operator types the same value, or Apply or Undo writes it, in that call. The last one wins, as with two operators.
+- **A direct write to `Kp` in Auto no longer steps the output** (test W1). `Kp` from 2 to 4 with an error of 5 % moved it by 10 %. Now the controller tracks its own output for that one call, as with a typed value. It does so for five changes in a row at most: a program that changes `Kp` in every call does not stop its controller. The sixth change in a row steps again.
+  A write in the few microseconds between the last look and the controller's own reading still steps: 46 of 1339 writes in the loop of the bench above, not of the cycles of a plant. `PBand` of the district heating loops has the same small window: 8 of 1362 writes, before the repair 19 of 1370.
+  In the first call of the tuner after a download there is no `Kp` of a call before to compare with, so a write just before it is not seen as a change (by reading).
+- **A client that writes `Td` 0 in Auto takes the D part away in one call**: the output steps by what the D part is at that moment, by nothing while the measured value stands still. By reading, not run. A `Td` typed in the pop-up does not step.
 - **The PID rule and long dead time**: above 0.34 `Tu` of apparent dead time it is a PI (above). The bound is calculated for one and two lags with a gain of 0.5 to 2; other plants were not looked at.
 - A manual output written exactly at the relay's present level is not seen as the operator's own: the output goes to its value before the test.
 - **Users and roles are not set up**: anybody who can sign in can start a test and apply. The name of the user is kept with Apply and Undo. On a plant give these buttons to

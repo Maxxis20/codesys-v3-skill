@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 07:50",
- "library": "DevLib, 2.0.0 (Examples)",
+ "date": "2026-12-31 11:13",
+ "library": "DevLib, 2.0.1 (Examples)",
  "sources": "7ab8e9d9b4",
  "stimulus": "the run feedback of a pump that turns is missing for 0.5 and 2 s: beside the same hours without it",
  "checks": [
@@ -9,7 +9,7 @@
    "ok": true,
    "starts": 0,
    "slowest": 83.997,
-   "fastest": 90.757
+   "fastest": 90.825
   },
   {
    "check": "missing for 0.5 s: the station saw it, the pump runs on, no start is counted, no alarm",
@@ -21,8 +21,8 @@
   {
    "check": "missing for 0.5 s: the speed within 1 % of the hour without it",
    "ok": true,
-   "above": 0.132,
-   "below": -0.068
+   "above": 0.175,
+   "below": -0.064
   },
   {
    "check": "missing for 2.0 s: the station saw it, the pump runs on, no start is counted, no alarm",
@@ -34,8 +34,8 @@
   {
    "check": "missing for 2.0 s: the speed within 1 % of the hour without it",
    "ok": true,
-   "above": 0.0,
-   "below": -0.377
+   "above": 0.054,
+   "below": -0.305
   }
  ],
  "log": [

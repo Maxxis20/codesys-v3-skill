@@ -1,0 +1,123 @@
+2026-12-31 12:22, DevLib, 2.0.1 (Examples), sources 0a45a0ea88, soft PLC Control Win V3 x64
+The second run of the suite on this version: 75 passed, 10 not judged, for lane TS5 lost its connection five times. The next run, 12:35, is results.txt.
+lane TV1 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TS2 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TS5 lost its connection, repeat 1. Before the loss: 4 passed, failed: none
+lane TS7 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TW1 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TP2 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane PLANT lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TS5 lost its connection, repeat 2. Before the loss: 7 passed, failed: none
+lane TS5 lost its connection, repeat 3. Before the loss: 0 passed, failed: none
+lane TS5 lost its connection, repeat 4. Before the loss: 2 passed, failed: none
+--- TM1
+test_TM1_M1                             10.1 s  PASS
+test_TM1_M2                              3.0 s  PASS
+test_TM1_M3                              3.9 s  PASS
+test_TM1_M6                             11.7 s  PASS
+test_TM1_M7                              6.9 s  PASS
+test_TM1_M8                             17.7 s  PASS
+test_TM1_SIM                             8.6 s  PASS
+test_TM1_A4d                            16.9 s  PASS
+test_TM1_A4c                             7.1 s  PASS
+test_TM1_A4f                             2.8 s  PASS
+10 of 10 passed
+--- TM2
+test_TM2_M4                             26.9 s  PASS
+test_TM2_M9                             12.9 s  PASS
+test_TM2_M10                             7.3 s  PASS
+3 of 3 passed
+--- TM3
+test_TM3_M5                             26.3 s  PASS
+test_TM3_FLK                             9.0 s  PASS
+test_TM3_CNT                            29.3 s  PASS
+3 of 3 passed
+--- TV1
+test_TV1_A4d                            11.8 s  PASS
+test_TV1_A4c                             3.7 s  PASS
+test_TV1_V1                             16.2 s  PASS
+test_TV1_V2                              2.7 s  PASS
+test_TV1_V3                              9.2 s  PASS
+test_TV1_SIM                            12.0 s  PASS
+6 of 6 passed
+--- TA1
+test_TA1_A4d                            24.9 s  PASS
+test_TA1_A4c                            22.2 s  PASS
+test_TA1_A4f                             4.3 s  PASS
+test_TA1_A4h                            15.7 s  PASS
+test_TA1_A1                              4.9 s  PASS
+test_TA1_FMAX                           22.4 s  PASS
+test_TA1_A2                              8.5 s  PASS
+test_TA1_A3                              7.0 s  PASS
+test_TA1_A4                              8.5 s  PASS
+test_TA1_A5                              8.5 s  PASS
+test_TA1_A4e                             3.2 s  PASS
+11 of 11 passed
+--- TP1
+test_TP1_A4d                            27.2 s  PASS
+test_TP1_A4c                            20.6 s  PASS
+test_TP1_A4e                             6.9 s  PASS
+test_TP1_A4h                            44.2 s  PASS
+test_TP1_A4i                            14.2 s  PASS
+test_TP1_A4j                             7.9 s  PASS
+test_TP1_P2                              3.7 s  PASS
+test_TP1_PC                              6.8 s  PASS
+test_TP1_P5                              5.2 s  PASS
+test_TP1_SIM                            51.5 s  PASS
+10 of 10 passed
+--- TS1
+test_TS1_A4k                            25.7 s  PASS
+test_TS1_A4l                            25.2 s  PASS
+test_TS1_A4m                            25.3 s  PASS
+test_TS1_A4n                            25.4 s  PASS
+4 of 4 passed
+--- TS2
+test_TS2_A4t                            32.8 s  PASS
+test_TS2_A4u                            14.4 s  PASS
+test_TS2_A4v                            11.1 s  PASS
+3 of 3 passed
+--- TS3
+test_TS3_A4w                           137.1 s  PASS
+1 of 1 passed
+--- TS4
+test_TS4_A4x                            42.2 s  PASS
+test_TS4_A4y                            40.7 s  PASS
+test_TS4_A4z                           122.5 s  PASS
+3 of 3 passed
+--- TS5
+(the lines of the Python traceback are left out here)
+OSError: [Errno 65] No route to host
+--- TS6
+test_TS6_CHAT                            6.2 s  PASS
+test_TS6_SEEN                            1.9 s  PASS
+2 of 2 passed
+--- TS7
+test_TS7_SLOW                            3.3 s  PASS
+test_TS7_MISS                           16.9 s  PASS
+2 of 2 passed
+--- TW1
+test_TW1_A4o                            70.8 s  PASS
+test_TW1_A4p                            43.1 s  PASS
+test_TW1_A4q                            14.9 s  PASS
+test_TW1_A4r                            43.9 s  PASS
+4 of 4 passed
+--- TW2
+test_TW2_A4s                             9.8 s  PASS
+test_TW2_LAST                            5.1 s  PASS
+2 of 2 passed
+--- TP2
+test_TP2_TRK                            28.4 s  PASS
+test_TP2_P3                             31.3 s  PASS
+test_TP2_P6                              2.2 s  PASS
+test_TP2_P4                             19.6 s  PASS
+4 of 4 passed
+--- PLANT
+test_PLANT_A4g                           3.0 s  PASS
+test_PLANT_D1                           36.5 s  PASS
+test_PLANT_D2                            6.3 s  PASS
+test_PLANT_D3                            3.6 s  PASS
+test_PLANT_D4                           20.4 s  PASS
+test_PLANT_D5                            3.8 s  PASS
+test_PLANT_P02                           3.1 s  PASS
+7 of 7 passed
+75 tests passed, 0 failed before a lost connection, 0 known faults, 17 lanes, exit code 1

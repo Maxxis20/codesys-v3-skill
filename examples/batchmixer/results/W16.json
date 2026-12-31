@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 08:18",
- "library": "DevLib, 2.0.0 (Examples)",
+ "date": "2026-12-31 11:41",
+ "library": "DevLib, 2.0.1 (Examples)",
  "sources": "a34baff7f7",
  "test": "W16",
  "what": "weighing faults of +-50 and +-12 kg in the coarse feed, both answers",

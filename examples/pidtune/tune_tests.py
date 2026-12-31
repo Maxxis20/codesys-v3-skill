@@ -999,6 +999,29 @@ def test_7_Y3(p):
     b.done()
 
 
+def test_1_W1(p):
+    b = Bench(p, 1, "W1", "a client writes Kp straight into the controller, past the pop-up, in Auto with an error of 5 %: the output does not step", A)
+    for loop, name in (A, "heating"), (C, "cooling"):
+        b.loop = loop
+        b.cold()
+        b.run(60)
+        for old, new in (2.0, 4.0), (4.0, 2.0):
+            b.setc("Kp", old)
+            b.run(400)
+            sp = b.c("OpSp")
+            b.setc("OpSp", sp + 5.0)
+            b.run(0.1)
+            out = b.c("Out")
+            b.setc("Kp", new)
+            b.run(0.1)
+            b.check(f"{name}, Kp {old:g} to {new:g}: step of the output in that pass, from the output of the pass before, %", b.c("Out") - out, -0.5, 0.5)
+            b.check("Kp in the controller", b.c("Kp"), new)
+            b.run(400)
+            b.check("400 s later: PV beside the new set value, %", b.c("PvUsed") - sp - 5.0, -0.5, 0.5)
+            b.setc("OpSp", sp)
+    b.done()
+
+
 def test_1_Y7(p):
     b = Bench(p, 1, "Y7", "span changed in the pass after Start while a result waits: the new result still stands", B)
     b.run(60)

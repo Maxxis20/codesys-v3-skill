@@ -1,9 +1,9 @@
 {
- "date": "2026-12-31 07:36",
- "library": "DevLib, 2.0.0 (Examples)",
- "sources": "9b9857832f",
- "lib_sources_sha256": "d2a6fa5c9d7ac336",
- "stimulus": "5 s without a call in Auto, Td 10, and ONE write of a client into each memory of the start of the D part, just before the second call behind it: within 3 % of the same without a write",
+ "date": "2026-12-31 12:44",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "0a45a0ea88",
+ "lib_sources_sha256": "cab9be7e869d1d3e",
+ "stimulus": "5 s without a call in Auto, Td 10, and ONE write of a client into each memory of the start of the D part, just before the second call behind it: within 3 % of the same without a write. And 1E11 or 200 into BOTH values kept for it, or 200 into both copies of one, behind the pause and behind a fault of 5 s, both signs, the plant going up and down: the same limit",
  "samples": [],
  "checks": [
   {
@@ -91,7 +91,7 @@
    "ok": true,
    "seen": {
     "Up": 7.186,
-    "Dn": -2.458,
+    "Dn": -2.457,
     "Secs": 27.1,
     "PlUp": 0.0,
     "PlDn": -29.656,
@@ -111,12 +111,12 @@
    "ok": true,
    "seen": {
     "Up": 7.186,
-    "Dn": -2.458,
-    "Secs": 27.1,
+    "Dn": -2.44,
+    "Secs": 26.8,
     "PlUp": 0.0,
     "PlDn": -29.656,
     "PlSecs": 3.9,
-    "PvUp": 1.398,
+    "PvUp": 1.389,
     "PvDn": 0.0,
     "Moved": 3.262,
     "nHeld": 0,
@@ -151,18 +151,818 @@
    "ok": true,
    "seen": {
     "Up": 7.186,
-    "Dn": -2.458,
-    "Secs": 27.1,
+    "Dn": -2.44,
+    "Secs": 26.8,
     "PlUp": 0.0,
     "PlDn": -29.656,
     "PlSecs": 3.9,
-    "PvUp": 1.398,
+    "PvUp": 1.389,
     "PvDn": 0.0,
     "Moved": 3.262,
     "nHeld": 0,
     "nSkip": 50,
     "nHit": 1,
     "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "auto: behind a pause of 5 s, disturbance +40 %, nothing written",
+   "ok": true,
+   "seen": {
+    "Up": 7.175,
+    "Dn": -2.44,
+    "Secs": 26.8,
+    "PlUp": 0.0,
+    "PlDn": -29.668,
+    "PlSecs": 3.9,
+    "PvUp": 1.389,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, +40 %: 1E11 into both before the third call",
+   "ok": true,
+   "seen": {
+    "Up": 7.175,
+    "Dn": -2.457,
+    "Secs": 27.1,
+    "PlUp": 0.0,
+    "PlDn": -29.668,
+    "PlSecs": 3.9,
+    "PvUp": 1.398,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, +40 %: -1E11 into both",
+   "ok": true,
+   "seen": {
+    "Up": 7.177,
+    "Dn": -2.457,
+    "Secs": 27.1,
+    "PlUp": 0.0,
+    "PlDn": -29.666,
+    "PlSecs": 3.9,
+    "PvUp": 1.398,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, +40 %: 1E11 into rNew1 before the second and before the third call",
+   "ok": true,
+   "seen": {
+    "Up": 7.177,
+    "Dn": -2.457,
+    "Secs": 27.1,
+    "PlUp": 0.0,
+    "PlDn": -29.666,
+    "PlSecs": 3.9,
+    "PvUp": 1.398,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, +40 %: -1E11, the same",
+   "ok": true,
+   "seen": {
+    "Up": 7.178,
+    "Dn": -2.457,
+    "Secs": 27.1,
+    "PlUp": 0.0,
+    "PlDn": -29.665,
+    "PlSecs": 3.9,
+    "PvUp": 1.398,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, +40 %: 200 into both, inside of 100 spans",
+   "ok": true,
+   "seen": {
+    "Up": 7.178,
+    "Dn": -2.457,
+    "Secs": 27.1,
+    "PlUp": 0.0,
+    "PlDn": -29.665,
+    "PlSecs": 3.9,
+    "PvUp": 1.398,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, +40 %: -200 into both",
+   "ok": true,
+   "seen": {
+    "Up": 7.18,
+    "Dn": -2.457,
+    "Secs": 27.1,
+    "PlUp": 0.0,
+    "PlDn": -29.663,
+    "PlSecs": 3.9,
+    "PvUp": 1.398,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, +40 %: 200 into both copies of rNew1",
+   "ok": true,
+   "seen": {
+    "Up": 7.181,
+    "Dn": -2.457,
+    "Secs": 27.1,
+    "PlUp": 0.0,
+    "PlDn": -29.662,
+    "PlSecs": 3.9,
+    "PvUp": 1.398,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, +40 %: -200 into both copies of rNew1",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.423,
+    "Secs": 26.5,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 1.382,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "shown: behind a pause, +40 %: 200 into both copies of both values: not covered, what it costs",
+   "ok": true,
+   "seen": {
+    "Up": 72.612,
+    "Dn": -11.215,
+    "Secs": 29.9,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 6.144,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 4,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "auto: behind a pause of 5 s, disturbance -40 %, nothing written",
+   "ok": true,
+   "seen": {
+    "Up": 2.44,
+    "Dn": -7.186,
+    "Secs": 26.8,
+    "PlUp": 29.656,
+    "PlDn": 0.0,
+    "PlSecs": 3.9,
+    "PvUp": 0.0,
+    "PvDn": -1.389,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, -40 %: 1E11 into both before the third call",
+   "ok": true,
+   "seen": {
+    "Up": 2.458,
+    "Dn": -7.186,
+    "Secs": 27.1,
+    "PlUp": 29.656,
+    "PlDn": 0.0,
+    "PlSecs": 3.9,
+    "PvUp": 0.0,
+    "PvDn": -1.398,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, -40 %: -1E11 into both",
+   "ok": true,
+   "seen": {
+    "Up": 2.458,
+    "Dn": -7.186,
+    "Secs": 27.1,
+    "PlUp": 29.656,
+    "PlDn": 0.0,
+    "PlSecs": 4.0,
+    "PvUp": 0.0,
+    "PvDn": -1.398,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, -40 %: 1E11 into rNew1 before the second and before the third call",
+   "ok": true,
+   "seen": {
+    "Up": 2.458,
+    "Dn": -7.186,
+    "Secs": 27.1,
+    "PlUp": 29.656,
+    "PlDn": 0.0,
+    "PlSecs": 4.0,
+    "PvUp": 0.0,
+    "PvDn": -1.398,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, -40 %: -1E11, the same",
+   "ok": true,
+   "seen": {
+    "Up": 2.458,
+    "Dn": -7.186,
+    "Secs": 27.1,
+    "PlUp": 29.656,
+    "PlDn": 0.0,
+    "PlSecs": 4.0,
+    "PvUp": 0.0,
+    "PvDn": -1.398,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, -40 %: 200 into both, inside of 100 spans",
+   "ok": true,
+   "seen": {
+    "Up": 2.458,
+    "Dn": -7.186,
+    "Secs": 27.1,
+    "PlUp": 29.656,
+    "PlDn": 0.0,
+    "PlSecs": 4.0,
+    "PvUp": 0.0,
+    "PvDn": -1.398,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, -40 %: -200 into both",
+   "ok": true,
+   "seen": {
+    "Up": 2.458,
+    "Dn": -7.186,
+    "Secs": 27.1,
+    "PlUp": 29.656,
+    "PlDn": 0.0,
+    "PlSecs": 4.0,
+    "PvUp": 0.0,
+    "PvDn": -1.398,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, -40 %: 200 into both copies of rNew1",
+   "ok": true,
+   "seen": {
+    "Up": 2.423,
+    "Dn": -7.186,
+    "Secs": 26.5,
+    "PlUp": 29.656,
+    "PlDn": 0.0,
+    "PlSecs": 4.0,
+    "PvUp": 0.0,
+    "PvDn": -1.382,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a pause, -40 %: -200 into both copies of rNew1",
+   "ok": true,
+   "seen": {
+    "Up": 2.458,
+    "Dn": -7.186,
+    "Secs": 27.1,
+    "PlUp": 29.656,
+    "PlDn": 0.0,
+    "PlSecs": 3.9,
+    "PvUp": 0.0,
+    "PvDn": -1.398,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 2,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "shown: behind a pause, -40 %: 200 into both copies of both values: not covered, what it costs",
+   "ok": true,
+   "seen": {
+    "Up": 29.533,
+    "Dn": -7.186,
+    "Secs": 29.6,
+    "PlUp": 29.656,
+    "PlDn": 0.0,
+    "PlSecs": 3.9,
+    "PvUp": 1.17,
+    "PvDn": -1.373,
+    "Moved": -3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 4,
+    "StepOut": 13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "held out: behind a fault of 5 s, disturbance +40 %, nothing written",
+   "ok": true,
+   "seen": {
+    "Up": 20.344,
+    "Dn": 0.0,
+    "Secs": 30.0,
+    "PlUp": 20.344,
+    "PlDn": 0.0,
+    "PlSecs": 30.0,
+    "PvUp": 2.206,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, +40 %: 1E11 into both before the third call",
+   "ok": true,
+   "seen": {
+    "Up": 20.344,
+    "Dn": 0.0,
+    "Secs": 30.0,
+    "PlUp": 20.344,
+    "PlDn": 0.0,
+    "PlSecs": 30.0,
+    "PvUp": 2.211,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, +40 %: -1E11 into both",
+   "ok": true,
+   "seen": {
+    "Up": 20.344,
+    "Dn": 0.0,
+    "Secs": 30.0,
+    "PlUp": 20.344,
+    "PlDn": 0.0,
+    "PlSecs": 30.0,
+    "PvUp": 2.211,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, +40 %: 1E11 into rNew1 before the second and before the third call",
+   "ok": true,
+   "seen": {
+    "Up": 20.344,
+    "Dn": 0.0,
+    "Secs": 30.0,
+    "PlUp": 20.344,
+    "PlDn": 0.0,
+    "PlSecs": 30.0,
+    "PvUp": 2.211,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, +40 %: -1E11, the same",
+   "ok": true,
+   "seen": {
+    "Up": 20.344,
+    "Dn": 0.0,
+    "Secs": 30.0,
+    "PlUp": 20.344,
+    "PlDn": 0.0,
+    "PlSecs": 30.0,
+    "PvUp": 2.211,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, +40 %: 200 into both, inside of 100 spans",
+   "ok": true,
+   "seen": {
+    "Up": 20.344,
+    "Dn": 0.0,
+    "Secs": 30.0,
+    "PlUp": 20.344,
+    "PlDn": 0.0,
+    "PlSecs": 30.0,
+    "PvUp": 2.211,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, +40 %: -200 into both",
+   "ok": true,
+   "seen": {
+    "Up": 20.344,
+    "Dn": 0.0,
+    "Secs": 30.0,
+    "PlUp": 20.344,
+    "PlDn": 0.0,
+    "PlSecs": 30.0,
+    "PvUp": 2.211,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, +40 %: 200 into both copies of rNew1",
+   "ok": true,
+   "seen": {
+    "Up": 20.344,
+    "Dn": 0.0,
+    "Secs": 30.0,
+    "PlUp": 20.344,
+    "PlDn": 0.0,
+    "PlSecs": 30.0,
+    "PvUp": 2.211,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, +40 %: -200 into both copies of rNew1",
+   "ok": true,
+   "seen": {
+    "Up": 20.344,
+    "Dn": 0.0,
+    "Secs": 30.0,
+    "PlUp": 20.344,
+    "PlDn": 0.0,
+    "PlSecs": 30.0,
+    "PvUp": 2.202,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "shown: behind a fault, +40 %: 200 into both copies of both values: not covered, what it costs",
+   "ok": true,
+   "seen": {
+    "Up": 72.673,
+    "Dn": -4.484,
+    "Secs": 29.8,
+    "PlUp": 20.344,
+    "PlDn": 0.0,
+    "PlSecs": 30.0,
+    "PvUp": 6.356,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 4,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "held out: behind a fault of 5 s, disturbance -40 %, nothing written",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -20.344,
+    "Secs": 30.0,
+    "PlUp": 0.0,
+    "PlDn": -20.344,
+    "PlSecs": 30.0,
+    "PvUp": 0.0,
+    "PvDn": -2.206,
+    "Moved": -3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 0,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, -40 %: 1E11 into both before the third call",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -20.344,
+    "Secs": 30.0,
+    "PlUp": 0.0,
+    "PlDn": -20.344,
+    "PlSecs": 30.0,
+    "PvUp": 0.0,
+    "PvDn": -2.211,
+    "Moved": -3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, -40 %: -1E11 into both",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -20.344,
+    "Secs": 30.0,
+    "PlUp": 0.0,
+    "PlDn": -20.344,
+    "PlSecs": 30.0,
+    "PvUp": 0.0,
+    "PvDn": -2.211,
+    "Moved": -3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, -40 %: 1E11 into rNew1 before the second and before the third call",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -20.344,
+    "Secs": 30.0,
+    "PlUp": 0.0,
+    "PlDn": -20.344,
+    "PlSecs": 30.0,
+    "PvUp": 0.0,
+    "PvDn": -2.211,
+    "Moved": -3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, -40 %: -1E11, the same",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -20.344,
+    "Secs": 30.0,
+    "PlUp": 0.0,
+    "PlDn": -20.344,
+    "PlSecs": 30.0,
+    "PvUp": 0.0,
+    "PvDn": -2.211,
+    "Moved": -3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, -40 %: 200 into both, inside of 100 spans",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -20.344,
+    "Secs": 30.0,
+    "PlUp": 0.0,
+    "PlDn": -20.344,
+    "PlSecs": 30.0,
+    "PvUp": 0.0,
+    "PvDn": -2.211,
+    "Moved": -3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, -40 %: -200 into both",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -20.344,
+    "Secs": 30.0,
+    "PlUp": 0.0,
+    "PlDn": -20.344,
+    "PlSecs": 30.0,
+    "PvUp": 0.0,
+    "PvDn": -2.211,
+    "Moved": -3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, -40 %: 200 into both copies of rNew1",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -20.344,
+    "Secs": 30.0,
+    "PlUp": 0.0,
+    "PlDn": -20.344,
+    "PlSecs": 30.0,
+    "PvUp": 0.0,
+    "PvDn": -2.202,
+    "Moved": -3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: behind a fault, -40 %: -200 into both copies of rNew1",
+   "ok": true,
+   "seen": {
+    "Up": 0.0,
+    "Dn": -20.344,
+    "Secs": 30.0,
+    "PlUp": 0.0,
+    "PlDn": -20.344,
+    "PlSecs": 30.0,
+    "PvUp": 0.0,
+    "PvDn": -2.211,
+    "Moved": -3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 2,
+    "StepOut": 0.0,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "shown: behind a fault, -40 %: 200 into both copies of both values: not covered, what it costs",
+   "ok": true,
+   "seen": {
+    "Up": 29.533,
+    "Dn": -20.344,
+    "Secs": 29.9,
+    "PlUp": 0.0,
+    "PlDn": -20.344,
+    "PlSecs": 30.0,
+    "PvUp": 0.974,
+    "PvDn": -1.555,
+    "Moved": -3.262,
+    "nHeld": 1,
+    "nSkip": 0,
+    "nHit": 4,
+    "StepOut": 0.0,
     "HeldErr": 0.0
    }
   }

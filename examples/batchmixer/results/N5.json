@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 08:20",
- "library": "DevLib, 2.0.0 (Examples)",
+ "date": "2026-12-31 11:44",
+ "library": "DevLib, 2.0.1 (Examples)",
  "sources": "a34baff7f7",
  "test": "N5",
  "what": "STOP and ABORT in the coarse feed in the moment the scale fails, and 1 s later: broken wire, no number, restless",

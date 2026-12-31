@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 08:55",
- "library": "DevLib, 2.0.0 (Examples)",
+ "date": "2026-12-31 12:12",
+ "library": "DevLib, 2.0.1 (Examples)",
  "sources": "a34baff7f7",
  "test": "Y5",
  "what": "no material: the scale is wrong by 9 and 6 kg up and down for 1 to 5 s, and a push of 30 kg that builds up over 2 s and stays for 1 and 3 s; then 5 kg that do come, slowly and at once",

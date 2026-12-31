@@ -344,7 +344,7 @@ def test_TA1_A4d(d):
 @case("TP1", "NaN, infinity and 3E38 into the memory of the block, in Auto with a ramp and a D part")
 def test_TP1_A4d(d):
     pid(d); d.set(OpMode=1, OpOut=40.0); time.sleep(0.3); d.set(OpMode=2, SpRate=10.0, Td=5.0); time.sleep(0.3)
-    memory(d, "LibPid", "Out", 39.5, 40.5, none=("rNew1", "rNew2")); d.eq("controls on", Mode=2, Forced=False)
+    memory(d, "LibPid", "Out", 39.5, 40.5, none=("rNew1", "rNew2", "rNew1b", "rNew2b")); d.eq("controls on", Mode=2, Forced=False)
 
 
 @case("TM1", "NaN and infinity into every parameter")
@@ -542,6 +542,29 @@ def test_TW2_A4s(d):
             d.rec["checks"].append({"check": name, "ok": run and max(r["DiffUp"], -r["DiffDn"]) <= most and r["EndSp"] == 0, "seen": r})
 
 
+@case("TP1", "one possible number written into one copy of the last measured value, in steady Auto and while the plant moves, Td 10 and 30, calls of 0.1 and 1 s, heating and cooling, beside a twin without the write: not one bit of difference. Different numbers into two copies: at most the derivative of one call. The same number into two copies: not covered, what it costs")
+def test_TW2_LAST(d):
+    p, runs = d.p, []
+    for td in 10.0, 30.0:
+        for cyc in 0.1, 1.0:
+            runs += [(f"{v:g} into copy {c}, {'moving, cooling' if m else 'steady, heating'}, Td {td:g}, calls of {cyc:g} s", 0.0, dict(Copy=c, Val=v, Td=td, Cyc=cyc, Cool=m, Moving=m)) for c in (1, 2, 3) for v, m in ((200.0, False), (-150.0, True))]
+            runs += [(f"200 into copy 2 and -200 into copy 3, moving, Td {td:g}, calls of {cyc:g} s", 8.0, dict(Copy=32, Val=200.0, Td=td, Cyc=cyc, Cool=False, Moving=True)),
+                     (f"200 into copies 1 and 2, steady, Td {td:g}, calls of {cyc:g} s: not covered, shown", None, dict(Copy=12, Val=200.0, Td=td, Cyc=cyc, Cool=False, Moving=False))]
+    runs += [("nothing written, moving", 0.0, dict(Copy=0, Val=0.0, Td=30.0, Cyc=1.0, Cool=False, Moving=True))]
+    for a in range(0, len(runs), 8):                         # eight rigs
+        part = runs[a:a + 8]
+        for i, (_, _, k) in enumerate(part, 1):
+            for n, v in {**k, "Go": True}.items():
+                p.write(f"Lasts.T[{i}].{n}", v)
+        end = time.time() + 30
+        while any(p.get(f"Lasts.T[{i}].{n}") for i in range(1, len(part) + 1) for n in ("Go", "Busy")) and time.time() < end:
+            time.sleep(0.05)
+        for i, (name, most, k) in enumerate(part, 1):
+            r = {n: round(p.get(f"Lasts.T[{i}].{n}"), 3) for n in ("AtLim", "DiffUp", "DiffDn", "PvOff", "nHit")}
+            run = not p.get(f"Lasts.T[{i}].Go") and not p.get(f"Lasts.T[{i}].Busy") and r["nHit"] == (0 if k["Copy"] == 0 else 1 if k["Copy"] < 10 else 2)
+            d.rec["checks"].append({"check": name, "ok": run and (most is None or (max(r["DiffUp"], -r["DiffDn"]) <= most and r["AtLim"] == 0)), "seen": r})
+
+
 START = dict(Rel=1, Away=300, From_=0, Len=1, Size=10.0, Shift=0.0, Noise=0.0, SpStep=0.0, Td=0.0, Cool=False, Start_=45.0, Again=False, Ramp=0.0, Sens=False, Fast=False, Spoil=0)
 REL = {1: "Man to Auto", 2: "end of tracking", 3: "good again, output held", 4: "good again, safe output", 5: "first call after a restart"}
 HELD = dict(Rel=3, Away=600, From_=-601)
@@ -654,16 +677,23 @@ def test_TS4_A4y(d):
     pauses(d, runs, 17)
 
 
-@case("TP1", "5 s without a call in Auto, Td 10, and ONE write of a client into each memory of the start of the D part, just before the second call behind it: within 3 % of the same without a write")
+@case("TP1", "5 s without a call in Auto, Td 10, and ONE write of a client into each memory of the start of the D part, just before the second call behind it: within 3 % of the same without a write. And 1E11 or 200 into BOTH values kept for it, or 200 into both copies of one, behind the pause and behind a fault of 5 s, both signs, the plant going up and down: the same limit")
 def test_TS4_A4z(d):
     runs = [("nothing written", "auto", dict(Pause=50, Kase=3, Td=10.0))]
     runs += [(what, "near", dict(Pause=50, Kase=3, Td=10.0, Spoil=n)) for n, what in enumerate(("TRUE into copy 1 of 'begin at once'", "TRUE into copy 2 of it", "0 into the number of values still to come", "30000 into it", "90 into the last value kept", "90 into the one before", "no number into the last value kept"), 15)]
+    for kase, event in (3, "a pause"), (7, "a fault"):
+        for dist in 40.0, -40.0:
+            k = dict(Pause=50, Kase=kase, Td=10.0, Dist=dist)
+            runs += [(f"behind {event} of 5 s, disturbance {dist:+.0f} %, nothing written", "auto" if kase == 3 else "held out", k)]
+            runs += [(f"behind {event}, {dist:+.0f} %: {what}", "near", dict(k, Spoil=n)) for n, what in enumerate(("1E11 into both before the third call", "-1E11 into both", "1E11 into rNew1 before the second and before the third call", "-1E11, the same"), 22)]
+            runs += [(f"behind {event}, {dist:+.0f} %: {what}", "near", dict(k, Spoil=n)) for n, what in ((26, "200 into both, inside of 100 spans"), (27, "-200 into both"), (29, "200 into both copies of rNew1"), (30, "-200 into both copies of rNew1"))]
+            runs += [(f"behind {event}, {dist:+.0f} %: 200 into both copies of both values: not covered, what it costs", "shown", dict(k, Spoil=28))]
     pauses(d, runs, 17)
 
 
 def pauses(d, runs, first):
     """FB_PAUSE, sixteen rigs at the same time, from this one on"""
-    p, names = d.p, ("Up", "Dn", "Secs", "PlUp", "PlDn", "PlSecs", "PvUp", "PvDn", "Moved", "nHeld", "nSkip", "nHit", "StepOut", "HeldErr")
+    r0, p, names = dict(Up=0.0, Dn=0.0), d.p, ("Up", "Dn", "Secs", "PlUp", "PlDn", "PlSecs", "PvUp", "PvDn", "Moved", "nHeld", "nSkip", "nHit", "StepOut", "HeldErr")
     for a in range(0, len(runs), 16):
         part = [(name, kind, {**dict(Pause=0, Kase=1, Dist=40.0, Cool=False, Td=0.0, TsPin=0.0, Every=1, Tail=300, Spoil=0, Late=0), **k}) for name, kind, k in runs[a:a + 16]]
         for i, (_, _, k) in enumerate(part, first):
@@ -674,12 +704,12 @@ def pauses(d, runs, first):
             time.sleep(0.2)
         for i, (name, kind, k) in enumerate(part, first):
             r = {n: round(p.get(f"Pauses.T[{i}].{n}"), 3) for n in names}
-            if i == first:
+            if k["Spoil"] == 0:                                  # "near" is measured from the last row above it without a write
                 r0 = r
-            run = not p.get(f"Pauses.T[{i}].Go") and not p.get(f"Pauses.T[{i}].Busy") and r["nSkip"] == (k["Pause"] if k["Kase"] < 5 else 0) and r["nHit"] == (k["Spoil"] > 0)
+            run = not p.get(f"Pauses.T[{i}].Go") and not p.get(f"Pauses.T[{i}].Busy") and r["nSkip"] == (k["Pause"] if k["Kase"] < 5 else 0) and r["nHit"] == (0 if k["Spoil"] == 0 else 1 if k["Spoil"] < 22 else 4 if k["Spoil"] == 28 else 2)
             run = run and (k["Pause"] < 10 or abs(r["Moved"]) > 0.5)             # the plant has moved meanwhile
             good = {"clean": r["Up"] <= 1.0 and r["Dn"] >= -1.0 and r["PvUp"] <= 0.2 and r["PvDn"] >= -0.2, "price": r["Up"] <= 8.0 and r["Dn"] >= -8.0 and r["Secs"] <= 3.0,
-                    "same": r["Up"] == 0 and r["Dn"] == 0, "begins": 1 <= r["nHeld"] <= 3, "held": -0.1 <= r["HeldErr"] <= 0.1, "auto": 10.0 <= abs(r["StepOut"]) <= 16.0 and (r["StepOut"] < 0) == (k["Dist"] > 0), "shown": True, "near": abs(r["Up"] - r0["Up"]) <= 3.0 and abs(r["Dn"] - r0["Dn"]) <= 3.0}[kind]
+                    "same": r["Up"] == 0 and r["Dn"] == 0, "begins": 1 <= r["nHeld"] <= 3, "held": -0.1 <= r["HeldErr"] <= 0.1, "auto": 10.0 <= abs(r["StepOut"]) <= 16.0 and (r["StepOut"] < 0) == (k["Dist"] > 0), "held out": abs(r["StepOut"]) <= 0.1, "shown": True, "near": abs(r["Up"] - r0["Up"]) <= 3.0 and abs(r["Dn"] - r0["Dn"]) <= 3.0}[kind]
             d.rec["checks"].append({"check": f"{kind}: {name}", "ok": run and good, "seen": r})
 
 

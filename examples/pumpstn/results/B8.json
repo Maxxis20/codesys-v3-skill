@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 07:50",
- "library": "DevLib, 2.0.0 (Examples)",
+ "date": "2026-12-31 11:13",
+ "library": "DevLib, 2.0.1 (Examples)",
  "sources": "7ab8e9d9b4",
  "stimulus": "no number, infinity, 1E9, -1E9 and -5 written into 46 values that the station remembers, all at once, twice in each run of 3 h at 20 l/s; places in lists outside of them",
  "checks": [

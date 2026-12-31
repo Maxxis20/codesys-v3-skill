@@ -1,8 +1,8 @@
-2026-12-31 06:58, DevLib, 2.0.0 (Examples), sources 9b9857832f, soft PLC Control Win V3 x64
+2026-12-31 10:57, DevLib, 2.0.1 (Examples), sources 0a45a0ea88, soft PLC Control Win V3 x64
 ok    until G.nCycle>1 5  after 0.0 s
 ok    wait 2
 ok    click 569 25
-ok    until G.RUN=TRUE 2  after 0.1 s
+ok    until G.RUN=TRUE 2  after 0.0 s
 ok    click 225 334
 ok    until G.P01.Running=TRUE 5  after 0.8 s
 ok    wait 2
@@ -60,7 +60,7 @@ ok    enter 1453 478 35
 ok    wait 1
 ok    shot img/pid.png
 ok    click 1358 270
-ok    until G.LIC01.OpMode=2 2  after 0.0 s
+ok    until G.LIC01.OpMode=2 2  after 0.1 s
 ok    click 1063 398
 ok    wait 1
 ok    click 1307 25
@@ -81,7 +81,7 @@ ok    click 1301 152
 ok    wait 1
 ok    shot img/style2-trip-interlocks.png
 ok    click 776 717
-ok    until G.T01.LshhOk=TRUE 2  after 0.0 s
+ok    until G.T01.LshhOk=TRUE 2  after 0.1 s
 ok    click 1211 721
 ok    until G.P01.Tripped=FALSE 2  after 0.1 s
 ok    click 108 821

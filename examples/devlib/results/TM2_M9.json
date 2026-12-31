@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 07:36",
- "library": "DevLib, 2.0.0 (Examples)",
- "sources": "9b9857832f",
- "lib_sources_sha256": "d2a6fa5c9d7ac336",
+ "date": "2026-12-31 12:44",
+ "library": "DevLib, 2.0.1 (Examples)",
+ "sources": "0a45a0ea88",
+ "lib_sources_sha256": "cab9be7e869d1d3e",
  "stimulus": "starts in Sim and the start limit; Sim off while running",
  "samples": [],
  "checks": [
@@ -55,7 +55,7 @@
    "ok": true,
    "seen": {
     "Out": true,
-    "aAge[1]": 0.2,
+    "aAge[1]": 0.30100000000000005,
     "aAge[2]": 1000000000.0
    }
   },

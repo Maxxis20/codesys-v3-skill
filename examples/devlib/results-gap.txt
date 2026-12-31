@@ -1,15 +1,15 @@
-2026-12-31 07:03, DevLib, 2.0.0 (Examples), soft PLC Control Win V3 x64: NaN into the inputs, wrong numbers and states into the outputs of B. The first attempt on this version
-   P: 5200 writes, the calls fill 10.5 of 10 ms; calls gone wrong: none; by pin {}
+2026-12-31 11:02, DevLib, 2.0.1 (Examples), soft PLC Control Win V3 x64: NaN into the inputs, wrong numbers and states into the outputs of B. The first attempt on this version
+   P: 5824 writes, the calls fill 10.7 of 10 ms; calls gone wrong: none; by pin {}
    the output stood at 40, no error; now 40.0
-test_1_controller                       47.0 s  PASS
-   A: 5120 writes, the calls fill 10.7 of 10 ms; calls gone wrong: none; by pin {}
-test_2_measurement                      46.8 s  PASS
-   B: 6160 writes, the calls fill 10.2 of 10 ms; calls gone wrong: none; by pin {}
-test_3_high_high                        46.8 s  PASS
-   M: 5904 writes, the calls fill 10.2 of 10 ms; calls gone wrong: none; by pin {}
-test_4_motor                            47.0 s  PASS
-   V: 6024 writes, the calls fill 10.6 of 10 ms; calls gone wrong: none; by pin {}
-test_5_valve                            46.1 s  PASS
-   K, W: 2672 presses of a button, lost: 0 ; the calls fill 7.0 of 10 ms
-test_6_buttons                          46.8 s  PASS
+test_1_controller                       46.8 s  PASS
+   A: 5952 writes, the calls fill 10.3 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      47.0 s  PASS
+   B: 7216 writes, the calls fill 11.0 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.9 s  PASS
+   M: 7032 writes, the calls fill 10.7 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.8 s  PASS
+   V: 6928 writes, the calls fill 11.1 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            46.2 s  PASS
+   K, W: 3644 presses of a button, lost: 0 ; the calls fill 6.8 of 10 ms
+test_6_buttons                          46.7 s  PASS
 6 of 6 passed

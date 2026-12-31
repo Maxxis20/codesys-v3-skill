@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 07:50",
- "library": "DevLib, 2.0.0 (Examples)",
+ "date": "2026-12-31 11:13",
+ "library": "DevLib, 2.0.1 (Examples)",
  "sources": "7ab8e9d9b4",
  "stimulus": "inputs of the library blocks that the station does not use, written once and left so: simulation, local mode, interlocks, a set value from outside",
  "checks": [

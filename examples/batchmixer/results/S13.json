@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 08:53",
- "library": "DevLib, 2.0.0 (Examples)",
+ "date": "2026-12-31 12:10",
+ "library": "DevLib, 2.0.1 (Examples)",
  "sources": "a34baff7f7",
  "test": "S13",
  "what": "the fine valve of A hangs open for 3 to 8 s at the end of a dose of 300 kg, then shuts: the weight is taken when it has come to rest, what is booked is in the vessel",

@@ -266,6 +266,26 @@ pRes := ADR(F_Read);
 pRes^ := d;
 END_FUNCTION
 
+// Writes a new value into a pin that clients write too: only when it differs from what was read there, and only while the pin still holds that. A write
+// of a client that came meanwhile stays. TRUE = written. The bits are compared: what was read may be no number
+FUNCTION F_Put : BOOL
+VAR_INPUT
+    pPin : POINTER TO DWORD;
+    Seen : REAL; // read from the pin before Now was worked out
+    Now : REAL;
+END_VAR
+VAR
+    pSeen : POINTER TO DWORD;
+    pNow : POINTER TO DWORD;
+END_VAR
+pSeen := ADR(Seen);
+pNow := ADR(Now);
+F_Put := pNow^ <> pSeen^ AND_THEN pPin^ = pSeen^;
+IF F_Put THEN
+    pPin^ := pNow^;
+END_IF
+END_FUNCTION
+
 // One parameter: itself, else its last good number, else its default
 FUNCTION F_ParNum : REAL
 VAR_INPUT

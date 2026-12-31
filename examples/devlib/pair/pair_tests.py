@@ -1,6 +1,6 @@
-"""pair_tests.py : 1.0.13 beside 2.0.0 in one task of the PLC (pair.sh runs it).
+"""pair_tests.py : 1.0.13 beside the library in use (2.0.1) in one task of the PLC (pair.sh runs it). The numbers for it below were written for 2.0.0; 2.0.1 differs only after a write into its memory, which no row makes, and for a measured value more than 100 spans from PvLo, which no row has.
 test_rows: what else counts time (motor, valve, alarms, deviation, ramp, Sim, ParLim), in tasks of 0.1 to 45 s, with calls missing. Expected numbers written down before the first run, by reading.
-test_play: every call of the offline port (port.py) again in the PLC, output against output, for 1.0.13, 2.0.0 and the plain law. A loop runs in the port, the PLC gets its measured values and its steps.
+test_play: every call of the offline port (port.py) again in the PLC, output against output, for 1.0.13 (POld), the library in use (PNew) and the plain law (PPl). A loop runs in the port, the PLC gets its measured values and its steps.
 python3 pair_tests.py : how many rows, without a PLC"""
 import sys
 import time
@@ -14,11 +14,11 @@ START = ("first", "restart into a fault", "fault held", "fault safe", "fault in 
 CHAINS = ((None, 0.0), (0.0, 0.0), (2.0, 0.0))          # FiltT (None: LibPid alone), StartT
 WIRED = ((0.0, 5.0), (2.0, 5.0))
 P = {"P1": (100, 2), "P2": (1000, 2), "P3": (1000, 3), "P4": (2000, 0)}
-#  name, kase, {pattern: (1.0.13, 2.0.0)}: true seconds
+#  name, kase, {pattern: (1.0.13, library in use)}: true seconds
 D = (("D1 motor, no feedback, 5 s", 1, (7, 5), (8, 8), (10, 6)), ("D2 motor does not stop, 5 s", 2, (7, 5), (8, 8), (10, 6)), ("D3 feedback lost, 1 s", 3, (3, 3), (4, 4), (2, 2)), ("D4 feedback of a start stands, 0.3 s", 4, (3, 3), (4, 4), (2, 2)),
      ("D5 valve, travel, 15 s", 5, (17, 15), (18, 18), (30, 16)), ("D6 end position left, 2 s", 6, (4, 3), (5, 5), (4, 2)), ("D7 both limits, 1 s", 7, (3, 3), (4, 4), (2, 2)), ("D8 end position stands, 0.3 s", 8, (3, 3), (4, 4), (2, 2)),
      ("D9 HH, 2 s", 9, (4, 3), (5, 5), (4, 2)), ("D10 H, 5 s", 10, (7, 5), (8, 8), (10, 6)), ("D11 Bad comes, 0.5 s", 11, (3, 3), (4, 4), (2, 2)), ("D11 Bad goes, 0.5 s and one call", 12, (4, 4), (5, 5), (4, 4)), ("D12 deviation, 60 s", 13, (62, 60), (63, 63), (120, 60)))
-# name, inputs, what is read, 1.0.13, 2.0.0
+# name, inputs, what is read, 1.0.13, library in use
 T = [("T1 end position left, away in the call behind 2 missing ones", dict(Kase=14, Task=1000, Miss=2), ("THit",), (5,), (6,)), ("T2 run time of 50 calls of 2 s", dict(Kase=16, Task=2000), ("R1",), (50,), (100,)), ("T3 start limit, 60 s", dict(Kase=17, Task=2000), ("THit",), (120,), (60,)),
      *((f"T4 feedback {n} calls of 2 s behind the stop, counted", dict(Kase=18, Task=2000, Par2=n), ("R1",), (a,), (b,)) for n, a, b in ((5, 1, 1), (6, 1, 0), (10, 1, 0), (11, 0, 0))),
      ("T5 motor in Sim", dict(Kase=19, Task=2000), ("THit",), (2,), (2,)), ("T5 valve in Sim", dict(Kase=20, Task=2000), ("THit",), (10,), (6,)), ("T6 FiltT 10 s: calls to 63.2 %", dict(Kase=21, Task=2000), ("R1",), (10,), (5,)), ("T7 StartT 5 s behind a fault", dict(Kase=22, Task=2000, Par=5.0), ("THit",), (10,), (6,)),
@@ -67,7 +67,7 @@ def tape(run):
 
 
 def plays():
-    """name, front, settings of 1.0.13, settings of 2.0.0, run(o)"""
+    """name, front, settings of 1.0.13, settings of the library in use, run(o)"""
     R = []; UP = 30.0
     def add(name, run, tf, st, kp, ti, td, act, conv=None, plain=True): R.append((name, tf, st, kp, ti, td, act, conv, run, plain))
     kinds = (("nothing wrong", {}), ("one wrong from call 0", {0: UP}), ("two from call 0", {0: -UP, 1: -UP}), ("two from call 1", {1: UP, 2: UP}))
@@ -92,7 +92,7 @@ def plays():
         for td in 0.0, 10.0:
             for tf in None, 2.0:
                 add(f"slow task {T_:g} s, Td {td:g}, {'alone' if tf is None else 'FiltT 2'}, the same numbers", lambda o, a=(T_, td, tf): loops.steady(o, *a, 2.0, 60.0), tf, 0.0, 2.0, 60.0, td, 0)
-                add(f"CONVERSION {T_:g} s, Td {td:g}, {'alone' if tf is None else 'FiltT 2'}: 2.0.0 with every time x T", lambda o, a=(T_, td, tf): loops.steady(o, a[0], a[1] * (a[0] if o == NEW else 1), a[2] and a[2] * (a[0] if o == NEW else 1), 2.0, 60.0 * (a[0] if o == NEW else 1)), tf, 0.0, 2.0, 60.0, td, 0, conv=T_, plain=False)
+                add(f"CONVERSION {T_:g} s, Td {td:g}, {'alone' if tf is None else 'FiltT 2'}: the library in use with every time x T", lambda o, a=(T_, td, tf): loops.steady(o, a[0], a[1] * (a[0] if o == NEW else 1), a[2] and a[2] * (a[0] if o == NEW else 1), 2.0, 60.0 * (a[0] if o == NEW else 1)), tf, 0.0, 2.0, 60.0, td, 0, conv=T_, plain=False)
     return R
 
 
