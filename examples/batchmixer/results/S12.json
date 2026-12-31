@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 05:17",
- "library": "DevLib, 1.0.13 (Examples)",
+ "date": "2026-12-31 08:53",
+ "library": "DevLib, 2.0.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "S12",
  "what": "TEMP: what a hold with the heating off for a minute costs: the agitator's feedback missing for 0.5, 0.9, 1.5 s; one and two readings of 96 degC",

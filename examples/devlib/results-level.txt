@@ -1,0 +1,49 @@
+level.py: by the set value, offline port, window 2000 s from the first good reading on
+
+## Demo tank, Kp 2, Ti 120, fault of 60 s, SafeOut 0, FiltT 2, StartT 0
+
+| calls | first reading | version | peak, % | added up, % s | output beside the plain law that sees nothing wrong, % / s above 1 % |
+|---|---|---|---|---|---|
+| 1 s | +30 % wrong | 1.0.13 | 32.28 | 6706 | +7.3 / 121 |
+| 1 s | +30 % wrong | 2.0.0 | 30.42 | 6248 | +14.2 / 304 |
+| 1 s | +30 % wrong | plain law | 34.43 | 7360 | +0.0 / 0 |
+| 1 s | right | 1.0.13 | 32.20 | 6688 | +7.6 / 122 |
+| 1 s | right | 2.0.0 | 30.30 | 6217 | +14.6 / 312 |
+| 1 s | right | plain law | 34.43 | 7360 | +0.0 / 0 |
+| 0.1 s | +30 % wrong | 1.0.13 | 26.67 | 5264 | +27.7 / 420 |
+| 0.1 s | +30 % wrong | 2.0.0 | 26.33 | 5162 | +29.3 / 428 |
+| 0.1 s | +30 % wrong | plain law | 33.93 | 7250 | +0.0 / 0 |
+| 0.1 s | right | 1.0.13 | 26.67 | 5264 | +27.8 / 420 |
+| 0.1 s | right | 2.0.0 | 26.33 | 5161 | +29.3 / 428 |
+| 0.1 s | right | plain law | 33.93 | 7250 | +0.0 / 0 |
+
+## Nothing wrong: 720 rows, 2.0.0 against 1.0.13
+
+| | worse | better | largest step back | in the row |
+|---|---|---|---|---|
+| peak, % (by more than 0.05) | 0 | 471 | none | - |
+| other side, % (by more than 0.05) | 33 | 1 | +1.16 | 4.87 to 6.03: plant integrating, T 1.0, filt 10.0, out 0, fault 60, load 15.0, wrong {}, kp 2.0, ti 60.0, td 0.0 |
+| added up, % s (by more than 1) | 0 | 618 | none | - |
+
+Peak nearer by more than 0.5 %: 144 rows.
+Of the 33 rows with a worse other side: added up smaller in 32, peak nearer in 32; by process tank 0, self-regulating 1, integrating 32
+
+## One reading 30 % wrong, in call 0, 1 or 2 behind a fault of 60 s: 2592 rows, 2.0.0 against 1.0.13
+
+| | worse | better | largest step back | in the row |
+|---|---|---|---|---|
+| peak, % (by more than 0.05) | 0 | 1559 | none | - |
+| other side, % (by more than 0.05) | 176 | 6 | +1.34 | 5.62 to 6.97: plant integrating, T 1.0, filt 10.0, out 0, fault 60, load 15.0, wrong {1: 30.0}, kp 2.0, ti 60.0, td 0.0 |
+| added up, % s (by more than 1) | 0 | 2138 | none | - |
+
+Peak nearer by more than 0.5 %: 471 rows.
+Of the 176 rows with a worse other side: added up smaller in 170, peak nearer in 168; by process tank 0, self-regulating 8, integrating 168
+
+## LibPid alone, one value 30 % wrong in the first call behind a fault of 30 s: peak of the level, %
+
+| Kp | Ti | Td | 1.0.13 | 2.0.0 | in the row |
+|---|---|---|---|---|---|
+| 2 | 60 | 0 | 0.00 | 20.17 | fault held, integrating, 1 s |
+| 2 | 60 | 10 | 0.00 | 18.61 | fault held, integrating, 0.1 s |
+| 4 | 120 | 0 | 0.00 | 24.75 | fault held, integrating, 1 s |
+| 4 | 120 | 10 | 0.00 | 22.95 | fault held, integrating, 0.1 s |

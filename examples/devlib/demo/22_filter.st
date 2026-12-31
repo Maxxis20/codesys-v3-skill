@@ -589,6 +589,7 @@ VAR_INPUT
     Step : INT := 1000; // ms between two calls
     Jit : INT := 5; // ms, up and down
     TsPin : REAL;
+    Dly : REAL; // s, DevDly of the controller; 0 = one step
 END_VAR
 VAR_OUTPUT
     Busy : BOOL;
@@ -596,6 +597,7 @@ VAR_OUTPUT
     DMin : REAL;
     DMax : REAL;
     nGap : INT; // calls that the block took for the first one behind a pause
+    nPar : INT; // calls with ParLim; the time that it is about, DevDly, is as long as Dly says
 END_VAR
 VAR
     C : LibPid;
@@ -627,6 +629,8 @@ C.OpSp := 50.0;
 C.OutLo := 0.0;
 C.OutHi := 100.0;
 C.Dir := TRUE;
+C.DevDly := SEL(Dly > 0.0, INT_TO_REAL(Step) / 1000.0, Dly);
+nPar := 0;
 DMean := 0.0;
 DMin := 1.0E6;
 DMax := -1.0E6;
@@ -649,6 +653,7 @@ FOR n := 1 TO 100 DO
     END_IF
     C(Pv := rPv, PvBad := FALSE, TrkOn := FALSE, Sim := FALSE, TS := TsPin);
     nGap := nGap + BOOL_TO_INT(pGap^);
+    nPar := nPar + BOOL_TO_INT(C.ParLim);
     IF n = 6 THEN
         rBase := C.Out - C.Err;
     END_IF

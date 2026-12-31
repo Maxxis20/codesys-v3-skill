@@ -1,0 +1,127 @@
+2026-12-31 06:56, DevLib, 2.0.0 (Examples), sources 9b9857832f, soft PLC Control Win V3 x64: the FIRST run of the suite on 2.0.0, 79 of 83. The four failures and what became of each: README, "Expectations changed". The run after it: results.txt
+2026-12-31 06:48, DevLib, 2.0.0 (Examples), sources 9b9857832f, soft PLC Control Win V3 x64
+lane TM1 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TS2 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TS3 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TW1 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TW2 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane TP2 lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+lane PLANT lost its connection, repeat 1. Before the loss: 0 passed, failed: none
+--- TM1
+test_TM1_M1                              9.9 s  PASS
+test_TM1_M2                              3.0 s  PASS
+test_TM1_M3                              3.8 s  PASS
+test_TM1_M6                             11.7 s  PASS
+test_TM1_M7                              6.9 s  PASS
+test_TM1_M8                             17.9 s  PASS
+test_TM1_SIM                             8.6 s  PASS
+test_TM1_A4d                            17.0 s  PASS
+test_TM1_A4c                             7.2 s  PASS
+test_TM1_A4f                             2.9 s  PASS
+10 of 10 passed
+--- TM2
+test_TM2_M4                             26.8 s  PASS
+test_TM2_M9                             12.8 s  PASS
+test_TM2_M10                             7.2 s  PASS
+3 of 3 passed
+--- TM3
+test_TM3_M5                             26.6 s  PASS
+test_TM3_FLK                             9.0 s  PASS
+test_TM3_CNT                            29.3 s  PASS
+3 of 3 passed
+--- TV1
+test_TV1_A4d                            12.0 s  PASS
+test_TV1_A4c                             3.7 s  PASS
+test_TV1_V1                             16.2 s  PASS
+test_TV1_V2                              2.7 s  PASS
+test_TV1_V3                              9.2 s  PASS
+test_TV1_SIM                            11.9 s  PASS
+6 of 6 passed
+--- TA1
+test_TA1_A4d                            24.9 s  PASS
+test_TA1_A4c                            22.1 s  PASS
+test_TA1_A4f                             4.2 s  PASS
+test_TA1_A4h                            15.6 s  PASS
+test_TA1_A1                              5.1 s  PASS
+test_TA1_FMAX                           22.4 s  PASS
+test_TA1_A2                              8.5 s  PASS
+test_TA1_A3                              6.9 s  PASS
+test_TA1_A4                              8.7 s  PASS
+test_TA1_A5                              8.5 s  PASS
+test_TA1_A4e                             3.2 s  PASS
+11 of 11 passed
+--- TP1
+test_TP1_A4d                            23.5 s  ERROR AssertionError: {"check": "24 numbers in the memory, four values each: Out, Sp, Err, PvUsed, rXOld, rLast, rLast2, rLast3, rOut1, rOut2, rPv1, rPv2, rSimX, rI, rI2, rI3, rI4, rD, rSp, rNew1, rNew2, fbDev.ET, aGood[1], aGood[16]", "ok": false, "wrong": [["rNew1", "nan", "1.0000000150474662e+30", "40.0"], ["rNew1", "inf", "1.0000000150474662e+30", "40.0"], ["rNew1", "-inf", "1.0000000150474662e+30", "40.0"], ["rNew1", "3e+38", "1.0000000150474662e+30", "40.0"], ["rNew2", "nan", "1.0000000150474662e+30", "40.0"], ["rNew2", "inf", "1.0000000150474662e+30", "40.0"], ["rNew2", "-inf", "1.0000000150474662e+30", "40.0"], ["rNew2", "3e+38", "1.0000000150474662e+30", "40.0"]]}
+test_TP1_A4c                            20.6 s  PASS
+test_TP1_A4e                             6.8 s  PASS
+test_TP1_A4h                            44.1 s  PASS
+test_TP1_A4i                            14.2 s  PASS
+test_TP1_A4j                             7.9 s  PASS
+test_TP1_P2                              3.6 s  PASS
+test_TP1_PC                              6.8 s  PASS
+test_TP1_P5                              5.2 s  PASS
+test_TP1_SIM                            51.6 s  PASS
+9 of 10 passed
+--- TS1
+test_TS1_A4k                            25.9 s  PASS
+test_TS1_A4l                            25.4 s  PASS
+test_TS1_A4m                            25.1 s  PASS
+test_TS1_A4n                            25.3 s  PASS
+4 of 4 passed
+--- TS2
+test_TS2_A4t                            32.5 s  PASS
+test_TS2_A4u                            14.0 s  ERROR AssertionError: {"check": "limit: wild in the last call before the fault and in the first one behind it: the block begins at once on it", "ok": false, "seen": {"LibUp": 55.0, "LibDn": -45.0, "RestUp": 55.0, "RestDn": -45.0, "LibSecs": 4929.0, "LibKUp": 3.478, "LibKDn": -0.776, "PlUp": 55.0, "PlDn": -45.0, "PlSecs": 4817.0, "PlKUp": 2.562, "PlKDn": -1.34, "LibStep": 55.0, "nWrong": 2, "nHit": 0}}
+test_TS2_A4v                            10.6 s  PASS
+2 of 3 passed
+--- TS3
+test_TS3_A4w                           136.7 s  PASS
+1 of 1 passed
+--- TS4
+test_TS4_A4x                            41.9 s  PASS
+test_TS4_A4y                            40.7 s  PASS
+test_TS4_A4z                            40.1 s  PASS
+3 of 3 passed
+--- TS5
+test_TS5_FSIDE                          24.3 s  PASS
+test_TS5_FONE                           72.1 s  PASS
+test_TS5_FLIM                           39.8 s  PASS
+test_TS5_FST0                           43.9 s  ERROR AssertionError: {"check": "after a fault, output held, FiltT 0, +30 % for 2 s, calls of 1 s", "ok": false, "limit": {"Sd": 2.5}, "seen": {"Up": 5.493, "Dn": -60.0, "Secs": 504.0, "PlUp": 0.0, "PlDn": 0.0, "PlSecs": 0.0, "SdUp": 5.493, "SdDn": -60.0, "SdSecs": 504.0, "PvUp": 15.827, "PvDn": -0.265, "OutOld": 70.711, "nWrong": 2, "nHit": 0, "nSlow": 3998}}; {"check": "after a fault, SafeOut 0, FiltT 0, -30 % for 2 s, calls of 1 s", "ok": false, "limit": {"Sd": 2.5}, "seen": {"Up": 60.0, "Dn": -5.414, "Secs": 492.0, "PlUp": 0.084, "PlDn": -0.396, "PlSecs": 0.0, "SdUp": 60.003, "SdDn": -5.401, "SdSecs": 497.0, "PvUp": 0.251, "PvDn": -16.867, "OutOld": 0.0, "nWrong": 2, "nHit": 0, "nSlow": 3998}}
+test_TS5_FST5                           42.3 s  PASS
+test_TS5_FBAD                            3.5 s  ERROR AssertionError: {"check": "after a fault, the level moved by +0 %: -2.0 % of output", "ok": false, "limit": {"band": -2.0}, "seen": {"Up": 0.0, "Dn": 0.0, "Secs": 0.0, "PlUp": 1.186, "PlDn": -0.316, "PlSecs": 8.0, "SdUp": 0.316, "SdDn": -1.186, "SdSecs": 8.0, "PvUp": 0.215, "PvDn": -0.099, "OutOld": 0.0, "nWrong": 0, "nHit": 0, "nSlow": 3998}}; {"check": "after a fault, the level moved by +5 %: -2.1 % of output", "ok": false, "limit": {"band": -2.1}, "seen": {"Up": 0.0, "Dn": 0.0, "Secs": 0.0, "PlUp": 1.27, "PlDn": -0.335, "PlSecs": 10.0, "SdUp": 0.335, "SdDn": -1.27, "SdSecs": 10.0, "PvUp": 0.228, "PvDn": -0.104, "OutOld": 0.0, "nWrong": 0, "nHit": 0, "nSlow": 3998}}; {"check": "after a fault, the level moved by +20 %: -2.3 % of output", "ok": false, "limit": {"band": -2.3}, "seen": {"Up": 0.0, "Dn": 0.0, "Secs": 0.0, "PlUp": 1.52, "PlDn": -0.211, "PlSecs": 15.0, "SdUp": 0.211, "SdDn": -1.52, "SdSecs": 15.0, "PvUp": 0.215, "PvDn": -0.07, "OutOld": 0.0, "nWrong": 0, "nHit": 0, "nSlow": 3998}}; {"check": "after a fault, the level moved by -20 %: -1.7 % of output", "ok": false, "limit": {"band": -1.7}, "seen": {"Up": 0.0, "Dn": 0.0, "Secs": 0.0, "PlUp": 0.853, "PlDn": -0.245, "PlSecs": 0.0, "SdUp": 0.245, "SdDn": -0.853, "SdSecs": 0.0, "PvUp": 0.166, "PvDn": -0.08, "OutOld": 0.0, "nWrong": 0, "nHit": 0, "nSlow": 3998}}
+test_TS5_FSTX                           37.5 s  PASS
+test_TS5_FLEFT                          43.1 s  PASS
+test_TS5_FPEAK                           6.6 s  PASS
+7 of 9 passed
+--- TS6
+test_TS6_CHAT                            6.5 s  PASS
+test_TS6_SEEN                            1.9 s  PASS
+2 of 2 passed
+--- TS7
+test_TS7_SLOW                            3.3 s  PASS
+test_TS7_MISS                           16.7 s  PASS
+2 of 2 passed
+--- TW1
+test_TW1_A4o                            68.6 s  PASS
+test_TW1_A4p                            41.4 s  PASS
+test_TW1_A4q                            13.7 s  PASS
+test_TW1_A4r                            41.0 s  PASS
+4 of 4 passed
+--- TW2
+test_TW2_A4s                             9.7 s  PASS
+1 of 1 passed
+--- TP2
+test_TP2_TRK                            28.3 s  PASS
+test_TP2_P3                             31.2 s  PASS
+test_TP2_P6                              2.2 s  PASS
+test_TP2_P4                             19.6 s  PASS
+4 of 4 passed
+--- PLANT
+test_PLANT_A4g                           3.0 s  PASS
+test_PLANT_D1                           36.5 s  PASS
+test_PLANT_D2                            6.2 s  PASS
+test_PLANT_D3                            3.6 s  PASS
+test_PLANT_D4                           20.3 s  PASS
+test_PLANT_D5                            3.8 s  PASS
+test_PLANT_P02                           3.1 s  PASS
+7 of 7 passed
+79 tests passed, 0 failed before a lost connection, 0 known faults, 17 lanes, exit code 1

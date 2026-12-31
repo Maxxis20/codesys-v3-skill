@@ -12,7 +12,7 @@ VAR_INPUT
     TsPin : REAL; // the pin TS
     Every : INT := 1; // called in each n-th cycle, the twin too
     Tail : INT := 300; // cycles behind the release
-    Spoil : INT; // one write into the memory of the pause just before the release: 1 Gap TRUE, 2 Gap FALSE, 3 and 4 one copy of 'it waited' TRUE, 5 both, 6 the step before 1 ms, 7 the step before 1 h, 8 the time of the last call = now, 9 and 10 one copy of 'Sim in the last call' = the new state, 11 and 12 one copy of 'calls were missing before' TRUE; 13 and 14 the same of the LibAnalog (kase 4)
+    Spoil : INT; // one write into the memory of the pause just before the release: 1 Gap TRUE, 2 Gap FALSE, 3 and 4 one copy of 'it waited' TRUE, 5 both, 6 the step before 1 ms, 7 the step before 1 h, 8 the time of the last call = now, 9 and 10 one copy of 'Sim in the last call' = the new state, 11 and 12 one copy of 'calls were missing before' TRUE; 13 and 14 the same of the LibAnalog (kase 4). Before the second call behind the pause: 15 and 16 one copy of 'begin at once' TRUE, 17 and 18 0 and 30000 into the number of values still to come, 19 and 20 90 into the two values kept for the D part, 21 no number into the first
 END_VAR
 VAR_OUTPUT
     Busy : BOOL;
@@ -56,6 +56,8 @@ VAR_TEMP
     pFlag : POINTER TO BOOL;
     pTime : POINTER TO TIME;
     pCyc : POINTER TO CycleImage;
+    pInt : POINTER TO INT;
+    pBits : POINTER TO DWORD;
 END_VAR
 VAR CONSTANT
     START : INT := 40;
@@ -170,6 +172,21 @@ IF n MOD MAX(Every, 1) = 0 THEN
             END_IF
         END_IF
         // NEW-1.0.11 end
+        // NEW-2.0.0 begin: these memories are not in an older library
+        IF n = START + Pause + 2 AND Spoil >= 15 THEN
+            nHit := nHit + 1;
+            IF Spoil <= 16 THEN
+                pFlag := SEL(Spoil = 15, ADR(Lib.xSoon2), ADR(Lib.xSoon));
+                pFlag^ := TRUE;
+            ELSIF Spoil <= 18 THEN
+                pInt := ADR(Lib.nNew);
+                pInt^ := SEL(Spoil = 17, 30000, 0);
+            ELSE
+                pBits := SEL(Spoil = 20, ADR(Lib.rNew1), ADR(Lib.rNew2));
+                pBits^ := SEL(Spoil = 21, DWORD#16#42B40000, DWORD#16#7FC00000); // 90, or no number
+            END_IF
+        END_IF
+        // NEW-2.0.0 end
         PauseCall(C := Lib, rPv := LREAL_TO_REAL(rL), xAway := xAway, xTrk := Kase = 2 AND n > 20, xCool := Cool, rTd := Td, rTs := TsPin, xSim := (Kase = 5 AND n > START AND NOT xSw) OR (Kase = 6 AND xSw));
         Plain(Pv := LREAL_TO_REAL(rP), Sp := 50.0, Bad := FALSE, Auto := NOT xAway, OutMan := 50.0, Hold := TRUE, Safe := 0.0, Cool := Cool, Kp := 4.0, Ti := 120.0, Td := Td, Ts_ := 0.1 * INT_TO_REAL(MAX(Every, 1)));
         IF xRel THEN

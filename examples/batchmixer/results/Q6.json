@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 04:53",
- "library": "DevLib, 1.0.13 (Examples)",
+ "date": "2026-12-31 08:29",
+ "library": "DevLib, 2.0.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "Q6",
  "what": "CIP: return blocked at the end of the final rinse; a step that ran into its limit starts again",

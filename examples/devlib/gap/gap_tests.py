@@ -87,6 +87,6 @@ def test_6_buttons(p):
             if p.get("G." + seen) != want:
                 lost[pin] = lost.get(pin, 0) + 1
                 press(p, "G." + pin, "G." + seen, want)
-    print(f"   K, W: {n} presses of a button, lost: {sum(lost.values())} {lost or ''}; the calls fill {p.get("G.tUsed"):.1f} of 10 ms")
+    print(f"   K, W: {n} presses of a button, lost: {sum(lost.values())} {lost or ''}; the calls fill {p.get('G.tUsed'):.1f} of 10 ms")
     assert n > 200, n
     assert not lost, lost

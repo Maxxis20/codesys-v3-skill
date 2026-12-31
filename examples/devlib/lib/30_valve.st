@@ -77,6 +77,7 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     tTS : REAL;
     tTravTime : REAL;
     tCyc : LREAL; // seconds of this call
+    tLeast : LREAL; // what a time must have, for ParLim only
     tIlk1 : BOOL;
     tIlk2 : BOOL;
     tIlk3 : BOOL;
@@ -119,6 +120,7 @@ xRepl := NOT LibTake(ADR(TS), ADR(aGood[1]), ADR(tTS), 0.0, FALSE) OR xRepl;
 xRepl := NOT LibTake(ADR(TravTime), ADR(aGood[2]), ADR(tTravTime), 15.0, TRUE) OR xRepl;
 fbTs(OVR := tTS);
 tCyc := LibSecs(fbTs.TS);
+tLeast := LibSecs(fbTs.Least);
 tBtn := OpOpen; // cleared only when it was seen: a press that comes just after this look is still there in the next call
 IF tBtn THEN
     OpOpen := FALSE;
@@ -145,7 +147,7 @@ IF xRst OR fbAck.Q THEN
     tUnack := FALSE;
     xRepl := FALSE;
 END_IF
-tParLim := xRepl OR (tTS <> 0.0 AND tTS < 0.001) OR tTS > 1.0 OR fbTs.Slow OR tTravTime < tCyc;
+tParLim := xRepl OR (tTS <> 0.0 AND tTS < 0.001) OR tTS > 1.0 OR fbTs.Slow OR tTravTime < tLeast;
 IF tOpMode < 1 OR tOpMode > 2 THEN
     tOpMode := 2;
     OpMode := 2;

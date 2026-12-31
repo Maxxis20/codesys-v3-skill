@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 02:12",
- "library": "DevLib, 1.0.13 (Examples)",
+ "date": "2026-12-31 08:02",
+ "library": "DevLib, 2.0.0 (Examples)",
  "sources": "54398c530c",
  "test": "X6",
  "what": "a loop that never becomes steady; no room for the relay after settling",

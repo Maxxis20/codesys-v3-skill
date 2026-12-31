@@ -1,0 +1,251 @@
+{
+ "date": "2026-12-31 07:36",
+ "library": "DevLib, 2.0.0 (Examples)",
+ "sources": "9b9857832f",
+ "lib_sources_sha256": "d2a6fa5c9d7ac336",
+ "stimulus": "what covers a reading 30 % wrong for 2 s after a fault in calls of 1 s, the price of 2.0.0: StartT 5 s with its wire up to 4 s; FiltT 2 and 5 s do not, nor does StartT when the reading is wrong for as long as it. Covered: the offline model plus 1; not covered: the number of the model, plus or minus 0.3. Written before the first run",
+ "samples": [],
+ "checks": [
+  {
+   "check": "StartT 0, FiltT 2, output held, +30 % for 2 s: NOT covered",
+   "ok": true,
+   "limit": {
+    "band": -35.4
+   },
+   "seen": {
+    "Up": 3.44,
+    "Dn": -35.449,
+    "Secs": 451.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "SdUp": 3.44,
+    "SdDn": -35.449,
+    "SdSecs": 451.0,
+    "PvUp": 9.808,
+    "PvDn": -0.167,
+    "OutOld": 70.711,
+    "nWrong": 2,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "StartT 0, FiltT 2, SafeOut 0, -30 % for 2 s: NOT covered",
+   "ok": true,
+   "limit": {
+    "band": 50.2
+   },
+   "seen": {
+    "Up": 35.555,
+    "Dn": -3.436,
+    "Secs": 437.0,
+    "PlUp": 1.466,
+    "PlDn": -14.625,
+    "PlSecs": 312.0,
+    "SdUp": 50.18,
+    "SdDn": -4.89,
+    "SdSecs": 488.0,
+    "PvUp": 0.236,
+    "PvDn": -15.35,
+    "OutOld": 0.0,
+    "nWrong": 2,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "StartT 0, FiltT 5, output held, +30 % for 2 s: NOT covered",
+   "ok": true,
+   "limit": {
+    "band": -16.9
+   },
+   "seen": {
+    "Up": 1.81,
+    "Dn": -16.907,
+    "Secs": 354.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "SdUp": 1.81,
+    "SdDn": -16.907,
+    "SdSecs": 354.0,
+    "PvUp": 5.007,
+    "PvDn": -0.088,
+    "OutOld": 70.711,
+    "nWrong": 2,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "StartT 0, FiltT 5, SafeOut 0, -30 % for 2 s: NOT covered",
+   "ok": true,
+   "limit": {
+    "band": 39.6
+   },
+   "seen": {
+    "Up": 16.536,
+    "Dn": -1.828,
+    "Secs": 335.0,
+    "PlUp": 2.569,
+    "PlDn": -23.09,
+    "PlSecs": 431.0,
+    "SdUp": 39.627,
+    "SdDn": -4.362,
+    "SdSecs": 485.0,
+    "PvUp": 0.232,
+    "PvDn": -13.967,
+    "OutOld": 0.0,
+    "nWrong": 2,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "StartT 5, wired, FiltT 0, output held, +30 % for 2 s: covered",
+   "ok": true,
+   "limit": {
+    "Sd": 1.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": 0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.0,
+    "OutOld": 70.711,
+    "nWrong": 2,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "StartT 5, wired, FiltT 0, SafeOut 0, -30 % for 2 s: covered",
+   "ok": true,
+   "limit": {
+    "Sd": 4.5
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 3.549,
+    "PlDn": -0.456,
+    "PlSecs": 55.0,
+    "SdUp": 0.456,
+    "SdDn": -3.549,
+    "SdSecs": 55.0,
+    "PvUp": 0.871,
+    "PvDn": -0.023,
+    "OutOld": 0.0,
+    "nWrong": 2,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "StartT 5, wired, FiltT 0, output held, +30 % for 4 s: covered",
+   "ok": true,
+   "limit": {
+    "Sd": 1.0
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "SdUp": 0.0,
+    "SdDn": 0.0,
+    "SdSecs": 0.0,
+    "PvUp": 0.0,
+    "PvDn": -0.0,
+    "OutOld": 70.711,
+    "nWrong": 4,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "StartT 5, wired, FiltT 0, SafeOut 0, -30 % for 4 s: covered",
+   "ok": true,
+   "limit": {
+    "Sd": 4.5
+   },
+   "seen": {
+    "Up": 0.0,
+    "Dn": 0.0,
+    "Secs": 0.0,
+    "PlUp": 3.549,
+    "PlDn": -0.456,
+    "PlSecs": 55.0,
+    "SdUp": 0.456,
+    "SdDn": -3.549,
+    "SdSecs": 55.0,
+    "PvUp": 0.871,
+    "PvDn": -0.023,
+    "OutOld": 0.0,
+    "nWrong": 4,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "StartT 5, wired, FiltT 0, output held, +30 % for 5 s: NOT covered",
+   "ok": true,
+   "limit": {
+    "band": -60.0
+   },
+   "seen": {
+    "Up": 5.493,
+    "Dn": -60.0,
+    "Secs": 504.0,
+    "PlUp": 0.0,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "SdUp": 5.493,
+    "SdDn": -60.0,
+    "SdSecs": 504.0,
+    "PvUp": 15.827,
+    "PvDn": -0.265,
+    "OutOld": 70.711,
+    "nWrong": 5,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  },
+  {
+   "check": "StartT 5, wired, FiltT 0, SafeOut 0, -30 % for 5 s: NOT covered",
+   "ok": true,
+   "limit": {
+    "band": 56.6
+   },
+   "seen": {
+    "Up": 60.0,
+    "Dn": -5.406,
+    "Secs": 491.0,
+    "PlUp": 3.549,
+    "PlDn": -0.456,
+    "PlSecs": 55.0,
+    "SdUp": 56.554,
+    "SdDn": -5.061,
+    "SdSecs": 494.0,
+    "PvUp": 0.236,
+    "PvDn": -15.875,
+    "OutOld": 0.0,
+    "nWrong": 5,
+    "nHit": 0,
+    "nSlow": 3998
+   }
+  }
+ ],
+ "verdict": "pass"
+}

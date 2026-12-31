@@ -1,8 +1,8 @@
-2026-12-31 02:13, DevLib, 1.0.13 (Examples), sources 54398c530c, soft PLC Control Win V3 x64
+2026-12-31 08:02, DevLib, 2.0.0 (Examples), sources 54398c530c, soft PLC Control Win V3 x64
 --- dark
 ok    colour 10 850 12181F
 ok    click 1010 28
-ok    until G.Warp=10 3  after 0.1 s
+ok    until G.Warp=10 3  after 0.0 s
 ok    click 952 158
 ok    wait 2
 ok    click 142 370
@@ -12,20 +12,20 @@ ok    shot img/dark-question.png
 ok    click 693 445
 ok    until G.H[2].Ask=FALSE 3  after 0.0 s
 ok    click 142 370
-ok    until G.H[2].Ask=TRUE 3  after 0.1 s
+ok    until G.H[2].Ask=TRUE 3  after 0.0 s
 ok    click 142 370
 ok    wait 0.5
 ok    until G.H[2].Ask=TRUE 3  after 0.0 s
 ok    until G.H[2].nStep=0 3  after 0.0 s
 ok    click 594 445
-ok    until G.H[2].nStep=3 15  after 3.1 s
+ok    until G.H[2].nStep=3 15  after 3.0 s
 ok    until G.H[2].Cycle>1 15  after 5.5 s
 ok    shot img/dark-relay.png
 ok    click 1479 77
 ok    wait 1
 ok    shot img/dark-plant-marker.png
 ok    click 952 158
-ok    until G.H[2].nStep=4 30  after 2.4 s
+ok    until G.H[2].nStep=4 30  after 2.2 s
 ok    wait 1
 ok    shot img/dark-result.png
 ok    click 309 588
@@ -33,7 +33,7 @@ ok    until G.H[2].Rule=2 3  after 0.0 s
 ok    click 433 588
 ok    until G.H[2].Rule=3 3  after 0.0 s
 ok    click 185 588
-ok    until G.H[2].Rule=1 3  after 0.1 s
+ok    until G.H[2].Rule=1 3  after 0.0 s
 ok    click 688 663
 ok    until G.Pid[2].Kp<1 3  after 0.1 s
 ok    until G.H[2].sBy=bench 3  after 0.0 s
@@ -73,7 +73,7 @@ ok    wait 1.5
 ok    until G.H[2].nStep=9 3  after 0.0 s
 ok    shot img/dark-abort.png
 ok    click 142 370
-ok    until G.H[2].nStep=0 3  after 0.0 s
+ok    until G.H[2].nStep=0 3  after 0.1 s
 ok    click 1479 77
 ok    wait 1
 ok    click 424 510
@@ -110,7 +110,7 @@ ok    click 1479 77
 ok    wait 1
 ok    shot img/light-plant-marker.png
 ok    click 424 158
-ok    until G.H[1].nStep=4 60  after 8.0 s
+ok    until G.H[1].nStep=4 60  after 7.9 s
 ok    wait 1
 ok    shot img/light-result.png
 ok    click 309 588
@@ -158,7 +158,7 @@ ok    wait 1.5
 ok    until G.H[1].nStep=9 3  after 0.0 s
 ok    shot img/light-abort.png
 ok    click 142 370
-ok    until G.H[1].nStep=0 3  after 0.0 s
+ok    until G.H[1].nStep=0 3  after 0.1 s
 ok    click 1479 77
 ok    wait 1
 ok    click 424 510

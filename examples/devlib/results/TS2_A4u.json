@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 01:31",
- "library": "DevLib, 1.0.13 (Examples)",
- "sources": "72644c48cf",
- "lib_sources_sha256": "8b82bd2d2e939106",
+ "date": "2026-12-31 07:36",
+ "library": "DevLib, 2.0.0 (Examples)",
+ "sources": "9b9857832f",
+ "lib_sources_sha256": "d2a6fa5c9d7ac336",
  "stimulus": "ONE wild value in the last call before a sensor fails: the output that LibPid holds and the value that LibAnalog holds are the middle one of the last three",
  "samples": [],
  "checks": [
@@ -10,9 +10,9 @@
    "check": "clean: wild (+10 K) in the last call before a fault of 5 s, output held",
    "ok": true,
    "seen": {
-    "LibUp": 0.061,
+    "LibUp": 0.062,
     "LibDn": -0.02,
-    "RestUp": 0.061,
+    "RestUp": 0.062,
     "RestDn": -0.02,
     "LibSecs": 0.0,
     "LibKUp": 0.001,
@@ -22,7 +22,7 @@
     "PlSecs": 3041.0,
     "PlKUp": 0.329,
     "PlKDn": -0.996,
-    "LibStep": 0.002,
+    "LibStep": 0.001,
     "nWrong": 1,
     "nHit": 0
    }
@@ -43,7 +43,7 @@
     "PlSecs": 3374.0,
     "PlKUp": 1.217,
     "PlKDn": -0.402,
-    "LibStep": 0.002,
+    "LibStep": 0.001,
     "nWrong": 1,
     "nHit": 0
    }
@@ -133,22 +133,43 @@
    }
   },
   {
-   "check": "clean: wild in the last call before the fault and in the first one behind it",
+   "check": "limit: +10 K in the first call behind the fault: the block begins at once on it",
    "ok": true,
    "seen": {
-    "LibUp": 0.044,
-    "LibDn": -0.014,
-    "RestUp": 0.044,
-    "RestDn": -0.014,
-    "LibSecs": 0.0,
-    "LibKUp": 0.001,
-    "LibKDn": -0.002,
+    "LibUp": 55.0,
+    "LibDn": -45.0,
+    "RestUp": 55.0,
+    "RestDn": -45.0,
+    "LibSecs": 4929.0,
+    "LibKUp": 3.478,
+    "LibKDn": -0.776,
+    "PlUp": 55.0,
+    "PlDn": -45.0,
+    "PlSecs": 4929.0,
+    "PlKUp": 3.478,
+    "PlKDn": -0.776,
+    "LibStep": 55.0,
+    "nWrong": 1,
+    "nHit": 0
+   }
+  },
+  {
+   "check": "as before: the same, and wild in the last call before the fault too: that one adds nothing",
+   "ok": true,
+   "seen": {
+    "LibUp": 55.0,
+    "LibDn": -45.0,
+    "RestUp": 55.0,
+    "RestDn": -45.0,
+    "LibSecs": 4929.0,
+    "LibKUp": 3.478,
+    "LibKDn": -0.776,
     "PlUp": 55.0,
     "PlDn": -45.0,
     "PlSecs": 4817.0,
     "PlKUp": 2.562,
     "PlKDn": -1.34,
-    "LibStep": 0.0,
+    "LibStep": 55.0,
     "nWrong": 2,
     "nHit": 0
    }
@@ -304,19 +325,19 @@
    "check": "limit: wild for 3 s before the fault",
    "ok": true,
    "seen": {
-    "LibUp": 35.319,
+    "LibUp": 35.263,
     "LibDn": -45.0,
-    "RestUp": 35.319,
+    "RestUp": 35.263,
     "RestDn": -45.0,
-    "LibSecs": 3435.0,
-    "LibKUp": 0.609,
-    "LibKDn": -1.847,
+    "LibSecs": 3434.0,
+    "LibKUp": 0.608,
+    "LibKDn": -1.844,
     "PlUp": 35.263,
     "PlDn": -45.0,
     "PlSecs": 3434.0,
     "PlKUp": 0.608,
     "PlKDn": -1.844,
-    "LibStep": 0.159,
+    "LibStep": 0.113,
     "nWrong": 3,
     "nHit": 0
    }

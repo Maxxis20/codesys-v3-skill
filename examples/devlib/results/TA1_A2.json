@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 01:31",
- "library": "DevLib, 1.0.13 (Examples)",
- "sources": "72644c48cf",
- "lib_sources_sha256": "8b82bd2d2e939106",
+ "date": "2026-12-31 07:36",
+ "library": "DevLib, 2.0.0 (Examples)",
+ "sources": "9b9857832f",
+ "lib_sources_sha256": "d2a6fa5c9d7ac336",
  "stimulus": "FiltT 0: 81 for 4 s, 79.5 for 0.4 s, 81, 79.5, 78.9",
  "samples": [],
  "checks": [
@@ -29,7 +29,7 @@
   {
    "check": "H when 81 has been there for 5 s in all: the dip does not start the delay again",
    "ok": true,
-   "after_s": 0.7,
+   "after_s": 1.1,
    "allowed_s": [
     0.6,
     1.6

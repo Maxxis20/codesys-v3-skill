@@ -1,5 +1,6 @@
 // Seconds since the last call. OVR from 0.001 on: the caller says how many seconds passed (a test that runs faster than real time). A smaller one
-// is not taken: it would stop every supervision. 0 in the first call, never more than 1 s.
+// is not taken: it would stop every supervision. 0 in the first call. Measured, it is the true time, also in a task slower than 1 s; a call that comes after more than three steps
+// counts 1 s, and in a slower task one step. The first step that is measured counts 1 s at most, nothing is known about it yet. LibSecs ends it at 30 s.
 FUNCTION_BLOCK INTERNAL LibCycle
 VAR_INPUT
     OVR : REAL;
@@ -7,7 +8,7 @@ END_VAR
 VAR_OUTPUT
     TS : LREAL;
     Slow : BOOL; // the given time is less than half of the real one: every delay runs too slowly
-    Gap : BOOL; // calls are missing before this one: it is late against the block's own cycle, whatever that is. The real time counts, TS ends at 1 s. TRUE in every call of a block whose given time is always too short
+    Gap : BOOL; // calls are missing before this one: it is late against the block's own cycle, whatever that is. TRUE in every call of a block whose given time is always too short
 END_VAR
 VAR
     tNow : TIME;
@@ -17,6 +18,9 @@ VAR
 END_VAR
 VAR // behind the others: a test bench lays an image of the older ones over this block
     tStep2 : TIME; // the second copy: a long time written into one of them hides no pause
+END_VAR
+VAR_OUTPUT
+    Least : LREAL; // for ParLim only: the shorter one of this step and the one before, less 5 %. A time below it is shorter than the task; one late call says nothing about that
 END_VAR
 VAR_TEMP // read once: a client can write the variables above at any moment
     tDiff : TIME;
@@ -47,8 +51,19 @@ IF NOT xInit THEN
     TS := 0.0;
 ELSIF tOvr >= 0.001 THEN
     TS := MIN(REAL_TO_LREAL(tOvr), 1.0);
+ELSIF Gap THEN
+    TS := MIN(tReal, MAX(TIME_TO_LREAL(tUsed) / 1000.0, 1.0));
+ELSIF tUsed > T#0S THEN
+    TS := tReal;
 ELSE
     TS := MIN(tReal, 1.0);
+END_IF
+Least := TS;
+IF tOvr < 0.001 THEN
+    IF tUsed > T#0S THEN
+        Least := MIN(TS, TIME_TO_LREAL(tUsed) / 1000.0);
+    END_IF
+    Least := Least * 0.95;
 END_IF
 tOld := tNow;
 xInit := TRUE;
@@ -247,14 +262,14 @@ pGood^ := dwNow;
 pUse^ := dwNow;
 END_FUNCTION
 
-// The seconds of this call, taken out of LibCycle: 0 when somebody wrote something impossible into it
+// The seconds of this call, taken out of LibCycle: 0 when somebody wrote something impossible into it, 30 at most (beyond it the loop-back of LibPid in Sim would swing)
 FUNCTION INTERNAL LibSecs : LREAL
 VAR_INPUT
     TS : LREAL;
 END_VAR
 LibSecs := 0.0;
 IF LibNumL(ADR(TS)) THEN
-    LibSecs := LIMIT(0.0, TS, 1.0);
+    LibSecs := LIMIT(0.0, TS, 30.0);
 END_IF
 END_FUNCTION
 

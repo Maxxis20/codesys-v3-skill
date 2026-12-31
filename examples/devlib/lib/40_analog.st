@@ -25,7 +25,7 @@ VAR_INPUT RETAIN
     BadLo : REAL := 3.6; // mA, NAMUR NE 43 failure band
     BadHi : REAL := 21.0;
     BadDly : REAL := 0.5; // s, both ways; good again only without a break, and one call later: as late as the middle one of three
-    FiltT : REAL := 2.0; // s, first-order filter; 0 = off
+    FiltT : REAL := 2.0; // s, first-order filter; 0 = off, 60 at most
     StartT : REAL := 0.0; // s after a start and after a fault in which the value is not trusted; 0 = off, 60 at most. Above 0 only with Starting wired to PvStart of the controller
     LimHH : REAL := 90.0;
     LimH : REAL := 80.0;
@@ -115,6 +115,7 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     tRaw : REAL;
     tSimVal : REAL;
     tCyc : LREAL; // seconds of this call
+    tLeast : LREAL; // what a time must have, for ParLim only
     xNum : BOOL; // Raw is a number
     xSimNum : BOOL;
     rH : REAL; // the limits in force
@@ -198,6 +199,7 @@ xRepl := NOT LibTake(ADR(SubstVal), ADR(aGood[17]), ADR(tSubstVal), 0.0, FALSE) 
 xRepl := NOT LibTake(ADR(StartT), ADR(aGood[18]), ADR(tStartT), 0.0, TRUE) OR xRepl;
 fbTs(OVR := tTS);
 tCyc := LibSecs(fbTs.TS);
+tLeast := LibSecs(fbTs.Least);
 tBtn := OpReset; // cleared only when it was seen: a press that comes just after this look is still there in the next call
 IF tBtn THEN
     OpReset := FALSE;
@@ -214,8 +216,9 @@ IF fbRst.Q OR fbAck.Q THEN
 END_IF
 // parameters: limited and shown. HH and LL act as given, H never above HH, L never below LL; a delay below 0 acts as 0
 tParLim := xRepl OR (tTS <> 0.0 AND tTS < 0.001) OR tTS > 1.0 OR fbTs.Slow OR (tSim AND NOT xSimNum) OR NOT (tLimLL <= tLimL AND tLimL <= tLimH AND tLimH <= tLimHH) OR ABS(tRawHi - tRawLo) < 1.0E-6
-    OR ABS(tEuHi - tEuLo) < 1.0E-6 OR tBadLo > tBadHi OR tHyst < 0.0 OR LibShort(tDlyHL, tCyc) OR LibShort(tDlyHHLL, tCyc) OR LibShort(tBadDly, tCyc) OR LibShort(tFiltT, tCyc) OR LibShort(tStartT, tCyc) OR tStartT > 60.0;
+    OR ABS(tEuHi - tEuLo) < 1.0E-6 OR tBadLo > tBadHi OR tHyst < 0.0 OR LibShort(tDlyHL, tLeast) OR LibShort(tDlyHHLL, tLeast) OR LibShort(tBadDly, tLeast) OR LibShort(tFiltT, tLeast) OR LibShort(tStartT, tLeast) OR tStartT > 60.0 OR tFiltT > 60.0;
 tStartT := MIN(tStartT, 60.0); // time in which nobody controls: a wrong number in it, or a client's, must not hold the value for ever
+tFiltT := MIN(tFiltT, 60.0); // the same: 1E9 would freeze the value
 rH := MIN(tLimH, tLimHH);
 rL := MAX(tLimL, tLimLL);
 rHyst := MAX(tHyst, 0.0);

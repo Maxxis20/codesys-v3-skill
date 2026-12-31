@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 01:31",
- "library": "DevLib, 1.0.13 (Examples)",
- "sources": "72644c48cf",
- "lib_sources_sha256": "8b82bd2d2e939106",
+ "date": "2026-12-31 07:36",
+ "library": "DevLib, 2.0.0 (Examples)",
+ "sources": "9b9857832f",
+ "lib_sources_sha256": "d2a6fa5c9d7ac336",
  "stimulus": "1E11 and -1E11, numbers but far outside of what they can be, into each number that the controller remembers; in Auto, with a ramp, held, and in Sim",
  "samples": [],
  "checks": [
@@ -27,7 +27,7 @@
    "check": "and the controller works, direct action",
    "ok": true,
    "seen": {
-    "Out": 60.29999923706055
+    "Out": 60.31683349609375
    }
   },
   {
@@ -51,7 +51,7 @@
    "check": "and the controller works, direct action",
    "ok": true,
    "seen": {
-    "Out": 60.29999923706055
+    "Out": 60.300167083740234
    }
   },
   {
@@ -75,7 +75,7 @@
    "check": "and the controller works, direct action",
    "ok": true,
    "seen": {
-    "Out": 60.300167083740234
+    "Out": 60.31666564941406
    }
   },
   {
@@ -196,7 +196,7 @@
    "check": "and the controller works, direct action",
    "ok": true,
    "seen": {
-    "Out": 60.29999923706055
+    "Out": 60.300167083740234
    }
   },
   {
@@ -244,7 +244,7 @@
    "check": "and the controller works, direct action",
    "ok": true,
    "seen": {
-    "Out": 60.300167083740234
+    "Out": 60.29999923706055
    }
   },
   {
@@ -268,7 +268,7 @@
    "check": "and the controller works, direct action",
    "ok": true,
    "seen": {
-    "Out": 60.29999923706055
+    "Out": 60.300167083740234
    }
   },
   {
@@ -341,7 +341,7 @@
    "check": "-1e+11 into the simulated process: stays inside its span",
    "ok": true,
    "seen": {
-    "PvUsed": 59.99983215332031
+    "PvUsed": 59.99966812133789
    }
   },
   {

@@ -123,6 +123,7 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     tStartWin : REAL;
     tMaintHrs : REAL;
     tCyc : LREAL; // seconds of this call
+    tLeast : LREAL; // what a time must have, for ParLim only
     tSim : BOOL;
     xInh : BOOL;
     nMode : INT;
@@ -185,6 +186,7 @@ xRepl := NOT LibTake(ADR(StartWin), ADR(aGood[4]), ADR(tStartWin), 3600.0, TRUE)
 xRepl := NOT LibTake(ADR(MaintHrs), ADR(aGood[5]), ADR(tMaintHrs), 4000.0, TRUE) OR xRepl;
 fbTs(OVR := tTS);
 tCyc := LibSecs(fbTs.TS);
+tLeast := LibSecs(fbTs.Least);
 tBtn := OpStart; // cleared only when it was seen: a press that comes just after this look is still there in the next call
 IF tBtn THEN
     OpStart := FALSE;
@@ -221,7 +223,7 @@ END_IF
 // parameters: limited and shown
 nMode := MaxStarts;
 nMax := LIMIT(0, nMode, 32);
-tParLim := xRepl OR (tTS <> 0.0 AND tTS < 0.001) OR tTS > 1.0 OR fbTs.Slow OR nMax <> nMode OR tFbTime < tCyc OR tFbLoss < tCyc OR (nMax > 0 AND tStartWin < tCyc) OR tStartWin < 0.0 OR tMaintHrs < 0.0 OR tMaintStarts < 0; // too short a time acts as one cycle
+tParLim := xRepl OR (tTS <> 0.0 AND tTS < 0.001) OR tTS > 1.0 OR fbTs.Slow OR nMax <> nMode OR tFbTime < tLeast OR tFbLoss < tLeast OR (nMax > 0 AND tStartWin < tLeast) OR tStartWin < 0.0 OR tMaintHrs < 0.0 OR tMaintStarts < 0; // too short a time acts as one cycle
 tSim := Sim;
 nMode := OpMode;
 IF nMode < 0 OR nMode > 2 THEN

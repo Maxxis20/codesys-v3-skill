@@ -1,28 +1,28 @@
 {
- "date": "2026-12-31 01:45",
- "library": "DevLib, 1.0.13 (Examples)",
- "sources": "72644c48cf",
- "lib_sources_sha256": "8b82bd2d2e939106",
+ "date": "2026-12-31 07:36",
+ "library": "DevLib, 2.0.0 (Examples)",
+ "sources": "9b9857832f",
+ "lib_sources_sha256": "d2a6fa5c9d7ac336",
  "stimulus": "the price of Bad one call later: nothing wrong, calls of 1 s, SafeOut 0, FiltT 0, beside a loop with the Bad of 1.0.11. The number of the offline model, plus or minus 0.3; fixed before the first run. On 1.0.11 all are 0",
  "samples": [],
  "checks": [
   {
-   "check": "after a fault, the level moved by +0 %: -2.0 % of output",
+   "check": "after a fault, the level moved by +0 %: -1.2 % of output",
    "ok": true,
    "limit": {
-    "band": -2.0
+    "band": -1.2
    },
    "seen": {
     "Up": 0.0,
     "Dn": 0.0,
     "Secs": 0.0,
-    "PlUp": 2.0,
-    "PlDn": -0.318,
+    "PlUp": 1.186,
+    "PlDn": -0.316,
     "PlSecs": 8.0,
-    "SdUp": 0.318,
-    "SdDn": -2.0,
+    "SdUp": 0.316,
+    "SdDn": -1.186,
     "SdSecs": 8.0,
-    "PvUp": 0.216,
+    "PvUp": 0.215,
     "PvDn": -0.099,
     "OutOld": 0.0,
     "nWrong": 0,
@@ -31,22 +31,22 @@
    }
   },
   {
-   "check": "after a fault, the level moved by +5 %: -2.1 % of output",
+   "check": "after a fault, the level moved by +5 %: -1.3 % of output",
    "ok": true,
    "limit": {
-    "band": -2.1
+    "band": -1.3
    },
    "seen": {
     "Up": 0.0,
     "Dn": 0.0,
     "Secs": 0.0,
-    "PlUp": 2.083,
-    "PlDn": -0.337,
+    "PlUp": 1.27,
+    "PlDn": -0.335,
     "PlSecs": 10.0,
-    "SdUp": 0.337,
-    "SdDn": -2.083,
+    "SdUp": 0.335,
+    "SdDn": -1.27,
     "SdSecs": 10.0,
-    "PvUp": 0.229,
+    "PvUp": 0.228,
     "PvDn": -0.104,
     "OutOld": 0.0,
     "nWrong": 0,
@@ -55,23 +55,23 @@
    }
   },
   {
-   "check": "after a fault, the level moved by +20 %: -2.3 % of output",
+   "check": "after a fault, the level moved by +20 %: -1.5 % of output",
    "ok": true,
    "limit": {
-    "band": -2.3
+    "band": -1.5
    },
    "seen": {
     "Up": 0.0,
     "Dn": 0.0,
     "Secs": 0.0,
-    "PlUp": 2.333,
-    "PlDn": -0.21,
-    "PlSecs": 14.0,
-    "SdUp": 0.21,
-    "SdDn": -2.333,
-    "SdSecs": 14.0,
-    "PvUp": 0.193,
-    "PvDn": -0.068,
+    "PlUp": 1.52,
+    "PlDn": -0.211,
+    "PlSecs": 15.0,
+    "SdUp": 0.211,
+    "SdDn": -1.52,
+    "SdSecs": 15.0,
+    "PvUp": 0.215,
+    "PvDn": -0.07,
     "OutOld": 0.0,
     "nWrong": 0,
     "nHit": 0,
@@ -79,23 +79,23 @@
    }
   },
   {
-   "check": "after a fault, the level moved by -20 %: -1.7 % of output",
+   "check": "after a fault, the level moved by -20 %: -0.9 % of output",
    "ok": true,
    "limit": {
-    "band": -1.7
+    "band": -0.9
    },
    "seen": {
     "Up": 0.0,
     "Dn": 0.0,
     "Secs": 0.0,
-    "PlUp": 1.666,
-    "PlDn": -0.246,
-    "PlSecs": 1.0,
-    "SdUp": 0.246,
-    "SdDn": -1.666,
-    "SdSecs": 1.0,
-    "PvUp": 0.167,
-    "PvDn": -0.081,
+    "PlUp": 0.853,
+    "PlDn": -0.245,
+    "PlSecs": 0.0,
+    "SdUp": 0.245,
+    "SdDn": -0.853,
+    "SdSecs": 0.0,
+    "PvUp": 0.166,
+    "PvDn": -0.08,
     "OutOld": 0.0,
     "nWrong": 0,
     "nHit": 0,

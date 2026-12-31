@@ -3,6 +3,8 @@
 // Priority: TrkOn (TrkVal) > Forced (bad PV in Auto or Cas) > Man (OpOut) > Cas (SpExt) > Auto (OpSp).
 // Bumpless: the first cycle in control sets I from the present output; OpOut follows the output whenever Man does not set it; leaving
 // Cas copies Sp to OpSp. Anti-windup: no integration while the output is at a limit and the error pushes on.
+// It begins with the middle one of the last three measured values and waits until it has them: after the first call, a switch of Sim and a pause in the calls. After a fault of the measurement, and when
+// PvStart has ended, it begins at once: with the middle one if there are three, else with the value of that call. What came last counts.
 // PvStart: the measurement is not to be trusted yet (Starting of LibAnalog). A controller that would begin keeps its output until it is over, one that works goes on.
 // RETAIN: operator mode, set value, manual output, parameters. After a restart Auto starts from output 0 or the tracked value.
 FUNCTION_BLOCK LibPid
@@ -70,7 +72,7 @@ VAR
     rLast3 : REAL := -1.0;
     rOut1 : REAL := -1.0; // the outputs of the two calls before it; -1 = not written yet. An output that is held through a bad PV is the middle one of the three: the last value before a sensor fails is often wild
     rOut2 : REAL := -1.0;
-    rPv1 : REAL := 1.0E30; // the PV of the two calls before, 1E30 = there was no good one. PID starts with the middle one of three good values in a row, and waits for them
+    rPv1 : REAL := 1.0E30; // the PV of the two calls before, 1E30 = there was no good one. PID starts with the middle one of three good values in a row; it waits for them, but not after a fault and after PvStart
     rPv2 : REAL := 1.0E30;
     xWaitOld : BOOL; // the last call waited for them, in two copies: one written from outside does nothing
     xWaitOl2 : BOOL;
@@ -92,6 +94,11 @@ VAR
     xPidOl4 : BOOL;
     xDevOld : BOOL;
     xExtOld : BOOL;
+    xSoon : BOOL; // a fault of the PV, or PvStart, came last: PID begins without waiting for three values. A pause clears it, and so does PID. In two copies: one written from outside only makes it wait
+    xSoon2 : BOOL;
+    nNew : INT; // good values still to come behind a fault or a pause: the D part stands still for two of them and starts from the middle one with the third
+    rNew1 : REAL := 1.0E30; // the last two of them, 1E30 = none
+    rNew2 : REAL := 1.0E30;
 END_VAR
 VAR RETAIN
     aGood : ARRAY[1..16] OF REAL := [0.0, 0.0, 0.0, 2.0, 120.0, 0.0, 0.0, 100.0, 10.0, 90.0, 10.0, 0.0, 100.0, 0.0, 10.0, 60.0]; // the last good number of each REAL parameter
@@ -118,6 +125,7 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     tSpExt : REAL;
     tTrkVal : REAL;
     tCyc : LREAL; // seconds of this call
+    tLeast : LREAL; // what a time must have, for ParLim only
     nMode : INT;
     xNum : BOOL; // Pv is a number
     xExtNum : BOOL;
@@ -134,6 +142,13 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     xWait : BOOL; // PID is asked for, and three good values in a row are not there yet
     tStart : BOOL;
     xBegin : BOOL; // PID begins in this call
+    xThree : BOOL; // three good values in a row
+    xBehind : BOOL; // the first call behind a fault or a pause
+    xSoonNow : BOOL;
+    xDer : BOOL; // the D part works in this call
+    tNew1 : REAL;
+    tNew2 : REAL;
+    tNew : INT;
     tLast : REAL; // output of the last call
     tOut1 : REAL;
     tPv1 : REAL;
@@ -210,6 +225,7 @@ xRepl := NOT LibTake(ADR(DevLim), ADR(aGood[15]), ADR(tDevLim), 10.0, TRUE) OR x
 xRepl := NOT LibTake(ADR(DevDly), ADR(aGood[16]), ADR(tDevDly), 60.0, TRUE) OR xRepl;
 fbTs(OVR := tTS);
 tCyc := LibSecs(fbTs.TS);
+tLeast := LibSecs(fbTs.Least);
 tBtn := OpReset; // cleared only when it was seen: a press that comes just after this look is still there in the next call
 IF tBtn THEN
     OpReset := FALSE;
@@ -306,7 +322,7 @@ tSp := LREAL_TO_REAL(tRamp);
 
 // parameters: limited and shown
 rKp := MAX(tKp, 0.0); // the direction is Dir; a negative gain acts as 0
-tParLim := xRepl OR (tTS <> 0.0 AND tTS < 0.001) OR tTS > 1.0 OR fbTs.Slow OR tKp < 0.0 OR tOutLo < 0.0 OR tOutHi > 100.0 OR tPvHi - tPvLo < 0.001 OR tSpLo > tSpHi OR tOutLo > tOutHi OR LibShort(tTi, tCyc) OR LibShort(tTd, tCyc) OR LibShort(tDevDly, tCyc) OR tSpRate < 0.0
+tParLim := xRepl OR (tTS <> 0.0 AND tTS < 0.001) OR tTS > 1.0 OR fbTs.Slow OR tKp < 0.0 OR tOutLo < 0.0 OR tOutHi > 100.0 OR tPvHi - tPvLo < 0.001 OR tSpLo > tSpHi OR tOutLo > tOutHi OR LibShort(tTi, tLeast) OR LibShort(tTd, tLeast) OR LibShort(tDevDly, tLeast) OR tSpRate < 0.0
     OR tDevLim < 0.0 OR tSafeOut < 0.0 OR tSafeOut > 100.0;
 rTi := SEL(tTi > 0.0, 0.0, MAX(tTi, LREAL_TO_REAL(tCyc))); // below one cycle: one cycle; below 0: no I
 rSpan := SEL(tPvHi - tPvLo < 0.001, tPvHi - tPvLo, 100.0);
@@ -341,12 +357,50 @@ ELSE
     END_IF
 END_IF
 xBad := (PvBad OR NOT xNum) AND NOT tSim;
-IF xBadOld AND NOT xBad THEN // healed: the step of the value is no movement for the derivative
-    tXOld := tPvUsed;
-END_IF
+xSoonNow := xSoon AND xSoon2;
+xBehind := FALSE;
 IF fbTs.Gap AND NOT (xGapOld AND xGapOl2) THEN // the way since the last call, of any length, is no movement of one cycle. Not for a block that is always called too late: it would have no derivative
-    tXOld := tPvUsed;
+    xBehind := TRUE;
+    xSoonNow := FALSE;
 END_IF
+IF xBadOld AND NOT xBad THEN // healed: the step of the value is no movement for the derivative
+    xBehind := TRUE;
+END_IF
+tStart := PvStart AND NOT tSim;
+IF xBad OR xBadOld OR tStart THEN
+    xSoonNow := TRUE;
+END_IF
+IF tSim <> xSimOld OR tSim <> xSimOl2 THEN // the other source: it waits for three values of that one
+    xSoonNow := FALSE;
+END_IF
+// behind a fault and behind a pause one wrong value must not become the start of the derivative
+xDer := TRUE;
+tNew := LIMIT(0, nNew, 3);
+tNew1 := rNew1;
+tNew2 := rNew2;
+IF xBehind THEN
+    tNew := 3;
+END_IF
+IF tNew > 0 AND NOT xBad THEN
+    tNew := tNew - 1;
+    IF tNew > 0 THEN
+        xDer := FALSE;
+    ELSE
+        tXOld := tPvUsed;
+        IF LibNum(ADR(tNew1)) AND LibNum(ADR(tNew2)) THEN
+            tXOld := LREAL_TO_REAL(LibMid(tPvUsed, tNew1, tNew2));
+        END_IF
+    END_IF
+    tNew2 := tNew1;
+    tNew1 := tPvUsed;
+END_IF
+IF tNew = 0 THEN
+    tNew1 := 1.0E30;
+    tNew2 := 1.0E30;
+END_IF
+nNew := tNew;
+rNew1 := tNew1;
+rNew2 := tNew2;
 xGapOld := fbTs.Gap;
 xGapOl2 := fbTs.Gap;
 xBadOld := xBad;
@@ -392,13 +446,13 @@ END_IF
 xSimOld := tSim;
 xSimOl2 := tSim;
 xBegin := nMode >= 2 AND NOT tTrkOn AND NOT xBad AND NOT xWas;
-tStart := PvStart AND NOT tSim;
-xWait := xBegin AND (tStart OR NOT (LibNum(ADR(tPv1)) AND LibNum(ADR(tPv2))));
+xThree := LibNum(ADR(tPv1)) AND LibNum(ADR(tPv2));
+xWait := xBegin AND (tStart OR NOT (xThree OR xSoonNow));
 xBegin := xBegin AND NOT xWait;
 xWaitOld := xWait;
 xWaitOl2 := xWait;
 tPvErr := tPvUsed;
-IF xBegin THEN
+IF xBegin AND xThree THEN
     tPvErr := LREAL_TO_REAL(LibMid(tPvUsed, tPv1, tPv2));
 END_IF
 rPv2 := tPv1;
@@ -414,7 +468,7 @@ IF ABS(tDer) > 20.0 * rBig THEN
     tDer := 0.0;
 END_IF
 IF tTd > 0.0 AND NOT xBad THEN
-    IF tCyc > 0.0 THEN
+    IF tCyc > 0.0 AND xDer THEN
         tDer := tDer + (REAL_TO_LREAL(rKp) * tTd * (tPvUsed - tXOld) / rSpan * SEL(tDir, -100.0, 100.0) / tCyc - tDer) * tCyc / (tTd / 10.0 + tCyc);
     END_IF
 ELSE
@@ -442,7 +496,7 @@ ELSIF tForced THEN
         END_IF
     END_IF
 ELSIF xWait THEN
-    tU := tOut; // while the measurement starts, and then two calls, unless it is bad again and again
+    tU := tOut; // while the measurement starts, and for two calls after a start, a pause or a switch of Sim
 ELSIF NOT xPid THEN
     IF tOpOut < 0.0 OR tOpOut > 100.0 THEN
         tOpOut := LIMIT(0.0, tOpOut, 100.0);
@@ -458,6 +512,8 @@ ELSE
     END_IF
     tU := LIMIT(rOutLo, REAL_TO_LREAL(rKp) * tErr + tInt + tDer, rOutHi);
 END_IF
+xSoon := xSoonNow AND NOT xPid;
+xSoon2 := xSoon;
 xPidOld := xPid;
 xPidOl2 := xPid;
 xPidOl3 := xPid;

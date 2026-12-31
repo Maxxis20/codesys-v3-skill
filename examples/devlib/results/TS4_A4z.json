@@ -1,0 +1,171 @@
+{
+ "date": "2026-12-31 07:36",
+ "library": "DevLib, 2.0.0 (Examples)",
+ "sources": "9b9857832f",
+ "lib_sources_sha256": "d2a6fa5c9d7ac336",
+ "stimulus": "5 s without a call in Auto, Td 10, and ONE write of a client into each memory of the start of the D part, just before the second call behind it: within 3 % of the same without a write",
+ "samples": [],
+ "checks": [
+  {
+   "check": "auto: nothing written",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.44,
+    "Secs": 26.8,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 1.389,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 0,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: TRUE into copy 1 of 'begin at once'",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.44,
+    "Secs": 26.8,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 1.389,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: TRUE into copy 2 of it",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.44,
+    "Secs": 26.8,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 1.389,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: 0 into the number of values still to come",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.422,
+    "Secs": 26.5,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 1.38,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: 30000 into it",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.458,
+    "Secs": 27.1,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 1.398,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: 90 into the last value kept",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.458,
+    "Secs": 27.1,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 1.398,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: 90 into the one before",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.44,
+    "Secs": 26.8,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 1.389,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  },
+  {
+   "check": "near: no number into the last value kept",
+   "ok": true,
+   "seen": {
+    "Up": 7.186,
+    "Dn": -2.458,
+    "Secs": 27.1,
+    "PlUp": 0.0,
+    "PlDn": -29.656,
+    "PlSecs": 3.9,
+    "PvUp": 1.398,
+    "PvDn": 0.0,
+    "Moved": 3.262,
+    "nHeld": 0,
+    "nSkip": 50,
+    "nHit": 1,
+    "StepOut": -13.157,
+    "HeldErr": 0.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

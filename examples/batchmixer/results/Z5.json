@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 05:18",
- "library": "DevLib, 1.0.13 (Examples)",
+ "date": "2026-12-31 08:54",
+ "library": "DevLib, 2.0.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "Z5",
  "what": "a valve that does not shut, with the level and the scale bad: nobody has measured what it lets through, and the record says that its number is a lower bound",

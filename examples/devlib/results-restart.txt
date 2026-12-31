@@ -1,13 +1,13 @@
-2026-12-31 01:31, DevLib, 1.0.13 (Examples), sources 72644c48cf, soft PLC Control Win V3 x64
-   the start of TM2 is 3.8 s old, TP1 output 39.7 , cycles 11724
-test_before                              8.5 s  PASS
+2026-12-31 06:56, DevLib, 2.0.0 (Examples), sources 9b9857832f, soft PLC Control Win V3 x64
+   the start of TM2 is 3.9 s old, TP1 output 39.7 , cycles 4959
+test_before                              8.6 s  PASS
 1 of 1 passed
 soft PLC Running
-G.nCycle = 39
+G.nCycle = 38
    cycles since the restart 42
-   the start of TM2 is 21.7 s old
+   the start of TM2 is 23.5 s old
    TP1 in Auto, output 0.0
-test_after                               0.1 s  PASS
+test_after                               0.2 s  PASS
 test_first_call                          0.1 s  PASS
 test_reset                               0.9 s  PASS
 3 of 3 passed

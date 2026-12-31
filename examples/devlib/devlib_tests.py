@@ -302,8 +302,8 @@ def no_numbers(d, kind, out):
     d.ok("the PLC kept running", d.p.get("G.nCycle") - c > len(pins) * 3, out)
 
 
-def memory(d, kind, out, lo, hi, skip=(), rest=()):
-    """A4d: NaN, infinity and 3E38 written past the pins into every REAL and LREAL that the block remembers, its delays included. rest: written by the block before it reads them, so the number may lie there until then; only the output is judged"""
+def memory(d, kind, out, lo, hi, skip=(), rest=(), none=()):
+    """A4d: NaN, infinity and 3E38 written past the pins into every REAL and LREAL that the block remembers, its delays included. rest: written by the block before it reads them, so the number may lie there until then; only the output is judged. none: 1E30 is what the block itself keeps there for 'no value yet'; it must be back after the write"""
     text = "\n".join(f.read_text() for f in sorted((Path(__file__).parent / "lib").glob("*.st")))
     body = re.search(rf"^FUNCTION_BLOCK {kind}$(.*?)^END_FUNCTION_BLOCK$", text, re.S | re.M).group(1)
     names = []
@@ -315,7 +315,7 @@ def memory(d, kind, out, lo, hi, skip=(), rest=()):
         for v in float("nan"), float("inf"), float("-inf"), 3e38:
             d.p.write(f"{d.t}.{n}", v); time.sleep(2 * CYC)
             g, o = d.get(n), d.get(out)
-            if not (n in rest or abs(g) < 1.1e12) or not lo <= o <= hi:
+            if not (n in rest or (abs(g / 1e30 - 1) < 1e-6 if n in none else abs(g) < 1.1e12)) or not lo <= o <= hi:
                 bad.append([n, str(v), str(g), str(o)])
     d.rec["checks"].append({"check": f"{len(names)} numbers in the memory, four values each: {', '.join(names)}", "ok": not bad, "wrong": bad})
     d.ok("the PLC kept running", d.p.get("G.nCycle") - c > len(names) * 4, out)
@@ -344,7 +344,7 @@ def test_TA1_A4d(d):
 @case("TP1", "NaN, infinity and 3E38 into the memory of the block, in Auto with a ramp and a D part")
 def test_TP1_A4d(d):
     pid(d); d.set(OpMode=1, OpOut=40.0); time.sleep(0.3); d.set(OpMode=2, SpRate=10.0, Td=5.0); time.sleep(0.3)
-    memory(d, "LibPid", "Out", 39.5, 40.5); d.eq("controls on", Mode=2, Forced=False)
+    memory(d, "LibPid", "Out", 39.5, 40.5, none=("rNew1", "rNew2")); d.eq("controls on", Mode=2, Forced=False)
 
 
 @case("TM1", "NaN and infinity into every parameter")
@@ -547,7 +547,7 @@ REL = {1: "Man to Auto", 2: "end of tracking", 3: "good again, output held", 4: 
 HELD = dict(Rel=3, Away=600, From_=-601)
 
 
-def start_ok(kind, k, r):
+def start_ok(kind, k, r, prev=None):
     """clean: with one wrong value as without it, up and down. calm: nothing wrong and no bump. price: what the form costs beside the plain law. limit: not covered, no worse than the plain law"""
     def within(up, dn, lim): return r[up] <= lim and r[dn] >= -lim
     if r["nWrong"] != k["Len"] + k["Again"] or r["nHit"] != (1 if k["Spoil"] else 0):
@@ -559,6 +559,8 @@ def start_ok(kind, k, r):
         return within("LibUp", "LibDn", 0.01)
     if kind == "price":
         return r["LibSecs"] <= 5 and within("RestUp", "RestDn", 12.0) and within("LibKUp", "LibKDn", 0.1) and within("PlKUp", "PlKDn", 1.1)
+    if kind == "as before":                                  # the numbers of the block are those of the row above
+        return all(abs(r[n] - prev[n]) < 0.01 for n in ("LibUp", "LibDn", "LibSecs", "LibKUp", "LibKDn"))
     if kind == "limit":
         return r["LibKUp"] <= r["PlKUp"] + 0.1 and r["LibKDn"] >= r["PlKDn"] - 0.1 and r["LibSecs"] <= r["PlSecs"] * 1.01 + 5
     return r["LibSecs"] <= wrong + 0.01 and within("RestUp", "RestDn", 3.0) and within("LibKUp", "LibKDn", 0.5 if k["Fast"] else 0.2 if k["Len"] == 10 else 0.1)
@@ -566,7 +568,7 @@ def start_ok(kind, k, r):
 
 def starts(d, runs):
     """FB_START, two rigs at the same time; Lib: the library beside its twin without the wrong value, Pl: the plain law beside the same twin"""
-    p = d.p
+    p, prev = d.p, None
     for a in range(0, len(runs), 2):
         part = [(name, kind, dict(START, **k)) for name, kind, k in runs[a:a + 2]]
         for i, (_, _, k) in enumerate(part, 1):
@@ -578,17 +580,18 @@ def starts(d, runs):
         for i, (name, kind, k) in enumerate(part, 1):
             r = {n: round(p.get(f"Starts.T[{i}].{n}"), 3) for n in ("LibUp", "LibDn", "RestUp", "RestDn", "LibSecs", "LibKUp", "LibKDn", "PlUp", "PlDn", "PlSecs", "PlKUp", "PlKDn", "LibStep", "nWrong", "nHit")}
             run = not p.get(f"Starts.T[{i}].Go") and not p.get(f"Starts.T[{i}].Busy")
-            d.rec["checks"].append({"check": f"{kind}: {name}", "ok": run and start_ok(kind, k, r), "seen": r})
+            d.rec["checks"].append({"check": f"{kind}: {name}", "ok": run and start_ok(kind, k, r, prev), "seen": r}); prev = r
 
 
-@case("TP1", "a controller begins (from Man, tracking, a bad signal, a restart) while ONE measured value is 10 K wrong, beside a twin without it and the plain law: the middle one of three good values in a row counts")
+@case("TP1", "a controller begins (from Man, tracking, a bad signal, a restart) while ONE measured value is 10 K wrong, beside a twin without it and the plain law: the middle one of three good values in a row counts. Behind a bad signal the block begins at once from 2.0.0 on: there no worse than the plain law")
 def test_TS2_A4t(d):
     runs = []
+    first = {r: "limit" if r in (3, 4) else "clean" for r in REL}                     # behind a fault the block begins at once from 2.0.0 on: as the plain law, not better
     for r, name in REL.items():
-        runs += [(f"{name}: nothing wrong", "calm", dict(Rel=r, Len=0))] + [(f"{name}: {s:+.0f} K for one call, in the first one", "clean", dict(Rel=r, Size=s)) for s in (10.0, -10.0)]
+        runs += [(f"{name}: nothing wrong", "calm", dict(Rel=r, Len=0))] + [(f"{name}: {s:+.0f} K for one call, in the first one", first[r], dict(Rel=r, Size=s)) for s in (10.0, -10.0)]
     for r in 1, 3:
-        runs += [(f"{REL[r]}: +10 K in the first call, {name}", "clean", dict(k, Rel=r)) for name, k in (("cooling", dict(Cool=True)), ("noise of 0.1 K", dict(Noise=0.1)), ("Td 30", dict(Td=30.0)))]
-        runs += [(f"fast loop, {REL[r]}: {s:+.0f} for one call, in the first one", "clean", dict(Rel=r, Size=s, Fast=True)) for s in (10.0, -10.0)]
+        runs += [(f"{REL[r]}: +10 K in the first call, {name}", first[r], dict(k, Rel=r)) for name, k in (("cooling", dict(Cool=True)), ("noise of 0.1 K", dict(Noise=0.1)), ("Td 30", dict(Td=30.0)))]
+        runs += [(f"fast loop, {REL[r]}: {s:+.0f} for one call, in the first one", first[r], dict(Rel=r, Size=s, Fast=True)) for s in (10.0, -10.0)]
     runs += [("Man to Auto: +10 K for 10 s from the first call on", "clean", dict(Len=10)), ("Man to Auto from 100 %: +10 K in the first call", "clean", dict(Start_=100.0)), ("Man to Auto from 0 %: +10 K in the first call", "clean", dict(Start_=0.0)),
              ("Man to Auto, noise of 0.1 K, nothing wrong; the plain law begins from the last value: what the middle one of three changes", "shown", dict(Len=0, Noise=0.1)),
              ("the same with Td 30", "shown", dict(Len=0, Noise=0.1, Td=30.0)),
@@ -602,7 +605,7 @@ def test_TS2_A4t(d):
 @case("TP1", "ONE wild value in the last call before a sensor fails: the output that LibPid holds and the value that LibAnalog holds are the middle one of the last three")
 def test_TS2_A4u(d):
     runs = [(f"wild ({s:+.0f} K) in the last call before a fault of {n} s, output held", "clean", dict(Rel=3, Away=n, From_=-n - 1, Size=s)) for n in (5, 600) for s in (10.0, -10.0)]
-    runs += [(f"the same, Td 30 ({s:+.0f} K)", "clean", dict(HELD, Size=s, Td=30.0)) for s in (10.0, -10.0)] + [("wild in the last call before the fault and in the first one behind it", "clean", dict(HELD, Again=True)), ("cooling", "clean", dict(HELD, Cool=True))]
+    runs += [(f"the same, Td 30 ({s:+.0f} K)", "clean", dict(HELD, Size=s, Td=30.0)) for s in (10.0, -10.0)] + [("+10 K in the first call behind the fault: the block begins at once on it", "limit", dict(HELD, From_=0)), ("the same, and wild in the last call before the fault too: that one adds nothing", "as before", dict(HELD, Again=True)), ("cooling", "clean", dict(HELD, Cool=True))]
     runs += [(f"fast loop, wild ({s:+.0f})", "clean", dict(HELD, Size=s, Fast=True)) for s in (10.0, -10.0)] + [(f"LibAnalog in front, wild ({s:+.0f} K) in the last call before the signal breaks", "clean", dict(HELD, Size=s, Sens=True)) for s in (10.0, -10.0)]
     runs += [("LibAnalog in front, +10 K in the first call with a signal again", "clean", dict(HELD, From_=0, Sens=True)), ("LibAnalog in front, nothing wrong", "calm", dict(HELD, Len=0, Sens=True)), ("wild for 3 s before the fault", "limit", dict(HELD, From_=-603, Len=3))]
     starts(d, runs)
@@ -651,6 +654,13 @@ def test_TS4_A4y(d):
     pauses(d, runs, 17)
 
 
+@case("TP1", "5 s without a call in Auto, Td 10, and ONE write of a client into each memory of the start of the D part, just before the second call behind it: within 3 % of the same without a write")
+def test_TS4_A4z(d):
+    runs = [("nothing written", "auto", dict(Pause=50, Kase=3, Td=10.0))]
+    runs += [(what, "near", dict(Pause=50, Kase=3, Td=10.0, Spoil=n)) for n, what in enumerate(("TRUE into copy 1 of 'begin at once'", "TRUE into copy 2 of it", "0 into the number of values still to come", "30000 into it", "90 into the last value kept", "90 into the one before", "no number into the last value kept"), 15)]
+    pauses(d, runs, 17)
+
+
 def pauses(d, runs, first):
     """FB_PAUSE, sixteen rigs at the same time, from this one on"""
     p, names = d.p, ("Up", "Dn", "Secs", "PlUp", "PlDn", "PlSecs", "PvUp", "PvDn", "Moved", "nHeld", "nSkip", "nHit", "StepOut", "HeldErr")
@@ -664,10 +674,12 @@ def pauses(d, runs, first):
             time.sleep(0.2)
         for i, (name, kind, k) in enumerate(part, first):
             r = {n: round(p.get(f"Pauses.T[{i}].{n}"), 3) for n in names}
+            if i == first:
+                r0 = r
             run = not p.get(f"Pauses.T[{i}].Go") and not p.get(f"Pauses.T[{i}].Busy") and r["nSkip"] == (k["Pause"] if k["Kase"] < 5 else 0) and r["nHit"] == (k["Spoil"] > 0)
             run = run and (k["Pause"] < 10 or abs(r["Moved"]) > 0.5)             # the plant has moved meanwhile
             good = {"clean": r["Up"] <= 1.0 and r["Dn"] >= -1.0 and r["PvUp"] <= 0.2 and r["PvDn"] >= -0.2, "price": r["Up"] <= 8.0 and r["Dn"] >= -8.0 and r["Secs"] <= 3.0,
-                    "same": r["Up"] == 0 and r["Dn"] == 0, "begins": 1 <= r["nHeld"] <= 3, "held": -0.1 <= r["HeldErr"] <= 0.1, "auto": 10.0 <= abs(r["StepOut"]) <= 16.0 and (r["StepOut"] < 0) == (k["Dist"] > 0), "shown": True}[kind]
+                    "same": r["Up"] == 0 and r["Dn"] == 0, "begins": 1 <= r["nHeld"] <= 3, "held": -0.1 <= r["HeldErr"] <= 0.1, "auto": 10.0 <= abs(r["StepOut"]) <= 16.0 and (r["StepOut"] < 0) == (k["Dist"] > 0), "shown": True, "near": abs(r["Up"] - r0["Up"]) <= 3.0 and abs(r["Dn"] - r0["Dn"]) <= 3.0}[kind]
             d.rec["checks"].append({"check": f"{kind}: {name}", "ok": run and good, "seen": r})
 
 
@@ -736,8 +748,8 @@ START0 = (
     ('pause of 5 s in Man, then Auto, FiltT 2, +30 % for 0.5 s', 11.4, dict(Event=6, Filt=2.0, Size=30.0, Len=5)),
     ('pause of 5 s in Man, then Auto, FiltT 30, +30 % for 0.5 s', 1.8, dict(Event=6, Filt=30.0, Size=30.0, Len=5)),
     ('pause of 5 s in Man, then Auto, FiltT 2, nothing wrong, the level moved by +20 %', 29.8, dict(Event=6, Filt=2.0, Moved=20.0)),
-    ('after a fault, output held, FiltT 0, +30 % for 2 s, calls of 1 s', 2.5, dict(Event=4, Act=0, Filt=0.0, Size=30.0, Len=2, Cyc=1.0)),
-    ('after a fault, SafeOut 0, FiltT 0, -30 % for 2 s, calls of 1 s', 2.5, dict(Event=4, Filt=0.0, Size=-30.0, Len=2, Cyc=1.0)))
+    ('after a fault, output held, FiltT 0, +30 % for 2 s, calls of 1 s: two wrong ones, the price of 2.0.0', 61.0, dict(Event=4, Act=0, Filt=0.0, Size=30.0, Len=2, Cyc=1.0)),
+    ('after a fault, SafeOut 0, FiltT 0, -30 % for 2 s, calls of 1 s: two wrong ones, the price of 2.0.0', 61.0, dict(Event=4, Filt=0.0, Size=-30.0, Len=2, Cyc=1.0)))
 START5 = (
     ('after a fault, output held, FiltT 2, +30 % for 1 s', 1.0, dict(Event=4, Act=0, Filt=2.0, Size=30.0, Len=10)),
     ('after a fault, output held, FiltT 2, -30 % for 4 s', 1.0, dict(Event=4, Act=0, Filt=2.0, Size=-30.0, Len=40)),
@@ -760,10 +772,10 @@ START5 = (
 
 
 def begin(d, rows, **k):
-    loops(d, [(name, {"Sd": lim}, dict(k, Ideal=True, nEnd=2999 + round(1000 / i.get("Cyc", 0.1)), **i)) for name, lim, i in rows])
+    loops(d, [(name, lim if isinstance(lim, dict) else {"Sd": lim}, dict(k, Ideal=True, nEnd=2999 + round(1000 / i.get("Cyc", 0.1)), **i)) for name, lim, i in rows])
 
 
-@case("TP1", "StartT 0, the controller not wired: after a fault, a restart and a pause no worse than 1.0.11, but for one call")
+@case("TP1", "StartT 0, the controller not wired: after a fault, a restart and a pause no worse than 1.0.11, but for one call, and but for two wrong readings after a fault in calls of 1 s")
 def test_TS5_FST0(d):
     begin(d, START0, Wire=False)
 
@@ -773,9 +785,19 @@ def test_TS5_FST5(d):
     begin(d, START5, StartT=5.0)
 
 
+COVER = [(f"{'StartT 5, wired' if s else 'StartT 0'}, FiltT {f:g}, {'SafeOut 0' if a else 'output held'}, {-30 if a else 30:+d} % for {n} s: {'covered' if 'Sd' in lim else 'NOT covered'}", lim, dict(Event=4, Act=a, StartT=s, Filt=f, Size=-30.0 if a else 30.0, Len=n, Cyc=1.0))
+         for s, f, a, n, lim in ((0.0, 2.0, 0, 2, {"band": -35.4}), (0.0, 2.0, 1, 2, {"band": 50.2}), (0.0, 5.0, 0, 2, {"band": -16.9}), (0.0, 5.0, 1, 2, {"band": 39.6}),
+                                 (5.0, 0.0, 0, 2, {"Sd": 1.0}), (5.0, 0.0, 1, 2, {"Sd": 4.5}), (5.0, 0.0, 0, 4, {"Sd": 1.0}), (5.0, 0.0, 1, 4, {"Sd": 4.5}), (5.0, 0.0, 0, 5, {"band": -60.0}), (5.0, 0.0, 1, 5, {"band": 56.6}))]
+
+
+@case("TP1", "what covers a reading 30 % wrong for 2 s after a fault in calls of 1 s, the price of 2.0.0: StartT 5 s with its wire up to 4 s; FiltT 2 and 5 s do not, nor does StartT when the reading is wrong for as long as it. Covered: the offline model plus 1; not covered: the number of the model, plus or minus 0.3. Written before the first run")
+def test_TS5_FCOV(d):
+    begin(d, COVER)
+
+
 @case("TP1", "the price of Bad one call later: nothing wrong, calls of 1 s, SafeOut 0, FiltT 0, beside a loop with the Bad of 1.0.11. The number of the offline model, plus or minus 0.3; fixed before the first run. On 1.0.11 all are 0")
 def test_TS5_FBAD(d):
-    loops(d, [(f"after a fault, the level moved by {m:+.0f} %: {x} % of output", {"band": x}, dict(Event=4, Filt=0.0, Moved=m, Cyc=1.0, Early=True, Ideal=True, nEnd=3999)) for m, x in ((0.0, -2.0), (5.0, -2.1), (20.0, -2.3), (-20.0, -1.7))])
+    loops(d, [(f"after a fault, the level moved by {m:+.0f} %: {x} % of output", {"band": x}, dict(Event=4, Filt=0.0, Moved=m, Cyc=1.0, Early=True, Ideal=True, nEnd=3999)) for m, x in ((0.0, -1.2), (5.0, -1.3), (20.0, -1.5), (-20.0, -0.9))])
 
 
 @case("TP1", "what StartT does not do: 5 s and NOT wired is worse than 0, and a reading wrong for longer than StartT comes through (shown); ONE write into each of its memories")
@@ -796,40 +818,40 @@ def test_TS5_FLEFT(d):
     loops(d, [(name, {"": lim}, k) for name, lim, k in rows], left=True)
 
 
-@case("TP1", "the D part in a slow task, on a ramp for which it is -3 %: a call that comes some milliseconds late is no pause. Above 1 s the block calculates with 1 s (shown)")
+@case("TP1", "the D part in a slow task, on a ramp for which it is -3 %: a call that comes some milliseconds late is no pause, and a task slower than 1 s counts with its true time")
 def test_TS7_SLOW(d):
     p = d.p
-    for step, pin, x in (500, 0.0, 3.0), (900, 0.0, 3.0), (1000, 0.0, 3.0), (1000, 1.0, 3.0), (2000, 0.0, None), (5000, 0.0, None):
-        for n, v in dict(Step=step, Jit=5, TsPin=pin, Go=True).items():
+    for step, pin, x, dly, par in (500, 0.0, 3.0, 0.0, 0), (900, 0.0, 3.0, 0.0, 0), (1000, 0.0, 3.0, 0.0, 0), (1000, 1.0, 3.0, 0.0, 0), (2000, 0.0, 3.0, 0.0, 0), (5000, 0.0, 3.0, 0.0, 0), (1000, 0.0, 3.0, 0.9, 98):
+        for n, v in dict(Step=step, Jit=5, TsPin=pin, Dly=dly, Go=True).items():
             p.write(f"Filters.Sl.{n}", v)
         time.sleep(0.4)
-        r = {n: round(p.get(f"Filters.Sl.{n}"), 3) for n in ("DMean", "DMin", "DMax", "nGap")}
-        d.rec["checks"].append({"check": f"{'' if x else 'shown: '}a call every {step} ms, 5 ms early or late, TS {pin:g}", "ok": not p.get("Filters.Sl.Go") and (x is None or (-x - 0.06 <= r["DMin"] and r["DMax"] <= -x + 0.06 and r["nGap"] == 0)), "seen": r})
+        r = {n: round(p.get(f"Filters.Sl.{n}"), 3) for n in ("DMean", "DMin", "DMax", "nGap", "nPar")}
+        d.rec["checks"].append({"check": f"{'' if x else 'shown: '}{f'DevDly {dly:g} s, shorter than the task: ParLim shows it; ' if dly else 'DevDly as long as the task: no ParLim; '}a call every {step} ms, 5 ms early or late, TS {pin:g}", "ok": not p.get("Filters.Sl.Go") and (x is None or (-x - 0.06 <= r["DMin"] and r["DMax"] <= -x + 0.06 and r["nGap"] == 0)) and (r["nPar"] >= par if par else r["nPar"] == 0), "seen": r})
 
 
 MISS = (  # ramp, ms between calls, calls missing, ms late, Td; what an offline port of the block's lines gives: first call behind the gap, most above, most below the twin, the plain law in the first call, pauses found
-    (False, 995, 1, -10, 10.0, 13.17, 13.17, 0.0, 4.29, 0),
-    (False, 995, 1, -10, 0.0, 0.16, 0.16, 0.0, 0.2, 0),
-    (False, 995, 2, -10, 10.0, 28.15, 28.15, 0.0, 8.19, 0),
-    (False, 995, 2, -10, 0.0, 0.46, 0.46, 0.0, 0.6, 0),
-    (False, 495, 1, -10, 10.0, 1.11, 1.11, 0.0, 1.11, 0),
-    (False, 495, 1, -10, 0.0, 0.05, 0.05, 0.0, 0.05, 0),
-    (False, 495, 2, -10, 10.0, 6.74, 6.74, 0.0, 2.88, 0),
-    (False, 495, 2, -10, 0.0, 0.13, 0.13, 0.0, 0.15, 0),
-    (True, 995, 1, -10, 10.0, 9.63, 9.63, 0.0, 0.01, 0),
-    (True, 995, 1, -10, 0.0, -0.15, 0.0, -0.15, 0.02, 0),
-    (True, 995, 2, -10, 10.0, 19.41, 19.41, 0.0, 0.04, 0),
-    (True, 995, 2, -10, 0.0, -0.31, 0.0, -0.31, 0.05, 0),
-    (True, 495, 1, -10, 10.0, 0.0, 0.0, 0.0, 0.0, 0),
-    (True, 495, 1, -10, 0.0, 0.0, 0.0, 0.0, 0.0, 0),
-    (True, 495, 2, -10, 10.0, 4.68, 4.68, 0.0, 0.01, 0),
-    (True, 495, 2, -10, 0.0, -0.06, 0.0, -0.06, 0.01, 0),
-    (False, 975, 2, 15, 10.0, -12.37, 1.37, -12.37, 8.08, 1),
-    (True, 975, 2, 15, 10.0, -10.33, 0.0, -10.33, 0.04, 1),
+    (False, 995, 1, -10, 10.0, 4.29, 4.29, 0.00, 4.288, 0),
+    (False, 995, 1, -10, 0.0, 0.20, 0.20, 0.00, 0.203, 0),
+    (False, 995, 2, -10, 10.0, 8.19, 8.19, 0.00, 8.193, 0),
+    (False, 995, 2, -10, 0.0, 0.60, 0.60, 0.00, 0.596, 0),
+    (False, 495, 1, -10, 10.0, 1.11, 1.11, 0.00, 1.109, 0),
+    (False, 495, 1, -10, 0.0, 0.05, 0.05, 0.00, 0.049, 0),
+    (False, 495, 2, -10, 10.0, 2.88, 2.88, 0.00, 2.879, 0),
+    (False, 495, 2, -10, 0.0, 0.15, 0.15, 0.00, 0.147, 0),
+    (True, 995, 1, -10, 10.0, 0.01, 0.02, 0.00, 0.01, 0),
+    (True, 995, 1, -10, 0.0, 0.02, 0.02, 0.00, 0.016, 0),
+    (True, 995, 2, -10, 10.0, 0.04, 0.05, 0.00, 0.039, 0),
+    (True, 995, 2, -10, 0.0, 0.05, 0.05, 0.00, 0.049, 0),
+    (True, 495, 1, -10, 10.0, 0.00, 0.00, 0.00, 0.002, 0),
+    (True, 495, 1, -10, 0.0, 0.00, 0.00, 0.00, 0.004, 0),
+    (True, 495, 2, -10, 10.0, 0.01, 0.01, 0.00, 0.009, 0),
+    (True, 495, 2, -10, 0.0, 0.01, 0.01, 0.00, 0.012, 0),
+    (False, 975, 2, 15, 10.0, -12.37, 1.68, -12.37, 8.079, 1),
+    (True, 975, 2, 15, 10.0, -0.37, 0.00, -0.38, 0.037, 1),
 )
 
 
-@case("TP1", "calls missing in a slow task, the process moving, up and down, Td 10 and 0: the output beside the same controller called every time, and the plain law with the true time beside it. THE PRICE of the pause rule, shown and pinned: every number within 0.3 of an offline port of the block's lines, written down before the first run")
+@case("TP1", "calls missing in a slow task, the process moving, up and down, Td 10 and 0: the output beside the same controller called every time, and the plain law with the true time beside it. From 2.0.0 on up to three steps are the plain law; a call that comes later is a pause, its price is shown and pinned: every number within 0.3 of an offline port of the block's lines, written down before the first run")
 def test_TS7_MISS(d):
     p = d.p
     for ramp, step, miss, off, td, *want in MISS:
@@ -1066,6 +1088,15 @@ def test_TA1_A1(d):
         d.set(Raw=raw); time.sleep(0.3); d.ok(f"{raw} mA = {pv}", abs(d.get("Pv") - pv) < 0.1, "Pv")
     d.set(Raw=4.0); time.sleep(0.3); d.set(FiltT=2.0); time.sleep(0.2); d.set(Raw=20.0)
     d.until("63.2 % after 2 s", lambda: d.get("Pv") >= 63.2, 2.3, 1.8)
+
+
+@case("TA1", "FiltT ends at 60 s: 61 s and 1E9 act as 60 and ParLim shows them; up to 2.0.0 1E9 froze the value and nothing showed it")
+def test_TA1_FMAX(d):
+    analog(d)
+    for t in 60.0, 61.0, 1e9:
+        d.set(FiltT=0.0, Raw=4.0); time.sleep(0.6); d.set(FiltT=t); time.sleep(0.3); d.ok(f"FiltT {t:g}: ParLim {'on' if t > 60 else 'off'}", d.get("ParLim") == (t > 60), "ParLim")
+        d.set(Raw=20.0); t0 = time.monotonic(); time.sleep(6.0); v, s = d.get("Pv"), time.monotonic() - t0
+        d.ok(f"FiltT {t:g}, a step of 100 %: as a filter of 60 s after {s:.1f} s", abs(v - 100 * (1 - 2.718281828 ** (-s / 60))) < 0.7, "Pv")
 
 
 @case("TA1", "FiltT 0: 81 for 4 s, 79.5 for 0.4 s, 81, 79.5, 78.9")

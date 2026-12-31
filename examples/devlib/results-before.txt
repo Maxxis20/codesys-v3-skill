@@ -479,3 +479,86 @@ ramp 495 ms 2 missing early Td 0 up   Step -0.062 Up 0.0 Dn -0.062 Secs 0.0 PlSt
 ramp 495 ms 2 missing early Td 0 down Step 0.062 Up 0.062 Dn 0.0 Secs 0.0 PlStep -0.012 PlUp 0.0 PlDn -0.012 nGap 1 nTwin 0
 loop 975 ms 2 missing late  Td 10 up   Step -12.374 Up 1.373 Dn -12.374 Secs 11.7 PlStep 8.079 PlUp 8.079 PlDn 0.0 nGap 1 nTwin 0
 ramp 975 ms 2 missing late  Td 10 up   Step -10.331 Up 0.0 Dn -10.331 Secs 3.9 PlStep 0.037 PlUp 0.047 PlDn 0.0 nGap 1 nTwin 0
+
+
+2026-12-31, DevLib, 1.0.13 (Examples), soft PLC Control Win V3 x64: the new and changed tests of 2.0.0 on the version before, with the expectations of 2.0.0.
+
+FMAX: 3 of 7 lines fail
+ok  start of the test   Bad False H False HH False L False LL False Unack False
+ok  FiltT 60: ParLim off   ParLim False
+ok  FiltT 60, a step of 100 %: as a filter of 60 s after 6.0 s   Pv 9.36834716796875
+BAD FiltT 61: ParLim on   ParLim False
+ok  FiltT 61, a step of 100 %: as a filter of 60 s after 6.0 s   Pv 9.378202438354492
+BAD FiltT 1e+09: ParLim on   ParLim False
+BAD FiltT 1e+09, a step of 100 %: as a filter of 60 s after 6.0 s   Pv 5.901000577068771e-07
+
+SLOW: 4 of 7 lines fail
+BAD DevDly as long as the task: no ParLim; a call every 500 ms, 5 ms early or late, TS 0   DMean -2.994 DMin -2.999 DMax -2.985 nGap 0 nPar 42
+BAD DevDly as long as the task: no ParLim; a call every 900 ms, 5 ms early or late, TS 0   DMean -3.0 DMin -3.0 DMax -3.0 nGap 0 nPar 53
+ok  DevDly as long as the task: no ParLim; a call every 1000 ms, 5 ms early or late, TS 0   DMean -3.005 DMin -3.008 DMax -3.002 nGap 0 nPar 0
+ok  DevDly as long as the task: no ParLim; a call every 1000 ms, 5 ms early or late, TS 1   DMean -3.0 DMin -3.005 DMax -2.996 nGap 0 nPar 0
+BAD DevDly as long as the task: no ParLim; a call every 2000 ms, 5 ms early or late, TS 0   DMean -6.0 DMin -6.005 DMax -5.997 nGap 0 nPar 0
+BAD DevDly as long as the task: no ParLim; a call every 5000 ms, 5 ms early or late, TS 0   DMean -15.0 DMin -15.005 DMax -14.997 nGap 0 nPar 0
+ok  DevDly 0.9 s, shorter than the task: ParLim shows it; a call every 1000 ms, 5 ms early or late, TS 0   DMean -3.005 DMin -3.008 DMax -3.002 nGap 0 nPar 99
+
+MISS: 16 of 34 lines fail
+BAD closed loop, 0.7 %/s, up, a call every 995 ms, 1 missing, the next 10 ms early, Td 10   Step1 13.168 Up 13.168 Dn 0.0 PlStep1 4.288 PlUp 4.288 PlDn 0.0 PlSecs 0.995 nGap 0
+BAD closed loop, 0.7 %/s, down, a call every 995 ms, 1 missing, the next 10 ms early, Td 10   Step1 -13.168 Up 0.0 Dn -13.168 PlStep1 -4.288 PlUp 0.0 PlDn -4.288 PlSecs 0.995 nGap 0
+ok  closed loop, 0.7 %/s, up, a call every 995 ms, 1 missing, the next 10 ms early, Td 0   Step1 0.159 Up 0.159 Dn 0.0 PlStep1 0.203 PlUp 0.203 PlDn 0.0 PlSecs 0.0 nGap 0
+ok  closed loop, 0.7 %/s, down, a call every 995 ms, 1 missing, the next 10 ms early, Td 0   Step1 -0.159 Up 0.0 Dn -0.159 PlStep1 -0.203 PlUp 0.0 PlDn -0.203 PlSecs 0.0 nGap 0
+BAD closed loop, 0.7 %/s, up, a call every 995 ms, 2 missing, the next 10 ms early, Td 10   Step1 28.151 Up 28.151 Dn 0.0 PlStep1 8.193 PlUp 8.193 PlDn 0.0 PlSecs 1.99 nGap 0
+BAD closed loop, 0.7 %/s, down, a call every 995 ms, 2 missing, the next 10 ms early, Td 10   Step1 -28.151 Up 0.0 Dn -28.151 PlStep1 -8.193 PlUp 0.0 PlDn -8.193 PlSecs 1.99 nGap 0
+ok  closed loop, 0.7 %/s, up, a call every 995 ms, 2 missing, the next 10 ms early, Td 0   Step1 0.463 Up 0.463 Dn 0.0 PlStep1 0.596 PlUp 0.596 PlDn 0.0 PlSecs 0.0 nGap 0
+ok  closed loop, 0.7 %/s, down, a call every 995 ms, 2 missing, the next 10 ms early, Td 0   Step1 -0.463 Up 0.0 Dn -0.463 PlStep1 -0.596 PlUp 0.0 PlDn -0.596 PlSecs 0.0 nGap 0
+ok  closed loop, 0.7 %/s, up, a call every 495 ms, 1 missing, the next 10 ms early, Td 10   Step1 1.109 Up 1.109 Dn 0.0 PlStep1 1.109 PlUp 1.109 PlDn 0.0 PlSecs 0.495 nGap 0
+ok  closed loop, 0.7 %/s, down, a call every 495 ms, 1 missing, the next 10 ms early, Td 10   Step1 -1.109 Up 0.0 Dn -1.109 PlStep1 -1.109 PlUp 0.0 PlDn -1.109 PlSecs 0.495 nGap 0
+ok  closed loop, 0.7 %/s, up, a call every 495 ms, 1 missing, the next 10 ms early, Td 0   Step1 0.049 Up 0.049 Dn 0.0 PlStep1 0.049 PlUp 0.049 PlDn 0.0 PlSecs 0.0 nGap 0
+ok  closed loop, 0.7 %/s, down, a call every 495 ms, 1 missing, the next 10 ms early, Td 0   Step1 -0.049 Up 0.0 Dn -0.049 PlStep1 -0.049 PlUp 0.0 PlDn -0.049 PlSecs 0.0 nGap 0
+BAD closed loop, 0.7 %/s, up, a call every 495 ms, 2 missing, the next 10 ms early, Td 10   Step1 6.739 Up 6.739 Dn 0.0 PlStep1 2.879 PlUp 2.879 PlDn 0.0 PlSecs 0.99 nGap 0
+BAD closed loop, 0.7 %/s, down, a call every 495 ms, 2 missing, the next 10 ms early, Td 10   Step1 -6.739 Up 0.0 Dn -6.739 PlStep1 -2.879 PlUp 0.0 PlDn -2.879 PlSecs 0.99 nGap 0
+ok  closed loop, 0.7 %/s, up, a call every 495 ms, 2 missing, the next 10 ms early, Td 0   Step1 0.131 Up 0.131 Dn 0.0 PlStep1 0.147 PlUp 0.147 PlDn 0.0 PlSecs 0.0 nGap 0
+ok  closed loop, 0.7 %/s, down, a call every 495 ms, 2 missing, the next 10 ms early, Td 0   Step1 -0.131 Up 0.0 Dn -0.131 PlStep1 -0.147 PlUp 0.0 PlDn -0.147 PlSecs 0.0 nGap 0
+BAD ramp 0.5 %/s, up, a call every 995 ms, 1 missing, the next 10 ms early, Td 10   Step1 9.634 Up 9.634 Dn 0.0 PlStep1 0.01 PlUp 0.015 PlDn 0.0 PlSecs 0.0 nGap 0
+BAD ramp 0.5 %/s, down, a call every 995 ms, 1 missing, the next 10 ms early, Td 10   Step1 -9.634 Up 0.0 Dn -9.634 PlStep1 -0.01 PlUp 0.0 PlDn -0.015 PlSecs 0.0 nGap 0
+ok  ramp 0.5 %/s, up, a call every 995 ms, 1 missing, the next 10 ms early, Td 0   Step1 -0.146 Up 0.0 Dn -0.146 PlStep1 0.016 PlUp 0.016 PlDn 0.0 PlSecs 0.0 nGap 0
+ok  ramp 0.5 %/s, down, a call every 995 ms, 1 missing, the next 10 ms early, Td 0   Step1 0.146 Up 0.146 Dn 0.0 PlStep1 -0.016 PlUp 0.0 PlDn -0.016 PlSecs 0.0 nGap 0
+BAD ramp 0.5 %/s, up, a call every 995 ms, 2 missing, the next 10 ms early, Td 10   Step1 19.409 Up 19.409 Dn 0.0 PlStep1 0.039 PlUp 0.048 PlDn 0.0 PlSecs 0.0 nGap 0
+BAD ramp 0.5 %/s, down, a call every 995 ms, 2 missing, the next 10 ms early, Td 10   Step1 -19.409 Up 0.0 Dn -19.409 PlStep1 -0.039 PlUp 0.0 PlDn -0.048 PlSecs 0.0 nGap 0
+BAD ramp 0.5 %/s, up, a call every 995 ms, 2 missing, the next 10 ms early, Td 0   Step1 -0.311 Up 0.0 Dn -0.311 PlStep1 0.049 PlUp 0.049 PlDn 0.0 PlSecs 0.0 nGap 0
+BAD ramp 0.5 %/s, down, a call every 995 ms, 2 missing, the next 10 ms early, Td 0   Step1 0.311 Up 0.311 Dn 0.0 PlStep1 -0.049 PlUp 0.0 PlDn -0.049 PlSecs 0.0 nGap 0
+ok  ramp 0.5 %/s, up, a call every 495 ms, 1 missing, the next 10 ms early, Td 10   Step1 0.002 Up 0.003 Dn 0.0 PlStep1 0.002 PlUp 0.003 PlDn 0.0 PlSecs 0.0 nGap 0
+ok  ramp 0.5 %/s, down, a call every 495 ms, 1 missing, the next 10 ms early, Td 10   Step1 -0.002 Up 0.0 Dn -0.003 PlStep1 -0.002 PlUp 0.0 PlDn -0.003 PlSecs 0.0 nGap 0
+ok  ramp 0.5 %/s, up, a call every 495 ms, 1 missing, the next 10 ms early, Td 0   Step1 0.004 Up 0.004 Dn 0.0 PlStep1 0.004 PlUp 0.004 PlDn 0.0 PlSecs 0.0 nGap 0
+ok  ramp 0.5 %/s, down, a call every 495 ms, 1 missing, the next 10 ms early, Td 0   Step1 -0.004 Up 0.0 Dn -0.004 PlStep1 -0.004 PlUp 0.0 PlDn -0.004 PlSecs 0.0 nGap 0
+BAD ramp 0.5 %/s, up, a call every 495 ms, 2 missing, the next 10 ms early, Td 10   Step1 4.681 Up 4.681 Dn 0.0 PlStep1 0.009 PlUp 0.011 PlDn 0.0 PlSecs 0.0 nGap 0
+BAD ramp 0.5 %/s, down, a call every 495 ms, 2 missing, the next 10 ms early, Td 10   Step1 -4.681 Up 0.0 Dn -4.681 PlStep1 -0.009 PlUp 0.0 PlDn -0.011 PlSecs 0.0 nGap 0
+ok  ramp 0.5 %/s, up, a call every 495 ms, 2 missing, the next 10 ms early, Td 0   Step1 -0.062 Up 0.0 Dn -0.062 PlStep1 0.012 PlUp 0.012 PlDn 0.0 PlSecs 0.0 nGap 0
+ok  ramp 0.5 %/s, down, a call every 495 ms, 2 missing, the next 10 ms early, Td 0   Step1 0.062 Up 0.062 Dn 0.0 PlStep1 -0.012 PlUp 0.0 PlDn -0.012 PlSecs 0.0 nGap 0
+BAD closed loop, 0.7 %/s, up, a call every 975 ms, 2 missing, the next 15 ms late, Td 10   Step1 -12.374 Up 1.373 Dn -12.374 PlStep1 8.079 PlUp 8.079 PlDn 0.0 PlSecs 1.95 nGap 1
+BAD ramp 0.5 %/s, up, a call every 975 ms, 2 missing, the next 15 ms late, Td 10   Step1 -10.331 Up 0.0 Dn -10.331 PlStep1 0.037 PlUp 0.047 PlDn 0.0 PlSecs 0.0 nGap 1
+
+A4t: 0 of 36 lines fail (passes on 1.0.13 too, which is better there: one wrong value behind a bad signal does nothing)
+
+A4u: 1 of 16 lines fail (the last-but-one row is better on 1.0.13, so it is not 'as the row above' of 2.0.0)
+ok  clean: wild (+10 K) in the last call before a fault of 5 s, output held   LibUp 0.061 LibDn -0.02 RestUp 0.061 RestDn -0.02 LibSecs 0.0 LibKUp 0.001 LibKDn -0.002 PlUp 19.048 PlDn -45.0 PlSecs 3041.0 PlKUp 0.329 PlKDn -0.996 LibStep 0.002
+ok  clean: wild (-10 K) in the last call before a fault of 5 s, output held   LibUp 0.025 LibDn -0.075 RestUp 0.025 RestDn -0.075 LibSecs 0.0 LibKUp 0.003 LibKDn -0.001 PlUp 55.0 PlDn -23.281 PlSecs 3374.0 PlKUp 1.217 PlKDn -0.402 LibStep 0.002
+ok  clean: wild (+10 K) in the last call before a fault of 600 s, output held   LibUp 0.044 LibDn -0.014 RestUp 0.044 RestDn -0.014 LibSecs 0.0 LibKUp 0.001 LibKDn -0.002 PlUp 35.193 PlDn -45.0 PlSecs 3433.0 PlKUp 0.607 PlKDn -1.84 LibStep 0.0
+ok  clean: wild (-10 K) in the last call before a fault of 600 s, output held   LibUp 0.018 LibDn -0.054 RestUp 0.018 RestDn -0.054 LibSecs 0.0 LibKUp 0.003 LibKDn -0.001 PlUp 55.0 PlDn -43.014 PlSecs 3585.0 PlKUp 2.249 PlKDn -0.742 LibStep 0.0
+ok  clean: the same, Td 30 (+10 K)   LibUp 0.043 LibDn -0.015 RestUp 0.043 RestDn -0.015 LibSecs 0.0 LibKUp 0.001 LibKDn -0.002 PlUp 34.454 PlDn -45.0 PlSecs 3481.0 PlKUp 0.612 PlKDn -1.828 LibStep 0.0
+ok  clean: the same, Td 30 (-10 K)   LibUp 0.018 LibDn -0.053 RestUp 0.018 RestDn -0.053 LibSecs 0.0 LibKUp 0.003 LibKDn -0.001 PlUp 55.0 PlDn -42.11 PlSecs 3638.0 PlKUp 2.234 PlKDn -0.748 LibStep 0.0
+ok  limit: +10 K in the first call behind the fault: the block begins at once on it   LibUp 0.0 LibDn 0.0 RestUp 0.0 RestDn 0.0 LibSecs 0.0 LibKUp 0.0 LibKDn 0.0 PlUp 55.0 PlDn -45.0 PlSecs 4929.0 PlKUp 3.478 PlKDn -0.776 LibStep 0.0
+BAD as before: the same, and wild in the last call before the fault too: that one adds nothing   LibUp 0.044 LibDn -0.014 RestUp 0.044 RestDn -0.014 LibSecs 0.0 LibKUp 0.001 LibKDn -0.002 PlUp 55.0 PlDn -45.0 PlSecs 4817.0 PlKUp 2.562 PlKDn -1.34 LibStep 0.0
+ok  clean: cooling   LibUp 0.018 LibDn -0.054 RestUp 0.018 RestDn -0.054 LibSecs 0.0 LibKUp 0.001 LibKDn -0.003 PlUp 55.0 PlDn -43.014 PlSecs 3585.0 PlKUp 0.742 PlKDn -2.249 LibStep 0.0
+ok  clean: fast loop, wild (+10)   LibUp 0.0 LibDn 0.0 RestUp 0.0 RestDn 0.0 LibSecs 0.0 LibKUp 0.0 LibKDn -0.162 PlUp 0.0 PlDn -10.2 PlSecs 3.3 PlKUp 0.0 PlKDn -10.2 LibStep 0.0
+ok  clean: fast loop, wild (-10)   LibUp 0.0 LibDn 0.0 RestUp 0.0 RestDn 0.0 LibSecs 0.0 LibKUp 0.162 LibKDn 0.0 PlUp 10.2 PlDn 0.0 PlSecs 3.3 PlKUp 10.2 PlKDn 0.0 LibStep 0.0
+ok  clean: LibAnalog in front, wild (+10 K) in the last call before the signal breaks   LibUp 0.0 LibDn 0.0 RestUp 0.0 RestDn 0.0 LibSecs 0.0 LibKUp 0.0 LibKDn 0.0 PlUp 35.263 PlDn -45.0 PlSecs 3436.0 PlKUp 0.608 PlKDn -1.844 LibStep 0.0
+ok  clean: LibAnalog in front, wild (-10 K) in the last call before the signal breaks   LibUp 0.0 LibDn 0.0 RestUp 0.0 RestDn 0.0 LibSecs 0.0 LibKUp 0.0 LibKDn 0.0 PlUp 55.0 PlDn -43.099 PlSecs 3588.0 PlKUp 2.253 PlKDn -0.744 LibStep 0.0
+ok  clean: LibAnalog in front, +10 K in the first call with a signal again   LibUp 0.0 LibDn 0.0 RestUp 0.0 RestDn 0.0 LibSecs 0.0 LibKUp 0.0 LibKDn 0.0 PlUp 0.0 PlDn -0.0 PlSecs 0.0 PlKUp 0.0 PlKDn -0.0 LibStep 0.0
+ok  calm: LibAnalog in front, nothing wrong   LibUp 0.0 LibDn 0.0 RestUp 0.0 RestDn 0.0 LibSecs 0.0 LibKUp 0.0 LibKDn 0.0 PlUp 0.0 PlDn -0.0 PlSecs 0.0 PlKUp 0.0 PlKDn -0.0 LibStep 0.0
+ok  limit: wild for 3 s before the fault   LibUp 35.319 LibDn -45.0 RestUp 35.319 RestDn -45.0 LibSecs 3435.0 LibKUp 0.609 LibKDn -1.847 PlUp 35.263 PlDn -45.0 PlSecs 3434.0 PlKUp 0.608 PlKDn -1.844 LibStep 0.159
+
+FBAD: 4 of 4 lines fail (the numbers of 1.0.13: two calls of waiting more)
+BAD after a fault, the level moved by +0 %: -1.2 % of output   Up 0.0 Dn 0.0 PlUp 2.0 PlDn -0.318 PlSecs 8.0 SdUp 0.318 SdDn -2.0 SdSecs 8.0 PvUp 0.216 PvDn -0.099
+BAD after a fault, the level moved by +5 %: -1.3 % of output   Up 0.0 Dn 0.0 PlUp 2.083 PlDn -0.337 PlSecs 10.0 SdUp 0.337 SdDn -2.083 SdSecs 10.0 PvUp 0.229 PvDn -0.104
+BAD after a fault, the level moved by +20 %: -1.5 % of output   Up 0.0 Dn 0.0 PlUp 2.333 PlDn -0.21 PlSecs 14.0 SdUp 0.21 SdDn -2.333 SdSecs 14.0 PvUp 0.193 PvDn -0.068
+BAD after a fault, the level moved by -20 %: -0.9 % of output   Up 0.0 Dn 0.0 PlUp 1.666 PlDn -0.246 PlSecs 1.0 SdUp 0.246 SdDn -1.666 SdSecs 1.0 PvUp 0.167 PvDn -0.081

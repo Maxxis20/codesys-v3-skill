@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 02:38",
- "library": "DevLib, 1.0.13 (Examples)",
+ "date": "2026-12-31 07:52",
+ "library": "DevLib, 2.0.0 (Examples)",
  "sources": "7ab8e9d9b4",
  "stimulus": "Station 2 put to 2.20 m with its pumps off; then the link of Station 2 cut",
  "checks": [
@@ -44,8 +44,8 @@
   "       6 s  Station 2  2.200 m  alarm no pump",
   "      34 s  Station 2  2.200 m  alarm high level",
   "      39 s  Station 1  0.952 m  alarm hold",
-  "     481 s  Station 3  1.201 m  start Pump03",
-  "     632 s  Station 3  0.594 m  stop Pump03",
+  "     482 s  Station 3  1.201 m  start Pump03",
+  "     634 s  Station 3  0.592 m  stop Pump03",
   "     676 s  Station 1  1.802 m  start Pump01",
   "     731 s  Station 2  2.300 m  alarm high float",
   "     923 s  Station 1  2.104 m  start Pump02",
@@ -58,8 +58,8 @@
   "    1226 s  Station 1  0.564 m  stop Pump02",
   "    1226 s  Station 1  0.562 m  alarm hold",
   "    1230 s  Station 1  0.541 m  stop Pump03",
-  "    1454 s  Station 1  0.541 m  alarm no data",
-  "    1574 s  Station 1  0.541 m  gone  hold"
+  "    1453 s  Station 1  0.541 m  alarm no data",
+  "    1573 s  Station 1  0.541 m  gone  hold"
  ],
  "verdict": "pass"
 }
