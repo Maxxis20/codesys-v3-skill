@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 12:44",
- "library": "DevLib, 2.0.1 (Examples)",
- "sources": "0a45a0ea88",
- "lib_sources_sha256": "cab9be7e869d1d3e",
+ "date": "2026-12-31 16:42",
+ "library": "DevLib, 2.1.0 (Examples)",
+ "sources": "fdeb80a9ff",
+ "lib_sources_sha256": "604b0be4d7e3233d",
  "stimulus": "the D part in a slow task, on a ramp for which it is -3 %: a call that comes some milliseconds late is no pause, and a task slower than 1 s counts with its true time",
  "samples": [],
  "checks": [
@@ -81,6 +81,375 @@
     "DMax": -3.0,
     "nGap": 0,
     "nPar": 99
+   }
+  },
+  {
+   "check": "TS 0, calls every 1000 ms, once 3000 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 3000,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 999 ms, once 3000 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 3000,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 998 ms, once 3000 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 3000,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 99 ms, once 300 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 300,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 98 ms, once 300 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 300,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 19 ms, once 60 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 60,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 2000 ms, once 6000 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 6000,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 1000 ms, once 3499 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 3499,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 1000 ms, once 3501 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 3501,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 100 ms, once 349 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 349,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 100 ms, once 351 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 351,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 1000 ms, once 4000 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 4000,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 100 ms, once 400 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 400,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 20 ms, once 80 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 80,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 2000 ms, once 8000 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 8000,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 10 ms, once 40 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 40,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 10 ms, once 50 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 50,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 10 ms, once 51 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 51,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.02, calls every 20 ms, once 39 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 39,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.02, calls every 20 ms, once 40 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 40,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.02, calls every 20 ms, once 41 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 41,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.02, calls every 20 ms, once 69 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 69,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.02, calls every 20 ms, once 71 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 71,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.01, calls every 10 ms, once 20 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 20,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.01, calls every 10 ms, once 51 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 51,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.7, calls every 700 ms, once 1400 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 1400,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.7, calls every 700 ms, once 2449 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 2449,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.7, calls every 700 ms, once 2451 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 2451,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.1, calls every 100 ms, once 300 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 300,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.1, calls every 100 ms, once 400 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 400,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 1, calls every 1000 ms, twice 3000 ms: pauses 0, calls with ParLim 1",
+   "ok": true,
+   "seen": {
+    "nMs": 3000,
+    "nGap": 0,
+    "nPar": 1
+   }
+  },
+  {
+   "check": "TS 0.5, calls every 1000 ms: pauses 0, calls with ParLim 98",
+   "ok": true,
+   "seen": {
+    "nMs": 1000,
+    "nGap": 0,
+    "nPar": 98
+   }
+  },
+  {
+   "check": "TS 0.05, calls every 100 ms: pauses 0, calls with ParLim 98",
+   "ok": true,
+   "seen": {
+    "nMs": 100,
+    "nGap": 0,
+    "nPar": 98
+   }
+  },
+  {
+   "check": "TS 0.01, calls every 20 ms: pauses 0, calls with ParLim 98",
+   "ok": true,
+   "seen": {
+    "nMs": 20,
+    "nGap": 0,
+    "nPar": 98
+   }
+  },
+  {
+   "check": "TS 0.7, calls every 1000 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 1000,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.07, calls every 100 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 100,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.667, calls every 1000 ms: pauses 0, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 1000,
+    "nGap": 0,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0.666, calls every 1000 ms: pauses 0, calls with ParLim 98",
+   "ok": true,
+   "seen": {
+    "nMs": 1000,
+    "nGap": 0,
+    "nPar": 98
+   }
+  },
+  {
+   "check": "TS 0, calls every 1000 ms, once 1728000000 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 1728000000,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 1000 ms, once 2147484000 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 2147484000,
+    "nGap": 1,
+    "nPar": 0
+   }
+  },
+  {
+   "check": "TS 0, calls every 1000 ms, once 2592000000 ms: pauses 1, calls with ParLim 0",
+   "ok": true,
+   "seen": {
+    "nMs": 2592000000,
+    "nGap": 1,
+    "nPar": 0
    }
   }
  ],

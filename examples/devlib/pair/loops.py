@@ -80,11 +80,11 @@ def missing(o, T, td, tf, miss, wrong, kp=2.0, ti=60.0, secs=60):
         y = min(150.0, max(-50.0, y + 0.02 * (u + (15.0 if n >= t0 else 0.0) - 50.0) * T))
 
 
-def late(o, td, tf):
-    """a task of 2 s with one call 7 s late"""
+def late(o, td, tf, gap=10):
+    """a task of 2 s with one gap of that many seconds"""
     C = Plain(td, bad_act=0) if o is None else Pid(td, bad_act=0, form=o); N = Analog(tf, 0.0, o) if o and tf is not None else None; y = u = 50.0; C.out = 50.0
     for n in range(80):
-        ms = 7000 if n == 20 else 2000; d = math.exp(-ms / 60000); y = y + (u + (15.0 if n >= 20 else 0.0) - y) * (1 - d) if n else y
+        ms = gap * 1000 if n == 20 else 2000; d = math.exp(-ms / 60000); y = y + (u + (15.0 if n >= 20 else 0.0) - y) * (1 - d) if n else y
         pv, b, s = (N.call(y, True, ms), N.bad, N.starting) if N else (y, False, False); u = C.call(pv, b, s, True, 50.0, ms)
 
 

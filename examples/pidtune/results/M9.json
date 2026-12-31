@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 11:25",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 17:12",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "fe98340b3e",
  "test": "M9",
  "what": "the flags of the chart's steps, which OPC UA serves, written by a client: no step active, two active, and the active step moved by two writes",

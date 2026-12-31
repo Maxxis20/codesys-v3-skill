@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 11:48",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 17:42",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "X17",
  "what": "TEMP: the sensor shows the set value too early, at the end of the ramp, for one call and for 2, 5 and 10 s: the integral stays, beside a twin without it",

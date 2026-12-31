@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 12:44",
- "library": "DevLib, 2.0.1 (Examples)",
- "sources": "0a45a0ea88",
- "lib_sources_sha256": "cab9be7e869d1d3e",
+ "date": "2026-12-31 16:42",
+ "library": "DevLib, 2.1.0 (Examples)",
+ "sources": "fdeb80a9ff",
+ "lib_sources_sha256": "604b0be4d7e3233d",
  "stimulus": "LIC01 in Man at 0 %, then Auto",
  "samples": [],
  "checks": [
@@ -24,13 +24,13 @@
    "check": "H before HH",
    "ok": true,
    "seen": {
-    "T01.LvlPct": 83.10723876953125
+    "T01.LvlPct": 83.2921142578125
    }
   },
   {
    "check": "HH stops P01",
    "ok": true,
-   "after_s": 24.0,
+   "after_s": 21.0,
    "allowed_s": [
     0,
     100
@@ -41,7 +41,7 @@
    "ok": true,
    "seen": {
     "P01.FirstOut": 5,
-    "T01.LvlPct": 91.98724365234375
+    "T01.LvlPct": 91.6921157836914
    }
   },
   {
@@ -52,7 +52,7 @@
   {
    "check": "P01 runs again",
    "ok": true,
-   "after_s": 39.0,
+   "after_s": 36.0,
    "allowed_s": [
     0,
     200
@@ -62,7 +62,7 @@
    "check": "below 89 %",
    "ok": true,
    "seen": {
-    "T01.LvlPct": 88.64341735839844
+    "T01.LvlPct": 88.64727783203125
    }
   }
  ],

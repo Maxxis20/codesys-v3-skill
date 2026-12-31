@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 12:44",
- "library": "DevLib, 2.0.1 (Examples)",
- "sources": "0a45a0ea88",
- "lib_sources_sha256": "cab9be7e869d1d3e",
+ "date": "2026-12-31 16:42",
+ "library": "DevLib, 2.1.0 (Examples)",
+ "sources": "fdeb80a9ff",
+ "lib_sources_sha256": "604b0be4d7e3233d",
  "stimulus": "a peak of one, two and three calls, a step, and a wire that chatters while Bad stands: what comes out, DlyHHLL 0",
  "samples": [],
  "checks": [
@@ -103,7 +103,7 @@
    }
   },
   {
-   "check": "a fault, StartT 0: Bad is TRUE for 6 good calls (0.5 s and one call more)",
+   "check": "a fault, StartT 0: Bad is TRUE for 5 good calls (BadDly 0.5 s; up to 2.0.1 one call more)",
    "ok": true,
    "seen": {
     "Busy": 0,
@@ -111,10 +111,10 @@
     "xHH": 1,
     "nLate": 31,
     "PvEnd": 100.0,
-    "nHH": 6,
+    "nHH": 5,
     "nPv": 1,
     "nStart": 0,
-    "nBad": 6,
+    "nBad": 5,
     "xPar": 0
    }
   },
@@ -127,10 +127,10 @@
     "xHH": 1,
     "nLate": 80,
     "PvEnd": 100.0,
-    "nHH": 6,
+    "nHH": 5,
     "nPv": 50,
     "nStart": 50,
-    "nBad": 6,
+    "nBad": 5,
     "xPar": 0
    }
   },
@@ -143,10 +143,10 @@
     "xHH": 1,
     "nLate": -1,
     "PvEnd": 50.0,
-    "nHH": 6,
+    "nHH": 5,
     "nPv": -1,
     "nStart": 50,
-    "nBad": 6,
+    "nBad": 5,
     "xPar": 0
    }
   },
@@ -159,10 +159,10 @@
     "xHH": 1,
     "nLate": 630,
     "PvEnd": 100.0,
-    "nHH": 6,
+    "nHH": 5,
     "nPv": 600,
     "nStart": 600,
-    "nBad": 6,
+    "nBad": 5,
     "xPar": 1
    }
   },
@@ -175,10 +175,10 @@
     "xHH": 1,
     "nLate": 630,
     "PvEnd": 100.0,
-    "nHH": 6,
+    "nHH": 5,
     "nPv": 600,
     "nStart": 600,
-    "nBad": 6,
+    "nBad": 5,
     "xPar": 0
    }
   },
@@ -191,10 +191,10 @@
     "xHH": 1,
     "nLate": 31,
     "PvEnd": 100.0,
-    "nHH": 6,
+    "nHH": 5,
     "nPv": 1,
     "nStart": 0,
-    "nBad": 6,
+    "nBad": 5,
     "xPar": 1
    }
   },
@@ -207,10 +207,10 @@
     "xHH": 1,
     "nLate": 31,
     "PvEnd": 100.0,
-    "nHH": 6,
+    "nHH": 5,
     "nPv": 1,
     "nStart": 0,
-    "nBad": 6,
+    "nBad": 5,
     "xPar": 1
    }
   },
@@ -226,7 +226,7 @@
     "nHH": -1,
     "nPv": -1,
     "nStart": 50,
-    "nBad": 6,
+    "nBad": 5,
     "xPar": 0
    }
   }

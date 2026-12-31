@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 12:17",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 18:10",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "P10",
  "what": "power loss 0.3 s after the ABORT of a batch in the coarse feed",

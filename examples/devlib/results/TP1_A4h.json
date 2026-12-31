@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 12:44",
- "library": "DevLib, 2.0.1 (Examples)",
- "sources": "0a45a0ea88",
- "lib_sources_sha256": "cab9be7e869d1d3e",
+ "date": "2026-12-31 16:42",
+ "library": "DevLib, 2.1.0 (Examples)",
+ "sources": "fdeb80a9ff",
+ "lib_sources_sha256": "604b0be4d7e3233d",
  "stimulus": "1E11 and -1E11, numbers but far outside of what they can be, into each number that the controller remembers; in Auto, with a ramp, held, and in Sim",
  "samples": [],
  "checks": [
@@ -99,7 +99,7 @@
    "check": "and the controller works, direct action",
    "ok": true,
    "seen": {
-    "Out": 60.29999923706055
+    "Out": 60.300167083740234
    }
   },
   {
@@ -172,7 +172,7 @@
    "check": "1e+11 into the simulated process: stays inside its span",
    "ok": true,
    "seen": {
-    "PvUsed": 59.99966812133789
+    "PvUsed": 59.99983215332031
    }
   },
   {
@@ -244,7 +244,7 @@
    "check": "and the controller works, direct action",
    "ok": true,
    "seen": {
-    "Out": 60.29999923706055
+    "Out": 60.300167083740234
    }
   },
   {
@@ -341,7 +341,7 @@
    "check": "-1e+11 into the simulated process: stays inside its span",
    "ok": true,
    "seen": {
-    "PvUsed": 59.99966812133789
+    "PvUsed": 59.99983215332031
    }
   },
   {

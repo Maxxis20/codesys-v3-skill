@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 11:25",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 17:12",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "fe98340b3e",
  "test": "M8",
  "what": "the step number, the time in the step and the flag 'a test runs', written once by a client: the chart must not wait for ever, a step that is not there must not show, the next test works",

@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 12:12",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 18:05",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "V1",
  "what": "coarse valve of A shows shut and lets 0.06 and 0.15 kg/s through while B doses 57 kg: B is short, and the alarm and the report say that kg came which nobody ordered",

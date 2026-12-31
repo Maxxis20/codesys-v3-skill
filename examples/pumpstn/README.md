@@ -1,7 +1,7 @@
 # pumpstn: wastewater pumping station with three pumps, and a chain of three stations
 
 One pump type, one station type, three stations in a chain with telemetry, a plant model, and operator pages in a dark and a light style. The pump, the
-level measurement and the level controller are built on the library of [devlib](../devlib/README.md), version 2.0.1 (`LibMotor`, `LibAnalog`, `LibPid`). `StartT` of `LibAnalog` stays 0 here and `Starting` is not wired: after a fault the filter goes on from the held level, and the controller begins at once (up to 1.0.13 two calls later); what that means for wrong readings stands at the top of [devlib](../devlib/README.md). From 1.0.13 to 2.0.1 nothing was changed in this example, and every test passed again; measured values differ within the scatter from run to run.
+level measurement and the level controller are built on the library of [devlib](../devlib/README.md), version 2.1.0 (`LibMotor`, `LibAnalog`, `LibPid`). `StartT` of `LibAnalog` stays 0 here and `Starting` is not wired: after a fault the filter goes on from the held level, and the controller begins at once (up to 1.0.13 two calls later); what that means for wrong readings stands at the top of [devlib](../devlib/README.md). From 1.0.13 to 2.1.0 nothing was changed in this example, and every test passed again; measured values differ within the scatter from run to run.
 A project keeps the version it was made with: after an update of the library run `./build.sh new`. `./build.sh load` prints the version in use.
 
 **Proven** on CODESYS V3.5 SP22 Patch 1 with Control Win V3 x64 (soft PLC, plant model, no I/O): 85 of 85 tests of one station, 5 of 5 of the chain, a restart during an overflow (`results.txt`, one record a test in

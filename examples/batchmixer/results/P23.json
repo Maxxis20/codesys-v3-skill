@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 12:17",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 18:10",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "P23",
  "what": "power loss while a STOP waits for a dosing valve that hangs open at a third, the scale is broken; both faults are still there afterwards",

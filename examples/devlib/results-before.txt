@@ -608,3 +608,46 @@ A4z, both start values of the D part, `rNew1` and `rNew2`
   FAIL  behind a fault, -40 %: -1E11, the same: Up 0.0, Dn -70.467
   FAIL  behind a fault, -40 %: 200 into both, inside of 100 spans: Up 29.533, Dn -20.344
   FAIL  behind a fault, -40 %: -200 into both: Up 0.0, Dn -70.467
+
+2026-12-31, DevLib, 2.0.1 (Examples), soft PLC Control Win V3 x64: the new and changed rows of 2.1.0 on the version before, with the expectations of 2.1.0. nGap: calls taken for the first one behind a pause, nPar: calls with ParLim, of 100.
+The two rows with calls every 2000 ms fail for a fault of the test (DevDly 1 s, shorter than the task: ParLim is right to be on); the test was put right after this run. FST0 has wider limits now and passes on both; so does the row -20 % of FBAD.
+TS5_FBAD: 3 of 4 rows fail
+  FAIL after a fault, the level moved by +0 % | {"Up": 0.0, "Dn": 0.0, "SdUp": 0.316, "SdDn": -1.186} {"Sd": 1.0}
+  FAIL after a fault, the level moved by +5 % | {"Up": 0.0, "Dn": 0.0, "SdUp": 0.335, "SdDn": -1.27} {"Sd": 1.0}
+  FAIL after a fault, the level moved by +20 % | {"Up": 0.0, "Dn": 0.0, "SdUp": 0.211, "SdDn": -1.52} {"Sd": 1.0}
+TS5_FCOV: 5 of 10 rows fail
+  FAIL StartT 0, FiltT 2, output held, +30 % for 2 s: NOT covered | {"Up": 3.44, "Dn": -35.449, "SdUp": 3.44, "SdDn": -35.449} {"band": -21.7}
+  FAIL StartT 0, FiltT 2, SafeOut 0, -30 % for 2 s: NOT covered | {"Up": 35.555, "Dn": -3.436, "SdUp": 50.18, "SdDn": -4.89} {"band": 45.7}
+  FAIL StartT 0, FiltT 5, output held, +30 % for 2 s: NOT covered | {"Up": 1.81, "Dn": -16.907, "SdUp": 1.81, "SdDn": -16.907} {"near": 9.1}
+  FAIL StartT 0, FiltT 5, SafeOut 0, -30 % for 2 s: NOT covered | {"Up": 16.536, "Dn": -1.828, "SdUp": 39.627, "SdDn": -4.362} {"band": 36.8}
+  FAIL StartT 5, wired, FiltT 0, SafeOut 0, -30 % for 5 s: NOT covered | {"Up": 60.0, "Dn": -5.406, "SdUp": 56.554, "SdDn": -5.061} {"band": 55.4}
+TS5_FST0: 0 of 19 rows fail
+TS7_MISS: 2 of 36 rows fail
+  FAIL closed loop, 0.7 %/s, up, a call every 975 ms, 2 missing, the next 15 ms late, Td 10 | {"Step1": -12.374, "Up": 1.676, "Dn": -12.374, "nGap": 1} {"Step1": 8.08, "Up": 8.08, "Dn": 0.0, "PlStep1": 8.079, "nGap": 0}
+  FAIL ramp 0.5 %/s, up, a call every 975 ms, 2 missing, the next 15 ms late, Td 10 | {"Step1": -0.374, "Up": 0.0, "Dn": -0.38, "nGap": 1} {"Step1": 0.04, "Up": 0.05, "Dn": 0.0, "PlStep1": 0.037, "nGap": 0}
+TS7_SLOW: 25 of 48 rows fail
+  FAIL TS 0, calls every 999 ms, once 3000 ms: pauses 0, calls with ParLim 0 | {"nMs": 3000, "nGap": 1, "nPar": 0} ""
+  FAIL TS 0, calls every 998 ms, once 3000 ms: pauses 0, calls with ParLim 0 | {"nMs": 3000, "nGap": 1, "nPar": 0} ""
+  FAIL TS 0, calls every 99 ms, once 300 ms: pauses 0, calls with ParLim 0 | {"nMs": 300, "nGap": 1, "nPar": 0} ""
+  FAIL TS 0, calls every 98 ms, once 300 ms: pauses 0, calls with ParLim 0 | {"nMs": 300, "nGap": 1, "nPar": 0} ""
+  FAIL TS 0, calls every 19 ms, once 60 ms: pauses 0, calls with ParLim 0 | {"nMs": 60, "nGap": 1, "nPar": 0} ""
+  FAIL TS 0, calls every 2000 ms, once 6000 ms: pauses 0, calls with ParLim 0 | {"nMs": 6000, "nGap": 0, "nPar": 98} ""
+  FAIL TS 0, calls every 1000 ms, once 3499 ms: pauses 0, calls with ParLim 0 | {"nMs": 3499, "nGap": 1, "nPar": 0} ""
+  FAIL TS 0, calls every 100 ms, once 349 ms: pauses 0, calls with ParLim 0 | {"nMs": 349, "nGap": 1, "nPar": 0} ""
+  FAIL TS 0, calls every 2000 ms, once 8000 ms: pauses 1, calls with ParLim 0 | {"nMs": 8000, "nGap": 1, "nPar": 98} ""
+  FAIL TS 0.02, calls every 20 ms, once 40 ms: pauses 0, calls with ParLim 0 | {"nMs": 40, "nGap": 1, "nPar": 1} ""
+  FAIL TS 0.02, calls every 20 ms, once 41 ms: pauses 0, calls with ParLim 0 | {"nMs": 41, "nGap": 1, "nPar": 1} ""
+  FAIL TS 0.02, calls every 20 ms, once 69 ms: pauses 0, calls with ParLim 0 | {"nMs": 69, "nGap": 1, "nPar": 1} ""
+  FAIL TS 0.02, calls every 20 ms, once 71 ms: pauses 1, calls with ParLim 0 | {"nMs": 71, "nGap": 1, "nPar": 1} ""
+  FAIL TS 0.01, calls every 10 ms, once 20 ms: pauses 0, calls with ParLim 0 | {"nMs": 20, "nGap": 1, "nPar": 1} ""
+  FAIL TS 0.01, calls every 10 ms, once 51 ms: pauses 1, calls with ParLim 0 | {"nMs": 51, "nGap": 1, "nPar": 1} ""
+  FAIL TS 0.7, calls every 700 ms, once 1400 ms: pauses 0, calls with ParLim 0 | {"nMs": 1400, "nGap": 1, "nPar": 1} ""
+  FAIL TS 0.7, calls every 700 ms, once 2449 ms: pauses 0, calls with ParLim 0 | {"nMs": 2449, "nGap": 1, "nPar": 1} ""
+  FAIL TS 0.7, calls every 700 ms, once 2451 ms: pauses 1, calls with ParLim 0 | {"nMs": 2451, "nGap": 1, "nPar": 1} ""
+  FAIL TS 0.1, calls every 100 ms, once 300 ms: pauses 0, calls with ParLim 0 | {"nMs": 300, "nGap": 1, "nPar": 1} ""
+  FAIL TS 0.1, calls every 100 ms, once 400 ms: pauses 1, calls with ParLim 0 | {"nMs": 400, "nGap": 1, "nPar": 1} ""
+  FAIL TS 1, calls every 1000 ms, twice 3000 ms: pauses 0, calls with ParLim 1 | {"nMs": 3000, "nGap": 2, "nPar": 2} ""
+  FAIL TS 0.5, calls every 1000 ms: pauses 0, calls with ParLim 98 | {"nMs": 1000, "nGap": 0, "nPar": 0} ""
+  FAIL TS 0.05, calls every 100 ms: pauses 0, calls with ParLim 98 | {"nMs": 100, "nGap": 0, "nPar": 0} ""
+  FAIL TS 0.01, calls every 20 ms: pauses 0, calls with ParLim 98 | {"nMs": 20, "nGap": 99, "nPar": 99} ""
+  FAIL TS 0.666, calls every 1000 ms: pauses 0, calls with ParLim 98 | {"nMs": 1000, "nGap": 0, "nPar": 0} ""

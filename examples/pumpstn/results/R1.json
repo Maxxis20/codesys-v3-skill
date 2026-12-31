@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 11:13",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 17:00",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "7ab8e9d9b4",
  "stimulus": "all thermal switches read open for one pass; then open while there is no voltage",
  "checks": [

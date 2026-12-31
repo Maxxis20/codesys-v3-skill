@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 11:51",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 17:44",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "X15",
  "what": "batch: aborted under other recipes, outlet by hand behind a CIP that was not reset, batch number after a clock years ahead",

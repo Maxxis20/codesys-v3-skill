@@ -4,7 +4,7 @@
 proposes: the controller keeps its tuning until somebody presses Apply, and Undo puts back the values from before the last Apply.
 
 One block, `FB_Tune`, measures a loop with a relay test (Åström and Hägglund) and works out `Kp`, `Ti` and `Td`. Five loops use it here: three plant models
-with `LibPid` of the library [devlib](../devlib/README.md) (version 2.0.1), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them. There is no `LibAnalog` in front of the controllers here, and `PvStart` of `LibPid` is not wired: after a bad PV the controller begins at once, on the first good value (up to 1.0.13 two calls later), so a wrong one there counts: numbers in [devlib](../devlib/README.md), "What is new in 2.0.0", point 1. With 2.0.1 the binding of the tuner was changed (`src/40_bind.st`): what a client writes past the pop-up is no longer lost, see "Limits".
+with `LibPid` of the library [devlib](../devlib/README.md) (version 2.1.0), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them. There is no `LibAnalog` in front of the controllers here, and `PvStart` of `LibPid` is not wired: after a bad PV the controller begins at once, on the first good value (up to 1.0.13 two calls later), so a wrong one there counts: numbers in [devlib](../devlib/README.md), "What is new in 2.0.0", point 1. With 2.0.1 the binding of the tuner was changed (`src/40_bind.st`): what a client writes past the pop-up is no longer lost, see "Limits". With 2.1.0 nothing was changed here, and every test passed again.
 [PROMPT.md](PROMPT.md) says the task in a user's words.
 
 

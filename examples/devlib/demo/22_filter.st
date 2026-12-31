@@ -590,9 +590,12 @@ VAR_INPUT
     Jit : INT := 5; // ms, up and down
     TsPin : REAL;
     Dly : REAL; // s, DevDly of the controller; 0 = one step
+    Gap80 : UDINT; // ms between call 79 and call 80, 0 = Step
+    Twice : BOOL; // the same gap before call 81
 END_VAR
 VAR_OUTPUT
     Busy : BOOL;
+    nMs : UDINT; // ms that the block itself measured before call 80
     DMean : REAL; // the D part, the last 30 of 100 calls
     DMin : REAL;
     DMax : REAL;
@@ -601,10 +604,13 @@ VAR_OUTPUT
 END_VAR
 VAR
     C : LibPid;
+    C0 : LibPid;
 END_VAR
 VAR_TEMP
     n : INT;
+    k : INT;
     tms : DINT;
+    tGap : TIME;
     dwRnd : DWORD;
     rPv : REAL;
     rBase : REAL;
@@ -643,15 +649,31 @@ pGap := ADR(pCyc^.Gap);
 FOR n := 1 TO 100 DO
     dwRnd := dwRnd * 1103515245 + 12345;
     tms := Step + DWORD_TO_DINT(SHR(dwRnd, 16) AND 16#7FFF) MOD (2 * Jit + 1) - Jit;
+    tGap := DINT_TO_TIME(tms);
+    IF Gap80 > 0 AND (n = 80 OR n = 81 AND Twice) THEN
+        tGap := UDINT_TO_TIME(Gap80); // the measured value goes on by one step only
+    END_IF
     IF n > 1 THEN
-        pTime^ := TIME() - DINT_TO_TIME(tms);
         rPv := rPv - 0.05 * DINT_TO_REAL(tms) / 1000.0;
     END_IF
     C.OpMode := SEL(n > 5, 1, 2);
     IF n <= 5 THEN
         C.OpOut := 70.0;
     END_IF
-    C(Pv := rPv, PvBad := FALSE, TrkOn := FALSE, Sim := FALSE, TS := TsPin);
+    C0 := C;
+    FOR k := 1 TO 50 DO // again when the clock went on between the two lines
+        IF n > 1 THEN
+            pTime^ := TIME() - tGap;
+        END_IF
+        C(Pv := rPv, PvBad := FALSE, TrkOn := FALSE, Sim := FALSE, TS := TsPin);
+        IF n = 1 OR pCyc^.tStep = tGap THEN
+            EXIT;
+        END_IF
+        C := C0;
+    END_FOR
+    IF n = 80 THEN
+        nMs := TIME_TO_UDINT(pCyc^.tStep);
+    END_IF
     nGap := nGap + BOOL_TO_INT(pGap^);
     nPar := nPar + BOOL_TO_INT(C.ParLim);
     IF n = 6 THEN

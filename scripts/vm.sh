@@ -20,7 +20,7 @@
 # 'ui' needs a user logged on at the screen. One ui command at a time. It refuses (exit code 123) while somebody is
 # connected by remote desktop, and when the session has no screen.
 # Exit codes. The command MAY HAVE RUN, look at the machine before you send it again: 121 no answer, an answer that cannot be read or that belongs to another
-# command; 124 timeout, it still runs; 126 it was started once already, its output is lost. Nothing was started: 123 refused, 125 not started or busy.
+# command (changed 2026-12-31: also an answer without any output; before, that was 125 "NOT STARTED", though the command may have run); 124 timeout, it still runs; 126 it was started once already, its output is lost. Nothing was started: 123 refused, 125 not started or busy.
 # With ssh only 121, 123 and 124 come from here. A script of your own can end with the same numbers: go by the message.
 #
 # The work folder (CDS_WORK) is closed at the first call to all but SYSTEM, the administrators and the Windows user at the screen: scripts are run from it.
@@ -125,9 +125,9 @@ want = m and re.search(r"#ans-\d+-\d+-\d+", base64.b64decode(m.group(1)).decode(
 if want:
     first, _, rest = out.partition("\n")
     if first.strip().lstrip("\ufeff") != want.group(0):
-        if not out.strip() and d.get("exitcode") and not (d.get("out-truncated") or d.get("err-truncated")): sys.stderr.write("vm.sh: NOT STARTED: no output at all, not even the marker: the script does not parse (or begins with using / #requires), or PowerShell did not start\n" + err + "\n")
-        else: sys.stderr.write("vm.sh: WRONG ANSWER: the guest agent gave the output of another command; this one may have run, its output is lost (wanted %s, first line was: %s)\n" % (want.group(0), first.strip()[:60] or "empty") + err + "\n"); sys.exit(121)
-        sys.exit(125)
+        if not out.strip() and d.get("exitcode") and not (d.get("out-truncated") or d.get("err-truncated")): sys.stderr.write("vm.sh: NO MARKER: no output at all and exit code %s. Either the script does not parse (or begins with using / #requires) and nothing ran, or this is the answer of another command and yours MAY HAVE RUN: look at the state of the machine before you send it again\n" % d.get("exitcode") + err + "\n")
+        else: sys.stderr.write("vm.sh: WRONG ANSWER: the guest agent gave the output of another command; this one may have run, its output is lost (wanted %s, first line was: %s)\n" % (want.group(0), first.strip()[:60] or "empty") + err + "\n")
+        sys.exit(121)
     out = rest
 sys.stdout.write(out)
 if err.strip(): sys.stderr.write(err + "\n")

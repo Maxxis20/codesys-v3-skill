@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 11:41",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 18:22",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "W10",
  "what": "ACK pressed late never accepts a dose; ACCEPT is a command of its own",

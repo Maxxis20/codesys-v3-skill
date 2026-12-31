@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 12:11",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 18:04",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "Z12",
  "what": "TEMP: another set value in the same pass as a HOLD of the batch: after the RESTART it is a new ramp, not the old soak",

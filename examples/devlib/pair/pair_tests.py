@@ -1,4 +1,4 @@
-"""pair_tests.py : 1.0.13 beside the library in use (2.0.1) in one task of the PLC (pair.sh runs it). The numbers for it below were written for 2.0.0; 2.0.1 differs only after a write into its memory, which no row makes, and for a measured value more than 100 spans from PvLo, which no row has.
+"""pair_tests.py : 1.0.13 beside the library in use (2.1.0) in one task of the PLC (pair.sh runs it).
 test_rows: what else counts time (motor, valve, alarms, deviation, ramp, Sim, ParLim), in tasks of 0.1 to 45 s, with calls missing. Expected numbers written down before the first run, by reading.
 test_play: every call of the offline port (port.py) again in the PLC, output against output, for 1.0.13 (POld), the library in use (PNew) and the plain law (PPl). A loop runs in the port, the PLC gets its measured values and its steps.
 python3 pair_tests.py : how many rows, without a PLC"""
@@ -17,7 +17,8 @@ P = {"P1": (100, 2), "P2": (1000, 2), "P3": (1000, 3), "P4": (2000, 0)}
 #  name, kase, {pattern: (1.0.13, library in use)}: true seconds
 D = (("D1 motor, no feedback, 5 s", 1, (7, 5), (8, 8), (10, 6)), ("D2 motor does not stop, 5 s", 2, (7, 5), (8, 8), (10, 6)), ("D3 feedback lost, 1 s", 3, (3, 3), (4, 4), (2, 2)), ("D4 feedback of a start stands, 0.3 s", 4, (3, 3), (4, 4), (2, 2)),
      ("D5 valve, travel, 15 s", 5, (17, 15), (18, 18), (30, 16)), ("D6 end position left, 2 s", 6, (4, 3), (5, 5), (4, 2)), ("D7 both limits, 1 s", 7, (3, 3), (4, 4), (2, 2)), ("D8 end position stands, 0.3 s", 8, (3, 3), (4, 4), (2, 2)),
-     ("D9 HH, 2 s", 9, (4, 3), (5, 5), (4, 2)), ("D10 H, 5 s", 10, (7, 5), (8, 8), (10, 6)), ("D11 Bad comes, 0.5 s", 11, (3, 3), (4, 4), (2, 2)), ("D11 Bad goes, 0.5 s and one call", 12, (4, 4), (5, 5), (4, 4)), ("D12 deviation, 60 s", 13, (62, 60), (63, 63), (120, 60)))
+     ("D9 HH, 2 s", 9, (4, 3), (5, 5), (4, 2)), ("D10 H, 5 s", 10, (7, 5), (8, 8), (10, 6)), ("D11 Bad comes, 0.5 s", 11, (3, 3), (4, 4), (2, 2)), ("D11 Bad goes, 0.5 s, up to 2.0.1 and one call", 12, (4, 3), (5, 4), (4, 2)), ("D12 deviation, 60 s", 13, (62, 60), (63, 63), (120, 60)))
+# In calls of 0.1 s (P1) both must be the same; D11 'Bad goes' (12) not from 2.1.0 on: there Bad goes one call earlier in every task
 # name, inputs, what is read, 1.0.13, library in use
 T = [("T1 end position left, away in the call behind 2 missing ones", dict(Kase=14, Task=1000, Miss=2), ("THit",), (5,), (6,)), ("T2 run time of 50 calls of 2 s", dict(Kase=16, Task=2000), ("R1",), (50,), (100,)), ("T3 start limit, 60 s", dict(Kase=17, Task=2000), ("THit",), (120,), (60,)),
      *((f"T4 feedback {n} calls of 2 s behind the stop, counted", dict(Kase=18, Task=2000, Par2=n), ("R1",), (a,), (b,)) for n, a, b in ((5, 1, 1), (6, 1, 0), (10, 1, 0), (11, 0, 0))),
@@ -34,7 +35,7 @@ T = [("T1 end position left, away in the call behind 2 missing ones", dict(Kase=
 
 def rows(p):
     bad = 0; out = []
-    todo = [(f"{n}, {q}", dict(Kase=k, Task=P[q][0], Miss=P[q][1]), ("THit",), e and (e[0],), e and (e[1],)) for n, k, *w in D for q, e in zip(P, (None, *w))] + T
+    todo = [(f"{n}, {q}", dict(Kase=k, Task=P[q][0], Miss=P[q][1]), ("THit",), e and (e[0],), e and (e[1],)) for n, k, *w in D for q, e in zip(P, ((0.6, 0.5) if k == 12 else None, *w))] + T
     for name, k, read, old, new in todo:
         seen = {}
         for v in "ROld", "RNew":
@@ -66,6 +67,9 @@ def tape(run):
     return t
 
 
+EDGE = ", on the edge, either answer"
+
+
 def plays():
     """name, front, settings of 1.0.13, settings of the library in use, run(o)"""
     R = []; UP = 30.0
@@ -83,11 +87,12 @@ def plays():
                 for kn, w in ("nothing wrong", {}), ("two wrong from its end on", {5: UP, 6: UP}): add(f"FLAG Auto {wn}, {base}, {mode}, {kn}", lambda o, a=(base, mode, ka, 1.0, False, 0.0, 5.0, 10.0, 4.0, 120.0, 15.0, w): loops.during(o, *a, secs=60), 0.0, 5.0, 4.0, 120.0, 10.0, 0, plain=False)
     for tf in None, 0.0, 2.0:
         for kn, w in ("nothing wrong", {}), ("one wrong", {0: UP}): add(f"FLAG a fault in Man, then a pause of 5 s in Man, Auto with the first call, {tf}, {kn}", lambda o, a=("fault", "man", 0, 1.0, False, tf, 0.0, 10.0, 4.0, 120.0, 15.0, w): loops.during(o, *a, hole=5, secs=60), tf, 0.0, 4.0, 120.0, 10.0, 0, plain=False)
-    for T_, miss in ((2.0, 3), (2.0, 1), (1.0, 1), (1.0, 2), (1.0, 3), (1.0, 5), (0.5, 2), (0.1, 5)):   # calls missing in Auto; (2 s, 3 missing) is a call 8 s late; one 7 s late is below
+    for T_, miss in ((2.0, 3), (2.0, 1), (1.0, 1), (1.0, 2), (1.0, 3), (1.0, 5), (0.5, 2), (0.1, 5)):   # calls missing in Auto; (2 s, 3 missing) is a call 8 s late; one 10 s late is below
         for tf in None, 2.0:
             for kn, w in ("nothing wrong", {}), ("one wrong", {0: UP}): add(f"{miss} missing at {T_:g} s, {'alone' if tf is None else 'FiltT 2'}, {kn}", lambda o, a=(T_, 10.0, tf, miss, w): loops.missing(o, *a), tf, 0.0, 2.0, 60.0, 10.0, 1)
     for td in 0.0, 10.0:
-        for tf in None, 2.0: add(f"task of 2 s with a pause of 7 s, Td {td:g}, {'alone' if tf is None else 'FiltT 2'}", lambda o, td=td, tf=tf: loops.late(o, td, tf), tf, 0.0, 2.0, 60.0, td, 0)
+        for tf in None, 2.0:
+            for gap in 10, 7: add(f"task of 2 s with a pause of {gap} s, Td {td:g}, {'alone' if tf is None else 'FiltT 2'}{EDGE if gap == 7 else ''}", lambda o, td=td, tf=tf, gap=gap: loops.late(o, td, tf, gap), tf, 0.0, 2.0, 60.0, td, 0)   # 7 s: exactly three and a half steps, no verdict from 2.1.0 on
     for T_ in 2.0, 5.0, 20.0:                                                                       # slow tasks; the conversion rule
         for td in 0.0, 10.0:
             for tf in None, 2.0:
@@ -123,6 +128,7 @@ def play(p, lane, part, of=8):
         for q, rig, R, t in go:
             u = p.get(f"{q}.aOut")[:len(t)]; d = [abs(x - z[3]) for x, z in zip(u, t)]; w = max(d); done = not p.get(f"{q}.Go"); lost = 0 if rig == "PPl" else p.get(f"{q}.nLost"); back += 0 if rig == "PPl" else p.get(f"{q}.nBack")
             calls[rig] += len(t); worst[rig] = max(worst[rig], w); ok = done and not lost and w <= 0.02; got[R[0], rig] = u
+            if not ok and EDGE in R[0] and done and not lost: lines.append(f"shown, no verdict: {R[0]}, {rig}: largest {w:.3f}"); continue
             if not ok: bad += 1; k = next((n for n, z in enumerate(d) if z > 0.02), 0); lines.append(f"MISS {R[0]}, {rig}: largest {w:.3f}, first in call {k} of {len(t)} (PLC {u[k]:.3f}, port {t[k][3]:.3f}), done {done}, lost {lost}")
         for R in allr[a:a + 1]:
             if R[7] and (R[0], "POld") in got and (R[0], "PNew") in got: conv.append((R[0], max(abs(x - y) for x, y in zip(got[R[0], "POld"], got[R[0], "PNew"]))))

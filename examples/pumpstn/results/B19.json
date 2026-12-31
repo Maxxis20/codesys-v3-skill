@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 11:13",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 17:00",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "7ab8e9d9b4",
  "stimulus": "nominal flow and current of the pumps, possible but wrong numbers, written all the time while the station works, 12 s",
  "checks": [
@@ -13,7 +13,7 @@
    "check": "the baselines are the same",
    "ok": true,
    "seen": "[35.028709411621094, 35.024696350097656, 35.01276397705078]",
-   "writes": 2964
+   "writes": 2124
   }
  ],
  "log": [

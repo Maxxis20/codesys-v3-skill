@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 11:13",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 17:00",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "7ab8e9d9b4",
  "stimulus": "NaN and infinity in signals and set values",
  "checks": [
@@ -192,7 +192,7 @@
    "ok": true,
    "M3": 39.791,
    "Kwh": 3.839,
-   "InM3": 40.109
+   "InM3": 40.099
   },
   {
    "check": "-inf in flow and current: refused, alarm",
@@ -287,7 +287,7 @@
    "ok": true,
    "M3": 39.767,
    "Kwh": 3.837,
-   "InM3": 40.064
+   "InM3": 40.056
   },
   {
    "check": "3e+38 in flow and current: refused, alarm",
@@ -382,7 +382,7 @@
    "ok": true,
    "M3": 39.803,
    "Kwh": 3.84,
-   "InM3": 40.077
+   "InM3": 40.068
   },
   {
    "check": "set values in a wrong order: refused",
@@ -404,7 +404,7 @@
   "  3836.5 s  1.202 m  start Pump03",
   "  3887.0 s  1.069 m  gone  no number",
   "  3897.0 s  1.036 m  alarm transmitter",
-  "  3927.5 s  0.935 m  gone  transmitter",
+  "  3927.0 s  0.936 m  gone  transmitter",
   "  3957.0 s  0.837 m  stop Pump03",
   "  3977.0 s  0.864 m  alarm set value"
  ],

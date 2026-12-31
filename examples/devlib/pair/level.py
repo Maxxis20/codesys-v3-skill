@@ -1,11 +1,11 @@
-"""level.py : 2.0.0 beside 1.0.13 by the distance of the level from its SET VALUE, in the offline port (port.py, checked call by call in the PLC by pair_tests.py). No PLC. About a minute; its output is in results-level.txt
+"""level.py : 2.1.0 beside 2.0.0 and 1.0.13 by the distance of the level from its SET VALUE, in the offline port (port.py, checked call by call in the PLC by pair_tests.py). No PLC. About two minutes; its output is in results-level.txt
 A sensor fault of 30 or 60 s, then from the first good reading on for 2000 s: peak = largest distance, on either side; other side = largest distance on the side where the level did not stand when the fault ended; added up = distance x time."""
 import itertools
 import math
 from multiprocessing import Pool
 
 import loops
-from port import NEW, OLD, Analog, Pid, Plain
+from port import NEW, OLD, V20, Analog, Pid, Plain
 
 WINDOW = 2000
 
@@ -22,7 +22,7 @@ class Tank:
 
 
 def after_fault(form, plant, T, filt, out, fault, load, wrong, kp, ti, td):
-    """level and output from the first good reading on. form None: the plain law on the direct reading, with the Bad of 2.0.0. out: "held", or what SafeOut is. The load comes in the middle of the fault"""
+    """level and output from the first good reading on. form None: the plain law on the direct reading, with the Bad of 2.1.0. out: "held", or what SafeOut is. The load comes in the middle of the fault"""
     act, safe = (0, 0.0) if out == "held" else (1, float(out))
     sign, u0 = (1, 70.7107) if plant == "tank" else (-1, 50.0)
     k = dict(sign=sign, bad_act=act, kp=kp, ti=ti, safe=safe)
@@ -58,7 +58,7 @@ def numbers(level, T):
 
 
 def job(k):
-    return k, [numbers(after_fault(form, **k)[0], k["T"]) for form in (OLD, NEW)]
+    return k, [numbers(after_fault(form, **k)[0], k["T"]) for form in (OLD, V20, NEW)]
 
 
 def rows(loads, faults, wrongs, Ts=(0.1, 0.5, 1.0)):
@@ -68,8 +68,9 @@ def rows(loads, faults, wrongs, Ts=(0.1, 0.5, 1.0)):
             yield dict(plant=plant, T=T, filt=filt, out=out, fault=fault, load=load, wrong=w, kp=kp, ti=ti, td=td)
 
 
-def table(title, X):
-    print(f"\n## {title}: {len(X)} rows, 2.0.0 against 1.0.13\n")
+def table(title, X, old):
+    X = [(k, (q[(OLD, V20).index(old)], q[2])) for k, q in X]
+    print(f"\n## {title}: {len(X)} rows, {NEW} against {old}\n")
     print("| | worse | better | largest step back | in the row |\n|---|---|---|---|---|")
     for i, (name, eps) in enumerate((("peak, %", 0.05), ("other side, %", 0.05), ("added up, % s", 1.0))):
         k, (a, b) = max(X, key=lambda x: x[1][1][i] - x[1][0][i])
@@ -87,15 +88,30 @@ def main():
     base = dict(plant="tank", filt=2.0, out=0, fault=60, load=0.0, kp=2.0, ti=120.0, td=0.0)
     for T, z in itertools.product((1.0, 0.1), (30.0, 0.0)):
         ref = after_fault(None, T=T, wrong={}, **base)[1]
-        for form in (OLD, NEW, None):
+        for form in (OLD, V20, NEW, None):
             y, u = after_fault(form, T=T, wrong={0: z} if z else {}, **base)
             p, d = numbers(y, T), [a - b for a, b in zip(u, ref)]
             print(f"| {T:g} s | {'+30 % wrong' if z else 'right'} | {form or 'plain law'} | {p[0]:.2f} | {p[2]:.0f} | {max(d, key=abs) + 0.0:+.1f} / {sum(abs(v) > 1 for v in d) * T:.0f} |")
-    with Pool(6) as pool:
-        table("Nothing wrong", pool.map(job, list(rows(lambda T: (0.0, 15.0) if T > 0.1 else (15.0,), (30, 60), ({},))), 8))
+    with Pool(8) as pool:
+        X = pool.map(job, list(rows(lambda T: (0.0, 15.0) if T > 0.1 else (15.0,), (30, 60), ({},))), 8)
+        for old in (V20, OLD):
+            table("Nothing wrong", X, old)
         one = [{n: z} for n in (0, 1, 2) for z in (30.0, -30.0)]
-        table("One reading 30 % wrong, in call 0, 1 or 2 behind a fault of 60 s", pool.map(job, list(rows(lambda T: (0.0, 15.0), (60,), one)), 8))
-    print("\n## LibPid alone, one value 30 % wrong in the first call behind a fault of 30 s: peak of the level, %\n\n| Kp | Ti | Td | 1.0.13 | 2.0.0 | in the row |\n|---|---|---|---|---|---|")
+        X = pool.map(job, list(rows(lambda T: (0.0, 15.0), (60,), one)), 8)
+        for old in (V20, OLD):
+            table("One reading 30 % wrong, in call 0, 1 or 2 behind a fault of 60 s", X, old)
+        two = lambda calls: [{n: z, n + 1: z} for n in calls for z in (30.0, -30.0)]
+        X = pool.map(job, list(rows(lambda T: (0.0, 15.0), (60,), two((3, 4, 5)), (0.1,))) + list(rows(lambda T: (0.0, 15.0), (60,), two((0, 1, 2)), (0.5, 1.0))), 8)
+        for old in (V20, OLD):
+            table("TWO readings one after the other 30 % wrong, about the call in which Bad goes (from call 3, 4 or 5 on in calls of 0.1 s, else 0, 1 or 2) behind a fault of 60 s", X, old)
+        for T in (0.1, 0.5, 1.0):
+            D = [q[2][0] - q[1][0] for k, q in X if k["T"] == T]
+            print(f"\nPeak, calls of {T:g} s, 2.1.0 less 2.0.0: {min(D):+.2f} to {max(D):+.2f} %, mean {sum(D) / len(D):+.3f}, worse by more than 0.5 % in {sum(d > 0.5 for d in D)} and better in {sum(d < -0.5 for d in D)} of {len(D)}")
+    print("\n## Demo tank, Kp 2, Ti 120, calls of 1 s, fault of 60 s, StartT 0, the first TWO readings wrong: peak of the level, %\n\n| SafeOut | FiltT, s | readings | 1.0.13 | 2.0.0 | 2.1.0 |\n|---|---|---|---|---|---|")
+    for out, filt, z in itertools.product(("held", 0), (0.0, 2.0, 5.0), (0.0, 30.0, -30.0)):
+        q = [numbers(after_fault(form, "tank", 1.0, filt, out, 60, 0.0, {0: z, 1: z} if z else {}, 2.0, 120.0, 0.0)[0], 1.0)[0] for form in (OLD, V20, NEW)]
+        print(f"| {out} | {filt:g} | {f'{z:+g} %' if z else 'right'} | " + " | ".join(f"{v:.1f}" for v in q) + " |")
+    print("\n## LibPid alone, one value 30 % wrong in the first call behind a fault of 30 s: peak of the level, %\n\n| Kp | Ti | Td | 1.0.13 | 2.1.0 | in the row |\n|---|---|---|---|---|---|")
     for kp, ti, td in (2.0, 60.0, 0.0), (2.0, 60.0, 10.0), (4.0, 120.0, 0.0), (4.0, 120.0, 10.0):
         X = [(max(abs(v - 50) for v in loops.begins(form, s, i, T, td, None, 0.0, 0.0, "mid", {0: z}, kp=kp, ti=ti)[0]), form, f"{s}, {'integrating' if i else 'self-regulating'}, {T:g} s")
              for form in (OLD, NEW) for s in ("fault held", "fault safe") for i in (False, True) for T in (0.1, 0.5, 1.0) for z in (30.0, -30.0)]

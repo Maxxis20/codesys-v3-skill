@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 11:13",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 17:00",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "7ab8e9d9b4",
  "stimulus": "mains failure at 1.0 m with a pump running, back after 20 min; inflow 38 l/s",
  "checks": [

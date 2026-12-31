@@ -7,7 +7,7 @@ VAR_INPUT
 END_VAR
 VAR_OUTPUT
     TS : LREAL;
-    Slow : BOOL; // the given time is less than half of the real one: every delay runs too slowly
+    Slow : BOOL; // the given time is less than two thirds of the real one, in two steps one after the other: every delay runs too slowly
     Gap : BOOL; // calls are missing before this one: it is late against the block's own cycle, whatever that is. TRUE in every call of a block whose given time is always too short
 END_VAR
 VAR
@@ -43,8 +43,12 @@ tUsed := MIN(tStep, tStep2);
 IF tUsed = T#0S THEN
     tUsed := MAX(tStep, tStep2);
 END_IF
-Slow := tOvr >= 0.001 AND tOvr < 0.5 * tReal;
-Gap := Slow OR (tOvr < 0.001 AND tDiff > T#50MS AND tUsed > T#0S AND tDiff / 3 > tUsed); // measured: more than three times the step before
+Slow := tOvr >= 0.001 AND_THEN 2.0 * MIN(TIME_TO_LREAL(tDiff), TIME_TO_LREAL(tUsed)) > DINT_TO_LREAL(REAL_TO_DINT(MIN(tOvr, 1000.0) * 3000.0)); // the shorter of this step and the one before, in whole ms: calls that are missing once light nothing
+IF tOvr >= 0.001 THEN
+    Gap := tDiff > T#50MS AND_THEN 2.0 * TIME_TO_LREAL(tDiff) > DINT_TO_LREAL(REAL_TO_DINT(MIN(tOvr, 1000.0) * 7000.0));
+ELSE
+    Gap := tDiff > T#50MS AND tUsed > T#0S AND 2.0 * TIME_TO_LREAL(tDiff) > 7.0 * TIME_TO_LREAL(tUsed);
+END_IF // more than three and a half usual steps, in whole ms: in the middle between two and three missed calls, where no real gap falls. At exactly three steps 1 ms of the clock decided
 tStep := tDiff;
 tStep2 := tDiff;
 IF NOT xInit THEN

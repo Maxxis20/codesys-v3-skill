@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 11:44",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 17:37",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "N9",
  "what": "HOLD while the tolerance question waits, then RESTART: the question is dropped, the dose is weighed again and the question comes again; ACCEPT ends it. A phase alone, then in a batch",

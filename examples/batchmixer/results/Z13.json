@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 12:11",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 18:04",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "a34baff7f7",
  "test": "Z13",
  "what": "KNOWN FAULT, shown and not repaired: the coarse valve of A sticks fully open at 200 kg, then ABORT, STOP or HOLD. Nothing in the program can stop the flow",

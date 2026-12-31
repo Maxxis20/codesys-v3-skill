@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31 11:25",
- "library": "DevLib, 2.0.1 (Examples)",
+ "date": "2026-12-31 17:12",
+ "library": "DevLib, 2.1.0 (Examples)",
  "sources": "fe98340b3e",
  "test": "M7",
  "what": "a client that writes no numbers and +-1E9 into the pins of the tuner all the time, 12 s, through test after test",
@@ -16,7 +16,7 @@
   {
    "check": "writes",
    "expected": "300 to 1000000000.0",
-   "got": 1751,
+   "got": 1819,
    "ok": true
   },
   {
@@ -39,8 +39,8 @@
   }
  ],
  "notes": {
-  "writes": 1751,
-  "results_applied": 37,
-  "tests": 64
+  "writes": 1819,
+  "results_applied": 38,
+  "tests": 66
  }
 }

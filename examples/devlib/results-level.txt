@@ -4,44 +4,121 @@ level.py: by the set value, offline port, window 2000 s from the first good read
 
 | calls | first reading | version | peak, % | added up, % s | output beside the plain law that sees nothing wrong, % / s above 1 % |
 |---|---|---|---|---|---|
-| 1 s | +30 % wrong | 1.0.13 | 32.28 | 6706 | +7.3 / 121 |
-| 1 s | +30 % wrong | 2.0.0 | 30.42 | 6248 | +14.2 / 304 |
-| 1 s | +30 % wrong | plain law | 34.43 | 7360 | +0.0 / 0 |
-| 1 s | right | 1.0.13 | 32.20 | 6688 | +7.6 / 122 |
-| 1 s | right | 2.0.0 | 30.30 | 6217 | +14.6 / 312 |
-| 1 s | right | plain law | 34.43 | 7360 | +0.0 / 0 |
-| 0.1 s | +30 % wrong | 1.0.13 | 26.67 | 5264 | +27.7 / 420 |
-| 0.1 s | +30 % wrong | 2.0.0 | 26.33 | 5162 | +29.3 / 428 |
-| 0.1 s | +30 % wrong | plain law | 33.93 | 7250 | +0.0 / 0 |
-| 0.1 s | right | 1.0.13 | 26.67 | 5264 | +27.8 / 420 |
-| 0.1 s | right | 2.0.0 | 26.33 | 5161 | +29.3 / 428 |
-| 0.1 s | right | plain law | 33.93 | 7250 | +0.0 / 0 |
+| 1 s | +30 % wrong | 1.0.13 | 32.28 | 6706 | +6.3 / 122 |
+| 1 s | +30 % wrong | 2.0.0 | 30.42 | 6248 | +13.1 / 285 |
+| 1 s | +30 % wrong | 2.1.0 | 27.75 | 5544 | +23.8 / 399 |
+| 1 s | +30 % wrong | plain law | 34.12 | 7286 | +0.0 / 0 |
+| 1 s | right | 1.0.13 | 32.20 | 6688 | +6.6 / 122 |
+| 1 s | right | 2.0.0 | 30.30 | 6217 | +13.6 / 293 |
+| 1 s | right | 2.1.0 | 27.69 | 5525 | +24.1 / 401 |
+| 1 s | right | plain law | 34.12 | 7286 | +0.0 / 0 |
+| 0.1 s | +30 % wrong | 1.0.13 | 26.67 | 5264 | +27.6 / 420 |
+| 0.1 s | +30 % wrong | 2.0.0 | 26.33 | 5162 | +29.2 / 427 |
+| 0.1 s | +30 % wrong | 2.1.0 | 25.99 | 5055 | +30.8 / 434 |
+| 0.1 s | +30 % wrong | plain law | 33.90 | 7243 | +0.0 / 0 |
+| 0.1 s | right | 1.0.13 | 26.67 | 5264 | +27.6 / 420 |
+| 0.1 s | right | 2.0.0 | 26.33 | 5161 | +29.2 / 427 |
+| 0.1 s | right | 2.1.0 | 25.99 | 5055 | +30.8 / 434 |
+| 0.1 s | right | plain law | 33.90 | 7243 | +0.0 / 0 |
 
-## Nothing wrong: 720 rows, 2.0.0 against 1.0.13
-
-| | worse | better | largest step back | in the row |
-|---|---|---|---|---|
-| peak, % (by more than 0.05) | 0 | 471 | none | - |
-| other side, % (by more than 0.05) | 33 | 1 | +1.16 | 4.87 to 6.03: plant integrating, T 1.0, filt 10.0, out 0, fault 60, load 15.0, wrong {}, kp 2.0, ti 60.0, td 0.0 |
-| added up, % s (by more than 1) | 0 | 618 | none | - |
-
-Peak nearer by more than 0.5 %: 144 rows.
-Of the 33 rows with a worse other side: added up smaller in 32, peak nearer in 32; by process tank 0, self-regulating 1, integrating 32
-
-## One reading 30 % wrong, in call 0, 1 or 2 behind a fault of 60 s: 2592 rows, 2.0.0 against 1.0.13
+## Nothing wrong: 720 rows, 2.1.0 against 2.0.0
 
 | | worse | better | largest step back | in the row |
 |---|---|---|---|---|
-| peak, % (by more than 0.05) | 0 | 1559 | none | - |
-| other side, % (by more than 0.05) | 176 | 6 | +1.34 | 5.62 to 6.97: plant integrating, T 1.0, filt 10.0, out 0, fault 60, load 15.0, wrong {1: 30.0}, kp 2.0, ti 60.0, td 0.0 |
-| added up, % s (by more than 1) | 0 | 2138 | none | - |
+| peak, % (by more than 0.05) | 0 | 467 | none | - |
+| other side, % (by more than 0.05) | 43 | 3 | +1.01 | 1.56 to 2.58: plant integrating, T 1.0, filt 5.0, out 0, fault 60, load 15.0, wrong {}, kp 2.0, ti 60.0, td 0.0 |
+| added up, % s (by more than 1) | 0 | 612 | none | - |
 
-Peak nearer by more than 0.5 %: 471 rows.
-Of the 176 rows with a worse other side: added up smaller in 170, peak nearer in 168; by process tank 0, self-regulating 8, integrating 168
+Peak nearer by more than 0.5 %: 128 rows.
+Of the 43 rows with a worse other side: added up smaller in 41, peak nearer in 41; by process tank 0, self-regulating 2, integrating 41
+
+## Nothing wrong: 720 rows, 2.1.0 against 1.0.13
+
+| | worse | better | largest step back | in the row |
+|---|---|---|---|---|
+| peak, % (by more than 0.05) | 0 | 509 | none | - |
+| other side, % (by more than 0.05) | 48 | 15 | +2.12 | 4.87 to 6.99: plant integrating, T 1.0, filt 10.0, out 0, fault 60, load 15.0, wrong {}, kp 2.0, ti 60.0, td 0.0 |
+| added up, % s (by more than 1) | 0 | 622 | none | - |
+
+Peak nearer by more than 0.5 %: 242 rows.
+Of the 48 rows with a worse other side: added up smaller in 47, peak nearer in 46; by process tank 0, self-regulating 2, integrating 46
+
+## One reading 30 % wrong, in call 0, 1 or 2 behind a fault of 60 s: 2592 rows, 2.1.0 against 2.0.0
+
+| | worse | better | largest step back | in the row |
+|---|---|---|---|---|
+| peak, % (by more than 0.05) | 0 | 1527 | none | - |
+| other side, % (by more than 0.05) | 252 | 50 | +1.75 | 2.13 to 3.88: plant integrating, T 1.0, filt 5.0, out 0, fault 60, load 15.0, wrong {0: 30.0}, kp 2.0, ti 60.0, td 0.0 |
+| added up, % s (by more than 1) | 10 | 2100 | +5.84 | 259.12 to 264.96: plant integrating, T 0.5, filt 10.0, out 30, fault 60, load 15.0, wrong {1: 30.0}, kp 4.0, ti 120.0, td 10.0 |
+
+Peak nearer by more than 0.5 %: 454 rows.
+Of the 252 rows with a worse other side: added up smaller in 232, peak nearer in 228; by process tank 0, self-regulating 24, integrating 228
+
+## One reading 30 % wrong, in call 0, 1 or 2 behind a fault of 60 s: 2592 rows, 2.1.0 against 1.0.13
+
+| | worse | better | largest step back | in the row |
+|---|---|---|---|---|
+| peak, % (by more than 0.05) | 0 | 1746 | none | - |
+| other side, % (by more than 0.05) | 269 | 111 | +2.50 | 1.38 to 3.88: plant integrating, T 1.0, filt 5.0, out 0, fault 60, load 15.0, wrong {0: 30.0}, kp 2.0, ti 60.0, td 0.0 |
+| added up, % s (by more than 1) | 2 | 2146 | +2.38 | 632.46 to 634.84: plant integrating, T 0.5, filt 10.0, out 30, fault 60, load 15.0, wrong {1: 30.0}, kp 2.0, ti 60.0, td 0.0 |
+
+Peak nearer by more than 0.5 %: 761 rows.
+Of the 269 rows with a worse other side: added up smaller in 261, peak nearer in 245; by process tank 0, self-regulating 24, integrating 245
+
+## TWO readings one after the other 30 % wrong, about the call in which Bad goes (from call 3, 4 or 5 on in calls of 0.1 s, else 0, 1 or 2) behind a fault of 60 s: 2592 rows, 2.1.0 against 2.0.0
+
+| | worse | better | largest step back | in the row |
+|---|---|---|---|---|
+| peak, % (by more than 0.05) | 471 | 1436 | +22.96 | 0.00 to 22.96: plant integrating, T 0.1, filt 0.0, out held, fault 60, load 0.0, wrong {3: 30.0, 4: 30.0}, kp 4.0, ti 120.0, td 10.0 |
+| other side, % (by more than 0.05) | 306 | 515 | +22.96 | 0.00 to 22.96: plant integrating, T 0.1, filt 0.0, out held, fault 60, load 0.0, wrong {3: -30.0, 4: -30.0}, kp 4.0, ti 120.0, td 10.0 |
+| added up, % s (by more than 1) | 508 | 1984 | +3825.72 | 0.00 to 3825.73: plant tank, T 0.1, filt 0.0, out held, fault 60, load 0.0, wrong {3: 30.0, 4: 30.0}, kp 2.0, ti 120.0, td 10.0 |
+
+Peak nearer by more than 0.5 %: 741 rows.
+Of the 306 rows with a worse other side: added up smaller in 252, peak nearer in 232; by process tank 45, self-regulating 63, integrating 198
+
+## TWO readings one after the other 30 % wrong, about the call in which Bad goes (from call 3, 4 or 5 on in calls of 0.1 s, else 0, 1 or 2) behind a fault of 60 s: 2592 rows, 2.1.0 against 1.0.13
+
+| | worse | better | largest step back | in the row |
+|---|---|---|---|---|
+| peak, % (by more than 0.05) | 601 | 1668 | +22.96 | 0.00 to 22.96: plant integrating, T 0.1, filt 0.0, out held, fault 60, load 0.0, wrong {3: 30.0, 4: 30.0}, kp 4.0, ti 120.0, td 10.0 |
+| other side, % (by more than 0.05) | 512 | 618 | +22.96 | 0.00 to 22.96: plant integrating, T 0.1, filt 0.0, out held, fault 60, load 0.0, wrong {3: -30.0, 4: -30.0}, kp 4.0, ti 120.0, td 10.0 |
+| added up, % s (by more than 1) | 704 | 1857 | +3825.72 | 0.00 to 3825.73: plant tank, T 0.1, filt 0.0, out held, fault 60, load 0.0, wrong {3: 30.0, 4: 30.0}, kp 2.0, ti 120.0, td 10.0 |
+
+Peak nearer by more than 0.5 %: 1115 rows.
+Of the 512 rows with a worse other side: added up smaller in 339, peak nearer in 340; by process tank 123, self-regulating 103, integrating 286
+
+Peak, calls of 0.1 s, 2.1.0 less 2.0.0: -20.17 to +22.96 %, mean -0.056, worse by more than 0.5 % in 67 and better in 114 of 864
+
+Peak, calls of 0.5 s, 2.1.0 less 2.0.0: -20.53 to +1.07 %, mean -1.199, worse by more than 0.5 % in 34 and better in 261 of 864
+
+Peak, calls of 1 s, 2.1.0 less 2.0.0: -20.78 to +1.66 %, mean -1.647, worse by more than 0.5 % in 59 and better in 366 of 864
+
+## Demo tank, Kp 2, Ti 120, calls of 1 s, fault of 60 s, StartT 0, the first TWO readings wrong: peak of the level, %
+
+| SafeOut | FiltT, s | readings | 1.0.13 | 2.0.0 | 2.1.0 |
+|---|---|---|---|---|---|
+| held | 0 | right | 0.0 | 0.0 | 0.0 |
+| held | 0 | +30 % | 0.0 | 15.8 | 15.7 |
+| held | 0 | -30 % | 0.0 | 13.6 | 13.5 |
+| held | 2 | right | 0.0 | 0.0 | 0.0 |
+| held | 2 | +30 % | 5.9 | 9.8 | 5.9 |
+| held | 2 | -30 % | 5.7 | 9.1 | 5.7 |
+| held | 5 | right | 0.0 | 0.0 | 0.0 |
+| held | 5 | +30 % | 4.1 | 5.0 | 2.6 |
+| held | 5 | -30 % | 4.0 | 4.8 | 2.6 |
+| 0 | 0 | right | 34.7 | 34.3 | 34.0 |
+| 0 | 0 | +30 % | 35.0 | 49.0 | 48.8 |
+| 0 | 0 | -30 % | 34.7 | 24.5 | 24.5 |
+| 0 | 2 | right | 32.2 | 30.3 | 27.7 |
+| 0 | 2 | +30 % | 38.1 | 39.8 | 33.1 |
+| 0 | 2 | -30 % | 27.2 | 24.6 | 24.6 |
+| 0 | 5 | right | 29.3 | 28.0 | 26.6 |
+| 0 | 5 | +30 % | 32.9 | 32.2 | 28.3 |
+| 0 | 5 | -30 % | 26.7 | 25.4 | 25.6 |
 
 ## LibPid alone, one value 30 % wrong in the first call behind a fault of 30 s: peak of the level, %
 
-| Kp | Ti | Td | 1.0.13 | 2.0.0 | in the row |
+| Kp | Ti | Td | 1.0.13 | 2.1.0 | in the row |
 |---|---|---|---|---|---|
 | 2 | 60 | 0 | 0.00 | 20.17 | fault held, integrating, 1 s |
 | 2 | 60 | 10 | 0.00 | 18.61 | fault held, integrating, 0.1 s |

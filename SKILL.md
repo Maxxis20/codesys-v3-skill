@@ -84,7 +84,7 @@ scripts/cds.sh stop                  # saves the project
 
 - A login with full download replaces what runs on the PLC. Check that the target is the test PLC, never a plant.
 - One CODESYS and one command at a time. Save before `close()`: an unseen question holds the script.
-- Exit codes 121, 124 and 126 of `vm.sh` mean that the command may have run or still runs: look at the machine before you repeat it. 123 and 125: nothing was started.
+- Exit codes 121, 124 and 126 of `vm.sh` mean that the command may have run or still runs: look at the machine before you repeat it. 123 and 125: nothing was started. Up to 2026-12-31 the script gave 125 also where it now gives 121 (no output came back): a caller that repeats a command after 125 did it twice there.
 - Do not click while a person is connected by remote desktop; the scripts refuse. Afterwards: `vm.sh console`.
 - Passwords travel on stdin (`cds.sh put-password`, `vm.sh pipe`), never as an argument, in a script or in a log.
 - A password goes only to a server that shows the stored certificate. The scripts refuse otherwise; pin a new one only after reading its fingerprint on the PLC.

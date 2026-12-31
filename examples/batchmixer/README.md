@@ -4,7 +4,7 @@ A vessel of 1000 l on load cells, three materials by weight, agitator, jacket fo
 place. Phases and the batch share one state model in the spirit of ISA-88. Plant model, operator pages in a dark and a light style. The devices come from the library
 of [devlib](../devlib/README.md) (`LibMotor`, `LibValve`, `LibAnalog`, `LibPid`).
 
-**State (2026-12-31): works on a soft PLC, Control Win V3 x64, with DevLib 2.0.1.** From 1.0.13 to 2.0.1 nothing was changed in this example, and every test passed again; measured values differ within the scatter from run to run. `StartT` of `LibAnalog` stays 0 here and `Starting` is not wired: the filter begins as with DevLib 1.0.11, one call later; what that call costs in a few cases stands in a table in [devlib](../devlib/README.md). 178 tests pass and a whole batch run by mouse, all on one build. Four of them (A4d) had failed with DevLib 1.0.13 and were made narrower: two numbers that `LibAnalog` does not use here are exempt, see the table of the tests. The faults that the last readers had found are repaired, each with a test that
+**State (2026-12-31): works on a soft PLC, Control Win V3 x64, with DevLib 2.1.0.** From 1.0.13 to 2.1.0 nothing was changed in this example, and every test passed again; measured values differ within the scatter from run to run. `StartT` of `LibAnalog` stays 0 here and `Starting` is not wired: the filter begins as with DevLib 1.0.11, one call later; what that call costs in a few cases stands in a table in [devlib](../devlib/README.md). 178 tests pass and a whole batch run by mouse, all on one build. Four of them (A4d) had failed with DevLib 1.0.13 and were made narrower: two numbers that `LibAnalog` does not use here are exempt, see the table of the tests. The faults that the last readers had found are repaired, each with a test that
 failed on the blocks before (V1 to V9, `results-before-2.txt`; Y1, Y2, Y3 and Y5, `results-before-3.txt`; Y4 passed there too and shows what the blocks did already); what is left stands under "Known and open".
 
 **Bench only.** The interlocks here are program, not safety functions. The page "Model" writes faults into the plant model.
@@ -132,7 +132,7 @@ Four copies of the unit with its plant run at the same time, as fast as the PLC 
 
 What stands behind "before" comes from runs of the same tests on the older blocks; of Z1 to Z12 and S13 that run is in `results-before.txt`, of V1 to V9 in `results-before-2.txt`, of Y1 to Y5 in `results-before-3.txt` (there the version of the library was rewritten by a script, from four parts to three, nothing else), of the others there is no record here.
 
-**Repeats.** A lane of `tests.sh` that loses its connection runs again, up to four times; what it had shown before is printed. A FAIL from before a loss is printed again at the end, is counted there and makes the exit code 1. In the run of these records none lost it.
+**Repeats.** A lane of `tests.sh` that loses its connection runs again, up to four times; what it had shown before is printed. A FAIL from before a loss is printed again at the end, is counted there and makes the exit code 1. In the run of these records one lane of the doses, L1, lost it five times (nothing had failed before) and gave no result; it ran again alone, on the same load, after the other tests, the restart and the pages, and its 12 records are from that run.
 
 | Tests | What | Result |
 |---|---|---|

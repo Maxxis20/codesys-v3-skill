@@ -1,12 +1,13 @@
-"""port.py : an offline copy of the lines of LibCycle, of the value path of LibAnalog and of LibPid (P, I, D), for 1.0.13 and 2.0.0, and the plain law of a PID with the true time.
-It stands for 2.0.1 too as long as nothing is written into the memory of the block and the measured value stays within 100 spans of PvLo: only there do the two differ.
+"""port.py : an offline copy of the lines of LibCycle, of the value path of LibAnalog and of LibPid (P, I, D), for 1.0.13, 2.0.0 and 2.1.0, and the plain law of a PID with the true time.
+The form 2.0.0 stands for 2.0.1 too as long as nothing is written into the memory of the block and the measured value stays within 100 spans of PvLo: only there do those two differ.
 pair_tests.py plays its calls again in the PLC and compares each output; level.py makes the comparisons with it that need thousands of loops.
 Not in it: the rounding of REAL, cascade, Sim, the ramp of the set value, the votes over spoiled memory, alarms."""
 import math
 
 NONE = 1e30
 OLD = "1.0.13"
-NEW = "2.0.0"
+NEW = "2.1.0"
+V20 = "2.0.0"    # and 2.0.1: Bad goes one call later, a pause begins at more than three steps
 FORMS = (OLD, NEW)
 
 
@@ -22,7 +23,7 @@ class Cycle:
     def __call__(self, ms):
         d = ms if self.init else 0
         real = d / 1000
-        self.gap = d > 50 and self.step > 0 and d // 3 > self.step
+        self.gap = d > 50 and self.step > 0 and (d // 3 > self.step if self.form in (OLD, V20) else 2 * d > 7 * self.step)
         if self.form == OLD:
             self.ti = min(real, 1.0)
         elif self.init and self.step > 0:                    # the true time; behind a pause 1 s, in a slower task one step
@@ -51,7 +52,7 @@ class Analog:
         self.t_bad = -1.0 if ok else 0.0 if self.t_bad < 0 else self.t_bad + cyc
         self.t_good = -1.0 if not ok else 0.0 if self.t_good < 0 else self.t_good + cyc
         is_bad, is_good = self.t_bad >= 0.4995, self.t_good >= 0.4995       # BadDly 0.5 s
-        self.bad = (self.bad and not (is_good and self.good_old)) or is_bad or (self.out and not self.ran)
+        self.bad = (self.bad and not (is_good and (self.good_old or (self.c.form not in (OLD, V20) and self.had_mid)))) or is_bad or (self.out and not self.ran)     # from 2.1.0 on: in the call in which BadDly is over, once the middle of three has three values
         self.good_old, self.ran = is_good, True
         gap = self.c.gap and not self.gap_old
         self.gap_old = self.c.gap
@@ -103,7 +104,7 @@ class Pid:
         self.n_new, self.new = 0, []
 
     def call(self, pv, bad, starting, auto, man, ms, trk=False, sp=50.0):
-        new_form = self.form == NEW
+        new_form = self.form != OLD
         self.c(ms)
         gap = self.c.gap and not self.gap_old
         heal = self.bad_old and not bad

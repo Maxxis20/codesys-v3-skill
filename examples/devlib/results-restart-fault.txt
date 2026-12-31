@@ -1,0 +1,89 @@
+2026-12-31 16:25 and 16:26, soft PLC Control Win V3 x64, DevLib 2.1.0 and 2.0.1: in which good call does Bad of LibAnalog go after a fault, and does ONE reading 30 % wrong come through there.
+Each row is a block of its own whose first call is the start of the PLC. The reading is 50 %, the wrong one 80 %, LimHH 75 with DlyHHLL 0, StartT 0, TS given; a fault is 10 calls long. The bench is not in this repository.
+The first run of this bench on the repaired block of 2.1.0, at 16:23, had 29 of 32 rows as expected. The three others, FALSE into one copy during a fault in the run with BadDly 0.5, were expected to let Bad go one call later. The block let it go in good call 2 as without the write, for the first good call sets both copies again: the expectation was wrong and was corrected, the block was not changed. One row (xGoodOld) was added after that; this run has 33 of 33 on 2.1.0.
+
+## 2.1.0
+
+| start | BadDly, s | calls, s | FiltT, s | +30 % wrong in good call | a client writes, in the fault unless said | Bad goes in good call | Pv in good call 1 to 4, % | a wrong value with Bad FALSE | HH |
+|---|---|---|---|---|---|---|---|---|---|
+| restart into the fault | 0 | 0.1 | 0 | - | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0 | 0.1 | 0 | 1 | - | 2 | 80.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0 | 0.1 | 0 | 2 | - | 2 | 50.0, 80.0, 50.0, 50.0 | call 2 | call 2 |
+| restart into the fault | 0 | 0.1 | 0 | 3 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0 | 0.1 | 2 | 2 | - | 2 | 50.0, 80.0, 50.0, 50.0 | call 2 | call 2 |
+| restart into the fault | 0 | 1 | 0 | 1 | - | 2 | 80.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0 | 1 | 0 | 2 | - | 2 | 50.0, 80.0, 50.0, 50.0 | call 2 | call 2 |
+| restart into the fault | 0 | 1 | 0 | 3 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0 | 1 | 2 | 2 | - | 2 | 50.0, 80.0, 50.0, 50.0 | call 2 | call 2 |
+| restart into the fault | 0.5 | 0.1 | 0 | 6 | - | 6 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 3 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 2 | - | 3 | 50.0, 80.0, 50.0, 50.0 | none | none |
+| fault in the run | 0 | 0.1 | 0 | 1 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0 | 0.1 | 0 | 2 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0 | 1 | 0 | 1 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0 | 1 | 0 | 2 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0.5 | 0.1 | 0 | 6 | - | 6 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0.5 | 1 | 0 | 2 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 2 | xMid TRUE | 3 | 50.0, 80.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 2 | xMid2 TRUE | 3 | 50.0, 80.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 2 | xMid TRUE, xMid2 TRUE | 2 | 50.0, 80.0, 50.0, 50.0 | call 2 | call 2 |
+| fault in the run | 0.5 | 1 | 0 | - | xMid FALSE | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0.5 | 1 | 0 | - | xMid2 FALSE | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0.5 | 1 | 0 | 2 | xMid FALSE | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0 | 0.1 | 0 | 1 | xMid2 FALSE | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 2 | xGoodOld TRUE behind good call 1 | 2 | 50.0, 80.0, 50.0, 50.0 | call 2 | call 2 |
+
+Restart into a fault, BadDly 0, some good calls, a second fault, 8 good calls
+
+| calls, s | FiltT, s | good calls between | wrong among them | Bad and Pv in them | Pv held in the second fault, % | wrong in good call | Bad goes in good call | Pv in good call 1 to 4, % | a wrong value with Bad FALSE | HH |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.1 | 0 | 2 | 2 | Bad 50.0, good 80.0 | 80.0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | [1] |
+| 1 | 0 | 2 | 2 | Bad 50.0, good 80.0 | 80.0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | [1] |
+| 0.1 | 2 | 2 | 2 | Bad 50.0, good 80.0 | 80.0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | [1] |
+| 0.1 | 0 | 1 | 1 | Bad 80.0 | 80.0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| 1 | 0 | 1 | 1 | Bad 80.0 | 80.0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| 0.1 | 0 | 1 | - | Bad 50.0 | 50.0 | 2 | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| 0.1 | 0 | 3 | 2 | Bad 50.0, good 80.0, good 50.0 | 50.0 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none |
+
+## 2.0.1
+
+| start | BadDly, s | calls, s | FiltT, s | +30 % wrong in good call | a client writes, in the fault unless said | Bad goes in good call | Pv in good call 1 to 4, % | a wrong value with Bad FALSE | HH |
+|---|---|---|---|---|---|---|---|---|---|
+| restart into the fault | 0 | 0.1 | 0 | - | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0 | 0.1 | 0 | 1 | - | 2 | 80.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0 | 0.1 | 0 | 2 | - | 2 | 50.0, 80.0, 50.0, 50.0 | call 2 | call 2 |
+| restart into the fault | 0 | 0.1 | 0 | 3 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0 | 0.1 | 2 | 2 | - | 2 | 50.0, 80.0, 50.0, 50.0 | call 2 | call 2 |
+| restart into the fault | 0 | 1 | 0 | 1 | - | 2 | 80.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0 | 1 | 0 | 2 | - | 2 | 50.0, 80.0, 50.0, 50.0 | call 2 | call 2 |
+| restart into the fault | 0 | 1 | 0 | 3 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0 | 1 | 2 | 2 | - | 2 | 50.0, 80.0, 50.0, 50.0 | call 2 | call 2 |
+| restart into the fault | 0.5 | 0.1 | 0 | 6 | - | 7 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 3 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 2 | - | 3 | 50.0, 80.0, 50.0, 50.0 | none | none |
+| fault in the run | 0 | 0.1 | 0 | 1 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0 | 0.1 | 0 | 2 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0 | 1 | 0 | 1 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0 | 1 | 0 | 2 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0.5 | 0.1 | 0 | 6 | - | 7 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0.5 | 1 | 0 | 2 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 2 | xMid TRUE | 3 | 50.0, 80.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 2 | xMid2 TRUE | 3 | 50.0, 80.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 2 | xMid TRUE, xMid2 TRUE | 3 | 50.0, 80.0, 50.0, 50.0 | none | none |
+| fault in the run | 0.5 | 1 | 0 | - | xMid FALSE | 3 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0.5 | 1 | 0 | - | xMid2 FALSE | 3 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0.5 | 1 | 0 | 2 | xMid FALSE | 3 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| fault in the run | 0 | 0.1 | 0 | 1 | xMid2 FALSE | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| restart into the fault | 0.5 | 1 | 0 | 2 | xGoodOld TRUE behind good call 1 | 2 | 50.0, 80.0, 50.0, 50.0 | call 2 | call 2 |
+
+Restart into a fault, BadDly 0, some good calls, a second fault, 8 good calls
+
+| calls, s | FiltT, s | good calls between | wrong among them | Bad and Pv in them | Pv held in the second fault, % | wrong in good call | Bad goes in good call | Pv in good call 1 to 4, % | a wrong value with Bad FALSE | HH |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.1 | 0 | 2 | 2 | Bad 50.0, good 80.0 | 80.0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | [1] |
+| 1 | 0 | 2 | 2 | Bad 50.0, good 80.0 | 80.0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | [1] |
+| 0.1 | 2 | 2 | 2 | Bad 50.0, good 80.0 | 80.0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | [1] |
+| 0.1 | 0 | 1 | 1 | Bad 80.0 | 80.0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| 1 | 0 | 1 | 1 | Bad 80.0 | 80.0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| 0.1 | 0 | 1 | - | Bad 50.0 | 50.0 | 2 | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |
+| 0.1 | 0 | 3 | 2 | Bad 50.0, good 80.0, good 50.0 | 50.0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none |

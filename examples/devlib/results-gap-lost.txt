@@ -1,3 +1,4 @@
+The attempts of gap.sh that lost their connection: first those on 1.0.13, further down those on 2.1.0.
 DevLib, 1.0.13 (Examples), soft PLC Control Win V3 x64: the four runs of gap.sh before the complete one in results-gap.txt.
 Seven tests gave no result, each time the OPC UA connection: the server did not answer in time (six; in run 2 test 1 never got a connection and has no line), or it refused the first write because the session was not active (run 1, test 2, 0.0 s; the script printed that as FAIL). No check of a block failed, and every test that ran to its end passed.
 Run 1, 2026-12-30 19:19: the library without the upper bound of StartT and without the last change; run 2, 20:34: without the last change (LibAnalog compares the second copy of the mean only when it is a number). Runs 3, 22:52, and 4, 00:15: the library as it is.
@@ -52,3 +53,134 @@ test_5_valve                            45.9 s  PASS
    K, W: 3640 presses of a button, lost: 0 ; the calls fill 6.9 of 10 ms
 test_6_buttons                          46.7 s  PASS
 4 of 6 passed
+
+DevLib, 2.1.0 (Examples), soft PLC Control Win V3 x64: the 9 attempts before the complete one in results-gap.txt. Eleven parts lost their connection and gave no result, by a time limit or a connection that closed; the computer that ran the script was heavily loaded by other work meanwhile. No check of a block failed, and every part has passed at least six times here. The tracebacks are left out.
+--- 1, 2026-12-31 16:47
+   P: 5824 writes, the calls fill 10.9 of 10 ms; calls gone wrong: none; by pin {}
+   the output stood at 40, no error; now 40.0
+test_1_controller                       46.6 s  PASS
+   A: 5760 writes, the calls fill 11.0 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      46.7 s  PASS
+   B: 7040 writes, the calls fill 11.0 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.6 s  PASS
+   M: 6744 writes, the calls fill 9.8 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.9 s  PASS
+TimeoutError
+   K, W: 1448 presses of a button, lost: 0 ; the calls fill 7.0 of 10 ms
+test_6_buttons                          49.9 s  PASS
+5 of 6 passed
+--- 2, 2026-12-31 18:25
+   P: 6136 writes, the calls fill 10.6 of 10 ms; calls gone wrong: none; by pin {}
+   the output stood at 40, no error; now 40.0
+test_1_controller                       46.6 s  PASS
+   A: 6272 writes, the calls fill 11.4 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      46.6 s  PASS
+   B: 7832 writes, the calls fill 10.4 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.8 s  PASS
+   M: 7320 writes, the calls fill 10.4 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.8 s  PASS
+TimeoutError
+asyncua.ua.uaerrors._base.UaError: Failed to send request to OPC UA server
+   K, W: 3360 presses of a button, lost: 0 ; the calls fill 7.4 of 10 ms
+test_6_buttons                          46.7 s  PASS
+5 of 6 passed
+--- 3, 2026-12-31 18:28
+TimeoutError
+asyncua.ua.uaerrors._base.UaError: Failed to send request to OPC UA server
+   A: 6016 writes, the calls fill 10.9 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      46.7 s  PASS
+   B: 7568 writes, the calls fill 10.1 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.8 s  PASS
+test_4_motor                            37.4 s  not judged
+   V: 7288 writes, the calls fill 17.2 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            46.0 s  PASS
+   K, W: 2952 presses of a button, lost: 0 ; the calls fill 7.3 of 10 ms
+test_6_buttons                          46.7 s  PASS
+4 of 6 passed
+--- 4, 2026-12-31 18:31
+   P: 6136 writes, the calls fill 9.9 of 10 ms; calls gone wrong: none; by pin {}
+   the output stood at 40, no error; now 40.0
+test_1_controller                       46.8 s  PASS
+TimeoutError
+   B: 7656 writes, the calls fill 10.4 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.6 s  PASS
+   M: 7056 writes, the calls fill 9.8 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.8 s  PASS
+   V: 7288 writes, the calls fill 11.3 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            45.9 s  PASS
+   K, W: 3320 presses of a button, lost: 0 ; the calls fill 7.0 of 10 ms
+test_6_buttons                          46.7 s  PASS
+5 of 6 passed
+--- 5, 2026-12-31 18:34
+   P: 6448 writes, the calls fill 10.1 of 10 ms; calls gone wrong: none; by pin {}
+   the output stood at 40, no error; now 40.0
+test_1_controller                       46.6 s  PASS
+   A: 6400 writes, the calls fill 10.9 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      46.6 s  PASS
+   B: 7832 writes, the calls fill 10.7 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.6 s  PASS
+   M: 7344 writes, the calls fill 9.7 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.8 s  PASS
+TimeoutError
+asyncua.ua.uaerrors._base.UaError: Failed to send request to OPC UA server
+   K, W: 3344 presses of a button, lost: 0 ; the calls fill 7.3 of 10 ms
+test_6_buttons                          46.7 s  PASS
+5 of 6 passed
+--- 6, 2026-12-31 18:41
+   P: 5720 writes, the calls fill 11.1 of 10 ms; calls gone wrong: none; by pin {}
+   the output stood at 40, no error; now 40.0
+test_1_controller                       46.6 s  PASS
+test_2_measurement                      13.6 s  ERROR asyncua.ua.uaerrors._base.UaError: Failed to send request to OPC UA server
+TimeoutError
+asyncua.ua.uaerrors._base.UaError: Failed to send request to OPC UA server
+   B: 7128 writes, the calls fill 11.5 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.7 s  PASS
+   M: 6984 writes, the calls fill 10.4 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.9 s  PASS
+   V: 6912 writes, the calls fill 11.0 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            46.0 s  PASS
+TimeoutError
+4 of 6 passed
+--- 7, 2026-12-31 18:44
+   P: 5824 writes, the calls fill 10.5 of 10 ms; calls gone wrong: none; by pin {}
+   the output stood at 40, no error; now 40.0
+test_1_controller                       46.7 s  PASS
+TimeoutError
+   B: 7128 writes, the calls fill 10.5 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.9 s  PASS
+   M: 6576 writes, the calls fill 9.8 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.8 s  PASS
+   V: 6656 writes, the calls fill 10.8 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            46.0 s  PASS
+   K, W: 3260 presses of a button, lost: 0 ; the calls fill 7.1 of 10 ms
+test_6_buttons                          46.7 s  PASS
+5 of 6 passed
+--- 8, 2026-12-31 18:46
+   P: 6240 writes, the calls fill 10.0 of 10 ms; calls gone wrong: none; by pin {}
+   the output stood at 40, no error; now 40.0
+test_1_controller                       46.7 s  PASS
+   A: 6080 writes, the calls fill 10.9 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      46.8 s  PASS
+TimeoutError
+   M: 6936 writes, the calls fill 9.7 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.8 s  PASS
+   V: 7008 writes, the calls fill 10.7 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            45.9 s  PASS
+   K, W: 3468 presses of a button, lost: 0 ; the calls fill 7.2 of 10 ms
+test_6_buttons                          46.7 s  PASS
+5 of 6 passed
+--- 9, 2026-12-31 18:49
+   P: 5512 writes, the calls fill 11.0 of 10 ms; calls gone wrong: none; by pin {}
+   the output stood at 40, no error; now 40.0
+test_1_controller                       46.5 s  PASS
+   A: 5440 writes, the calls fill 10.4 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      46.8 s  PASS
+   B: 6952 writes, the calls fill 10.2 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.8 s  PASS
+TimeoutError
+asyncua.ua.uaerrors._base.UaError: Failed to send request to OPC UA server
+   V: 6600 writes, the calls fill 11.0 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            46.0 s  PASS
+   K, W: 2580 presses of a button, lost: 0 ; the calls fill 7.0 of 10 ms
+test_6_buttons                          46.8 s  PASS
+5 of 6 passed

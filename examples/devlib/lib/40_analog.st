@@ -24,7 +24,7 @@ VAR_INPUT RETAIN
     Unit : STRING(8) := '%';
     BadLo : REAL := 3.6; // mA, NAMUR NE 43 failure band
     BadHi : REAL := 21.0;
-    BadDly : REAL := 0.5; // s, both ways; good again only without a break, and one call later: as late as the middle one of three
+    BadDly : REAL := 0.5; // s, both ways; good again only without a break, and after a restart into a fault not before the third good call; with 0 in the second one there, on two values: one wrong reading comes through
     FiltT : REAL := 2.0; // s, first-order filter; 0 = off, 60 at most
     StartT : REAL := 0.0; // s after a start and after a fault in which the value is not trusted; 0 = off, 60 at most. Above 0 only with Starting wired to PvStart of the controller
     LimHH : REAL := 90.0;
@@ -232,7 +232,7 @@ IF xNum THEN
 END_IF
 fbBad(X := xOor AND NOT tSim, Rst := tSim, DLY := tBadDly, TS := tCyc);
 fbGood(X := NOT xOor, DLY := tBadDly, TS := tCyc);
-tBad := NOT tSim AND ((tBad AND NOT (fbGood.Q AND xGoodOld)) OR fbBad.Q OR (xOor AND NOT xRan));
+tBad := NOT tSim AND ((tBad AND NOT (fbGood.Q AND (xGoodOld OR (xMid AND xMid2)))) OR fbBad.Q OR (xOor AND NOT xRan));
 xGoodOld := fbGood.Q;
 xRan := TRUE;
 

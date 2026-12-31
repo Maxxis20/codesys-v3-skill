@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 12:44",
- "library": "DevLib, 2.0.1 (Examples)",
- "sources": "0a45a0ea88",
- "lib_sources_sha256": "cab9be7e869d1d3e",
+ "date": "2026-12-31 16:42",
+ "library": "DevLib, 2.1.0 (Examples)",
+ "sources": "fdeb80a9ff",
+ "lib_sources_sha256": "604b0be4d7e3233d",
  "stimulus": "NaN, infinity and 3E38 into the memory of the block",
  "samples": [],
  "checks": [
@@ -25,7 +25,7 @@
    "check": "the PLC kept running",
    "ok": true,
    "seen": {
-    "RunHrs": 0.006889999844133854
+    "RunHrs": 0.006918333470821381
    }
   },
   {

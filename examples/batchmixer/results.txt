@@ -1,5 +1,5 @@
 Soft PLC Control Win V3 x64. Made from the records in results/ (each has the values, the date and the build).
-Build: DevLib, 2.0.1 (Examples), sources a34baff7f7
+Build: DevLib, 2.1.0 (Examples), sources a34baff7f7
 
 178 of 178
   A4c1 pass  8 checks  no number in what an operator can set at a dose

@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 12:44",
- "library": "DevLib, 2.0.1 (Examples)",
- "sources": "0a45a0ea88",
- "lib_sources_sha256": "cab9be7e869d1d3e",
+ "date": "2026-12-31 16:42",
+ "library": "DevLib, 2.1.0 (Examples)",
+ "sources": "fdeb80a9ff",
+ "lib_sources_sha256": "604b0be4d7e3233d",
  "stimulus": "calls missing in a slow task, the process moving, up and down, Td 10 and 0: the output beside the same controller called every time, and the plain law with the true time beside it. From 2.0.0 on up to three steps are the plain law; a call that comes later is a pause, its price is shown and pinned: every number within 0.3 of an offline port of the block's lines, written down before the first run",
  "samples": [],
  "checks": [
@@ -746,22 +746,22 @@
    "check": "closed loop, 0.7 %/s, up, a call every 975 ms, 2 missing, the next 15 ms late, Td 10",
    "ok": true,
    "expected": {
-    "Step1": -12.37,
-    "Up": 1.68,
-    "Dn": -12.37,
+    "Step1": 8.08,
+    "Up": 8.08,
+    "Dn": 0.0,
     "PlStep1": 8.079,
-    "nGap": 1
+    "nGap": 0
    },
    "seen": {
-    "Step1": -12.374,
-    "Up": 1.676,
-    "Dn": -12.374,
-    "Secs": 17.55,
+    "Step1": 8.079,
+    "Up": 8.079,
+    "Dn": 0.0,
+    "Secs": 1.95,
     "PlStep1": 8.079,
     "PlUp": 8.079,
     "PlDn": 0.0,
     "PlSecs": 1.95,
-    "nGap": 1,
+    "nGap": 0,
     "nTwin": 0
    }
   },
@@ -769,19 +769,65 @@
    "check": "ramp 0.5 %/s, up, a call every 975 ms, 2 missing, the next 15 ms late, Td 10",
    "ok": true,
    "expected": {
-    "Step1": -0.37,
-    "Up": 0.0,
-    "Dn": -0.38,
+    "Step1": 0.04,
+    "Up": 0.05,
+    "Dn": 0.0,
     "PlStep1": 0.037,
-    "nGap": 1
+    "nGap": 0
    },
    "seen": {
-    "Step1": -0.374,
-    "Up": 0.0,
-    "Dn": -0.38,
+    "Step1": 0.037,
+    "Up": 0.047,
+    "Dn": 0.0,
     "Secs": 0.0,
     "PlStep1": 0.037,
     "PlUp": 0.047,
+    "PlDn": 0.0,
+    "PlSecs": 0.0,
+    "nGap": 0,
+    "nTwin": 0
+   }
+  },
+  {
+   "check": "closed loop, 0.7 %/s, up, a call every 975 ms, 3 missing, the next 15 ms late, Td 10",
+   "ok": true,
+   "expected": {
+    "Step1": -10.48,
+    "Up": 2.11,
+    "Dn": -10.48,
+    "PlStep1": 11.288,
+    "nGap": 1
+   },
+   "seen": {
+    "Step1": -10.482,
+    "Up": 2.106,
+    "Dn": -10.482,
+    "Secs": 23.4,
+    "PlStep1": 11.287,
+    "PlUp": 11.287,
+    "PlDn": 0.0,
+    "PlSecs": 10.725,
+    "nGap": 1,
+    "nTwin": 0
+   }
+  },
+  {
+   "check": "ramp 0.5 %/s, up, a call every 975 ms, 3 missing, the next 15 ms late, Td 10",
+   "ok": true,
+   "expected": {
+    "Step1": -0.55,
+    "Up": 0.0,
+    "Dn": -0.56,
+    "PlStep1": 0.084,
+    "nGap": 1
+   },
+   "seen": {
+    "Step1": -0.554,
+    "Up": 0.0,
+    "Dn": -0.557,
+    "Secs": 0.0,
+    "PlStep1": 0.084,
+    "PlUp": 0.094,
     "PlDn": 0.0,
     "PlSecs": 0.0,
     "nGap": 1,

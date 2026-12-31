@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 12:44",
- "library": "DevLib, 2.0.1 (Examples)",
- "sources": "0a45a0ea88",
- "lib_sources_sha256": "cab9be7e869d1d3e",
+ "date": "2026-12-31 16:42",
+ "library": "DevLib, 2.1.0 (Examples)",
+ "sources": "fdeb80a9ff",
+ "lib_sources_sha256": "604b0be4d7e3233d",
  "stimulus": "the pause as LibPid sees it: a TS that is always too short, with and without a pause, and ONE write of a client into each memory that belongs to it, just before the release",
  "samples": [],
  "checks": [
@@ -211,13 +211,13 @@
    "ok": true,
    "seen": {
     "Up": 0.0,
-    "Dn": -0.0,
+    "Dn": 0.0,
     "Secs": 0.0,
     "PlUp": 0.267,
     "PlDn": 0.0,
     "PlSecs": 0.0,
     "PvUp": 0.0,
-    "PvDn": -0.0,
+    "PvDn": 0.0,
     "Moved": 0.067,
     "nHeld": 1,
     "nSkip": 0,

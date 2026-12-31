@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 12:44",
- "library": "DevLib, 2.0.1 (Examples)",
- "sources": "0a45a0ea88",
- "lib_sources_sha256": "cab9be7e869d1d3e",
+ "date": "2026-12-31 16:42",
+ "library": "DevLib, 2.1.0 (Examples)",
+ "sources": "fdeb80a9ff",
+ "lib_sources_sha256": "604b0be4d7e3233d",
  "stimulus": "a controller begins (from Man, tracking, a bad signal, a restart) while ONE measured value is 10 K wrong, beside a twin without it and the plain law: the middle one of three good values in a row counts. Behind a bad signal the block begins at once from 2.0.0 on: there no worse than the plain law",
  "samples": [],
  "checks": [

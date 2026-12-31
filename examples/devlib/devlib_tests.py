@@ -732,7 +732,7 @@ def loops(d, runs, left=False):
         for i, (name, lim, k) in enumerate(part, 1):
             r = {n: round(p.get(f"Filters.T[{i}].{n}"), 3) for n in ("Up", "Dn", "Secs", "PlUp", "PlDn", "PlSecs", "SdUp", "SdDn", "SdSecs", "PvUp", "PvDn", "OutOld", "nWrong", "nHit", "nSlow")}
             run = not p.get(f"Filters.T[{i}].Go") and not p.get(f"Filters.T[{i}].Busy") and r["nWrong"] == k["Len"] and r["nHit"] == (k["Spoil"] > 0) and (r["nSlow"] == 0) == (k["Cyc"] < 0.5) and (r["OutOld"] == 0 if k["Event"] == 4 and k["Act"] == 1 else r["OutOld"] > 10)    # calls of 1 s: ParLim is on, BadDly is shorter than one call; in a fault with SafeOut 0 the output is 0
-            good = all((r[n + "Up"] <= x and r[n + "Dn"] >= -x) if n not in ("wrong", "band") else max(r["SdUp"], -r["SdDn"]) >= x if n == "wrong" else abs(max(r["SdUp"], r["SdDn"], key=abs) - x) <= 0.3 for n, x in lim.items())
+            good = all((r[n + "Up"] <= x and r[n + "Dn"] >= -x) if n not in ("wrong", "band", "near") else abs(max(r["SdUp"], -r["SdDn"]) - x) <= 0.3 if n == "near" else max(r["SdUp"], -r["SdDn"]) >= x if n == "wrong" else abs(max(r["SdUp"], r["SdDn"], key=abs) - x) <= 0.3 for n, x in lim.items())
             if left:                                         # 5 s are 50 calls; HH comes 2 s after the signal is good again, inside StartT. Written in the last second: the mean has fewer values than that of the twin, the controller begins on a slightly other value, and later the level crosses a limit some calls earlier or later: 5 measured, 10 allowed
                 r |= {n: round(d.p.get(f"Filters.T[{i}].{n}"), 3) for n in ("nNoNum", "nDiff", "nLimD", "PvTwin", "nStart", "nHH", "PvOff")}
                 good = good and r["nNoNum"] == 0 and r["nDiff"] == 0 and r["nLimD"] <= (10 if k["SpoilAt"] > 0 else 0) and r["PvTwin"] <= (1.0 if k["SpoilAt"] > 0 else 0.1) and 49 <= r["nStart"] <= 51 and (r["nHH"] > 30) == (k["Moved"] > 40) and r["PvOff"] <= 1.5
@@ -769,8 +769,8 @@ START0 = (
     ('after a fault, SafeOut 0, FiltT 2, -30 % for 1 s', 45.2, dict(Event=4, Filt=2.0, Size=-30.0, Len=10)),
     ('after a fault, SafeOut 0, FiltT 30, +30 % for 0.5 s', 17.9, dict(Event=4, Filt=30.0, Size=30.0, Len=5)),
     ('after a fault, SafeOut 0, FiltT 30, -30 % for 1 s', 18.4, dict(Event=4, Filt=30.0, Size=-30.0, Len=10)),
-    ('after a fault, output held, FiltT 2, nothing wrong, the level moved by +20 %', 25.5, dict(Event=4, Act=0, Filt=2.0, Moved=20.0)),
-    ('after a fault, SafeOut 0, FiltT 2, nothing wrong', 30.3, dict(Event=4, Filt=2.0)),
+    ('after a fault, output held, FiltT 2, nothing wrong, the level moved by +20 %', 26.7, dict(Event=4, Act=0, Filt=2.0, Moved=20.0)),
+    ('after a fault, SafeOut 0, FiltT 2, nothing wrong', 31.8, dict(Event=4, Filt=2.0)),
     ('restart, FiltT 2, nothing wrong', 2.5, dict(Event=2, Filt=2.0)),
     ('restart, FiltT 30, -30 % for 0.5 s', 18.5, dict(Event=2, Filt=30.0, Size=-30.0, Len=5)),
     ('pause of 5 s in Auto, FiltT 2, +30 % for 0.5 s', 14.3, dict(Event=5, Filt=2.0, Size=30.0, Len=5)),
@@ -816,8 +816,8 @@ def test_TS5_FST5(d):
 
 
 COVER = [(f"{'StartT 5, wired' if s else 'StartT 0'}, FiltT {f:g}, {'SafeOut 0' if a else 'output held'}, {-30 if a else 30:+d} % for {n} s: {'covered' if 'Sd' in lim else 'NOT covered'}", lim, dict(Event=4, Act=a, StartT=s, Filt=f, Size=-30.0 if a else 30.0, Len=n, Cyc=1.0))
-         for s, f, a, n, lim in ((0.0, 2.0, 0, 2, {"band": -35.4}), (0.0, 2.0, 1, 2, {"band": 50.2}), (0.0, 5.0, 0, 2, {"band": -16.9}), (0.0, 5.0, 1, 2, {"band": 39.6}),
-                                 (5.0, 0.0, 0, 2, {"Sd": 1.0}), (5.0, 0.0, 1, 2, {"Sd": 4.5}), (5.0, 0.0, 0, 4, {"Sd": 1.0}), (5.0, 0.0, 1, 4, {"Sd": 4.5}), (5.0, 0.0, 0, 5, {"band": -60.0}), (5.0, 0.0, 1, 5, {"band": 56.6}))]
+         for s, f, a, n, lim in ((0.0, 2.0, 0, 2, {"band": -21.7}), (0.0, 2.0, 1, 2, {"band": 45.7}), (0.0, 5.0, 0, 2, {"near": 9.1}), (0.0, 5.0, 1, 2, {"band": 36.8}),
+                                 (5.0, 0.0, 0, 2, {"Sd": 1.0}), (5.0, 0.0, 1, 2, {"Sd": 5.7}), (5.0, 0.0, 0, 4, {"Sd": 1.0}), (5.0, 0.0, 1, 4, {"Sd": 5.7}), (5.0, 0.0, 0, 5, {"band": -60.0}), (5.0, 0.0, 1, 5, {"band": 55.4}))]
 
 
 @case("TP1", "what covers a reading 30 % wrong for 2 s after a fault in calls of 1 s, the price of 2.0.0: StartT 5 s with its wire up to 4 s; FiltT 2 and 5 s do not, nor does StartT when the reading is wrong for as long as it. Covered: the offline model plus 1; not covered: the number of the model, plus or minus 0.3. Written before the first run")
@@ -825,9 +825,9 @@ def test_TS5_FCOV(d):
     begin(d, COVER)
 
 
-@case("TP1", "the price of Bad one call later: nothing wrong, calls of 1 s, SafeOut 0, FiltT 0, beside a loop with the Bad of 1.0.11. The number of the offline model, plus or minus 0.3; fixed before the first run. On 1.0.11 all are 0")
+@case("TP1", "Bad goes in the call in which BadDly is over: nothing wrong, calls of 1 s, SafeOut 0, FiltT 0, beside a loop with the Bad of 1.0.11: at most 1 % of output, fixed before the first run. From 1.0.13 to 2.0.1 Bad went one call later and it was 0.9 to 2.3 %")
 def test_TS5_FBAD(d):
-    loops(d, [(f"after a fault, the level moved by {m:+.0f} %: {x} % of output", {"band": x}, dict(Event=4, Filt=0.0, Moved=m, Cyc=1.0, Early=True, Ideal=True, nEnd=3999)) for m, x in ((0.0, -1.2), (5.0, -1.3), (20.0, -1.5), (-20.0, -0.9))])
+    loops(d, [(f"after a fault, the level moved by {m:+.0f} %", {"Sd": 1.0}, dict(Event=4, Filt=0.0, Moved=m, Cyc=1.0, Early=True, Ideal=True, nEnd=3999)) for m in (0.0, 5.0, 20.0, -20.0)])
 
 
 @case("TP1", "what StartT does not do: 5 s and NOT wired is worse than 0, and a reading wrong for longer than StartT comes through (shown); ONE write into each of its memories")
@@ -852,11 +852,26 @@ def test_TS5_FLEFT(d):
 def test_TS7_SLOW(d):
     p = d.p
     for step, pin, x, dly, par in (500, 0.0, 3.0, 0.0, 0), (900, 0.0, 3.0, 0.0, 0), (1000, 0.0, 3.0, 0.0, 0), (1000, 1.0, 3.0, 0.0, 0), (2000, 0.0, 3.0, 0.0, 0), (5000, 0.0, 3.0, 0.0, 0), (1000, 0.0, 3.0, 0.9, 98):
-        for n, v in dict(Step=step, Jit=5, TsPin=pin, Dly=dly, Go=True).items():
+        for n, v in dict(Step=step, Jit=5, TsPin=pin, Dly=dly, Gap80=0, Go=True).items():
             p.write(f"Filters.Sl.{n}", v)
         time.sleep(0.4)
         r = {n: round(p.get(f"Filters.Sl.{n}"), 3) for n in ("DMean", "DMin", "DMax", "nGap", "nPar")}
         d.rec["checks"].append({"check": f"{'' if x else 'shown: '}{f'DevDly {dly:g} s, shorter than the task: ParLim shows it; ' if dly else 'DevDly as long as the task: no ParLim; '}a call every {step} ms, 5 ms early or late, TS {pin:g}", "ok": not p.get("Filters.Sl.Go") and (x is None or (-x - 0.06 <= r["DMin"] and r["DMax"] <= -x + 0.06 and r["nGap"] == 0)) and (r["nPar"] >= par if par else r["nPar"] == 0), "seen": r})
+
+    # TS given, ms between calls, one gap in ms (twice: two of them), calls taken for the first one behind a pause, calls with ParLim of 100. Written down before the first run. The gap is written exactly, so 1 ms counts
+    DAY = 86400000
+    for ts, step, gap, twice, pause, par in (
+            (0.0, 1000, 3000, False, 0, 0), (0.0, 999, 3000, False, 0, 0), (0.0, 998, 3000, False, 0, 0), (0.0, 99, 300, False, 0, 0), (0.0, 98, 300, False, 0, 0), (0.0, 19, 60, False, 0, 0), (0.0, 2000, 6000, False, 0, 0),    # two missed calls, the step before right or 1 and 2 ms short
+            (0.0, 1000, 3499, False, 0, 0), (0.0, 1000, 3501, False, 1, 0), (0.0, 100, 349, False, 0, 0), (0.0, 100, 351, False, 1, 0),     # one ms on each side of the edge
+            (0.0, 1000, 4000, False, 1, 0), (0.0, 100, 400, False, 1, 0), (0.0, 20, 80, False, 1, 0), (0.0, 2000, 8000, False, 1, 0), (0.0, 10, 40, False, 0, 0), (0.0, 10, 50, False, 0, 0), (0.0, 10, 51, False, 1, 0),    # three missed calls; the floor of 50 ms
+            (0.02, 20, 39, False, 0, 0), (0.02, 20, 40, False, 0, 0), (0.02, 20, 41, False, 0, 0), (0.02, 20, 69, False, 0, 0), (0.02, 20, 71, False, 1, 0), (0.01, 10, 20, False, 0, 0), (0.01, 10, 51, False, 1, 0), (0.7, 700, 1400, False, 0, 0), (0.7, 700, 2449, False, 0, 0), (0.7, 700, 2451, False, 1, 0), (0.1, 100, 300, False, 0, 0), (0.1, 100, 400, False, 1, 0),    # TS given and right
+            (1.0, 1000, 3000, True, 0, 1), (0.5, 1000, 0, False, 0, 98), (0.05, 100, 0, False, 0, 98), (0.01, 20, 0, False, 0, 98), (0.7, 1000, 0, False, 0, 0), (0.07, 100, 0, False, 0, 0), (0.667, 1000, 0, False, 0, 0), (0.666, 1000, 0, False, 0, 98),    # the lamp: two long steps one after the other, TS half, 0.7 and two thirds of the task
+            (0.0, 1000, 20 * DAY, False, 1, 0), (0.0, 1000, 2**31 + 352, False, 1, 0), (0.0, 1000, 30 * DAY, False, 1, 0)):    # not called for 20 days, 24 d 20 h 31 min 24 s, 30 days: twice that runs over 32 bits
+        for n, v in dict(Step=step, Jit=0, TsPin=ts, Dly=max(1.0, step / 1000), Gap80=gap, Twice=twice, Go=True).items():
+            p.write(f"Filters.Sl.{n}", v)
+        time.sleep(0.4)
+        r = {n: p.get(f"Filters.Sl.{n}") for n in ("nMs", "nGap", "nPar")}
+        d.rec["checks"].append({"check": f"TS {ts:g}, calls every {step} ms" + (f", {'twice' if twice else 'once'} {gap} ms" if gap else "") + f": pauses {pause}, calls with ParLim {par}", "ok": not p.get("Filters.Sl.Go") and r["nMs"] == (gap or step) and r["nGap"] == pause and r["nPar"] == par, "seen": r})
 
 
 MISS = (  # ramp, ms between calls, calls missing, ms late, Td; what an offline port of the block's lines gives: first call behind the gap, most above, most below the twin, the plain law in the first call, pauses found
@@ -876,8 +891,10 @@ MISS = (  # ramp, ms between calls, calls missing, ms late, Td; what an offline 
     (True, 495, 1, -10, 0.0, 0.00, 0.00, 0.00, 0.004, 0),
     (True, 495, 2, -10, 10.0, 0.01, 0.01, 0.00, 0.009, 0),
     (True, 495, 2, -10, 0.0, 0.01, 0.01, 0.00, 0.012, 0),
-    (False, 975, 2, 15, 10.0, -12.37, 1.68, -12.37, 8.079, 1),
-    (True, 975, 2, 15, 10.0, -0.37, 0.00, -0.38, 0.037, 1),
+    (False, 975, 2, 15, 10.0, 8.08, 8.08, 0.00, 8.079, 0),    # 3.015 steps; changed because the form changed: up to 2.0.1 a pause, -12.37, 1.68, -12.37, 8.079, 1
+    (True, 975, 2, 15, 10.0, 0.04, 0.05, 0.00, 0.037, 0),    # the same: up to 2.0.1 -0.37, 0.00, -0.38, 0.037, 1
+    (False, 975, 3, 15, 10.0, -10.48, 2.11, -10.48, 11.288, 1),    # the pause, from 2.1.0 on: 4.015 steps
+    (True, 975, 3, 15, 10.0, -0.55, 0.00, -0.56, 0.084, 1),
 )
 
 
@@ -910,9 +927,9 @@ def test_TS5_FPEAK(d):
                           ("a step comes one call later", dict(Len=0, Filt=0.0, Mode=1), lambda r: r["nLate"] == 1 and r["PvEnd"] == 100.0),
                           ("a wire broken for 20 calls, 100 for one, again and again: the value from before is held", dict(Len=1, Filt=2.0, Mode=2, StartT=5.0), lambda r: r["PvMax"] < 50.01),
                           ("the same, 100 for two calls", dict(Len=2, Filt=0.0, Mode=2, StartT=5.0), lambda r: r["PvMax"] < 50.01),
-                          ("a fault, StartT 0: Bad is TRUE for 6 good calls (0.5 s and one call more)", dict(Len=0, Filt=0.0, Mode=3), lambda r: r["nBad"] == 6 and r["nStart"] == 0),
-                          ("a fault, then really high-high, StartT 5: HH with the end of Bad, the value 5 s later", dict(Len=0, Filt=2.0, Mode=3, StartT=5.0), lambda r: r["nBad"] == 6 and r["nHH"] == 6 and r["nPv"] == 50 and r["nStart"] == 50 and r["PvEnd"] == 100.0),
-                          ("a fault, then 100 for 3 s, StartT 5: HH, but the value never", dict(Len=30, Filt=2.0, Mode=4, StartT=5.0), lambda r: r["nHH"] == 6 and r["PvMax"] < 50.01),
+                          ("a fault, StartT 0: Bad is TRUE for 5 good calls (BadDly 0.5 s; up to 2.0.1 one call more)", dict(Len=0, Filt=0.0, Mode=3), lambda r: r["nBad"] == 5 and r["nStart"] == 0),
+                          ("a fault, then really high-high, StartT 5: HH with the end of Bad, the value 5 s later", dict(Len=0, Filt=2.0, Mode=3, StartT=5.0), lambda r: r["nBad"] == 5 and r["nHH"] == 5 and r["nPv"] == 50 and r["nStart"] == 50 and r["PvEnd"] == 100.0),
+                          ("a fault, then 100 for 3 s, StartT 5: HH, but the value never", dict(Len=30, Filt=2.0, Mode=4, StartT=5.0), lambda r: r["nHH"] == 5 and r["PvMax"] < 50.01),
                           ("a fault, StartT 1E9: acts as 60 s, and ParLim shows it", dict(Len=0, Filt=0.0, Mode=3, StartT=1e9), lambda r: r["nStart"] == 600 and r["nPv"] == 600 and r["xPar"]),
                           ("the same, 60 s: allowed", dict(Len=0, Filt=0.0, Mode=3, StartT=60.0), lambda r: r["nStart"] == 600 and r["nPv"] == 600 and not r["xPar"]),
                           ("the same, -5: acts as 0, and ParLim shows it", dict(Len=0, Filt=0.0, Mode=3, StartT=-5.0), lambda r: r["nStart"] == 0 and r["nPv"] == 1 and r["xPar"]),

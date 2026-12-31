@@ -1,5 +1,5 @@
 """third.py : what does the rig FB_LOOP (demo/22_filter.st, tank of the demo) not show, because its third loop, the one without a filter, has a LibPid of the same version?
-The rig again in the offline port (port.py), once with that third loop and once with the plain law there, beside the numbers of the PLC: 216 rows of 1.0.13 (plc-1.0.13.json) and the rows of FST0, FST5, FCOV, FBAD and FSTX on 2.0.0 (../results/). No PLC, some seconds; output in results-third.txt"""
+The rig again in the offline port (port.py), once with that third loop and once with the plain law there, beside the numbers of the PLC: 216 rows of 1.0.13 (plc-1.0.13.json) and the rows of FST0, FST5, FCOV, FBAD and FSTX on 2.1.0 (../results/). No PLC, some seconds; output in results-third.txt"""
 import json
 import sys
 from multiprocessing import Pool
@@ -81,8 +81,8 @@ def main():
             show(f"1.0.13, after a fault, StartT {st:g}{' wired' if st else ''}", pool.map(job, [(OLD, {k: v for k, v in r.items() if k != 'plc'}, r["plc"]) for r in old if r["StartT"] == st], 4))
         R = pool.map(job, [(NEW, k, p) for _, k, p in new], 2)
     for n in "FST0", "FST5", "FCOV", "FBAD", "FSTX":
-        show(f"2.0.0, {n}", [r for (m, _, _), r in zip(new, R) if m == n])
-    show("2.0.0, all", R)
+        show(f"{NEW}, {n}", [r for (m, _, _), r in zip(new, R) if m == n])
+    show(f"{NEW}, all", R)
 
 
 if __name__ == "__main__":
