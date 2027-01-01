@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 02:29",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 10:44",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "9b44fcab76",
  "stimulus": "NaN, infinite and beyond 1.1E12 written into each single copy of the integral, into the remembered output and into the pin Out, in Auto, 0.2 s after a jump of the measurement, beside a twin without the write: as if nobody had written",
  "samples": [],

@@ -1,4 +1,4 @@
-2027-01-01 04:20, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, sources 7ab8e9d9b4, soft PLC Control Win V3 x64
+2027-01-01 09:15, DevLib, 2.3.0 (Examples), library sources 4ffa1e9f2f3e5fa9, sources 7ab8e9d9b4, soft PLC Control Win V3 x64
 ok    colour 10 590 12181F
 ok    click 1474 662
 ok    until G.Link[1].Cut=TRUE 3  after 0.0 s
@@ -22,7 +22,7 @@ ok    enter 1505 307 100
 ok    until G.Sta[2].P[2].ManSpd=100 3  after 0.0 s
 ok    shot img/dark-station2-pump02.png
 ok    click 1505 219
-ok    until G.Sta[2].P[2].OpMode=2 3  after 0.0 s
+ok    until G.Sta[2].P[2].OpMode=2 3  after 0.1 s
 ok    click 1451 77
 ok    wait 1
 ok    enter 1505 170 0.65
@@ -36,7 +36,7 @@ ok    shot img/dark-setvalues.png
 ok    click 1543 77
 ok    wait 1
 ok    click 1470 198
-ok    until Kept.Hk[2].Mains=TRUE 3  after 0.1 s
+ok    until Kept.Hk[2].Mains=TRUE 3  after 0.0 s
 ok    click 1470 198
 ok    until Kept.Hk[2].Mains=FALSE 3  after 0.0 s
 ok    shot img/dark-model.png
@@ -88,7 +88,7 @@ ok    wait 1
 ok    click 1470 198
 ok    until Kept.Hk[2].Mains=TRUE 3  after 0.0 s
 ok    click 1470 198
-ok    until Kept.Hk[2].Mains=FALSE 3  after 0.1 s
+ok    until Kept.Hk[2].Mains=FALSE 3  after 0.0 s
 ok    shot img/light-model.png
 ok    click 1188 25
 ok    wait 3

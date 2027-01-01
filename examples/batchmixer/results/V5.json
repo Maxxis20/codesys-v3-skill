@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 03:57",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 10:14",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "a34baff7f7",
  "test": "V5",
  "what": "by hand, no phase: the transfer pump on an empty vessel and on a scale that stands still, and the return pump of the cleaning on an empty vessel",

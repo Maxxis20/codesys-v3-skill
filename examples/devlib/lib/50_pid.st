@@ -5,6 +5,8 @@
 // Cas copies Sp to OpSp. Anti-windup: no integration while the output is at a limit and the error pushes on.
 // It begins with the middle one of the last three measured values and waits until it has them: after the first call, a switch of Sim and a pause in the calls. After a fault of the measurement, and when
 // PvStart has ended, it begins at once: with the middle one if there are three, else with the value of that call. What came last counts.
+// Behind a fault it goes on from the output that stands there, without a jump; then the P action that was missed comes in, Kp x (error now - error when the fault came), cut to between 0 and Kp x error now,
+// with a time of Ti / 10, 5 s at least and 10 s at most. Not after Man, tracking or a switch of Sim during the fault, and not when it began before the controller worked: then only the integral moves the output.
 // PvStart: the measurement is not to be trusted yet (Starting of LibAnalog). A controller that would begin keeps its output until it is over, one that works goes on.
 // RETAIN: operator mode, set value, manual output, parameters. After a restart Auto starts from output 0 or the tracked value.
 FUNCTION_BLOCK LibPid
@@ -103,6 +105,14 @@ VAR
     rNew2 : REAL := 1.0E30;
     rNew1b : REAL := 1.0E30; // a second copy of each; 1E30 = none, or not written yet
     rNew2b : REAL := 1.0E30;
+    rEr1 : REAL := 1.0E30; // the error of the last three calls in which PID worked, 1E30 = none. Their middle one is used, so one that was written from outside does nothing
+    rEr2 : REAL := 1.0E30;
+    rEr3 : REAL := 1.0E30;
+    rEf : REAL := 1.0E30; // the error when the fault came, in two copies; 1E30 = none. When they differ there is none
+    rEf2 : REAL := 1.0E30;
+    rMiss : LREAL; // the part of the error whose P action is still to come in, in three copies: two that are alike count
+    rMiss2 : LREAL;
+    rMiss3 : LREAL;
 END_VAR
 VAR RETAIN
     aGood : ARRAY[1..16] OF REAL := [0.0, 0.0, 0.0, 2.0, 120.0, 0.0, 0.0, 100.0, 10.0, 90.0, 10.0, 0.0, 100.0, 0.0, 10.0, 60.0]; // the last good number of each REAL parameter
@@ -186,6 +196,14 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     xN1 : BOOL; // the copies are numbers
     xN2 : BOOL;
     xN3 : BOOL;
+    tEf : REAL; // the error when the fault came
+    tEr1 : REAL;
+    tEr2 : REAL;
+    tEr3 : REAL;
+    tMiss : LREAL;
+    tMis2 : LREAL;
+    tMis3 : LREAL;
+    xLost : BOOL; // no two copies of it agree
     tDer : LREAL;
     tU : LREAL;
     tRamp : LREAL;
@@ -472,6 +490,30 @@ ELSE
 END_IF
 tSp := LREAL_TO_REAL(tRamp);
 
+// what is known of the fault, and what is still to come in behind it
+tEf := rEf;
+tCopy := rEf2;
+IF NOT LibNum(ADR(tEf)) OR_ELSE NOT LibNum(ADR(tCopy)) OR_ELSE tEf <> tCopy THEN
+    tEf := 1.0E30;
+END_IF
+tMiss := rMiss;
+tMis2 := rMiss2;
+tMis3 := rMiss3;
+xN1 := LibNumL(ADR(tMiss));
+xN2 := LibNumL(ADR(tMis2));
+xN3 := LibNumL(ADR(tMis3));
+xLost := FALSE;
+IF (xN1 AND xN2) AND_THEN tMiss = tMis2 THEN
+    ;
+ELSIF (xN1 AND xN3) AND_THEN tMiss = tMis3 THEN
+    ;
+ELSIF (xN2 AND xN3) AND_THEN tMis2 = tMis3 THEN
+    tMiss := tMis2;
+ELSE
+    tMiss := 0.0;
+    xLost := TRUE;
+END_IF
+
 tLast := tOut;
 tPv1 := rPv1;
 tPv2 := rPv2;
@@ -482,6 +524,10 @@ END_IF
 IF tSim <> xSimOld OR tSim <> xSimOl2 THEN // these two are from the other source
     tPv1 := 1.0E30;
     tPv2 := 1.0E30;
+    tEf := 1.0E30; // and so are the errors
+    rEr1 := 1.0E30;
+    rEr2 := 1.0E30;
+    rEr3 := 1.0E30;
 END_IF
 xSimOld := tSim;
 xSimOl2 := tSim;
@@ -520,6 +566,24 @@ tXOld := tPvErr;
 Trk := tTrkOn;
 tForced := xBad AND nMode >= 2 AND NOT tTrkOn;
 xPid := nMode >= 2 AND NOT tTrkOn AND NOT tForced AND NOT xWait;
+IF ABS(tMiss) > MAX(ABS(tErr), REAL#100.0) THEN // more than an error can be: written from outside
+    tMiss := 0.0;
+    xLost := TRUE;
+END_IF
+IF nMode < 2 OR tTrkOn THEN // the output is somebody else's: nothing was missed
+    tEf := 1.0E30;
+ELSIF tForced AND xWas THEN // the fault comes: the error whose P action is in the output now. What had not come in yet behind the last fault is not in it
+    tEr1 := rEr1;
+    tEr2 := rEr2;
+    tEr3 := rEr3;
+    tEf := 1.0E30;
+    IF LibNum(ADR(tEr1)) AND LibNum(ADR(tEr2)) AND LibNum(ADR(tEr3)) THEN
+        tEf := LREAL_TO_REAL(LibMid(tEr1, tEr2, tEr3) - tMiss);
+    END_IF
+END_IF
+IF NOT xPid THEN
+    tMiss := 0.0;
+END_IF
 IF tTrkOn THEN
     tU := tOut;
     IF xTrkNum THEN
@@ -546,12 +610,36 @@ ELSIF NOT xPid THEN
 ELSE
     IF NOT xWas THEN
         tDer := 0.0; // the derivative starts here: a jump of the measurement just before would else go into the integral with the wrong sign and stay there for the time of Ti
-        tInt := LIMIT(rOutLo, tOut, rOutHi) - REAL_TO_LREAL(rKp) * tErr; // from inside the limits: else the output waits at the limit until the integral has made up the gap
+        tMiss := 0.0;
+        IF LibNum(ADR(tEf)) THEN // behind a fault: toward the set value only, and no further than the whole P action
+            tMiss := REAL_TO_LREAL(tErr) - tEf;
+            tMiss := LIMIT(MIN(REAL_TO_LREAL(tErr), 0.0), tMiss, MAX(REAL_TO_LREAL(tErr), 0.0));
+        END_IF
+        tEf := 1.0E30;
+        tInt := LIMIT(rOutLo, tOut, rOutHi) - REAL_TO_LREAL(rKp) * (tErr - tMiss); // from inside the limits: else the output waits at the limit until the integral has made up the gap
+        rEr1 := tErr;
+        rEr2 := tErr;
+    ELSIF xLost THEN // it goes on from the present output
+        tInt := LIMIT(rOutLo, tOut, rOutHi) - REAL_TO_LREAL(rKp) * tErr - tDer;
     ELSIF rTi > 0.0 AND NOT (tOut >= rOutHi - 0.0001 AND tErr > 0.0) AND NOT (tOut <= rOutLo + 0.0001 AND tErr < 0.0) THEN
         tInt := tInt + rKp * tCyc / rTi * tErr;
     END_IF
-    tU := LIMIT(rOutLo, REAL_TO_LREAL(rKp) * tErr + tInt + tDer, rOutHi);
+    IF xWas THEN
+        tMiss := tMiss * EXP(-tCyc / LIMIT(5.0, REAL_TO_LREAL(rTi) / 10.0, 10.0));
+        IF ABS(tMiss) < 1.0E-6 THEN
+            tMiss := 0.0;
+        END_IF
+    END_IF
+    rEr3 := rEr2;
+    rEr2 := rEr1;
+    rEr1 := tErr;
+    tU := LIMIT(rOutLo, REAL_TO_LREAL(rKp) * (tErr - tMiss) + tInt + tDer, rOutHi);
 END_IF
+rEf := tEf;
+rEf2 := tEf;
+rMiss := tMiss;
+rMiss2 := tMiss;
+rMiss3 := tMiss;
 xSoon := xSoonNow AND NOT xPid;
 xSoon2 := xSoon;
 xPidOld := xPid;

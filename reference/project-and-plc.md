@@ -37,7 +37,7 @@ CODESYS.exe --profile="CODESYS V3.5 SP22 Patch 1" --noUI --runscript="C:\work\jo
 3. Library: take the object from `librarymanager.get_all_libraries(False)` and call `lm.add_placeholder('Standard', lib)`.
    `add_library('<text>')` accepts the text and does not resolve it.
    **A project keeps the version it was made with**, also when a newer one is installed: `r.effective_resolution` of the reference tells it, and `library('<name>')` in a job prints it. A test that
-   shall prove a new library needs a new project, or the version checked first. `scripts/stamp.py` writes the version in use, the date and a checksum of the loaded sources at the top of a result file.
+   shall prove a new library needs a new project, or the version checked first. `scripts/stamp.py` writes the version in use, the date and a checksum of the loaded sources at the top of a result file. A record counts only when it is of the loaded build and not older than the load. That time is taken from a local file, to the minute, and no record carries it: from shipped records a reader can check the build, not the second half.
    Names that ST refuses for a variable, upper or lower case: `S`, `R`, `ST` (so also `sT`), `Add`, `By`. The messages do not say so.
 4. `app.create_pou(name, PouType.Program)`, `app.create_gvl(name)`, then `textual_declaration.replace(...)`, `textual_implementation.replace(...)`.
 
@@ -83,6 +83,8 @@ Measured over a restart of the service of Control Win:
 - **It needs the project as it was loaded last**, with its `.compileinfo` file. `cds.sh new` or a build after `app.clean()` ends that; then only a full download is left.
 - **Retained memory must hold the old and the new version of a changed variable.** An array of retained blocks that got one element more was refused ("C103 Out of retain
   memory"), although the message showed a larger gap than the array. Give such arrays spare places from the start and change only the number in use.
+  Above 4 kB CODESYS left about a sixth of that memory free at a download (`load` prints it), so a new version of a library block with retained pins is refused in most projects. What worked: a retained
+  spare array in the program from the download on, with `{attribute 'linkalways'}` (an unused list is left out of the program), removed by an online change of its own just before.
 - **Do not let a large page grow.** A page of 486 elements that got 26 more was refused every time with "C184 No online change possible"; drawn again with as many elements
   as before it was accepted. The part that grows as a page of its own, shown in a Frame, went through. The reason is not known: 2.0 MB of free data in place of 0.9
   memory did not help. `cds.sh load` prints the free memory ("memory: ... free in one piece"; about 30 % of what is in use, fixed by the device description).

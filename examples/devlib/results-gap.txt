@@ -1,15 +1,17 @@
-2027-01-01 02:33, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, soft PLC Control Win V3 x64: NaN into the inputs, wrong numbers and states into the outputs of B. Attempt 1 on this version, no connection was lost.
-   P: 5304 writes, the calls fill 11.0 of 10 ms; calls gone wrong: none; by pin {}
+2027-01-01 11:04, DevLib, 2.3.0 (Examples), library sources 4ffa1e9f2f3e5fa9, soft PLC Control Win V3 x64: NaN into the inputs, wrong numbers and states into the outputs of B. Third run on this version: two before had 4 of 6, the others never got a connection
+   P: 5408 writes, the calls fill 11.6 of 10 ms; calls gone wrong: none; by pin {}
    the output stood at 40, no error; now 40.0
-test_1_controller                       46.7 s  PASS
-   A: 5376 writes, the calls fill 11.7 of 10 ms; calls gone wrong: none; by pin {}
-test_2_measurement                      47.0 s  PASS
-   B: 6864 writes, the calls fill 10.5 of 10 ms; calls gone wrong: none; by pin {}
-test_3_high_high                        47.2 s  PASS
-   M: 6432 writes, the calls fill 11.3 of 10 ms; calls gone wrong: none; by pin {}
-test_4_motor                            46.9 s  PASS
-   V: 6152 writes, the calls fill 11.2 of 10 ms; calls gone wrong: none; by pin {}
-test_5_valve                            45.9 s  PASS
-   K, W: 3440 presses of a button, lost: 0 ; the calls fill 7.3 of 10 ms
+test_1_controller                       46.5 s  PASS
+   A: 5568 writes, the calls fill 10.8 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      46.7 s  PASS
+   B: 6864 writes, the calls fill 11.7 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        46.7 s  PASS
+   M: 6408 writes, the calls fill 10.8 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.8 s  PASS
+   V: 6392 writes, the calls fill 10.8 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            46.0 s  PASS
+   K, W: 3524 presses of a button, lost: 0 ; the calls fill 7.1 of 10 ms
 test_6_buttons                          46.7 s  PASS
+test_2: no connection, nothing was written, attempt 1
+test_5: no connection, nothing was written, attempt 1
 6 of 6 passed

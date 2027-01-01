@@ -5,7 +5,7 @@ import math
 from multiprocessing import Pool
 
 import loops
-from port import NEW, OLD, V20, Analog, Pid, Plain
+from port import NEW, V22, OLD, V20, Analog, Pid, Plain
 
 WINDOW = 2000
 
@@ -27,7 +27,7 @@ def after_fault(form, plant, T, filt, out, fault, load, wrong, kp, ti, td):
     sign, u0 = (1, 70.7107) if plant == "tank" else (-1, 50.0)
     k = dict(sign=sign, bad_act=act, kp=kp, ti=ti, safe=safe)
     c = Plain(td, **k) if form is None else Pid(td, form=form, **k)
-    a, tank = Analog(filt, 0.0, form or NEW), Tank(T)
+    a, tank = Analog(filt, 0.0, form or V22), Tank(T)
     ms, q, y, c.out = round(T * 1000), math.exp(-T / 60), 50.0, u0
     n0, nf = round(10 / T), round(fault / T)
     level, output = [], []
@@ -58,7 +58,7 @@ def numbers(level, T):
 
 
 def job(k):
-    return k, [numbers(after_fault(form, **k)[0], k["T"]) for form in (OLD, V20, NEW)]
+    return k, [numbers(after_fault(form, **k)[0], k["T"]) for form in (OLD, V20, V22)]
 
 
 def rows(loads, faults, wrongs, Ts=(0.1, 0.5, 1.0)):
@@ -70,7 +70,7 @@ def rows(loads, faults, wrongs, Ts=(0.1, 0.5, 1.0)):
 
 def table(title, X, old):
     X = [(k, (q[(OLD, V20).index(old)], q[2])) for k, q in X]
-    print(f"\n## {title}: {len(X)} rows, {NEW} against {old}\n")
+    print(f"\n## {title}: {len(X)} rows, {V22} against {old}\n")
     print("| | worse | better | largest step back | in the row |\n|---|---|---|---|---|")
     for i, (name, eps) in enumerate((("peak, %", 0.05), ("other side, %", 0.05), ("added up, % s", 1.0))):
         k, (a, b) = max(X, key=lambda x: x[1][1][i] - x[1][0][i])
@@ -88,7 +88,7 @@ def main():
     base = dict(plant="tank", filt=2.0, out=0, fault=60, load=0.0, kp=2.0, ti=120.0, td=0.0)
     for T, z in itertools.product((1.0, 0.1), (30.0, 0.0)):
         ref = after_fault(None, T=T, wrong={}, **base)[1]
-        for form in (OLD, V20, NEW, None):
+        for form in (OLD, V20, V22, None):
             y, u = after_fault(form, T=T, wrong={0: z} if z else {}, **base)
             p, d = numbers(y, T), [a - b for a, b in zip(u, ref)]
             print(f"| {T:g} s | {'+30 % wrong' if z else 'right'} | {form or 'plain law'} | {p[0]:.2f} | {p[2]:.0f} | {max(d, key=abs) + 0.0:+.1f} / {sum(abs(v) > 1 for v in d) * T:.0f} |")
@@ -107,16 +107,16 @@ def main():
         for T in (0.1, 0.5, 1.0):
             D = [q[2][0] - q[1][0] for k, q in X if k["T"] == T]
             print(f"\nPeak, calls of {T:g} s, 2.2.0 less 2.0.0: {min(D):+.2f} to {max(D):+.2f} %, mean {sum(D) / len(D):+.3f}, worse by more than 0.5 % in {sum(d > 0.5 for d in D)} and better in {sum(d < -0.5 for d in D)} of {len(D)}")
-    print("\n## Demo tank, Kp 2, Ti 120, calls of 1 s, fault of 60 s, StartT 0, the first TWO readings wrong: peak of the level, %\n\n| SafeOut | FiltT, s | readings | 1.0.13 | 2.0.0 | 2.2.0 |\n|---|---|---|---|---|---|")
+    print("\n## Demo tank, Kp 2, Ti 120, calls of 1 s, fault of 60 s, StartT 0, the first TWO readings wrong: peak of the level, %\n\n| SafeOut | FiltT, s | readings | 1.0.13 | 2.0.0 | 2.2.0 | 2.3.0 |\n|---|---|---|---|---|---|---|")
     for out, filt, z in itertools.product(("held", 0), (0.0, 2.0, 5.0), (0.0, 30.0, -30.0)):
-        q = [numbers(after_fault(form, "tank", 1.0, filt, out, 60, 0.0, {0: z, 1: z} if z else {}, 2.0, 120.0, 0.0)[0], 1.0)[0] for form in (OLD, V20, NEW)]
+        q = [numbers(after_fault(form, "tank", 1.0, filt, out, 60, 0.0, {0: z, 1: z} if z else {}, 2.0, 120.0, 0.0)[0], 1.0)[0] for form in (OLD, V20, V22, NEW)]
         print(f"| {out} | {filt:g} | {f'{z:+g} %' if z else 'right'} | " + " | ".join(f"{v:.1f}" for v in q) + " |")
     print("\n## LibPid alone, one value 30 % wrong in the first call behind a fault of 30 s: peak of the level, %\n\n| Kp | Ti | Td | 1.0.13 | 2.2.0 | in the row |\n|---|---|---|---|---|---|")
     for kp, ti, td in (2.0, 60.0, 0.0), (2.0, 60.0, 10.0), (4.0, 120.0, 0.0), (4.0, 120.0, 10.0):
         X = [(max(abs(v - 50) for v in loops.begins(form, s, i, T, td, None, 0.0, 0.0, "mid", {0: z}, kp=kp, ti=ti)[0]), form, f"{s}, {'integrating' if i else 'self-regulating'}, {T:g} s")
-             for form in (OLD, NEW) for s in ("fault held", "fault safe") for i in (False, True) for T in (0.1, 0.5, 1.0) for z in (30.0, -30.0)]
+             for form in (OLD, V22) for s in ("fault held", "fault safe") for i in (False, True) for T in (0.1, 0.5, 1.0) for z in (30.0, -30.0)]
         held = [x for x in X if x[2].startswith("fault held")]
-        a, b = (max((x for x in held if x[1] == f), key=lambda x: x[0]) for f in (OLD, NEW))
+        a, b = (max((x for x in held if x[1] == f), key=lambda x: x[0]) for f in (OLD, V22))
         print(f"| {kp:g} | {ti:g} | {td:g} | {a[0]:.2f} | {b[0]:.2f} | {b[2]} |")
 
 

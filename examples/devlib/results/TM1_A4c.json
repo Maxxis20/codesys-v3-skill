@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 02:29",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 10:44",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "9b44fcab76",
  "stimulus": "NaN and infinity into every parameter",
  "samples": [],
@@ -30,7 +30,7 @@
    "check": "the PLC kept running",
    "ok": true,
    "seen": {
-    "RunHrs": 0.008639167062938213
+    "RunHrs": 0.008556666783988476
    }
   },
   {

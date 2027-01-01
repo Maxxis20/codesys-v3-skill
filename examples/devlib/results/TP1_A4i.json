@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 02:29",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 10:44",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "9b44fcab76",
  "stimulus": "numbers inside and just outside of what the output range allows, written into the integral",
  "samples": [],
@@ -123,7 +123,7 @@
    "check": "and answers the next error at once",
    "ok": true,
    "seen": {
-    "Out": 50.03333282470703
+    "Out": 50.04166793823242
    }
   },
   {
@@ -147,7 +147,7 @@
    "check": "and answers the next error at once",
    "ok": true,
    "seen": {
-    "Out": 50.03333282470703
+    "Out": 50.033416748046875
    }
   },
   {
@@ -171,7 +171,7 @@
    "check": "and answers the next error at once",
    "ok": true,
    "seen": {
-    "Out": 50.03333282470703
+    "Out": 50.033416748046875
    }
   },
   {

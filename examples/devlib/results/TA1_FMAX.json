@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 02:29",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 10:44",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "9b44fcab76",
  "stimulus": "FiltT ends at 60 s: 61 s and 1E9 act as 60 and ParLim shows them; up to 2.0.0 1E9 froze the value and nothing showed it",
  "samples": [],
@@ -43,7 +43,7 @@
    "check": "FiltT 61, a step of 100 %: as a filter of 60 s after 6.0 s",
    "ok": true,
    "seen": {
-    "Pv": 9.516258239746094
+    "Pv": 9.365325927734375
    }
   },
   {
@@ -57,7 +57,7 @@
    "check": "FiltT 1e+09, a step of 100 %: as a filter of 60 s after 6.0 s",
    "ok": true,
    "seen": {
-    "Pv": 9.365325927734375
+    "Pv": 9.516258239746094
    }
   }
  ],

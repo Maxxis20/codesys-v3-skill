@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """stamp.py <example folder>  : one line for the top of a result file: date, library in use with the checksum of the sources it was made from, checksum of the loaded sources
 stamp.py test               : the parser against the lines that cdslib.library() prints
-From Python: import stamp; stamp.of(folder) -> {"date", "library", "lib_sources_sha256", "sources"}.
+From Python: import stamp; stamp.of(folder) -> {"date", "library", "lib_sources_sha256", "sources"}; stamp.judged(folder, {test: record}) -> the records of this load, the names of the others.
 stamp.py loaded <folder> <text>: stops when the text that the PLC gave (LibInfo.s<library>) names another library or other sources than .library
 The folder holds .library (what project.py printed at the last load of the open project) and .loaded (checksum of the sources that were loaded)."""
 import re
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -41,6 +42,13 @@ def of(folder, name="DevLib"):
     return {"date": time.strftime("%Y-%m-%d %H:%M"), "library": used((folder / ".library").read_text(), name), "lib_sources_sha256": made((folder / ".library").read_text()), "sources": (folder / ".loaded").read_text()[:10]}
 
 
+def judged(folder, records):
+    """{test: record} -> (those that a run judged on the build that is loaded now, since it was loaded; the names of the others). A record of an earlier run stays in results/ when its test was cut off, and says nothing about this one. The time of the load is that of the local file .loaded, to the minute, and stands in no record: who has only the records can check the build, not this"""
+    b, t = of(folder), time.strftime("%Y-%m-%d %H:%M", time.localtime((Path(folder) / ".loaded").stat().st_mtime))
+    good = {k: r for k, r in records.items() if all(r.get(n) == b[n] for n in ("library", "lib_sources_sha256", "sources")) and str(r.get("date", "")) >= t}
+    return good, sorted(set(records) - set(good))
+
+
 def test():
     old, new = "DevLib, 1.0.4.0 (Examples)", "DevLib, 1.0.6.0 (Examples)"
     assert used(f"library in use: {old}") == "DevLib, 1.0.4 (Examples)"
@@ -60,7 +68,13 @@ def test():
         except SystemExit:
             continue
         raise AssertionError("a library of unknown sources must stop")
-    print("stamp.py: 9 of 9")
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / ".library").write_text(f"library in use: {new}\nlibrary sources: 0123456789abcdef\n")
+        (Path(d) / ".loaded").write_text("abcdef0123456789  -\n")
+        r = of(d)
+        rec = {"now": r, "before": {**r, "date": "2026-01-01 00:00"}, "library": {**r, "library": "DevLib, 1.0.4 (Examples)"}, "made": {**r, "lib_sources_sha256": "0" * 16}, "program": {**r, "sources": "0" * 10}, "none": {}}
+        assert judged(d, rec) == ({"now": r}, ["before", "library", "made", "none", "program"]), judged(d, rec)
+    print("stamp.py: 15 of 15")
 
 
 if __name__ == "__main__":

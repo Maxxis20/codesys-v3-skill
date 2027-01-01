@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 04:02",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 10:19",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "a34baff7f7",
  "test": "P18",
  "what": "power loss in a dose of 100 kg: while the operator is asked",
@@ -10,8 +10,8 @@
  "checks": [
   {
    "check": "the PLC was restarted: its cycle counter, which is not kept, began again",
-   "expected": "< 1413",
-   "got": 278,
+   "expected": "< 1503",
+   "got": 281,
    "ok": true
   },
   {

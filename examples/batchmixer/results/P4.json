@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 04:02",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 10:19",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "a34baff7f7",
  "test": "P4",
  "what": "power loss in the caustic step of a cleaning; the clock of the rig is moved as if the controller had been off 700 s longer; set values",
@@ -10,8 +10,8 @@
  "checks": [
   {
    "check": "the PLC was restarted: its cycle counter, which is not kept, began again",
-   "expected": "< 157770",
-   "got": 330,
+   "expected": "< 130563",
+   "got": 328,
    "ok": true
   },
   {

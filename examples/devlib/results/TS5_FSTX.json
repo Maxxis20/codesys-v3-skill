@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 02:29",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 10:44",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "9b44fcab76",
  "stimulus": "what StartT does not do: 5 s and NOT wired is worse than 0, and a reading wrong for longer than StartT comes through (shown); ONE write into each of its memories",
  "samples": [],
@@ -10,20 +10,23 @@
    "check": "NOT wired: after a fault, SafeOut 0, FiltT 0, the level moved by 20 %: more than 70 % wrong",
    "ok": true,
    "limit": {
-    "wrong": 70.0
+    "port": [
+     52.05,
+     -35.75
+    ]
    },
    "seen": {
     "Up": 0.0,
     "Dn": 0.0,
     "Secs": 0.0,
-    "PlUp": 6.802,
-    "PlDn": -82.212,
-    "PlSecs": 531.117,
-    "SdUp": 82.212,
-    "SdDn": -6.802,
-    "SdSecs": 531.117,
-    "PvUp": 0.322,
-    "PvDn": -22.756,
+    "PlUp": 35.746,
+    "PlDn": -52.049,
+    "PlSecs": 83.299,
+    "SdUp": 52.049,
+    "SdDn": -35.746,
+    "SdSecs": 83.299,
+    "PvUp": 1.666,
+    "PvDn": -0.01,
     "OutOld": 0.0,
     "nWrong": 0,
     "nHit": 0,
@@ -34,20 +37,23 @@
    "check": "NOT wired: after a fault, SafeOut 0, FiltT 0: more than 35 % wrong",
    "ok": true,
    "limit": {
-    "wrong": 35.0
+    "port": [
+     27.45,
+     -20.68
+    ]
    },
    "seen": {
     "Up": 0.0,
     "Dn": 0.0,
     "Secs": 0.0,
-    "PlUp": 5.09,
-    "PlDn": -43.587,
-    "PlSecs": 462.119,
-    "SdUp": 43.587,
-    "SdDn": -5.09,
-    "SdSecs": 462.119,
-    "PvUp": 0.183,
-    "PvDn": -12.071,
+    "PlUp": 20.675,
+    "PlDn": -27.452,
+    "PlSecs": 90.199,
+    "SdUp": 27.452,
+    "SdDn": -20.675,
+    "SdSecs": 90.199,
+    "PvUp": 0.558,
+    "PvDn": -0.322,
     "OutOld": 0.0,
     "nWrong": 0,
     "nHit": 0,
@@ -57,19 +63,24 @@
   {
    "check": "shown: after a fault, output held, +30 % for 6 s",
    "ok": true,
-   "limit": {},
+   "limit": {
+    "port": [
+     6.21,
+     -26.76
+    ]
+   },
    "seen": {
-    "Up": 5.466,
-    "Dn": -55.358,
-    "Secs": 501.721,
+    "Up": 6.206,
+    "Dn": -26.759,
+    "Secs": 163.601,
     "PlUp": 0.0,
     "PlDn": -0.0,
     "PlSecs": 0.0,
-    "SdUp": 5.466,
-    "SdDn": -55.358,
-    "SdSecs": 501.721,
-    "PvUp": 15.512,
-    "PvDn": -0.271,
+    "SdUp": 6.206,
+    "SdDn": -26.759,
+    "SdSecs": 163.601,
+    "PvUp": 1.48,
+    "PvDn": -0.68,
     "OutOld": 70.711,
     "nWrong": 60,
     "nHit": 0,

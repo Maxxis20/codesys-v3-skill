@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 04:15",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 09:08",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "7ab8e9d9b4",
  "stimulus": "NaN and infinity in signals and set values",
  "checks": [
@@ -193,7 +193,7 @@
    "ok": true,
    "M3": 39.791,
    "Kwh": 3.839,
-   "InM3": 40.099
+   "InM3": 40.1
   },
   {
    "check": "-inf in flow and current: refused, alarm",
@@ -288,7 +288,7 @@
    "ok": true,
    "M3": 39.767,
    "Kwh": 3.837,
-   "InM3": 40.056
+   "InM3": 40.057
   },
   {
    "check": "3e+38 in flow and current: refused, alarm",
@@ -383,7 +383,7 @@
    "ok": true,
    "M3": 39.803,
    "Kwh": 3.84,
-   "InM3": 40.068
+   "InM3": 40.069
   },
   {
    "check": "set values in a wrong order: refused",

@@ -1,4 +1,4 @@
-2027-01-01 04:47, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, sources c9a1941022, soft PLC Control Win V3 x64
+2027-01-01 09:23, DevLib, 2.3.0 (Examples), library sources 4ffa1e9f2f3e5fa9, sources c9a1941022, soft PLC Control Win V3 x64
 --- dark
 ok    colour 10 850 12181F
 ok    click 1010 28
@@ -6,7 +6,7 @@ ok    until G.Warp=10 3  after 0.0 s
 ok    click 952 158
 ok    wait 2
 ok    click 142 370
-ok    until G.H[2].Ask=TRUE 3  after 0.1 s
+ok    until G.H[2].Ask=TRUE 3  after 0.0 s
 ok    wait 1
 ok    shot img/dark-question.png
 ok    click 693 445
@@ -18,7 +18,7 @@ ok    wait 0.5
 ok    until G.H[2].Ask=TRUE 3  after 0.0 s
 ok    until G.H[2].nStep=0 3  after 0.0 s
 ok    click 594 445
-ok    until G.H[2].nStep=3 15  after 3.0 s
+ok    until G.H[2].nStep=3 15  after 3.1 s
 ok    until G.H[2].Cycle>1 15  after 5.5 s
 ok    shot img/dark-relay.png
 ok    click 1479 77
@@ -97,7 +97,7 @@ ok    shot img/light-question.png
 ok    click 693 445
 ok    until G.H[1].Ask=FALSE 3  after 0.0 s
 ok    click 142 370
-ok    until G.H[1].Ask=TRUE 3  after 0.0 s
+ok    until G.H[1].Ask=TRUE 3  after 0.1 s
 ok    click 142 370
 ok    wait 0.5
 ok    until G.H[1].Ask=TRUE 3  after 0.0 s
@@ -125,7 +125,7 @@ ok    until G.H[1].sBy=bench 3  after 0.0 s
 ok    wait 1
 ok    shot img/light-applied.png
 ok    click 688 713
-ok    until G.Pid[1].Kp=2 3  after 0.0 s
+ok    until G.Pid[1].Kp=2 3  after 0.1 s
 ok    enter 132 296 1.5
 ok    until G.Pid[1].Kp=1.5 3  after 0.0 s
 ok    wait 1.5

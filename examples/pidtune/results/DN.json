@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 04:32",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 09:21",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "c9a1941022",
  "test": "DN",
  "what": "the measured dead time against the known one of the model: 1, 2, 3 and 10 times the lag of 5 s, noise of 0, +-0.6 and +-1.2 % on the PV; Td of the PID rule",

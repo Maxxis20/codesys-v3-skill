@@ -11,4 +11,5 @@ lane() { uv run -q ../../scripts/opcua.py "$h" --bench test tune_tests.py "_$1" 
 for l in "$@"; do lane "$l" & sleep 0.5; done; wait
 for l in "$@"; do [ "$(cat "$t/$l.rc")" != 3 ] || { echo "lane $l lost its connection: repeated once"; grep -E "  (FAIL|ERROR) " "$t/$l" | grep -v "not judged" >> "$t/$l.before"; lane "$l" & }; done; wait
 rc=0; for l in "$@"; do echo "--- $l"; python3 results.py "$t/$l"; r=$(cat "$t/$l.rc"); [ "$r" -le $rc ] || rc=$r; if [ -s "$t/$l.before" ]; then echo "failed before the loss:"; cut -c1-400 "$t/$l.before"; [ $rc != 0 ] || rc=1; fi; done
-echo "$(cat "$t"/* | grep -c '  PASS$') tests passed, $(cat "$t"/*.before 2>/dev/null | grep -c .) failed before a lost connection, $# lanes, exit code $rc"; exit $rc
+nj=; for l in "$@"; do [ "$(cat "$t/$l.rc")" != 3 ] || nj="$nj$l "; done
+echo "$(cat "$t"/* | grep -c '  PASS$') tests passed, $(cat "$t"/*.before 2>/dev/null | grep -c .) failed before a lost connection, $# lanes, NOT JUDGED (connection lost): ${nj:-none}, exit code $rc"; exit $rc

@@ -1,5 +1,5 @@
 """third.py : what does the rig FB_LOOP (demo/22_filter.st, tank of the demo) not show, because its third loop, the one without a filter, has a LibPid of the same version?
-The rig again in the offline port (port.py), once with that third loop and once with the plain law there, beside the numbers of the PLC: 216 rows of 1.0.13 (plc-1.0.13.json) and the rows of FST0, FST5, FCOV, FBAD and FSTX on 2.2.0 (../results/). No PLC, some seconds; output in results-third.txt"""
+The rig again in the offline port (port.py), once with that third loop and once with the plain law there, beside the numbers of the PLC: 216 rows of 1.0.13 (plc-1.0.13.json) and the rows of FST0, FST5, FCOV, FBAD and FSTX on the version in use (../results/). No PLC, some seconds; output in results-third.txt"""
 import json
 import sys
 from multiprocessing import Pool

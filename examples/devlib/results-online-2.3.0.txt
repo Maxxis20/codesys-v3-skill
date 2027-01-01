@@ -1,0 +1,78 @@
+The library changed online from 2.2.0 to 2.3.0 under running loops, soft PLC Control Win V3 x64, 2027-01-01 11:08, library sources of 2.3.0 4ffa1e9f2f3e5fa9. All numbers were written down before the first run. The bench is not in this repository.
+LibAnalog and LibPid (Kp 4, Ti 120, Td 10, FiltT 2, BadDly 0.5, TS 1, one call in each cycle of 20 ms) on a process of 60 s; n counts the calls. Loop 1 (nBad1; nBad2 is the same in RETAIN): no fault, each of 12000 calls compared bit by bit with an instance that made them all on 2.2.0 before.
+Loops 2 and 3: a fault in the calls 1001 to 7000, the change falls into it (rEf of loop 2 is 1E30, "none", behind the change). Loops 4 and 5: a fault in the calls 9001 to 9030, on 2.3.0 from beginning to end.
+Two runs before were REFUSED, "error C103 Out of retain memory: Variable 'P', 2720 bytes (largest contiguous memory gap 3808)", and the program ran on with 2.2.0. In them the program had the same seven LibPid (P0, P[1] to P[5] and one in RETAIN) and seven LibAnalog; that its retain memory had 10 kB was read on the screen at the load, no line of it was kept. Their lines stand at the end of this file. In this run a spare retained array of 16 kB was loaded with the program and taken away by an online change of its own first.
+
+library now: ['DevLib, 2.2.0 (Examples)']
+build: 0 errors, 0 warnings
+loaded, state run
+  memory: Retain data: 4 of 29 kB free in one piece
+--- room in the retain memory
+library now: ['DevLib, 2.2.0 (Examples)']
+build: 0 errors, 0 warnings
+changed online, state run
+G.Go = True
+--- before the change, 2.2.0 11:08:23
+G.nRef = 12000
+G.n = 306
+G.nBad1 = 0
+G.nFirst1 = 0
+G.nBad2 = 0
+G.nFirst2 = 0
+G.dMax = 0.13867568969726562
+G.A[2].Bad = False
+G.P[2].Out = 50.0
+G.P[3].Out = 50.0
+library now: ['DevLib, 2.3.0 (Examples)']
+  warning CNone     - G.P0  (Location changed, Initialized, Old value copied) [G]
+  warning CNone     - G.P  (Location changed, Initialized, Old value copied) [G]
+  warning CNone     - Kept.P  (Location changed, Initialized, Old value copied) [Kept]
+build: 0 errors, 3 warnings
+changed online, state run
+--- after the change 11:08:48
+G.nRef = 12000
+G.n = 1556
+G.nBad1 = 0
+G.nFirst1 = 0
+G.nBad2 = 0
+G.nFirst2 = 0
+G.dMax = 0.13867568969726562
+G.A[2].Bad = True
+G.P[2].Out = 41.18660354614258
+G.P[3].Out = 30.0
+G.P[2].rEf = 1.0000000150474662e+30
+G.P[2].rEr1 = 1.0000000150474662e+30
+G.P[1].rEr1 = 1.4960365295410156
+G.P[1].rMiss = 0.0
+--- at the end 11:12:19
+G.nRef = 12000
+G.n = 12000
+G.nBad1 = 0
+G.nFirst1 = 0
+G.nBad2 = 0
+G.nFirst2 = 0
+G.dMax = 0.13867568969726562
+G.A[2].Bad = False
+G.P[2].Out = 35.0
+G.P[3].Out = 35.0
+   fault over the change, held: largest difference from the port in 61 calls 0.000105 %; held 41.187, calls 1 to 6 41.187, 41.187, 41.187, 40.980, 40.774, 40.600, call 60 37.663
+   fault over the change, SafeOut 30: largest difference from the port in 61 calls 0.000087 %; held 30.000, calls 1 to 6 30.000, 30.000, 30.000, 30.167, 30.333, 30.474, call 60 32.848
+   fault after the change, held: largest difference from the port in 61 calls 0.000094 %; held 41.187, calls 1 to 6 41.187, 41.187, 41.187, 40.089, 38.450, 37.206, call 60 35.229
+   fault after the change, SafeOut 30: largest difference from the port in 61 calls 0.000086 %; held 30.000, calls 1 to 6 30.000, 30.000, 30.000, 30.534, 31.912, 32.975, call 60 34.732
+   {'n': 12000, 'nBad1': 0, 'nFirst1': 0, 'nBad2': 0, 'nFirst2': 0, 'dMax': 0.13867568969726562}
+test_change                              1.2 s  PASS
+1 of 1 passed
+
+The lines of the two refused runs
+first:
+  --- before the change, 2.2.0 10:55:39
+  library now: ['DevLib, 2.3.0 (Examples)']
+    error C103 Out of retain memory: Variable 'P', 2720 bytes (largest contiguous memory gap 3808)  (Incremental compilation may produce fragmented memory. Perform "Build, Clean" to force a reallocation of all data and code.) [G]
+  build: 1 errors, 0 warnings
+  stopped: not loaded
+second, the spare array left out by the compiler because nothing used it:
+  --- before the change, 2.2.0 11:05:39
+  library now: ['DevLib, 2.3.0 (Examples)']
+    error C103 Out of retain memory: Variable 'P', 2720 bytes (largest contiguous memory gap 3808)  (Incremental compilation may produce fragmented memory. Perform "Build, Clean" to force a reallocation of all data and code.) [G]
+  build: 1 errors, 0 warnings
+  stopped: not loaded

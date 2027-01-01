@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 04:15",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 09:08",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "7ab8e9d9b4",
  "stimulus": "the start of one pump pulls the voltage of all down for 2 s, 1 s or 8 s after it, seen by the voltage relay or not; 38 and 60 l/s, 3 h each",
  "checks": [

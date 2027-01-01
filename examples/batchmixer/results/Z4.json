@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 03:56",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 10:13",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "a34baff7f7",
  "test": "Z4",
  "what": "the coarse valve shuts 2 and 3 s late at a HOLD, then 'the material is in the vessel': it came from the raw tank, and is not booked as added",

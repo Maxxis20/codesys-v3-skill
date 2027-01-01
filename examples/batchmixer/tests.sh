@@ -12,4 +12,5 @@ lost() { [ "$(cat "$t/$1.rc")" = 3 ] || grep -q 'No route to host' "$t/$1"; }
 for k in 1 2 3 4; do for l in "$@"; do ! lost "$l" || { echo "lane $l lost its connection, repeat $k. Before the loss: $(grep -c '  PASS$' "$t/$l") passed, failed: $(grep -E '^test_.* (FAIL|ERROR) ' "$t/$l" | cut -c1-300 | tee -a "$t/before" | grep . || echo none)"; lane "$l" & }; done; wait; done
 rc=0; for l in "$@"; do echo "--- $l"; python3 results.py "$t/$l"; r=$(cat "$t/$l.rc"); [ "$r" -le $rc ] || rc=$r; done
 n=0; [ ! -s "$t/before" ] || { n=$(grep -c . "$t/before"); echo "failed before a lost connection:"; cat "$t/before"; [ $rc != 0 ] || rc=1; }
-echo "$(cat "$t"/* | grep -c '  PASS$') tests passed, $n failed before a lost connection, $# lanes, exit code $rc"; exit $rc
+nj=; for l in "$@"; do [ "$(cat "$t/$l.rc")" != 3 ] || nj="$nj$l "; done
+echo "$(cat "$t"/* | grep -c '  PASS$') tests passed, $n failed before a lost connection, $# lanes, NOT JUDGED (connection lost): ${nj:-none}, exit code $rc"; exit $rc

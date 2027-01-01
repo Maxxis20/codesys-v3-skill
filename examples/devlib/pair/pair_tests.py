@@ -1,4 +1,4 @@
-"""pair_tests.py : 1.0.13 beside the library in use (2.2.0) in one task of the PLC (pair.sh runs it).
+"""pair_tests.py : 1.0.13 beside the library in use (2.3.0) in one task of the PLC (pair.sh runs it).
 test_rows: what else counts time (motor, valve, alarms, deviation, ramp, Sim, ParLim), in tasks of 0.1 to 45 s, with calls missing. Expected numbers written down before the first run, by reading.
 test_play: every call of the offline port (port.py) again in the PLC, output against output, for 1.0.13 (POld), the library in use (PNew) and the plain law (PPl). A loop runs in the port, the PLC gets its measured values and its steps.
 python3 pair_tests.py : how many rows, without a PLC"""
@@ -17,8 +17,8 @@ P = {"P1": (100, 2), "P2": (1000, 2), "P3": (1000, 3), "P4": (2000, 0)}
 #  name, kase, {pattern: (1.0.13, library in use)}: true seconds
 D = (("D1 motor, no feedback, 5 s", 1, (7, 5), (8, 8), (10, 6)), ("D2 motor does not stop, 5 s", 2, (7, 5), (8, 8), (10, 6)), ("D3 feedback lost, 1 s", 3, (3, 3), (4, 4), (2, 2)), ("D4 feedback of a start stands, 0.3 s", 4, (3, 3), (4, 4), (2, 2)),
      ("D5 valve, travel, 15 s", 5, (17, 15), (18, 18), (30, 16)), ("D6 end position left, 2 s", 6, (4, 3), (5, 5), (4, 2)), ("D7 both limits, 1 s", 7, (3, 3), (4, 4), (2, 2)), ("D8 end position stands, 0.3 s", 8, (3, 3), (4, 4), (2, 2)),
-     ("D9 HH, 2 s", 9, (4, 3), (5, 5), (4, 2)), ("D10 H, 5 s", 10, (7, 5), (8, 8), (10, 6)), ("D11 Bad comes, 0.5 s", 11, (3, 3), (4, 4), (2, 2)), ("D11 Bad goes, 0.5 s, up to 2.0.1 and one call", 12, (4, 3), (5, 4), (4, 2)), ("D12 deviation, 60 s", 13, (62, 60), (63, 63), (120, 60)))
-# In calls of 0.1 s (P1) both must be the same; D11 'Bad goes' (12) not from 2.1.0 on: there Bad goes one call earlier in every task
+     ("D9 HH, 2 s", 9, (4, 3), (5, 5), (4, 2)), ("D10 H, 5 s", 10, (7, 5), (8, 8), (10, 6)), ("D11 Bad comes, 0.5 s", 11, (3, 3), (4, 4), (2, 2)), ("D11 Bad goes, 0.5 s, not before the third good call", 12, (4, 4), (5, 5), (4, 4)), ("D12 deviation, 60 s", 13, (62, 60), (63, 63), (120, 60)))
+# In calls of 0.1 s (P1) both must be the same; D11 'Bad goes' (12) not: from 2.1.0 on Bad goes one call earlier there. From 2.3.0 on it needs three good calls, so in the slow tasks it goes in the call of 1.0.13 again (2.1.0 and 2.2.0: one call earlier)
 # name, inputs, what is read, 1.0.13, library in use
 T = [("T1 end position left, away in the call behind 2 missing ones", dict(Kase=14, Task=1000, Miss=2), ("THit",), (5,), (6,)), ("T2 run time of 50 calls of 2 s", dict(Kase=16, Task=2000), ("R1",), (50,), (100,)), ("T3 start limit, 60 s", dict(Kase=17, Task=2000), ("THit",), (120,), (60,)),
      *((f"T4 feedback {n} calls of 2 s behind the stop, counted", dict(Kase=18, Task=2000, Par2=n), ("R1",), (a,), (b,)) for n, a, b in ((5, 1, 1), (6, 1, 0), (10, 1, 0), (11, 0, 0))),

@@ -1,29 +1,32 @@
 {
- "date": "2027-01-01 02:29",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 10:44",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "9b44fcab76",
- "stimulus": "Bad goes in the call in which BadDly is over: nothing wrong, calls of 1 s, SafeOut 0, FiltT 0, beside a loop with the Bad of 1.0.11: at most 1 % of output, fixed before the first run. From 1.0.13 to 2.0.1 Bad went one call later and it was 0.9 to 2.3 %",
+ "stimulus": "when Bad goes: nothing wrong, calls of 1 s, SafeOut 0, FiltT 0, beside a loop with the Bad of 1.0.11. Up to 2.2.0 at most 1 % of output; from 2.3.0 on Bad waits for three good readings, two calls more, and the missed P action comes in that much later: the numbers of the port, up to 9.7 %",
  "samples": [],
  "checks": [
   {
    "check": "after a fault, the level moved by +0 %",
    "ok": true,
    "limit": {
-    "Sd": 1.0
+    "port": [
+     0.47,
+     -5.52
+    ]
    },
    "seen": {
     "Up": 0.0,
     "Dn": 0.0,
     "Secs": 0.0,
-    "PlUp": 0.083,
-    "PlDn": -0.393,
-    "PlSecs": 0.0,
-    "SdUp": 0.393,
-    "SdDn": -0.083,
-    "SdSecs": 0.0,
-    "PvUp": 0.011,
-    "PvDn": -0.271,
+    "PlUp": 5.522,
+    "PlDn": -0.468,
+    "PlSecs": 15.0,
+    "SdUp": 0.468,
+    "SdDn": -5.522,
+    "SdSecs": 15.0,
+    "PvUp": 0.316,
+    "PvDn": -0.099,
     "OutOld": 0.0,
     "nWrong": 0,
     "nHit": 0,
@@ -34,20 +37,23 @@
    "check": "after a fault, the level moved by +5 %",
    "ok": true,
    "limit": {
-    "Sd": 1.0
+    "port": [
+     0.59,
+     -6.56
+    ]
    },
    "seen": {
     "Up": 0.0,
     "Dn": 0.0,
     "Secs": 0.0,
-    "PlUp": 0.09,
-    "PlDn": -0.427,
-    "PlSecs": 0.0,
-    "SdUp": 0.427,
-    "SdDn": -0.09,
-    "SdSecs": 0.0,
-    "PvUp": 0.012,
-    "PvDn": -0.294,
+    "PlUp": 6.557,
+    "PlDn": -0.595,
+    "PlSecs": 15.0,
+    "SdUp": 0.595,
+    "SdDn": -6.557,
+    "SdSecs": 15.0,
+    "PvUp": 0.369,
+    "PvDn": -0.108,
     "OutOld": 0.0,
     "nWrong": 0,
     "nHit": 0,
@@ -58,20 +64,23 @@
    "check": "after a fault, the level moved by +20 %",
    "ok": true,
    "limit": {
-    "Sd": 1.0
+    "port": [
+     1.03,
+     -9.66
+    ]
    },
    "seen": {
     "Up": 0.0,
     "Dn": 0.0,
     "Secs": 0.0,
-    "PlUp": 0.116,
-    "PlDn": -0.69,
-    "PlSecs": 0.0,
-    "SdUp": 0.69,
-    "SdDn": -0.116,
-    "SdSecs": 0.0,
-    "PvUp": 0.015,
-    "PvDn": -0.377,
+    "PlUp": 9.662,
+    "PlDn": -1.031,
+    "PlSecs": 30.0,
+    "SdUp": 1.031,
+    "SdDn": -9.662,
+    "SdSecs": 30.0,
+    "PvUp": 0.539,
+    "PvDn": -0.144,
     "OutOld": 0.0,
     "nWrong": 0,
     "nHit": 0,
@@ -82,20 +91,23 @@
    "check": "after a fault, the level moved by -20 %",
    "ok": true,
    "limit": {
-    "Sd": 1.0
+    "port": [
+     0.24,
+     -1.38
+    ]
    },
    "seen": {
     "Up": 0.0,
     "Dn": 0.0,
     "Secs": 0.0,
-    "PlUp": 0.055,
-    "PlDn": -0.26,
-    "PlSecs": 0.0,
-    "SdUp": 0.26,
-    "SdDn": -0.055,
-    "SdSecs": 0.0,
-    "PvUp": 0.007,
-    "PvDn": -0.182,
+    "PlUp": 1.382,
+    "PlDn": -0.239,
+    "PlSecs": 7.0,
+    "SdUp": 0.239,
+    "SdDn": -1.382,
+    "SdSecs": 7.0,
+    "PvUp": 0.165,
+    "PvDn": -0.078,
     "OutOld": 0.0,
     "nWrong": 0,
     "nHit": 0,

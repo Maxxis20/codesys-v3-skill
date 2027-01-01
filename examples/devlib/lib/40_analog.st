@@ -1,7 +1,7 @@
 // LibAnalog 1.0: one measurement. Value in the priority Sim > bad (hold or substitute) > measured. Limits with on-delay and
 // hysteresis, no off-delay; while bad the limits hold and their delays stop. RETAIN: the parameters and Supp.
-// The middle one of the last three good signals goes into the filter, always, also with FiltT 0: one wrong reading never comes out. Price: one call later. The three are kept over a fault and over
-// a pause in the calls. The first two calls after a start show the signal as it is, the filter starts with the third one.
+// The middle one of the last three good signals goes into the filter, always, also with FiltT 0: one wrong reading never comes out. Price: one call later. The three are kept over a pause
+// in the calls, not over a fault: behind one Bad stays until three good readings have come, and in the call in which it goes the filter is set to the middle one of the last three. The first two calls after a start show the signal as it is, the filter starts with the third one.
 // StartT above 0: after the first call and after a fault the value stands still for so long (after a fault the held one, after a start the first middle one), counted from the first good signal; then the
 // filter is set to the mean of the last second. Meanwhile Starting is TRUE: wire it to PvStart of the LibPid behind, else that one begins on the held value and takes the step at the end.
 // The limits look at Pv; while StartT runs they look at the middle one of three instead, so a real alarm behind a fault does not wait for it.
@@ -24,7 +24,7 @@ VAR_INPUT RETAIN
     Unit : STRING(8) := '%';
     BadLo : REAL := 3.6; // mA, NAMUR NE 43 failure band
     BadHi : REAL := 21.0;
-    BadDly : REAL := 0.5; // s, both ways; good again only without a break, and after a restart into a fault not before the third good call, with 0 too
+    BadDly : REAL := 0.5; // s, both ways; good again only without a break, and not before the third good call behind a fault, with 0 too
     FiltT : REAL := 2.0; // s, first-order filter; 0 = off, 60 at most
     StartT : REAL := 0.0; // s after a start and after a fault in which the value is not trusted; 0 = off, 60 at most. Above 0 only with Starting wired to PvStart of the controller
     LimHH : REAL := 90.0;
@@ -67,7 +67,7 @@ VAR
     fbL : LibStand;
     fbLL : LibStand;
     xOor : BOOL;
-    nGood : INT; // good signals since the last fault, up to 3, in two copies: the smaller one counts
+    nGood : INT; // good signals since the last fault, up to 3, in two copies: in a fault the smaller one counts, else the larger one
     nGood2 : INT;
     rF : LREAL; // filter
     rF1 : LREAL := 1.0E30; // its two values before, 1E30 = none. A value that is held is the middle one of the three: the last value before a sensor fails is often wild
@@ -138,6 +138,8 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     xThree : BOOL; // three good signals are there
     tGood : INT;
     xFirst : BOOL; // the first middle one is still to come
+    xWait : BOOL; // first or second good signal behind a fault: the value stands
+    xBegin : BOOL; // from the third one on, up to the call in which Bad goes: the filter is set to the middle one of the last three
     xStart : BOOL; // StartT runs
     xEnd : BOOL; // and ends in this call
     tLook : REAL; // what the limits look at
@@ -233,10 +235,19 @@ IF xNum THEN
 END_IF
 fbBad(X := xOor AND NOT tSim, Rst := tSim, DLY := tBadDly, TS := tCyc);
 fbGood(X := NOT xOor, DLY := tBadDly, TS := tCyc);
-tGood := MIN(nGood, nGood2);
-tBad := NOT tSim AND ((tBad AND NOT (fbGood.Q AND (tGood >= 2 OR (xMid AND xMid2)))) OR fbBad.Q OR (xOor AND NOT xRan)); // it goes with the third good signal: this one and two since the fault, or the middle one of three was there before
-IF xOor AND tBad THEN
+xFirst := NOT xMid AND NOT xMid2;
+IF tBad THEN // one write into one of the two does nothing
+    tGood := MIN(nGood, nGood2);
+ELSE
+    tGood := MAX(nGood, nGood2);
+END_IF
+xWait := NOT xOor AND xMid AND xMid2 AND tGood < 2;
+xBegin := NOT xOor AND (tGood = 2 OR (tGood > 2 AND tBad)); // in each of these calls, not only in the last: Sim or a client can end Bad before BadDly is over
+tBad := NOT tSim AND ((tBad AND NOT (fbGood.Q AND tGood >= 2)) OR fbBad.Q OR (xOor AND NOT xRan) OR xWait); // it goes with the third good signal since the fault at the earliest
+IF xOor AND (tBad OR tSim) THEN // nothing from before a fault goes into a middle one behind it
     tGood := 0;
+    rR1 := 1.0E30;
+    rR2 := 1.0E30;
 END_IF
 xRan := TRUE;
 
@@ -294,13 +305,12 @@ END_IF
 nGood := tGood;
 nGood2 := tGood;
 xStart := tStartT > 0.0 AND tRun < 1.0E6;
-xEnd := xStart AND NOT xOor AND tRun >= tStartT - 0.0005;
+xEnd := xStart AND NOT xOor AND tGood >= 3 AND tRun >= tStartT - 0.0005;
 
 // the middle one of the last three good signals
 tR1 := rR1;
 tR2 := rR2;
 xThree := LibNum(ADR(tR1)) AND LibNum(ADR(tR2));
-xFirst := NOT xMid AND NOT xMid2;
 tMid := tRaw;
 IF NOT xOor THEN
     IF xThree THEN
@@ -315,10 +325,12 @@ END_IF
 // out of range: from the first such call on, also while BadDly runs, the middle one of the last three filtered values is held
 tF1 := rF1;
 tF2 := rF2;
-IF NOT xOor THEN
+IF xWait THEN
+    ; // the value stands
+ELSIF NOT xOor THEN
     tF2 := tF1;
     tF1 := tF;
-    IF NOT xInit OR xGapNew OR xFirst THEN // nothing is behind the filter yet, or it is from before a pause in the calls
+    IF NOT xInit OR xGapNew OR xFirst OR xBegin THEN // nothing is behind the filter yet, or it is from before a pause in the calls or before a fault
         tF1 := 1.0E30;
         tF2 := 1.0E30;
     END_IF
@@ -339,11 +351,11 @@ END_IF
 IF ABS(tMeas) < 0.0001 * ABS(tEuHi - tEuLo) / 100.0 THEN // no -0.0 on a page
     tMeas := 0.0;
 END_IF
-IF NOT xOor THEN
+IF NOT xOor AND NOT xWait THEN
     IF ABS(tMid) < 0.0001 * ABS(tEuHi - tEuLo) / 100.0 THEN
         tMid := 0.0;
     END_IF
-    IF xStart AND tRun > tStartT - 0.9995 THEN // the last second of StartT
+    IF xStart AND tGood >= 3 AND tRun > tStartT - 0.9995 THEN // the last second of StartT
         tSet := rSet;
         tSet2 := rSet2;
         IF nSet < 1 OR NOT LibNumL(ADR(tSet)) OR NOT LibNumL(ADR(tSet2)) OR_ELSE tSet <> tSet2 THEN // the first one, or a client has written one copy: from here on
@@ -361,7 +373,7 @@ IF NOT xOor THEN
         tF2 := 1.0E30;
         tRun := 1.0E6;
         xStart := FALSE;
-    ELSIF NOT xInit OR xFirst OR (tFiltT <= 0.001 AND NOT xStart) THEN
+    ELSIF NOT xInit OR xFirst OR ((xBegin OR tFiltT <= 0.001) AND NOT xStart) THEN
         tF := tMid;
     ELSIF NOT xStart THEN
         tF := tF + (tMid - tF) * (1.0 - EXP(-tCyc / tFiltT)); // 63.2 % after FiltT

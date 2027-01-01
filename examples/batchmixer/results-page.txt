@@ -1,4 +1,4 @@
-Build: DevLib, 2.2.0 (Examples), sources a34baff7f7
+Build: DevLib, 2.3.0 (Examples), sources a34baff7f7
 G.Pl.Quiet = True
 ok    until G.Pl.Quiet=TRUE 5  after 0.0 s
 ok    wait 2
@@ -33,7 +33,7 @@ ok    until G.U.DoseA.Net>150 60  after 10.2 s
 ok    click 283 25
 ok    wait 2
 ok    click 125 841
-ok    until G.U.Proc.Ph.State=3 20  after 0.6 s
+ok    until G.U.Proc.Ph.State=3 20  after 0.5 s
 ok    wait 4
 ok    click 67 25
 ok    wait 2
@@ -46,14 +46,14 @@ ok    shot img/process-hold-dark.png
 ok    click 283 25
 ok    wait 2
 ok    click 325 841
-ok    until G.V.nAsk=1 5  after 0.2 s
+ok    until G.V.nAsk=1 5  after 0.1 s
 ok    until G.V.PhAsk=4 5  after 0.0 s
 ok    wait 1
 ok    shot img/question-dark.png
 ok    click 1297 544
-ok    until G.V.nAsk=0 3  after 0.1 s
+ok    until G.V.nAsk=0 3  after 0.0 s
 ok    click 325 841
-ok    until G.U.Proc.Ph.State=1 10  after 0.7 s
+ok    until G.U.Proc.Ph.State=1 10  after 0.6 s
 ok    wait 3
 ok    shot img/sequence-dark.png
 ok    click 724 841
@@ -68,11 +68,11 @@ ok    click 1557 75
 ok    wait 1
 ok    click 1522 765
 ok    until G.Clock.Warp=50 3  after 0.0 s
-ok    until G.U.Proc.iS=6 200  after 9.0 s
+ok    until G.U.Proc.iS=6 200  after 8.9 s
 ok    click 1412 765
 ok    wait 1
 ok    shot img/transfer-dark.png
-ok    until G.U.Proc.Ph.State=5 200  after 9.7 s
+ok    until G.U.Proc.Ph.State=5 200  after 9.9 s
 ok    click 391 25
 ok    wait 3
 ok    shot img/report-dark.png
@@ -111,7 +111,7 @@ ok    until G.U.Late.Alarm=TRUE 30  after 0.5 s
 ok    click 283 25
 ok    wait 3
 ok    click 1160 841
-ok    until G.U.Late.Alarm=FALSE 3  after 0.0 s
+ok    until G.U.Late.Alarm=FALSE 3  after 0.1 s
 ok    click 67 25
 ok    wait 2
 ok    click 1557 75
@@ -122,8 +122,8 @@ ok    click 283 25
 ok    wait 2
 ok    shot img/notshut-light.png
 ok    click 1440 841
-ok    until G.U.DoseA.xOpenSeen=TRUE 3  after 0.1 s
-ok    until G.U.Full.Lvl=2 150  after 13.3 s
+ok    until G.U.DoseA.xOpenSeen=TRUE 3  after 0.0 s
+ok    until G.U.Full.Lvl=2 150  after 13.4 s
 ok    wait 1
 ok    shot img/toofull-light.png
 ok    click 67 25
@@ -131,13 +131,13 @@ ok    wait 2
 ok    click 1557 75
 ok    wait 1
 ok    click 1466 190
-ok    until G.U.DoseA.AlmOpen=FALSE 10  after 0.1 s
+ok    until G.U.DoseA.AlmOpen=FALSE 10  after 0.2 s
 ok    click 1466 512
 ok    until G.U.Full.Lvl=0 10  after 0.1 s
 ok    until G.U.Full.Alarm=TRUE 3  after 0.0 s
 ok    click 283 25
 ok    wait 2
 ok    click 1160 841
-ok    until G.U.Full.Alarm=FALSE 3  after 0.1 s
+ok    until G.U.Full.Alarm=FALSE 3  after 0.0 s
 ok    until G.V.nTop=0 3  after 0.1 s
 all steps passed

@@ -4,7 +4,7 @@
 proposes: the controller keeps its tuning until somebody presses Apply, and Undo puts back the values from before the last Apply.
 
 One block, `FB_Tune`, measures a loop with a relay test (Åström and Hägglund) and works out `Kp`, `Ti` and `Td`. Five loops use it here: three plant models
-with `LibPid` of the library [devlib](../devlib/README.md) (version 2.2.0), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them. There is no `LibAnalog` in front of the controllers here, and `PvStart` of `LibPid` is not wired: after a bad PV the controller begins at once, on the first good value (up to 1.0.13 two calls later), so a wrong one there counts: numbers in [devlib](../devlib/README.md), "What is new in 2.0.0", point 1. With 2.0.1 the binding of the tuner was changed (`src/40_bind.st`): what a client writes past the pop-up is no longer lost, see "Limits". With 2.1.0 and 2.2.0 nothing was changed in the program here; every test passed on 2.2.0, one of them, M12, only after the test itself was changed ("M12" below the table of the memory).
+with `LibPid` of the library [devlib](../devlib/README.md) (version 2.3.0), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them. There is no `LibAnalog` in front of the controllers here, and `PvStart` of `LibPid` is not wired: after a bad PV the controller begins at once, on the first good value (up to 1.0.13 two calls later), so a wrong one there counts: numbers in [devlib](../devlib/README.md), "What is new in 2.0.0", point 1. From 2.3.0 on it also brings in the P action it missed in the fault, and takes one wrong first value for such: a fast loop then goes a little past its set value, see the box at the top of [devlib](../devlib/README.md). `LibAnalog` in front covers it. With 2.0.1 the binding of the tuner was changed (`src/40_bind.st`): what a client writes past the pop-up is no longer lost, see "Limits". With 2.1.0, 2.2.0 and 2.3.0 nothing was changed in the program here; every test passed on 2.3.0 in the first run. On 2.2.0 one of them, M12, passed only after the test itself was changed ("M12" below the table of the memory).
 [PROMPT.md](PROMPT.md) says the task in a user's words.
 
 
@@ -147,7 +147,7 @@ END_IF
 ./build.sh new && ./build.sh load                       # the library DevLib first: ../devlib/README.md; PAGES=Tuner ./build.sh load draws one page again
 export CDS_PLC_USER=... CDS_PLC_PASSWORD=...
 ./tests.sh <host>; ./restart.sh <host>; ./pages.sh <host>; uv run plot.py
-python3 results.py table                                # results.txt from the records; stops when they are not all of one build
+python3 results.py table                                # results.txt from the records; stops when one of them was not judged since this build was loaded (no record carries the time of the load: a reader can check the build only)
 ```
 
 The models run in fixed passes of 0.1 s, `G.Warp` of them in 0.1 s of real time. For a real plant it stays at 1.

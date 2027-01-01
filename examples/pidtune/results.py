@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """results.py <output of opcua.py test>: the records of the tests -> results/<test>.json, each with date, library and checksum of the sources; the rest to the screen
-results.py table                    : all records -> results.txt; stops when they are not all of one build"""
+results.py table                    : all records -> results.txt; stops when one of them was not judged since this build was loaded"""
 import json
 import re
 import sys
@@ -13,9 +13,10 @@ here = Path(__file__).parent
 out = here / "results"
 if sys.argv[1] == "table":
     rec = {p.stem: json.loads(p.read_text()) for p in out.glob("*.json")}
-    builds = {(r.get("library"), r.get("lib_sources_sha256"), r.get("sources")) for r in rec.values()}
-    if len(builds) != 1:
-        raise SystemExit("not all of one build: " + ", ".join(f"{k} {r.get('library')} {r.get('lib_sources_sha256')} {r.get('sources')}" for k, r in sorted(rec.items())))
+    rec, left = stamp.judged(here, rec)
+    if left:
+        raise SystemExit(f"{len(rec)} judged, {len(left)} NOT JUDGED since this build was loaded (their records are of an earlier run): {', '.join(left)}. No results.txt written")
+    builds = {(r["library"], r["lib_sources_sha256"], r["sources"]) for r in rec.values()}
     (lib, ls, src), days = builds.pop(), sorted({r["date"][:10] for r in rec.values()})
     text = [f"{' to '.join(dict.fromkeys((days[0], days[-1])))}, one build, {lib}, library sources {ls}, sources {src}, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).",
             "", f"{sum(r['pass'] for r in rec.values())} of {len(rec)} passed"]

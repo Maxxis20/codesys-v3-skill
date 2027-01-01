@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 03:13",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 09:43",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "a34baff7f7",
  "test": "R6",
  "what": "1 kg poured in while the operator thinks about a dose out of tolerance: outside the band, a question",

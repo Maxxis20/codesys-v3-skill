@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 03:15",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 09:45",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "a34baff7f7",
  "test": "N1",
  "what": "by hand 30 s from a line that gives nothing: the dose follows the operator's answer, the raw tank its own level; the same with STOP",

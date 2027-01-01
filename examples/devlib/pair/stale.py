@@ -1,4 +1,4 @@
-"""stale.py : behind a sensor fault in the run, does LibAnalog show the value from BEFORE the fault with Bad FALSE? 1.0.13, 2.0.0 (= 2.0.1), 2.1.0 and 2.2.0 in the offline port (port.py). No PLC. One to two minutes; its output is in results-stale.txt.
+"""stale.py : behind a sensor fault in the run, does LibAnalog show the value from BEFORE the fault with Bad FALSE? 1.0.13, 2.0.0 (= 2.0.1), 2.1.0, 2.2.0 and 2.3.0 in the offline port (port.py). No PLC. About two minutes; its output is in results-stale.txt.
 LibAnalog and LibPid around a process that integrates (0.02 % a second for each %) or one of 60 s. Fault of 30 s in which the process moves: output held, SafeOut 30 or 0; no load, or 15 % up or down from 2 s after the beginning of the fault or from 10 s before it.
 Kp 2 Ti 60 and Kp 4 Ti 120, Td 0 and 10. One reading 30 % wrong, cut to 0 to 100 %, or none. Then 200 s.
 Reference: the plain law on right readings that takes over in the first good call, from the same level and the same output."""
@@ -6,9 +6,9 @@ import math
 from itertools import product
 from multiprocessing import Pool
 
-from port import NEW, OLD, V20, V21, Analog, Pid, Plain
+from port import NEW, OLD, V20, V21, V22, Analog, Pid, Plain
 
-FORMS = (OLD, V20, V21, NEW)
+FORMS = (OLD, V20, V21, V22, NEW)
 WRONG = {"none": [{}], **{f"call {k + 1}": [{k: 30.0}, {k: -30.0}] for k in (0, 1, 2)}}
 LOOPS = list(product((True, False), ("held", 30.0, 0.0), ((0.0, 2), (15.0, 2), (-15.0, 2), (15.0, -10), (-15.0, -10)), ((2.0, 60.0), (4.0, 120.0)), (0.0, 10.0)))
 
@@ -71,9 +71,9 @@ def table(pool, sets, forms=FORMS):
             moved = [v for v in r if abs(v[5]) > 2]
             stale = sum(v[6] for v in moved)
             print(f"| {T:g} | {dly:g} | {st:g} | {filt:g} | {rd} | {f} | {'/'.join(map(str, sorted({v[4] for v in r})))} | {len(moved)} / {stale if filt == 0 else '-'} | {r[i][0]:.2f} | {max(v[1] for v in r):.1f} | {max(v[9] for v in r):.1f} ({max(v[10] for v in r):.1f}) | {max(v[2] - v[3] for v in r):.2f} | {max(v[7] - v[8] for v in r):+.0f} / {min(v[7] - v[8] for v in r):+.0f} | {name(X[i])} |")
-        if V21 in keep and NEW in keep:
-            same[0] += len(keep[NEW])
-            same[1] += sum(p != q for p, q in zip(keep[V21], keep[NEW]))
+        if V21 in keep and V22 in keep:
+            same[0] += len(keep[V22])
+            same[1] += sum(p != q for p, q in zip(keep[V21], keep[V22]))
     if same[0]:
         print(f"\n2.1.0 and 2.2.0 compared in {same[0]} loops: {same[1]} differ.")
 
@@ -85,10 +85,10 @@ def main():
         print("\n## 1. As published\n")
         table(pool, list(product((0.1, 1), (0, 0.5), (0,), (0.0, 2.0))))
         print("\n## 2. Does a longer BadDly cover it? Does StartT?\n")
-        table(pool, [(T, d, st, f) for T, d, st in ((1, 0.9, 0), (1, 1, 0), (1, 1.5, 0), (1, 2, 0), (0.1, 0.1, 0), (0.1, 0.15, 0), (1, 0.5, 5), (0.1, 0, 5), (1, 0, 5)) for f in (0.0, 2.0)], (V20, NEW))
+        table(pool, [(T, d, st, f) for T, d, st in ((1, 0.9, 0), (1, 1, 0), (1, 1.5, 0), (1, 2, 0), (0.1, 0.1, 0), (0.1, 0.15, 0), (1, 0.5, 5), (0.1, 0, 5), (1, 0, 5)) for f in (0.0, 2.0)], (V20, V22, NEW))
     print("\n## 3. Single loops, call by call\n\nProcess that integrates, calls of 1 s, `SafeOut` 30, load -15 % from 10 s before the fault on, `Kp` 4, `Ti` 120, `Td` 0, `FiltT` 0.")
     for dly, w in ((0, {}), (0.5, {0: 30.0})):
-        for f in (V20, NEW):
+        for f in (V20, V22, NEW):
             t = []
             run((f, 1, dly, 0.0, 0.0, (True, 30.0, (-15.0, -10), (4.0, 120.0), 0.0), w), t)
             print(f"\n{f}, BadDly {dly:g}, {'one reading 30 % too high in good call 1' if w else 'nothing wrong'}\n\n| good call | level | Pv | Bad | output | level, plain law | output, plain law |\n|---|---|---|---|---|---|---|")

@@ -6,7 +6,7 @@ import math
 from itertools import product
 from multiprocessing import Pool
 
-from port import NEW, V21, Analog, Pid, Plain
+from port import V22, V21, Analog, Pid, Plain
 
 WRONG = [{}] + [{k: z} for k in (0, 1, 2) for z in (30.0, -30.0)]          # no reading wrong, or good call 1, 2 or 3
 
@@ -29,7 +29,7 @@ def pattern(x):
     dly, seqs = x
     first, again = {}, 0
     for s in map("".join, seqs):
-        a, b = bad(s, dly, 1.0, V21), bad(s, dly, 1.0, NEW)
+        a, b = bad(s, dly, 1.0, V21), bad(s, dly, 1.0, V22)
         d = [i for i in range(len(s)) if a[i] != b[i]]
         if d:
             i = d[0]
@@ -71,21 +71,21 @@ def main():
             print(f"| {d:g} | {sum(f.values())} | {' and '.join(side) or '-'} | {', '.join(map(str, sorted({k[1] for k in f}))) or '-'} | {', '.join(map(str, sorted({k[2] for k in f}))) or '-'} | {again} |")
         print("\n## 2. The good call in which Bad goes, 2.1.0 -> 2.2.0\n\n| BadDly, s | calls every, s | BadDly in calls | restart into a fault | start, one good call, fault | start, two good calls, fault |\n|---|---|---|---|---|---|")
         for d, T in [(0, t) for t in (0.1, 1, 2)] + [(0.3, t) for t in (0.1, 0.15, 0.2, 0.25, 0.3, 0.5)] + [(0.5, t) for t in (0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 1)] + [(1, t) for t in (0.1, 0.4, 0.5, 0.6, 0.8, 1, 2)] + [(2, t) for t in (0.5, 0.8, 1, 1.5, 2)]:
-            c = [(goes(s, d, T, V21), goes(s, d, T, NEW)) for s in ("b" * 10, "g" + "b" * 10, "gg" + "b" * 10)]
+            c = [(goes(s, d, T, V21), goes(s, d, T, V22)) for s in ("b" * 10, "g" + "b" * 10, "gg" + "b" * 10)]
             print(f"| {d:g} | {T:g} | {d / T:.3g} | " + " | ".join(f"{a} -> {b}" + (" later" if b > a else " earlier" if b < a else "") for a, b in c) + " |")
         print("\n## 3. The loop\n\nIn brackets the largest over a tank and a process of 60 s, output held and SafeOut 30, FiltT 0 and 2. \"Further\" and \"nearer\": the largest change in one case, level off that of the plain law, %.\n")
         print("| case | BadDly, s | calls every, s | readings | level off the plain law, %: 2.1.0 -> 2.2.0 | output off, %: 2.1.0 -> 2.2.0 | level further by up to | nearer by up to | peak from the set value greater by up to |\n|---|---|---|---|---|---|---|---|---|")
         for name, fg, set_ in ("start, one good call, fault", 1, ((0, 0.1), (0, 1))), ("restart into a fault", 0, ((0, 0.1), (0, 1), (0.3, 0.2), (0.5, 0.3), (1, 0.5), (1, 0.8), (2, 1), (2, 1.5))):
             for (d, T), (rd, ws) in product(set_, (("right", WRONG[:1]), ("one 30 % wrong, in good call 1 or 3", WRONG[1:3] + WRONG[5:]), ("one 30 % wrong, in good call 2", WRONG[3:5]))):
                 X = [(fg, d, T, *c, w) for c in product((True, False), (True, False), (0.0, 2.0)) for w in ws]
-                a, b = (pool.map(loop, [(f, *x) for x in X]) for f in (V21, NEW))
+                a, b = (pool.map(loop, [(f, *x) for x in X]) for f in (V21, V22))
                 m = lambda r, j: max(v[j] for v in r)
                 g = lambda j, s: max(0.0, max(s * (q[j] - p[j]) for p, q in zip(a, b)))
                 print(f"| {name} | {d:g} | {T:g} | {rd} | {m(a, 0):.2f} -> {m(b, 0):.2f} | {m(a, 1):.2f} -> {m(b, 1):.2f} | {g(0, 1):.2f} | {g(0, -1):.2f} | {g(2, 1):.2f} |")
 
         print("\nSingle cases: start, one good call, fault, BadDly 0, all readings right. Level off that of the plain law, %\n\n| calls every, s | process | output in the fault | FiltT, s | 2.1.0 | 2.2.0 | more |\n|---|---|---|---|---|---|---|")
         for T, tank, held, filt in product((0.1, 1), (True, False), (True, False), (0.0, 2.0)):
-            a, b = (loop((f, 1, 0, T, tank, held, filt, {}))[0] for f in (V21, NEW))
+            a, b = (loop((f, 1, 0, T, tank, held, filt, {}))[0] for f in (V21, V22))
             print(f"| {T:g} | {'tank' if tank else '60 s'} | {'held at 0' if held else 'SafeOut 30'} | {filt:g} | {a:.2f} | {b:.2f} | {b - a:+.2f} |")
 
 

@@ -1,4 +1,4 @@
-2027-01-01, one build, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, sources c9a1941022, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).
+2027-01-01, one build, DevLib, 2.3.0 (Examples), library sources 4ffa1e9f2f3e5fa9, sources c9a1941022, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).
 
 73 of 73 passed
   A4c   pass   7 checks  NaN, both infinities and 3E38 into every parameter of the tuner, at rest and in the test

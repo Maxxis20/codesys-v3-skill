@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 04:18",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 09:11",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "7ab8e9d9b4",
  "stimulus": "restart of the controller during an overflow",
  "checks": [
@@ -9,11 +9,11 @@
    "check": "the controller was restarted: its counters that are not kept began again",
    "ok": true,
    "cycles": [
-    4777,
-    52
+    4954,
+    51
    ],
    "telegrams": [
-    57695,
+    57772,
     1
    ]
   },
@@ -34,8 +34,8 @@
   {
    "check": "the clock goes on",
    "ok": true,
-   "before": 1084741.0,
-   "after": 1084746.105
+   "before": 1085621.0,
+   "after": 1085626.003
   },
   {
    "check": "the same overflow, not a second one",
@@ -45,32 +45,32 @@
   {
    "check": "aOvf[1].M3 kept",
    "ok": true,
-   "before": 7.699,
-   "after": 7.858
+   "before": 11.79,
+   "after": 11.949
   },
   {
    "check": "aOvf[1].Dur kept",
    "ok": true,
-   "before": 318.5,
-   "after": 323.505
+   "before": 478.5,
+   "after": 483.503
   },
   {
    "check": "Today.M3 kept",
    "ok": true,
-   "before": 454.033,
-   "after": 454.033
+   "before": 469.93,
+   "after": 469.93
   },
   {
    "check": "Today.OvfM3 kept",
    "ok": true,
-   "before": 7.699,
-   "after": 7.858
+   "before": 11.79,
+   "after": 11.949
   },
   {
    "check": "P[1].Hours kept",
    "ok": true,
-   "before": 27.807,
-   "after": 27.807
+   "before": 27.901,
+   "after": 27.901
   },
   {
    "check": "P[1].Starts kept",
@@ -81,14 +81,14 @@
   {
    "check": "P[1].CapBase kept",
    "ok": true,
-   "before": 34.975,
-   "after": 34.975
+   "before": 34.972,
+   "after": 34.972
   },
   {
    "check": "P[2].Hours kept",
    "ok": true,
-   "before": 27.672,
-   "after": 27.672
+   "before": 27.776,
+   "after": 27.776
   },
   {
    "check": "diagnosed faults known: flow meter, high float",
@@ -135,7 +135,7 @@
   {
    "check": "the overflow ended once, still one record",
    "ok": true,
-   "minutes": 7.668
+   "minutes": 10.335
   },
   {
    "check": "pumps ran after the restart",
@@ -147,64 +147,64 @@
  "before": {
   "aAlm[2]": true,
   "aUn[2]": false,
-  "aT0[2]": 1084313.0,
+  "aT0[2]": 1085033.0,
   "aAlm[10]": true,
   "aUn[10]": false,
-  "aT0[10]": 1084260.5,
+  "aT0[10]": 1084978.5,
   "aAlm[17]": true,
   "aUn[17]": false,
-  "aT0[17]": 1084080.5,
+  "aT0[17]": 1084800.5,
   "OvfCount": 2,
-  "aOvf[1].T0": 1084422.5,
-  "aOvf[1].M3": 7.698594862595273,
-  "aOvf[1].Dur": 318.5,
-  "Today.M3": 454.03288056707316,
-  "Today.OvfM3": 7.698594862595273,
+  "aOvf[1].T0": 1085142.5,
+  "aOvf[1].M3": 11.789681002727246,
+  "aOvf[1].Dur": 478.5,
+  "Today.M3": 469.93006817960395,
+  "Today.OvfM3": 11.789681002727246,
   "MeterBad": true,
   "HfBad": true,
   "aUn[1]": true,
-  "aT0[1]": 1084432.5,
-  "P[1].Hours": 27.807003021240234,
+  "aT0[1]": 1085152.5,
+  "P[1].Hours": 27.90091896057129,
   "P[1].Starts": 276,
-  "P[1].CapBase": 34.97502899169922,
-  "P[2].Hours": 27.67241668701172,
-  "TStale": 1084260.0,
-  "T": 1084741.0,
-  "truth": 7.8081115596954165,
-  "cycle": 4777,
-  "sent": 57695,
+  "P[1].CapBase": 34.97248840332031,
+  "P[2].Hours": 27.775888442993164,
+  "TStale": 1084978.0,
+  "T": 1085621.0,
+  "truth": 11.904705743354143,
+  "cycle": 4954,
+  "sent": 57772,
   "limit": [
    true,
    true,
    true
   ],
   "blocked": true,
-  "starts2": 281
+  "starts2": 282
  },
  "after": {
   "aAlm[2]": true,
   "aUn[2]": false,
-  "aT0[2]": 1084313.0,
+  "aT0[2]": 1085033.0,
   "aAlm[10]": true,
   "aUn[10]": false,
-  "aT0[10]": 1084260.5,
+  "aT0[10]": 1084978.5,
   "aAlm[17]": true,
   "aUn[17]": false,
-  "aT0[17]": 1084080.5,
+  "aT0[17]": 1084800.5,
   "OvfCount": 2,
-  "aOvf[1].T0": 1084422.5,
-  "aOvf[1].M3": 7.858345065420101,
-  "aOvf[1].Dur": 323.5050000026822,
-  "Today.M3": 454.03288056707316,
-  "Today.OvfM3": 7.858345065420101,
+  "aOvf[1].T0": 1085142.5,
+  "aOvf[1].M3": 11.949353607506772,
+  "aOvf[1].Dur": 483.5030000016559,
+  "Today.M3": 469.93006817960395,
+  "Today.OvfM3": 11.949353607506772,
   "MeterBad": true,
   "HfBad": true,
   "aUn[1]": true,
-  "aT0[1]": 1084432.5,
-  "P[1].Hours": 27.807003021240234,
+  "aT0[1]": 1085152.5,
+  "P[1].Hours": 27.90091896057129,
   "P[1].Starts": 276,
-  "P[1].CapBase": 34.97502899169922,
-  "P[2].Hours": 27.67241668701172
+  "P[1].CapBase": 34.97248840332031,
+  "P[2].Hours": 27.775888442993164
  },
  "verdict": "pass"
 }

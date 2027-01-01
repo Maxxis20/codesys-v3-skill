@@ -1,0 +1,310 @@
+behind.py: offline port, behind a fault in which the process has moved. The port is the copy of the library whose sources lib/*.st have the sha256 4ffa1e9f2f3e5fa9 (first 16)
+
+Worst and best: 2.3.0 less the other version in the same loop, + is further from the set value. "Worse in": loops in which the peak is more than 0.5 % further.
+
+## 1. The load stands behind the fault
+
+| in the fault | calls every, s | BadDly, s | FiltT, s | readings | loops | against | (a) peak, %: worst / best | worse in | better in | (a) overshoot past it, %: worst / best | (a) added up, % s: worst / best | worst loop (peak) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| held | 0.1 | 0.5 | 2 | right | 16 | 2.2.0 | +0.3 / +0.1 | 0 | 0 | +0.2 / +0.0 | -42 / -102 | integrates, held, load +15, Kp 2, Td 10: 7.7, 2.3.0 8.0 |
+| held | 0.1 | 0.5 | 2 | right | 16 | 2.0.0 | +0.3 / +0.1 | 0 | 0 | +0.2 / +0.0 | -57 / -120 | integrates, held, load +15, Kp 2, Td 10: 7.7, 2.3.0 8.0 |
+| safe value | 0.1 | 0.5 | 2 | right | 72 | 2.2.0 | +2.4 / +0.1 | 52 | 0 | +1.1 / -0.1 | +104 / -830 | integrates, SafeOut 100, load +15, Kp 2, Td 10: 41.5, 2.3.0 43.9 |
+| safe value | 0.1 | 0.5 | 2 | right | 72 | 2.0.0 | +2.3 / +0.1 | 47 | 0 | +1.1 / -0.1 | +110 / -968 | integrates, SafeOut 100, load +15, Kp 2, Td 10: 41.6, 2.3.0 43.9 |
+| held | 0.1 | 0.5 | 2 | one 30 % wrong (call 3) | 32 | 2.2.0 | +0.3 / +0.1 | 0 | 0 | +0.2 / +0.0 | -42 / -102 | integrates, held, load +15, Kp 2, Td 10, -30 in call 3: 7.7, 2.3.0 8.0 |
+| held | 0.1 | 0.5 | 2 | one 30 % wrong (call 3) | 32 | 2.0.0 | +0.3 / +0.1 | 0 | 0 | +0.2 / +0.0 | -57 / -120 | integrates, held, load +15, Kp 2, Td 10, -30 in call 3: 7.7, 2.3.0 8.0 |
+| safe value | 0.1 | 0.5 | 2 | one 30 % wrong (call 3) | 144 | 2.2.0 | +2.4 / +0.1 | 104 | 0 | +1.1 / -0.1 | +104 / -831 | integrates, SafeOut 100, load +15, Kp 2, Td 10, -30 in call 3: 41.5, 2.3.0 43.9 |
+| safe value | 0.1 | 0.5 | 2 | one 30 % wrong (call 3) | 144 | 2.0.0 | +2.3 / +0.1 | 94 | 0 | +1.1 / -0.1 | +110 / -969 | integrates, SafeOut 100, load +15, Kp 2, Td 10, -30 in call 3: 41.6, 2.3.0 43.9 |
+| held | 1 | 0.5 | 2 | right | 16 | 2.2.0 | +0.3 / +0.1 | 0 | 0 | +0.2 / +0.0 | -81 / -239 | integrates, held, load +15, Kp 4, Td 0: 8.0, 2.3.0 8.3 |
+| held | 1 | 0.5 | 2 | right | 16 | 2.0.0 | +0.1 / -0.3 | 0 | 0 | +0.2 / +0.0 | -133 / -387 | integrates, held, load +15, Kp 2, Td 10: 7.7, 2.3.0 7.7 |
+| safe value | 1 | 0.5 | 2 | right | 72 | 2.2.0 | +2.5 / +0.1 | 58 | 0 | +1.2 / +0.0 | +90 / -1283 | integrates, SafeOut 0, load -15, Kp 4, Td 0: 43.4, 2.3.0 45.9 |
+| safe value | 1 | 0.5 | 2 | right | 72 | 2.0.0 | +0.4 / -2.4 | 0 | 14 | +0.9 / +0.0 | +38 / -2180 | integrates, SafeOut 30, load +15, Kp 2, Td 0: 1.3, 2.3.0 1.8 |
+| held | 1 | 0.5 | 2 | one 30 % wrong | 96 | 2.2.0 | +0.5 / +0.1 | 0 | 0 | +0.2 / +0.0 | +25 / -246 | integrates, held, load +15, Kp 2, Td 0, -30 in call 1: 10.2, 2.3.0 10.7 |
+| held | 1 | 0.5 | 2 | one 30 % wrong | 96 | 2.0.0 | +0.1 / -0.3 | 0 | 0 | +0.2 / +0.0 | -88 / -398 | integrates, held, load +15, Kp 4, Td 0, -30 in call 1: 8.2, 2.3.0 8.3 |
+| safe value | 1 | 0.5 | 2 | one 30 % wrong | 432 | 2.2.0 | +2.8 / +0.1 | 361 | 0 | +1.4 / -0.6 | +221 / -1314 | integrates, SafeOut 0, load -15, Kp 4, Td 0, +30 in call 1: 43.0, 2.3.0 45.9 |
+| safe value | 1 | 0.5 | 2 | one 30 % wrong | 432 | 2.0.0 | +1.1 / -2.7 | 42 | 56 | +1.1 / +0.0 | +102 / -2230 | integrates, SafeOut 0, load -15, Kp 4, Td 0, +30 in call 1: 44.8, 2.3.0 45.9 |
+| held | 0.1 | 0.5 | 10 | right | 16 | 2.2.0 | +0.3 / -0.5 | 0 | 0 | +0.5 / +0.0 | -17 / -106 | integrates, held, load +15, Kp 2, Td 10: 9.5, 2.3.0 9.8 |
+| held | 0.1 | 0.5 | 10 | right | 16 | 2.0.0 | +0.3 / -0.5 | 0 | 0 | +0.5 / +0.0 | -22 / -114 | integrates, held, load +15, Kp 2, Td 10: 9.5, 2.3.0 9.8 |
+| safe value | 0.1 | 0.5 | 10 | right | 72 | 2.2.0 | +2.4 / -2.8 | 32 | 15 | +1.6 / -0.2 | +85 / -484 | integrates, SafeOut 100, load +15, Kp 2, Td 10: 42.6, 2.3.0 44.9 |
+| safe value | 0.1 | 0.5 | 10 | right | 72 | 2.0.0 | +2.2 / -2.9 | 31 | 17 | +1.6 / -0.2 | +84 / -507 | integrates, SafeOut 100, load +15, Kp 2, Td 10: 42.7, 2.3.0 44.9 |
+| held | 0.1 | 0.5 | 10 | one 30 % wrong (call 3) | 32 | 2.2.0 | +0.3 / -0.5 | 0 | 0 | +0.5 / +0.0 | -17 / -106 | integrates, held, load +15, Kp 2, Td 10, -30 in call 3: 9.5, 2.3.0 9.8 |
+| held | 0.1 | 0.5 | 10 | one 30 % wrong (call 3) | 32 | 2.0.0 | +0.3 / -0.5 | 0 | 0 | +0.5 / +0.0 | -22 / -114 | integrates, held, load +15, Kp 2, Td 10, -30 in call 3: 9.5, 2.3.0 9.8 |
+| safe value | 0.1 | 0.5 | 10 | one 30 % wrong (call 3) | 144 | 2.2.0 | +2.4 / -2.8 | 64 | 30 | +1.6 / -0.2 | +85 / -484 | integrates, SafeOut 0, load -15, Kp 2, Td 10, +30 in call 3: 42.6, 2.3.0 44.9 |
+| safe value | 0.1 | 0.5 | 10 | one 30 % wrong (call 3) | 144 | 2.0.0 | +2.2 / -2.9 | 62 | 34 | +1.6 / -0.2 | +84 / -507 | integrates, SafeOut 0, load -15, Kp 2, Td 10, +30 in call 3: 42.7, 2.3.0 44.9 |
+| held | 1 | 0.5 | 10 | right | 16 | 2.2.0 | +0.3 / -0.3 | 0 | 0 | +0.6 / +0.0 | -16 / -152 | integrates, held, load +15, Kp 2, Td 10: 10.0, 2.3.0 10.3 |
+| held | 1 | 0.5 | 10 | right | 16 | 2.0.0 | +0.1 / -0.6 | 0 | 2 | +0.6 / +0.0 | -63 / -237 | integrates, held, load +15, Kp 2, Td 10: 10.3, 2.3.0 10.3 |
+| safe value | 1 | 0.5 | 10 | right | 72 | 2.2.0 | +2.3 / -1.7 | 33 | 12 | +1.3 / -0.0 | +66 / -514 | integrates, SafeOut 100, load +15, Kp 2, Td 10: 44.7, 2.3.0 47.0 |
+| safe value | 1 | 0.5 | 10 | right | 72 | 2.0.0 | +0.9 / -2.7 | 10 | 19 | +1.2 / -0.0 | +60 / -763 | integrates, SafeOut 0, load -15, Kp 2, Td 10: 46.1, 2.3.0 47.0 |
+| held | 1 | 0.5 | 10 | one 30 % wrong | 96 | 2.2.0 | +0.3 / -0.3 | 0 | 0 | +0.6 / +0.0 | +14 / -155 | integrates, held, load +15, Kp 2, Td 10, -30 in call 1: 10.0, 2.3.0 10.3 |
+| held | 1 | 0.5 | 10 | one 30 % wrong | 96 | 2.0.0 | +0.1 / -0.6 | 0 | 12 | +0.6 / +0.0 | -35 / -242 | integrates, held, load +15, Kp 2, Td 10, -30 in call 1: 10.3, 2.3.0 10.3 |
+| safe value | 1 | 0.5 | 10 | one 30 % wrong | 432 | 2.2.0 | +2.4 / -1.8 | 210 | 62 | +1.3 / -0.2 | +89 / -529 | integrates, SafeOut 0, load -15, Kp 2, Td 10, -30 in call 2: 44.7, 2.3.0 47.0 |
+| safe value | 1 | 0.5 | 10 | one 30 % wrong | 432 | 2.0.0 | +1.0 / -2.8 | 62 | 110 | +1.2 / -0.1 | +81 / -786 | integrates, SafeOut 0, load -15, Kp 2, Td 10, -30 in call 2: 46.0, 2.3.0 47.0 |
+| held | 0.1 | 5 | 2 | right | 16 | 2.2.0 | -0.0 / -1.0 | 0 | 4 | +0.2 / +0.0 | -218 / -576 | 60 s, held, load +15, Kp 4, Td 10: 5.3, 2.3.0 5.3 |
+| held | 0.1 | 5 | 2 | right | 16 | 2.0.0 | -0.0 / -1.0 | 0 | 4 | +0.2 / +0.0 | -220 / -581 | 60 s, held, load +15, Kp 4, Td 10: 5.3, 2.3.0 5.3 |
+| safe value | 0.1 | 5 | 2 | right | 72 | 2.2.0 | +0.2 / -6.1 | 0 | 62 | +0.7 / +0.0 | +27 / -3116 | integrates, SafeOut 30, load +15, Kp 4, Td 0: 0.8, 2.3.0 1.1 |
+| safe value | 0.1 | 5 | 2 | right | 72 | 2.0.0 | +0.2 / -6.2 | 0 | 62 | +0.7 / -0.0 | +26 / -3145 | integrates, SafeOut 30, load +15, Kp 4, Td 0: 0.9, 2.3.0 1.1 |
+| held | 0.1 | 5 | 2 | one 30 % wrong (call 3) | 32 | 2.2.0 | -0.0 / -1.0 | 0 | 8 | +0.2 / +0.0 | -218 / -576 | 60 s, held, load +15, Kp 4, Td 10, -30 in call 3: 5.3, 2.3.0 5.3 |
+| held | 0.1 | 5 | 2 | one 30 % wrong (call 3) | 32 | 2.0.0 | -0.0 / -1.0 | 0 | 8 | +0.2 / +0.0 | -220 / -581 | 60 s, held, load +15, Kp 4, Td 10, -30 in call 3: 5.3, 2.3.0 5.3 |
+| safe value | 0.1 | 5 | 2 | one 30 % wrong (call 3) | 144 | 2.2.0 | +0.2 / -6.1 | 0 | 124 | +0.7 / +0.0 | +27 / -3117 | integrates, SafeOut 30, load +15, Kp 4, Td 0, +30 in call 3: 0.8, 2.3.0 1.1 |
+| safe value | 0.1 | 5 | 2 | one 30 % wrong (call 3) | 144 | 2.0.0 | +0.2 / -6.2 | 0 | 124 | +0.7 / -0.0 | +26 / -3145 | integrates, SafeOut 30, load +15, Kp 4, Td 0, +30 in call 3: 0.9, 2.3.0 1.1 |
+| held | 1 | 5 | 2 | right | 16 | 2.2.0 | -0.0 / -1.1 | 0 | 4 | +0.3 / +0.0 | -258 / -631 | 60 s, held, load +15, Kp 4, Td 10: 5.7, 2.3.0 5.7 |
+| held | 1 | 5 | 2 | right | 16 | 2.0.0 | -0.1 / -1.4 | 0 | 6 | +0.2 / +0.0 | -277 / -677 | 60 s, held, load +15, Kp 4, Td 10: 5.8, 2.3.0 5.7 |
+| safe value | 1 | 5 | 2 | right | 72 | 2.2.0 | +0.1 / -5.8 | 0 | 54 | +0.8 / -0.0 | +21 / -3038 | integrates, SafeOut 30, load +15, Kp 2, Td 10: 1.2, 2.3.0 1.3 |
+| safe value | 1 | 5 | 2 | right | 72 | 2.0.0 | +0.1 / -7.1 | 0 | 63 | +0.9 / -0.1 | +9 / -3302 | integrates, SafeOut 30, load +15, Kp 2, Td 10: 1.3, 2.3.0 1.3 |
+| held | 1 | 5 | 2 | one 30 % wrong | 96 | 2.2.0 | -0.0 / -1.1 | 0 | 24 | +0.3 / +0.0 | -246 / -639 | integrates, held, load +15, Kp 4, Td 10, -30 in call 2: 9.0, 2.3.0 9.0 |
+| held | 1 | 5 | 2 | one 30 % wrong | 96 | 2.0.0 | -0.1 / -1.4 | 0 | 36 | +0.2 / +0.0 | -269 / -682 | 60 s, held, load +15, Kp 4, Td 10, -30 in call 2: 5.8, 2.3.0 5.7 |
+| safe value | 1 | 5 | 2 | one 30 % wrong | 432 | 2.2.0 | +0.2 / -6.0 | 0 | 329 | +0.8 / -0.1 | +29 / -3088 | integrates, SafeOut 30, load +15, Kp 2, Td 10, +30 in call 2: 1.2, 2.3.0 1.3 |
+| safe value | 1 | 5 | 2 | one 30 % wrong | 432 | 2.0.0 | +0.1 / -7.2 | 0 | 377 | +0.9 / -0.1 | +14 / -3332 | integrates, SafeOut 30, load +15, Kp 2, Td 10, +30 in call 2: 1.2, 2.3.0 1.3 |
+| held | 0.1 | 0 | 0 | right | 16 | 2.2.0 | +0.5 / +0.1 | 0 | 0 | +0.1 / +0.0 | +16 / +1 | integrates, held, load +15, Kp 2, Td 0: 8.3, 2.3.0 8.8 |
+| held | 0.1 | 0 | 0 | right | 16 | 2.0.0 | -0.2 / -1.2 | 0 | 6 | +0.0 / +0.0 | -166 / -384 | 60 s, held, load +15, Kp 4, Td 10: 3.5, 2.3.0 3.3 |
+| safe value | 0.1 | 0 | 0 | right | 72 | 2.2.0 | +3.4 / +0.1 | 59 | 0 | +0.8 / -0.7 | +247 / -89 | integrates, SafeOut 100, load +15, Kp 2, Td 0: 41.6, 2.3.0 45.0 |
+| safe value | 0.1 | 0 | 0 | right | 72 | 2.0.0 | -0.3 / -7.6 | 0 | 65 | +0.6 / -0.0 | -33 / -3685 | 60 s, SafeOut 30, load +15, Kp 4, Td 10: 1.7, 2.3.0 1.4 |
+| held | 0.1 | 0 | 0 | one 30 % wrong (call 3) | 32 | 2.2.0 | +0.5 / +0.1 | 0 | 0 | +0.1 / +0.0 | +16 / +1 | integrates, held, load +15, Kp 2, Td 0, +30 in call 3: 8.3, 2.3.0 8.8 |
+| held | 0.1 | 0 | 0 | one 30 % wrong (call 3) | 32 | 2.0.0 | -0.2 / -1.2 | 0 | 12 | +0.0 / +0.0 | -166 / -384 | 60 s, held, load +15, Kp 4, Td 10, +30 in call 3: 3.5, 2.3.0 3.3 |
+| safe value | 0.1 | 0 | 0 | one 30 % wrong (call 3) | 144 | 2.2.0 | +3.4 / +0.1 | 118 | 0 | +0.8 / -0.7 | +247 / -95 | integrates, SafeOut 100, load +15, Kp 2, Td 0, +30 in call 3: 41.6, 2.3.0 45.0 |
+| safe value | 0.1 | 0 | 0 | one 30 % wrong (call 3) | 144 | 2.0.0 | -0.3 / -7.6 | 0 | 130 | +0.6 / -0.0 | -33 / -3692 | 60 s, SafeOut 30, load +15, Kp 4, Td 10, -30 in call 3: 1.7, 2.3.0 1.4 |
+| held | 1 | 0 | 0 | right | 16 | 2.2.0 | +0.8 / +0.1 | 2 | 0 | +0.2 / +0.0 | +24 / -8 | integrates, held, load +15, Kp 2, Td 0: 9.3, 2.3.0 10.1 |
+| held | 1 | 0 | 0 | right | 16 | 2.0.0 | -0.1 / -1.2 | 0 | 4 | +0.1 / +0.0 | -186 / -486 | 60 s, held, load +15, Kp 4, Td 10: 3.6, 2.3.0 3.5 |
+| safe value | 1 | 0 | 0 | right | 72 | 2.2.0 | +4.9 / +0.2 | 68 | 0 | +1.1 / -0.6 | +323 / -82 | integrates, SafeOut 0, load -15, Kp 2, Td 0: 42.9, 2.3.0 47.8 |
+| safe value | 1 | 0 | 0 | right | 72 | 2.0.0 | -0.2 / -6.3 | 0 | 63 | +1.1 / +0.0 | -25 / -3410 | 60 s, SafeOut 30, load +15, Kp 4, Td 10: 1.7, 2.3.0 1.4 |
+| held | 1 | 0 | 0 | one 30 % wrong | 96 | 2.2.0 | +0.8 / +0.1 | 18 | 0 | +0.2 / +0.0 | +38 / -13 | integrates, held, load +15, Kp 2, Td 0, +30 in call 1: 9.3, 2.3.0 10.1 |
+| held | 1 | 0 | 0 | one 30 % wrong | 96 | 2.0.0 | +0.6 / -1.2 | 4 | 18 | +0.1 / +0.0 | +14 / -501 | integrates, held, load +15, Kp 2, Td 0, -30 in call 1: 9.5, 2.3.0 10.1 |
+| safe value | 1 | 0 | 0 | one 30 % wrong | 432 | 2.2.0 | +5.1 / +0.1 | 397 | 0 | +1.2 / -0.7 | +330 / -127 | integrates, SafeOut 100, load +15, Kp 2, Td 0, +30 in call 1: 42.9, 2.3.0 47.9 |
+| safe value | 1 | 0 | 0 | one 30 % wrong | 432 | 2.0.0 | +3.6 / -6.8 | 126 | 254 | +1.1 / -0.7 | +266 / -3510 | integrates, SafeOut 0, load -15, Kp 2, Td 0, +30 in call 1: 44.2, 2.3.0 47.8 |
+| held | 0.1 | 0.5 | 0 | right | 16 | 2.2.0 | -0.2 / -1.2 | 0 | 8 | +0.1 / +0.0 | -190 / -402 | 60 s, held, load +15, Kp 4, Td 10: 4.1, 2.3.0 3.9 |
+| held | 0.1 | 0.5 | 0 | right | 16 | 2.0.0 | -0.2 / -1.3 | 0 | 8 | +0.1 / +0.0 | -191 / -404 | 60 s, held, load +15, Kp 4, Td 10: 4.1, 2.3.0 3.9 |
+| safe value | 0.1 | 0.5 | 0 | right | 72 | 2.2.0 | -0.3 / -7.7 | 0 | 65 | +0.6 / -0.0 | -27 / -3695 | integrates, SafeOut 30, load +15, Kp 2, Td 0: 2.0, 2.3.0 1.7 |
+| safe value | 0.1 | 0.5 | 0 | right | 72 | 2.0.0 | -0.3 / -7.8 | 0 | 65 | +0.6 / -0.0 | -27 / -3712 | integrates, SafeOut 30, load +15, Kp 2, Td 0: 2.0, 2.3.0 1.7 |
+| held | 0.1 | 0.5 | 0 | one 30 % wrong (call 3) | 32 | 2.2.0 | -0.2 / -1.2 | 0 | 16 | +0.1 / +0.0 | -190 / -402 | 60 s, held, load +15, Kp 4, Td 10, +30 in call 3: 4.1, 2.3.0 3.9 |
+| held | 0.1 | 0.5 | 0 | one 30 % wrong (call 3) | 32 | 2.0.0 | -0.2 / -1.3 | 0 | 16 | +0.1 / +0.0 | -191 / -404 | 60 s, held, load +15, Kp 4, Td 10, +30 in call 3: 4.1, 2.3.0 3.9 |
+| safe value | 0.1 | 0.5 | 0 | one 30 % wrong (call 3) | 144 | 2.2.0 | -0.3 / -7.7 | 0 | 130 | +0.6 / -0.0 | -27 / -3695 | integrates, SafeOut 30, load +15, Kp 2, Td 0, +30 in call 3: 2.0, 2.3.0 1.7 |
+| safe value | 0.1 | 0.5 | 0 | one 30 % wrong (call 3) | 144 | 2.0.0 | -0.3 / -7.8 | 0 | 130 | +0.6 / -0.0 | -27 / -3712 | integrates, SafeOut 30, load +15, Kp 2, Td 0, +30 in call 3: 2.0, 2.3.0 1.7 |
+| held | 1 | 0.5 | 0 | right | 16 | 2.2.0 | -0.1 / -1.1 | 0 | 4 | +0.1 / +0.0 | -188 / -479 | 60 s, held, load +15, Kp 4, Td 10: 3.6, 2.3.0 3.6 |
+| held | 1 | 0.5 | 0 | right | 16 | 2.0.0 | -0.1 / -1.3 | 0 | 6 | +0.1 / +0.0 | -197 / -500 | 60 s, held, load +15, Kp 4, Td 10: 3.7, 2.3.0 3.6 |
+| safe value | 1 | 0.5 | 0 | right | 72 | 2.2.0 | -0.1 / -6.4 | 0 | 64 | +0.9 / +0.0 | -7 / -3397 | integrates, SafeOut 30, load +15, Kp 2, Td 0: 1.8, 2.3.0 1.7 |
+| safe value | 1 | 0.5 | 0 | right | 72 | 2.0.0 | -0.1 / -7.2 | 0 | 64 | +1.0 / -0.0 | -13 / -3564 | integrates, SafeOut 30, load +15, Kp 2, Td 0: 1.9, 2.3.0 1.7 |
+| held | 1 | 0.5 | 0 | one 30 % wrong | 96 | 2.2.0 | +0.5 / -1.2 | 4 | 18 | +0.1 / +0.0 | +15 / -494 | integrates, held, load +15, Kp 2, Td 0, -30 in call 1: 9.5, 2.3.0 10.0 |
+| held | 1 | 0.5 | 0 | one 30 % wrong | 96 | 2.0.0 | -0.1 / -1.4 | 0 | 40 | +0.1 / +0.0 | -192 / -515 | 60 s, held, load +15, Kp 4, Td 10, -30 in call 3: 3.6, 2.3.0 3.6 |
+| safe value | 1 | 0.5 | 0 | one 30 % wrong | 432 | 2.2.0 | +3.7 / -6.8 | 129 | 254 | +1.0 / -0.7 | +263 / -3497 | integrates, SafeOut 100, load +15, Kp 2, Td 0, -30 in call 1: 43.1, 2.3.0 46.8 |
+| safe value | 1 | 0.5 | 0 | one 30 % wrong | 432 | 2.0.0 | -0.1 / -7.7 | 0 | 384 | +1.1 / -0.0 | -7 / -3662 | integrates, SafeOut 30, load +15, Kp 2, Td 0, +30 in call 2: 1.8, 2.3.0 1.7 |
+
+(b) The same loops: level off the plain law, % / largest step of the output in one call, %
+
+| calls every, s | BadDly, s | FiltT, s | readings | step of the plain law | 2.0.0 | 2.2.0 | 2.3.0 | worst loop of 2.3.0, level | worst loop of 2.3.0, step |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.1 | 0.5 | 2 | right | 5.4 | 21.5 / 55.2 | 22.3 / 57.8 | 28.0 / 2.7 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 100, load +15, Kp 4, Td 10 |
+| 0.1 | 0.5 | 2 | one 30 % wrong | 5.4 | 21.5 / 55.2 | 22.3 / 57.8 | 28.0 / 2.7 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 | integrates, SafeOut 100, load +15, Kp 4, Td 10, +30 in call 3 |
+| 1 | 0.5 | 2 | right | 32.6 | 11.5 / 79.9 | 18.5 / 79.7 | 26.3 / 34.8 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 1 | 0.5 | 2 | one 30 % wrong | 32.6 | 16.7 / 80.9 | 24.2 / 79.7 | 26.5 / 46.6 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+| 0.1 | 0.5 | 10 | right | 5.4 | 26.9 / 15.2 | 27.2 / 15.3 | 29.1 / 1.9 | integrates, SafeOut 0, load -15, Kp 2, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 0.1 | 0.5 | 10 | one 30 % wrong | 5.4 | 26.9 / 15.2 | 27.2 / 15.3 | 29.1 / 1.9 | integrates, SafeOut 0, load -15, Kp 2, Td 10, +30 in call 3 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+| 1 | 0.5 | 10 | right | 32.6 | 23.2 / 75.4 | 25.1 / 79.9 | 27.3 / 21.1 | integrates, SafeOut 0, load +0, Kp 4, Td 0 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 1 | 0.5 | 10 | one 30 % wrong | 32.6 | 24.4 / 80.7 | 26.5 / 85.2 | 27.4 / 23.6 | integrates, SafeOut 0, load +0, Kp 4, Td 0, -30 in call 2 | integrates, SafeOut 100, load +15, Kp 4, Td 10, -30 in call 3 |
+| 0.1 | 5 | 2 | right | 5.4 | 3.6 / 9.9 | 3.5 / 10.1 | 22.9 / 2.8 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 100, load +15, Kp 4, Td 10 |
+| 0.1 | 5 | 2 | one 30 % wrong | 5.4 | 3.6 / 9.9 | 3.5 / 10.1 | 22.9 / 2.8 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 | integrates, SafeOut 100, load +15, Kp 4, Td 10, +30 in call 3 |
+| 1 | 5 | 2 | right | 32.4 | 5.4 / 41.3 | 4.4 / 46.9 | 22.8 / 34.6 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 1 | 5 | 2 | one 30 % wrong | 32.4 | 5.4 / 47.0 | 4.5 / 56.3 | 22.8 / 34.6 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 1 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 1 |
+| 0.1 | 0 | 0 | right | 5.4 | 0.1 / 5.4 | 27.4 / 100.0 | 28.1 / 6.9 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 0.1 | 0 | 0 | one 30 % wrong | 5.4 | 0.1 / 10.6 | 27.4 / 100.0 | 28.1 / 12.2 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+| 1 | 0 | 0 | right | 32.6 | 1.3 / 32.6 | 26.8 / 100.0 | 26.2 / 46.7 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 1 | 0 | 0 | one 30 % wrong | 32.6 | 23.5 / 100.0 | 26.9 / 100.0 | 26.7 / 77.4 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+| 0.1 | 0.5 | 0 | right | 5.4 | 0.7 / 5.4 | 0.5 / 5.4 | 27.7 / 6.9 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 0.1 | 0.5 | 0 | one 30 % wrong | 5.4 | 0.7 / 5.4 | 0.5 / 5.4 | 27.7 / 6.9 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+| 1 | 0.5 | 0 | right | 32.6 | 2.0 / 32.6 | 1.3 / 32.6 | 26.2 / 46.3 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 1 | 0.5 | 0 | one 30 % wrong | 32.6 | 2.8 / 63.8 | 22.9 / 100.0 | 26.4 / 77.0 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+
+## 2. The load ends with the fault
+
+| in the fault | calls every, s | BadDly, s | FiltT, s | readings | loops | against | (a) peak, %: worst / best | worse in | better in | (a) overshoot past it, %: worst / best | (a) added up, % s: worst / best | worst loop (peak) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| held | 0.1 | 0.5 | 2 | right | 16 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.1 / +0.4 | +134 / +41 | integrates, held, load +15, Kp 2, Td 0: 8.9, 2.3.0 8.9 |
+| held | 0.1 | 0.5 | 2 | right | 16 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.1 / +0.4 | +138 / +31 | integrates, held, load +15, Kp 2, Td 0: 8.9, 2.3.0 8.9 |
+| safe value | 0.1 | 0.5 | 2 | right | 48 | 2.2.0 | +2.7 / +0.0 | 29 | 0 | +1.9 / +0.0 | +130 / -988 | integrates, SafeOut 0, load +15, Kp 2, Td 10: 19.8, 2.3.0 22.5 |
+| safe value | 0.1 | 0.5 | 2 | right | 48 | 2.0.0 | +2.2 / +0.0 | 26 | 0 | +1.8 / +0.0 | +120 / -1132 | integrates, SafeOut 0, load +15, Kp 2, Td 10: 20.3, 2.3.0 22.5 |
+| held | 0.1 | 0.5 | 2 | one 30 % wrong (call 3) | 32 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.1 / +0.4 | +134 / +41 | integrates, held, load +15, Kp 2, Td 0, +30 in call 3: 8.9, 2.3.0 8.9 |
+| held | 0.1 | 0.5 | 2 | one 30 % wrong (call 3) | 32 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.1 / +0.4 | +138 / +31 | integrates, held, load +15, Kp 2, Td 0, +30 in call 3: 8.9, 2.3.0 8.9 |
+| safe value | 0.1 | 0.5 | 2 | one 30 % wrong (call 3) | 96 | 2.2.0 | +2.7 / +0.0 | 58 | 0 | +1.9 / +0.0 | +130 / -989 | integrates, SafeOut 0, load +15, Kp 2, Td 10, +30 in call 3: 19.8, 2.3.0 22.5 |
+| safe value | 0.1 | 0.5 | 2 | one 30 % wrong (call 3) | 96 | 2.0.0 | +2.2 / +0.0 | 52 | 0 | +1.8 / +0.0 | +120 / -1133 | integrates, SafeOut 0, load +15, Kp 2, Td 10, +30 in call 3: 20.3, 2.3.0 22.5 |
+| held | 1 | 0.5 | 2 | right | 16 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.7 / +0.5 | +132 / -38 | integrates, held, load +15, Kp 2, Td 0: 9.6, 2.3.0 9.6 |
+| held | 1 | 0.5 | 2 | right | 16 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +2.1 / +0.5 | +142 / -176 | integrates, held, load +15, Kp 2, Td 0: 9.6, 2.3.0 9.6 |
+| safe value | 1 | 0.5 | 2 | right | 48 | 2.2.0 | +2.2 / -0.0 | 30 | 0 | +1.9 / +0.0 | +91 / -1594 | integrates, SafeOut 0, load +15, Kp 4, Td 0: 20.7, 2.3.0 23.0 |
+| safe value | 1 | 0.5 | 2 | right | 48 | 2.0.0 | +0.5 / -3.0 | 0 | 10 | +1.7 / +0.0 | +31 / -2515 | integrates, SafeOut 0, load +15, Kp 4, Td 10: 22.2, 2.3.0 22.7 |
+| held | 1 | 0.5 | 2 | one 30 % wrong | 96 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.7 / +0.2 | +137 / -41 | integrates, held, load +15, Kp 2, Td 0, +30 in call 1: 9.6, 2.3.0 9.6 |
+| held | 1 | 0.5 | 2 | one 30 % wrong | 96 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +2.1 / +0.5 | +142 / -183 | integrates, held, load +15, Kp 2, Td 0, +30 in call 1: 9.6, 2.3.0 9.6 |
+| safe value | 1 | 0.5 | 2 | one 30 % wrong | 288 | 2.2.0 | +3.0 / -0.1 | 215 | 0 | +2.0 / +0.0 | +221 / -1603 | integrates, SafeOut 0, load +15, Kp 2, Td 0, +30 in call 1: 21.3, 2.3.0 24.3 |
+| safe value | 1 | 0.5 | 2 | one 30 % wrong | 288 | 2.0.0 | +1.3 / -3.3 | 33 | 42 | +1.9 / +0.0 | +102 / -2569 | integrates, SafeOut 0, load +15, Kp 4, Td 0, +30 in call 1: 21.6, 2.3.0 23.0 |
+| held | 0.1 | 0.5 | 10 | right | 16 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.3 / +0.5 | +135 / +30 | integrates, held, load +15, Kp 2, Td 0: 10.5, 2.3.0 10.5 |
+| held | 0.1 | 0.5 | 10 | right | 16 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.4 / +0.5 | +138 / +32 | integrates, held, load +15, Kp 2, Td 0: 10.5, 2.3.0 10.5 |
+| safe value | 0.1 | 0.5 | 10 | right | 48 | 2.2.0 | +2.3 / -2.5 | 16 | 6 | +2.7 / -0.2 | +96 / -391 | integrates, SafeOut 100, load -15, Kp 4, Td 10: 19.5, 2.3.0 21.7 |
+| safe value | 0.1 | 0.5 | 10 | right | 48 | 2.0.0 | +2.1 / -2.6 | 16 | 7 | +2.7 / -0.2 | +86 / -407 | integrates, SafeOut 100, load -15, Kp 4, Td 10: 19.6, 2.3.0 21.7 |
+| held | 0.1 | 0.5 | 10 | one 30 % wrong (call 3) | 32 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.3 / +0.5 | +135 / +30 | integrates, held, load +15, Kp 2, Td 0, +30 in call 3: 10.5, 2.3.0 10.5 |
+| held | 0.1 | 0.5 | 10 | one 30 % wrong (call 3) | 32 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.4 / +0.5 | +138 / +32 | integrates, held, load +15, Kp 2, Td 0, +30 in call 3: 10.5, 2.3.0 10.5 |
+| safe value | 0.1 | 0.5 | 10 | one 30 % wrong (call 3) | 96 | 2.2.0 | +2.3 / -2.5 | 32 | 12 | +2.7 / -0.2 | +96 / -391 | integrates, SafeOut 100, load -15, Kp 4, Td 10, -30 in call 3: 19.5, 2.3.0 21.7 |
+| safe value | 0.1 | 0.5 | 10 | one 30 % wrong (call 3) | 96 | 2.0.0 | +2.1 / -2.6 | 32 | 14 | +2.7 / -0.2 | +86 / -407 | integrates, SafeOut 100, load -15, Kp 4, Td 10, -30 in call 3: 19.6, 2.3.0 21.7 |
+| held | 1 | 0.5 | 10 | right | 16 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.8 / +0.6 | +155 / +46 | integrates, held, load +15, Kp 2, Td 0: 11.0, 2.3.0 11.0 |
+| held | 1 | 0.5 | 10 | right | 16 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +2.6 / +0.8 | +185 / +58 | integrates, held, load +15, Kp 2, Td 0: 11.0, 2.3.0 11.0 |
+| safe value | 1 | 0.5 | 10 | right | 48 | 2.2.0 | +2.2 / -2.1 | 16 | 6 | +2.9 / -0.3 | +97 / -389 | integrates, SafeOut 100, load -15, Kp 4, Td 10: 20.7, 2.3.0 22.9 |
+| safe value | 1 | 0.5 | 10 | right | 48 | 2.0.0 | +1.1 / -3.2 | 7 | 11 | +2.9 / -0.1 | +56 / -727 | integrates, SafeOut 100, load -15, Kp 4, Td 10: 21.7, 2.3.0 22.9 |
+| held | 1 | 0.5 | 10 | one 30 % wrong | 96 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.8 / +0.4 | +158 / +31 | integrates, held, load +15, Kp 2, Td 0, +30 in call 1: 11.0, 2.3.0 11.0 |
+| held | 1 | 0.5 | 10 | one 30 % wrong | 96 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +2.6 / +0.6 | +189 / +45 | integrates, held, load +15, Kp 2, Td 0, +30 in call 1: 11.0, 2.3.0 11.0 |
+| safe value | 1 | 0.5 | 10 | one 30 % wrong | 288 | 2.2.0 | +2.7 / -2.2 | 105 | 36 | +3.0 / -0.7 | +161 / -406 | integrates, SafeOut 100, load -15, Kp 2, Td 10, -30 in call 1: 21.4, 2.3.0 24.1 |
+| safe value | 1 | 0.5 | 10 | one 30 % wrong | 288 | 2.0.0 | +1.5 / -3.3 | 49 | 52 | +3.0 / -0.3 | +77 / -753 | integrates, SafeOut 100, load -15, Kp 2, Td 10, -30 in call 1: 22.6, 2.3.0 24.1 |
+| held | 0.1 | 5 | 2 | right | 16 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.9 / +0.4 | +4 / -254 | integrates, held, load +15, Kp 2, Td 0: 8.7, 2.3.0 8.7 |
+| held | 0.1 | 5 | 2 | right | 16 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.9 / +0.4 | +3 / -256 | integrates, held, load +15, Kp 2, Td 0: 8.7, 2.3.0 8.7 |
+| safe value | 0.1 | 5 | 2 | right | 48 | 2.2.0 | +0.2 / -6.2 | 0 | 35 | +1.3 / -0.4 | -3 / -3295 | integrates, SafeOut 30, load -15, Kp 4, Td 10: 22.1, 2.3.0 22.3 |
+| safe value | 0.1 | 5 | 2 | right | 48 | 2.0.0 | +0.1 / -6.3 | 0 | 35 | +1.3 / -0.4 | -6 / -3321 | integrates, SafeOut 30, load -15, Kp 4, Td 10: 22.2, 2.3.0 22.3 |
+| held | 0.1 | 5 | 2 | one 30 % wrong (call 3) | 32 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.9 / +0.4 | +4 / -254 | integrates, held, load +15, Kp 2, Td 0, +30 in call 3: 8.7, 2.3.0 8.7 |
+| held | 0.1 | 5 | 2 | one 30 % wrong (call 3) | 32 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.9 / +0.4 | +3 / -256 | integrates, held, load +15, Kp 2, Td 0, +30 in call 3: 8.7, 2.3.0 8.7 |
+| safe value | 0.1 | 5 | 2 | one 30 % wrong (call 3) | 96 | 2.2.0 | +0.2 / -6.2 | 0 | 70 | +1.3 / -0.4 | -3 / -3295 | integrates, SafeOut 30, load -15, Kp 4, Td 10, +30 in call 3: 22.1, 2.3.0 22.3 |
+| safe value | 0.1 | 5 | 2 | one 30 % wrong (call 3) | 96 | 2.0.0 | +0.1 / -6.3 | 0 | 70 | +1.3 / -0.4 | -6 / -3321 | integrates, SafeOut 30, load -15, Kp 4, Td 10, +30 in call 3: 22.2, 2.3.0 22.3 |
+| held | 1 | 5 | 2 | right | 16 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +2.2 / +0.4 | -19 / -309 | integrates, held, load +15, Kp 2, Td 0: 9.5, 2.3.0 9.5 |
+| held | 1 | 5 | 2 | right | 16 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +2.2 / +0.4 | -26 / -322 | integrates, held, load +15, Kp 2, Td 0: 9.5, 2.3.0 9.5 |
+| safe value | 1 | 5 | 2 | right | 48 | 2.2.0 | +0.2 / -5.9 | 0 | 31 | +1.3 / -0.5 | +17 / -3283 | integrates, SafeOut 30, load +15, Kp 2, Td 0: 6.9, 2.3.0 7.1 |
+| safe value | 1 | 5 | 2 | right | 48 | 2.0.0 | -0.1 / -7.0 | 0 | 39 | +1.3 / -0.8 | -6 / -3518 | integrates, SafeOut 30, load +15, Kp 2, Td 0: 7.2, 2.3.0 7.1 |
+| held | 1 | 5 | 2 | one 30 % wrong | 96 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +2.2 / +0.4 | -6 / -312 | integrates, held, load +15, Kp 2, Td 0, +30 in call 1: 9.5, 2.3.0 9.5 |
+| held | 1 | 5 | 2 | one 30 % wrong | 96 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +2.2 / +0.4 | -17 / -323 | integrates, held, load +15, Kp 2, Td 0, +30 in call 1: 9.5, 2.3.0 9.5 |
+| safe value | 1 | 5 | 2 | one 30 % wrong | 288 | 2.2.0 | +0.3 / -6.1 | 0 | 180 | +1.4 / -0.6 | +23 / -3321 | integrates, SafeOut 30, load +15, Kp 2, Td 0, +30 in call 2: 6.8, 2.3.0 7.1 |
+| safe value | 1 | 5 | 2 | one 30 % wrong | 288 | 2.0.0 | -0.0 / -7.1 | 0 | 228 | +1.3 / -0.9 | -3 / -3541 | integrates, SafeOut 30, load +15, Kp 2, Td 0, +30 in call 2: 7.1, 2.3.0 7.1 |
+| held | 0.1 | 0 | 0 | right | 16 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +0.3 / +0.1 | +52 / +14 | integrates, held, load +15, Kp 2, Td 0: 8.3, 2.3.0 8.3 |
+| held | 0.1 | 0 | 0 | right | 16 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.7 / +0.4 | +74 / -231 | integrates, held, load +15, Kp 2, Td 0: 8.3, 2.3.0 8.3 |
+| safe value | 0.1 | 0 | 0 | right | 48 | 2.2.0 | +3.8 / +0.0 | 35 | 0 | +1.0 / +0.0 | +247 / -81 | integrates, SafeOut 100, load -15, Kp 2, Td 0: 19.4, 2.3.0 23.1 |
+| safe value | 0.1 | 0 | 0 | right | 48 | 2.0.0 | -0.2 / -7.6 | 0 | 41 | +1.1 / -0.1 | -33 / -3814 | 60 s, SafeOut 30, load -15, Kp 4, Td 10: 14.7, 2.3.0 14.6 |
+| held | 0.1 | 0 | 0 | one 30 % wrong (call 3) | 32 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +0.3 / +0.1 | +53 / +14 | integrates, held, load +15, Kp 2, Td 0, +30 in call 3: 8.3, 2.3.0 8.3 |
+| held | 0.1 | 0 | 0 | one 30 % wrong (call 3) | 32 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.7 / +0.4 | +74 / -231 | integrates, held, load +15, Kp 2, Td 0, +30 in call 3: 8.3, 2.3.0 8.3 |
+| safe value | 0.1 | 0 | 0 | one 30 % wrong (call 3) | 96 | 2.2.0 | +3.8 / +0.0 | 70 | 0 | +1.0 / +0.0 | +247 / -82 | integrates, SafeOut 0, load +15, Kp 2, Td 0, -30 in call 3: 19.4, 2.3.0 23.1 |
+| safe value | 0.1 | 0 | 0 | one 30 % wrong (call 3) | 96 | 2.0.0 | -0.2 / -7.6 | 0 | 82 | +1.1 / -0.1 | -33 / -3815 | 60 s, SafeOut 30, load -15, Kp 4, Td 10, -30 in call 3: 14.7, 2.3.0 14.6 |
+| held | 1 | 0 | 0 | right | 16 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +0.5 / +0.1 | +88 / +21 | integrates, held, load +15, Kp 2, Td 0: 9.1, 2.3.0 9.1 |
+| held | 1 | 0 | 0 | right | 16 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.9 / +0.4 | +75 / -308 | integrates, held, load +15, Kp 2, Td 0: 9.1, 2.3.0 9.1 |
+| safe value | 1 | 0 | 0 | right | 48 | 2.2.0 | +4.8 / +0.2 | 44 | 0 | +1.3 / +0.0 | +314 / -46 | integrates, SafeOut 0, load +15, Kp 2, Td 0: 20.0, 2.3.0 24.8 |
+| safe value | 1 | 0 | 0 | right | 48 | 2.0.0 | -0.0 / -6.5 | 0 | 39 | +1.5 / +0.0 | -25 / -3769 | 60 s, SafeOut 30, load -15, Kp 4, Td 10: 14.9, 2.3.0 14.8 |
+| held | 1 | 0 | 0 | one 30 % wrong | 96 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +0.6 / +0.1 | +93 / +20 | integrates, held, load +15, Kp 2, Td 0, +30 in call 1: 9.1, 2.3.0 9.1 |
+| held | 1 | 0 | 0 | one 30 % wrong | 96 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.9 / +0.1 | +82 / -320 | integrates, held, load +15, Kp 2, Td 0, +30 in call 1: 9.1, 2.3.0 9.1 |
+| safe value | 1 | 0 | 0 | one 30 % wrong | 288 | 2.2.0 | +5.0 / +0.1 | 264 | 0 | +1.7 / +0.0 | +326 / -114 | integrates, SafeOut 0, load +15, Kp 2, Td 0, -30 in call 1: 20.0, 2.3.0 24.9 |
+| safe value | 1 | 0 | 0 | one 30 % wrong | 288 | 2.0.0 | +4.1 / -7.0 | 88 | 159 | +1.7 / -0.0 | +266 / -3864 | integrates, SafeOut 0, load +15, Kp 2, Td 0, +30 in call 1: 20.7, 2.3.0 24.8 |
+| held | 0.1 | 0.5 | 0 | right | 16 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.7 / +0.4 | +46 / -225 | integrates, held, load +15, Kp 2, Td 0: 8.3, 2.3.0 8.3 |
+| held | 0.1 | 0.5 | 0 | right | 16 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.7 / +0.4 | +46 / -224 | integrates, held, load +15, Kp 2, Td 0: 8.3, 2.3.0 8.3 |
+| safe value | 0.1 | 0.5 | 0 | right | 48 | 2.2.0 | -0.2 / -7.7 | 0 | 41 | +1.1 / -0.1 | -34 / -3799 | 60 s, SafeOut 30, load -15, Kp 4, Td 10: 14.6, 2.3.0 14.4 |
+| safe value | 0.1 | 0.5 | 0 | right | 48 | 2.0.0 | -0.2 / -7.7 | 0 | 41 | +1.1 / -0.1 | -36 / -3813 | 60 s, SafeOut 30, load -15, Kp 4, Td 10: 14.6, 2.3.0 14.4 |
+| held | 0.1 | 0.5 | 0 | one 30 % wrong (call 3) | 32 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.7 / +0.4 | +46 / -225 | integrates, held, load +15, Kp 2, Td 0, +30 in call 3: 8.3, 2.3.0 8.3 |
+| held | 0.1 | 0.5 | 0 | one 30 % wrong (call 3) | 32 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.7 / +0.4 | +46 / -224 | integrates, held, load +15, Kp 2, Td 0, +30 in call 3: 8.3, 2.3.0 8.3 |
+| safe value | 0.1 | 0.5 | 0 | one 30 % wrong (call 3) | 96 | 2.2.0 | -0.2 / -7.7 | 0 | 82 | +1.1 / -0.1 | -34 / -3799 | 60 s, SafeOut 30, load -15, Kp 4, Td 10, +30 in call 3: 14.6, 2.3.0 14.4 |
+| safe value | 0.1 | 0.5 | 0 | one 30 % wrong (call 3) | 96 | 2.0.0 | -0.2 / -7.7 | 0 | 82 | +1.1 / -0.1 | -36 / -3813 | 60 s, SafeOut 30, load -15, Kp 4, Td 10, +30 in call 3: 14.6, 2.3.0 14.4 |
+| held | 1 | 0.5 | 0 | right | 16 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.9 / +0.4 | +75 / -298 | integrates, held, load +15, Kp 2, Td 0: 9.0, 2.3.0 9.0 |
+| held | 1 | 0.5 | 0 | right | 16 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +1.9 / +0.4 | +75 / -304 | integrates, held, load +15, Kp 2, Td 0: 9.0, 2.3.0 9.0 |
+| safe value | 1 | 0.5 | 0 | right | 48 | 2.2.0 | -0.1 / -6.5 | 0 | 37 | +1.4 / +0.0 | -6 / -3676 | integrates, SafeOut 30, load +15, Kp 2, Td 0: 6.9, 2.3.0 6.9 |
+| safe value | 1 | 0.5 | 0 | right | 48 | 2.0.0 | -0.1 / -7.3 | 0 | 41 | +1.3 / -0.0 | -31 / -3812 | 60 s, SafeOut 30, load -15, Kp 4, Td 10: 14.7, 2.3.0 14.6 |
+| held | 1 | 0.5 | 0 | one 30 % wrong | 96 | 2.2.0 | +0.0 / +0.0 | 0 | 0 | +1.9 / +0.1 | +81 / -311 | integrates, held, load +15, Kp 2, Td 0, +30 in call 1: 9.0, 2.3.0 9.0 |
+| held | 1 | 0.5 | 0 | one 30 % wrong | 96 | 2.0.0 | +0.0 / +0.0 | 0 | 0 | +2.0 / +0.4 | +76 / -316 | integrates, held, load +15, Kp 2, Td 0, +30 in call 1: 9.0, 2.3.0 9.0 |
+| safe value | 1 | 0.5 | 0 | one 30 % wrong | 288 | 2.2.0 | +4.1 / -6.9 | 88 | 151 | +1.6 / -0.0 | +264 / -3771 | integrates, SafeOut 0, load +15, Kp 2, Td 0, +30 in call 1: 20.0, 2.3.0 24.1 |
+| safe value | 1 | 0.5 | 0 | one 30 % wrong | 288 | 2.0.0 | -0.1 / -7.8 | 0 | 246 | +1.4 / -0.0 | -7 / -3906 | integrates, SafeOut 30, load +15, Kp 2, Td 0, +30 in call 3: 6.9, 2.3.0 6.9 |
+
+(b) The same loops: level off the plain law, % / largest step of the output in one call, %
+
+| calls every, s | BadDly, s | FiltT, s | readings | step of the plain law | 2.0.0 | 2.2.0 | 2.3.0 | worst loop of 2.3.0, level | worst loop of 2.3.0, step |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.1 | 0.5 | 2 | right | 4.2 | 22.7 / 54.9 | 23.6 / 57.5 | 29.7 / 2.4 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 0.1 | 0.5 | 2 | one 30 % wrong | 4.2 | 22.7 / 54.9 | 23.6 / 57.5 | 29.7 / 2.4 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+| 1 | 0.5 | 2 | right | 25.4 | 11.7 / 74.3 | 19.9 / 79.2 | 29.2 / 30.1 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 100, load +15, Kp 4, Td 10 |
+| 1 | 0.5 | 2 | one 30 % wrong | 25.4 | 18.0 / 78.1 | 26.4 / 79.2 | 29.3 / 39.2 | integrates, SafeOut 0, load -15, Kp 4, Td 10, -30 in call 2 | integrates, SafeOut 100, load +15, Kp 4, Td 10, -30 in call 3 |
+| 0.1 | 0.5 | 10 | right | 4.2 | 30.7 / 15.2 | 31.0 / 15.3 | 33.7 / 1.8 | integrates, SafeOut 0, load -15, Kp 4, Td 0 | integrates, SafeOut 100, load +15, Kp 4, Td 10 |
+| 0.1 | 0.5 | 10 | one 30 % wrong | 4.2 | 30.7 / 15.2 | 31.0 / 15.3 | 33.7 / 1.8 | integrates, SafeOut 0, load -15, Kp 4, Td 0, +30 in call 3 | integrates, SafeOut 100, load +15, Kp 4, Td 10, +30 in call 3 |
+| 1 | 0.5 | 10 | right | 25.4 | 27.0 / 73.5 | 29.8 / 78.6 | 33.1 / 19.7 | integrates, SafeOut 0, load -15, Kp 4, Td 0 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 1 | 0.5 | 10 | one 30 % wrong | 25.4 | 28.6 / 78.8 | 31.7 / 84.4 | 33.1 / 21.6 | integrates, SafeOut 0, load -15, Kp 4, Td 0, -30 in call 2 | integrates, SafeOut 100, load +15, Kp 4, Td 10, -30 in call 3 |
+| 0.1 | 5 | 2 | right | 4.2 | 3.0 / 8.8 | 2.8 / 9.0 | 25.0 / 2.4 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 0.1 | 5 | 2 | one 30 % wrong | 4.2 | 3.0 / 8.8 | 2.8 / 9.0 | 25.0 / 2.4 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+| 1 | 5 | 2 | right | 25.2 | 4.2 / 34.3 | 3.5 / 40.0 | 25.4 / 29.6 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 100, load +15, Kp 4, Td 10 |
+| 1 | 5 | 2 | one 30 % wrong | 25.2 | 4.3 / 39.9 | 3.5 / 49.3 | 25.4 / 29.6 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 1 | integrates, SafeOut 100, load +15, Kp 4, Td 10, +30 in call 1 |
+| 0.1 | 0 | 0 | right | 4.2 | 0.1 / 4.2 | 28.9 / 100.0 | 29.2 / 5.7 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 0.1 | 0 | 0 | one 30 % wrong | 4.2 | 0.1 / 8.2 | 28.9 / 100.0 | 29.2 / 9.7 | integrates, SafeOut 0, load -15, Kp 4, Td 10, -30 in call 3 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+| 1 | 0 | 0 | right | 25.4 | 1.0 / 25.4 | 28.9 / 100.0 | 29.3 / 39.3 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 1 | 0 | 0 | one 30 % wrong | 25.4 | 22.8 / 100.0 | 28.9 / 100.0 | 29.3 / 63.0 | integrates, SafeOut 0, load -15, Kp 4, Td 10, -30 in call 2 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+| 0.1 | 0.5 | 0 | right | 4.2 | 0.6 / 4.2 | 0.5 / 4.2 | 28.7 / 5.7 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 0.1 | 0.5 | 0 | one 30 % wrong | 4.2 | 0.6 / 4.2 | 0.5 / 4.2 | 28.7 / 5.7 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+| 1 | 0.5 | 0 | right | 25.3 | 1.6 / 25.4 | 1.0 / 25.4 | 28.5 / 38.9 | integrates, SafeOut 0, load -15, Kp 4, Td 10 | integrates, SafeOut 0, load -15, Kp 4, Td 10 |
+| 1 | 0.5 | 0 | one 30 % wrong | 25.3 | 2.3 / 49.4 | 22.8 / 100.0 | 28.5 / 62.6 | integrates, SafeOut 0, load -15, Kp 4, Td 10, -30 in call 2 | integrates, SafeOut 0, load -15, Kp 4, Td 10, +30 in call 3 |
+
+## 3. Noise, the process does not move: normal, sigma 0.5 %, independent in each call, before and behind the fault
+
+Output held, no load, all readings right but for the noise; 8 loops with 10 seeds, the same for each version. Largest distance of the level from the plain law without noise, %
+
+| calls every, s | BadDly, s | FiltT, s | 2.0.0 | 2.2.0 | 2.3.0 |
+|---|---|---|---|---|---|
+| 0.1 | 0.5 | 2 | 1.35 | 1.44 | 1.91 |
+| 0.1 | 0.5 | 10 | 0.54 | 0.54 | 0.59 |
+| 0.1 | 0.5 | 60 | 0.30 | 0.30 | 1.80 |
+| 1 | 0.5 | 2 | 1.34 | 1.81 | 2.62 |
+| 1 | 0.5 | 10 | 0.86 | 0.90 | 0.97 |
+| 1 | 0.5 | 60 | 0.58 | 0.58 | 0.68 |
+
+## 4. The D part on one wrong reading: calls of 1 s, Td 10, FiltT 0, load stands; largest step of the output, %
+
+| BadDly, s | wrong in good call | step of the plain law | 2.0.0 | 2.2.0 | 2.3.0 | loops in which 2.3.0 steps more than 0.5 % further than 2.2.0, and by how much at most |
+|---|---|---|---|---|---|---|
+| 0 | 1 | 32.6 | 100.0 | 100.0 | 47.1 | 0 of 88, -3.8 |
+| 0 | 2 | 32.6 | 100.0 | 100.0 | 46.2 | 0 of 88, -3.8 |
+| 0 | 3 | 32.6 | 60.7 | 100.0 | 77.4 | 0 of 88, -2.7 |
+| 0 | 4 | 32.6 | 43.9 | 100.0 | 67.3 | 0 of 88, -2.8 |
+| 0 | 6 | 32.6 | 32.6 | 100.0 | 46.7 | 0 of 88, -3.7 |
+| 0.5 | 1 | 32.6 | 32.6 | 100.0 | 46.7 | 42 of 88, +17.2 |
+| 0.5 | 2 | 32.6 | 32.6 | 100.0 | 45.8 | 38 of 88, +7.8 |
+| 0.5 | 3 | 32.6 | 63.8 | 60.7 | 77.0 | 44 of 88, +26.8 |
+| 0.5 | 4 | 32.6 | 60.7 | 43.9 | 67.1 | 85 of 88, +34.5 |
+| 0.5 | 6 | 32.6 | 32.6 | 32.6 | 46.3 | 80 of 88, +13.7 |
+| 2 | 1 | 32.5 | 32.6 | 32.6 | 46.3 | 80 of 88, +13.7 |
+| 2 | 2 | 32.5 | 32.6 | 32.6 | 45.4 | 80 of 88, +12.8 |
+| 2 | 3 | 32.5 | 32.6 | 63.8 | 76.6 | 80 of 88, +12.8 |
+| 2 | 4 | 32.5 | 63.8 | 60.7 | 66.9 | 78 of 88, +7.2 |
+| 2 | 6 | 32.5 | 43.9 | 32.6 | 45.8 | 80 of 88, +13.2 |
+| 5 | 1 | 32.4 | 32.7 | 32.6 | 46.1 | 80 of 88, +13.4 |
+| 5 | 2 | 32.4 | 32.7 | 32.6 | 46.1 | 80 of 88, +13.4 |
+| 5 | 3 | 32.4 | 32.7 | 32.6 | 46.1 | 80 of 88, +13.4 |
+| 5 | 4 | 32.4 | 32.7 | 32.6 | 46.5 | 80 of 88, +13.9 |
+| 5 | 6 | 32.4 | 32.7 | 63.8 | 76.8 | 80 of 88, +13.0 |
+
+## 5. Readings 30 % wrong for longer, from the first good call on, too high and too low
+
+Level off the plain law on right readings, % / largest step of the output, % / peak from the set value, %. Moved: as in 1., the load stands. Not moved: output held, no load
+
+| process | calls every, s | wrong for, s | BadDly, s | StartT, s | FiltT, s | 2.0.0 | 2.2.0 | 2.3.0 | loops in which 2.3.0 is further off the plain law than 2.2.0 by more than 0.5 % |
+|---|---|---|---|---|---|---|---|---|---|
+| not moved | 0.1 | 0.5 | 0.5 | 0 | 0 | 0.0 / 0 / 0.0 | 24.7 / 50 / 24.7 | 8.2 / 50 / 8.2 | 0 of 16, -11.4 |
+| moved | 0.1 | 0.5 | 0.5 | 0 | 0 | 0.8 / 1 / 50.0 | 24.9 / 100 / 50.0 | 26.7 / 100 / 45.9 | 12 of 88, +18.2 |
+| not moved | 0.1 | 0.5 | 0.5 | 0 | 2 | 5.4 / 12 / 5.4 | 5.6 / 12 / 5.6 | 7.9 / 45 / 7.9 | 12 of 16, +2.3 |
+| moved | 0.1 | 0.5 | 0.5 | 0 | 2 | 24.6 / 7 / 44.5 | 25.6 / 7 / 44.2 | 26.5 / 6 / 45.8 | 52 of 88, +8.5 |
+| not moved | 0.1 | 0.5 | 0.5 | 0 | 10 | 1.4 / 1 / 1.4 | 1.4 / 1 / 1.4 | 8.1 / 11 / 8.1 | 16 of 16, +6.9 |
+| moved | 0.1 | 0.5 | 0.5 | 0 | 10 | 26.7 / 2 / 48.6 | 27.0 / 2 / 48.4 | 28.9 / 2 / 47.3 | 50 of 88, +8.2 |
+| not moved | 0.1 | 1 | 0.5 | 0 | 0 | 24.6 / 50 / 24.6 | 24.6 / 50 / 24.6 | 7.8 / 56 / 7.8 | 0 of 16, -10.7 |
+| moved | 0.1 | 1 | 0.5 | 0 | 0 | 24.9 / 100 / 50.0 | 24.8 / 99 / 50.0 | 26.2 / 100 / 45.9 | 14 of 88, +18.3 |
+| not moved | 0.1 | 1 | 0.5 | 0 | 2 | 6.5 / 42 / 6.5 | 5.5 / 44 / 5.5 | 7.5 / 56 / 7.5 | 12 of 16, +2.2 |
+| moved | 0.1 | 1 | 0.5 | 0 | 2 | 25.1 / 7 / 44.5 | 25.3 / 8 / 44.1 | 26.1 / 6 / 45.7 | 52 of 88, +8.5 |
+| not moved | 0.1 | 1 | 0.5 | 0 | 10 | 1.6 / 11 / 1.6 | 1.4 / 11 / 1.4 | 7.8 / 11 / 7.8 | 16 of 16, +6.7 |
+| moved | 0.1 | 1 | 0.5 | 0 | 10 | 26.6 / 2 / 48.6 | 26.7 / 2 / 48.6 | 29.0 / 2 / 47.6 | 50 of 88, +8.4 |
+| not moved | 0.1 | 1 | 2 | 0 | 0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0 of 16, +0.0 |
+| moved | 0.1 | 1 | 2 | 0 | 0 | 2.6 / 1 / 50.0 | 2.5 / 1 / 50.0 | 23.2 / 2 / 45.1 | 80 of 88, +20.8 |
+| not moved | 0.1 | 1 | 2 | 0 | 2 | 5.8 / 13 / 5.8 | 6.1 / 13 / 6.1 | 0.0 / 0 / 0.0 | 0 of 16, -3.5 |
+| moved | 0.1 | 1 | 2 | 0 | 2 | 15.5 / 4 / 49.7 | 16.4 / 4 / 49.3 | 23.8 / 2 / 45.5 | 58 of 88, +19.3 |
+| not moved | 0.1 | 1 | 2 | 0 | 10 | 2.4 / 1 / 2.4 | 2.5 / 1 / 2.5 | 0.0 / 0 / 0.0 | 0 of 16, -1.2 |
+| moved | 0.1 | 1 | 2 | 0 | 10 | 24.0 / 1 / 49.8 | 24.3 / 1 / 49.6 | 26.6 / 2 / 46.0 | 70 of 88, +7.8 |
+| not moved | 0.1 | 1 | 0.5 | 5 | 0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0 of 16, +0.0 |
+| moved | 0.1 | 1 | 0.5 | 5 | 0 | 6.2 / 0 / 50.0 | 6.2 / 0 / 50.0 | 22.5 / 0 / 50.0 | 80 of 88, +17.7 |
+| not moved | 0.1 | 1 | 0.5 | 5 | 2 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0 of 16, +0.0 |
+| moved | 0.1 | 1 | 0.5 | 5 | 2 | 5.7 / 0 / 50.0 | 5.7 / 0 / 50.0 | 22.5 / 0 / 50.0 | 80 of 88, +17.5 |
+| not moved | 0.1 | 1 | 0.5 | 5 | 10 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0 of 16, +0.0 |
+| moved | 0.1 | 1 | 0.5 | 5 | 10 | 7.9 / 0 / 50.0 | 7.9 / 0 / 50.0 | 26.0 / 0 / 50.0 | 80 of 88, +19.0 |
+| not moved | 1 | 2 | 0.5 | 0 | 0 | 25.1 / 50 / 25.1 | 24.9 / 51 / 24.9 | 8.2 / 50 / 8.2 | 0 of 16, -11.4 |
+| moved | 1 | 2 | 0.5 | 0 | 0 | 25.4 / 100 / 50.0 | 25.1 / 100 / 50.0 | 24.7 / 100 / 47.7 | 12 of 88, +16.3 |
+| not moved | 1 | 2 | 0.5 | 0 | 2 | 16.4 / 35 / 16.4 | 10.1 / 47 / 10.1 | 8.3 / 36 / 8.3 | 0 of 16, -1.1 |
+| moved | 1 | 2 | 0.5 | 0 | 2 | 22.8 / 56 / 50.0 | 23.5 / 56 / 46.3 | 25.6 / 54 / 47.6 | 38 of 88, +14.2 |
+| not moved | 1 | 2 | 0.5 | 0 | 10 | 5.4 / 11 / 5.4 | 2.8 / 12 / 2.8 | 8.0 / 51 / 8.0 | 12 of 16, +5.8 |
+| moved | 1 | 2 | 0.5 | 0 | 10 | 25.9 / 16 / 50.0 | 25.9 / 18 / 49.7 | 28.0 / 18 / 49.1 | 49 of 88, +9.0 |
+| not moved | 1 | 2 | 5 | 0 | 0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0 of 16, +0.0 |
+| moved | 1 | 2 | 5 | 0 | 0 | 6.6 / 7 / 50.0 | 5.5 / 7 / 50.0 | 19.9 / 21 / 46.4 | 80 of 88, +15.1 |
+| not moved | 1 | 2 | 5 | 0 | 2 | 2.2 / 15 / 2.2 | 3.7 / 24 / 3.7 | 0.0 / 0 / 0.0 | 0 of 16, -2.0 |
+| moved | 1 | 2 | 5 | 0 | 2 | 5.4 / 13 / 50.0 | 5.0 / 17 / 50.0 | 20.3 / 18 / 46.8 | 72 of 88, +18.3 |
+| not moved | 1 | 2 | 5 | 0 | 10 | 3.6 / 7 / 3.6 | 4.0 / 8 / 4.0 | 0.0 / 0 / 0.0 | 0 of 16, -1.9 |
+| moved | 1 | 2 | 5 | 0 | 10 | 16.5 / 12 / 50.0 | 18.5 / 12 / 50.0 | 23.7 / 18 / 47.4 | 74 of 88, +11.8 |
+| not moved | 1 | 2 | 0.5 | 5 | 0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0 of 16, +0.0 |
+| moved | 1 | 2 | 0.5 | 5 | 0 | 5.6 / 7 / 50.0 | 5.6 / 7 / 50.0 | 22.2 / 23 / 50.0 | 80 of 88, +17.7 |
+| not moved | 1 | 2 | 0.5 | 5 | 2 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0 of 16, +0.0 |
+| moved | 1 | 2 | 0.5 | 5 | 2 | 5.2 / 6 / 50.0 | 5.2 / 6 / 50.0 | 21.8 / 20 / 50.0 | 80 of 88, +16.9 |
+| not moved | 1 | 2 | 0.5 | 5 | 10 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0.0 / 0 / 0.0 | 0 of 16, +0.0 |
+| moved | 1 | 2 | 0.5 | 5 | 10 | 8.0 / 3 / 50.0 | 8.0 / 3 / 50.0 | 25.9 / 19 / 50.0 | 80 of 88, +19.3 |

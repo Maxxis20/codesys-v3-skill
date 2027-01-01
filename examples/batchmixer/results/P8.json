@@ -1,7 +1,7 @@
 {
- "date": "2027-01-01 04:02",
- "library": "DevLib, 2.2.0 (Examples)",
- "lib_sources_sha256": "c921d1a26ccdc004",
+ "date": "2027-01-01 10:19",
+ "library": "DevLib, 2.3.0 (Examples)",
+ "lib_sources_sha256": "4ffa1e9f2f3e5fa9",
  "sources": "a34baff7f7",
  "test": "P8",
  "what": "power loss 1 s after a HOLD, while the material still falls, after a part by hand; TEMP alone in its soak is judged in P2",
@@ -10,8 +10,8 @@
  "checks": [
   {
    "check": "the PLC was restarted: its cycle counter, which is not kept, began again",
-   "expected": "< 2267",
-   "got": 333,
+   "expected": "< 2303",
+   "got": 328,
    "ok": true
   },
   {
