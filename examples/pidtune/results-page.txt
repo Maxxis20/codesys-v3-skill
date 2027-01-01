@@ -1,12 +1,12 @@
-2026-12-31 19:04, DevLib, 2.1.0 (Examples), sources 5456e93e2d, soft PLC Control Win V3 x64
+2027-01-01 04:47, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, sources c9a1941022, soft PLC Control Win V3 x64
 --- dark
 ok    colour 10 850 12181F
 ok    click 1010 28
-ok    until G.Warp=10 3  after 0.1 s
+ok    until G.Warp=10 3  after 0.0 s
 ok    click 952 158
 ok    wait 2
 ok    click 142 370
-ok    until G.H[2].Ask=TRUE 3  after 0.0 s
+ok    until G.H[2].Ask=TRUE 3  after 0.1 s
 ok    wait 1
 ok    shot img/dark-question.png
 ok    click 693 445
@@ -31,7 +31,7 @@ ok    shot img/dark-result.png
 ok    click 309 588
 ok    until G.H[2].Rule=2 3  after 0.0 s
 ok    click 433 588
-ok    until G.H[2].Rule=3 3  after 0.0 s
+ok    until G.H[2].Rule=3 3  after 0.1 s
 ok    click 185 588
 ok    until G.H[2].Rule=1 3  after 0.0 s
 ok    click 688 663
@@ -53,7 +53,7 @@ ok    enter 132 296 2
 ok    until G.Pid[2].Kp=2 3  after 0.0 s
 ok    wait 1.5
 ok    click 171 224
-ok    until G.Pid[2].OpMode=1 3  after 0.0 s
+ok    until G.Pid[2].OpMode=1 3  after 0.1 s
 ok    enter 452 224 30
 ok    until G.Pid[2].Out=30 3  after 0.0 s
 ok    wait 1.5
@@ -116,7 +116,7 @@ ok    shot img/light-result.png
 ok    click 309 588
 ok    until G.H[1].Rule=2 3  after 0.0 s
 ok    click 433 588
-ok    until G.H[1].Rule=3 3  after 0.1 s
+ok    until G.H[1].Rule=3 3  after 0.0 s
 ok    click 185 588
 ok    until G.H[1].Rule=1 3  after 0.0 s
 ok    click 688 663
@@ -125,7 +125,7 @@ ok    until G.H[1].sBy=bench 3  after 0.0 s
 ok    wait 1
 ok    shot img/light-applied.png
 ok    click 688 713
-ok    until G.Pid[1].Kp=2 3  after 0.1 s
+ok    until G.Pid[1].Kp=2 3  after 0.0 s
 ok    enter 132 296 1.5
 ok    until G.Pid[1].Kp=1.5 3  after 0.0 s
 ok    wait 1.5

@@ -1,7 +1,8 @@
 {
- "date": "2026-12-31 19:01",
- "library": "DevLib, 2.1.0 (Examples)",
- "sources": "5456e93e2d",
+ "date": "2027-01-01 04:32",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
+ "sources": "c9a1941022",
  "test": "D10",
  "what": "dead time 10 times the lag (lag 5 s, gain 0.8): each rule applied, then a set value step of 5 %",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",

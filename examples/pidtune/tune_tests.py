@@ -1783,24 +1783,120 @@ def test_3_M11(p):
     b.done()
 
 
+LATE = 1.0    # s behind the write until the value must be in force, as the reading computer sees it, its own waiting for an answer included; fixed before the first run
+
+
 def test_6_M12(p):
-    b = Bench(p, 6, "M12", "mode button and typed values, written while the block works all the time: each one must count", A)
+    b = Bench(p, 6, "M12", "mode button and typed values, written while the block works all the time: each one must count, within 1 s", A)
     b.run(20)
     b.put("RunTo", b.get("MT") + 1e7)                        # the copy runs 8 ms of every cycle: many writes fall into a call
-    lost, n, end = {}, 0, time.monotonic() + 40
+    lost, late, n, end, keys = {}, [], 0, time.monotonic() + 40, ("OpMode", "Kp", "Ti")
     while time.monotonic() < end:
         n += 1
-        want = {"OpMode": 1 + n % 2, "Kp": 2.0 + n % 2, "Ti": 100.0 + n % 2, "OpOut": None}
-        for k in ("OpMode", "Kp", "Ti"):
+        want = {"OpMode": 1 + n % 2, "Kp": 2.0 + n % 2, "Ti": 100.0 + n % 2}
+        wrote, came, wait = {}, {}, 0.0
+        for k in keys:
             b.put("H." + k, want[k])
-        t0 = time.monotonic()
-        while (miss := [k for k in ("OpMode", "Kp", "Ti") if b.c(k) != want[k]]) and time.monotonic() - t0 < 0.3:
-            pass
-        for k in miss:
-            lost[k] = lost.get(k, 0) + 1
-            b.put("H." + k, want[k])
+            wrote[k] = time.monotonic()
+        # nothing is written again before it is known what became of it: in force in time, in force later, or not at all
+        while (miss := [k for k in keys if k not in came]) and time.monotonic() - wrote["Ti"] < 3.0:
+            for k in miss:
+                t = time.monotonic()
+                got = b.c(k)
+                wait = max(wait, time.monotonic() - t)
+                if got == want[k]:
+                    came[k] = time.monotonic() - wrote[k]
+        for k in keys:
+            if k not in came:
+                what = "LOST: not in force after 3 s"
+            elif came[k] > LATE:
+                what = f"LOST: in force after {came[k]:.2f} s, over the limit of {LATE:g} s"
+            elif came[k] > 0.3:
+                what = f"late: in force after {came[k]:.2f} s"
+            else:
+                continue
+            late.append(f"round {n}, {k}, {what}; longest wait for one answer {wait:.2f} s")
+            if what[0] == "L":
+                lost[k] = lost.get(k, 0) + 1
+                b.put("H." + k, want[k])
     b.put("RunTo", b.get("MT"))
-    b.notes.update({"rounds": n, "lost": lost or "none"})
+    b.notes.update({"rounds": n, "lost": lost or "none", "later than 0.3 s": late or "none"})
+    print("".join(f"   {x}\n" for x in late), end="")
     b.check("rounds", n, 100, 1e9)
     b.check("lost", lost, {})
     b.done()
+
+
+# W2: a client's write at a chosen line inside of the call in which the operator applies, undoes or types. The blocks are the copies in src/75_act.st
+PINS = {1: "Pid.Kp", 2: "Pid.Ti", 3: "Pid.Td", 4: "PBand", 5: "BTi"}
+FIELD = {1: "Kp", 2: "Ti", 3: "Td", 4: "Kp", 5: "Ti"}
+START = {1: 2.0, 2: 100.0, 3: 1.0, 4: 40.0, 5: 100.0}
+CLIENT = {1: 7.0, 2: 700.0, 3: 7.0, 4: 70.0, 5: 700.0}
+TYPED = {1: 3.0, 2: 200.0, 3: 2.0, 4: 100.0 / 3.0, 5: 200.0}      # the band is typed as a gain of 3
+RESULT = dict(rKu=2.63, rTu=19.8, rAmp=4.86, rHz=0.5, rDz=0.0, rLag=3.0, rSpan=100.0, xDir=False, xValid=True, xFresh=True)
+OLD = dict(rOldKp=4.0, rOldTi=250.0, rOldTd=3.0, rOldSpan=100.0, xOldDir=False, xOld=True)
+
+
+def act(p, do, block, typ=0, at=0, pin=0, same=False):
+    """one act; gives what stands in the pins of that block when the tuner returns, and what the operator meant"""
+    mine, h, k = (4, 5) if block == 2 else (1, 2, 3), f"Act.H[{block}].", f"Act.Keep[{block}]."
+
+    def go():
+        p.write("Act.Go", True)
+        p.wait("Act.Go", False, 5)
+    p.write("Act.nAt", 0)
+    for q, v in START.items():
+        p.write("Act." + PINS[q], v)
+    p.write(k + "xFresh", False)
+    p.write(k + "xOld", False)
+    p.write(h + "Rule", 4 - block)
+    go()
+    go()
+    for n, v in {"Apply": RESULT, "Undo": OLD}.get(do, {}).items():
+        p.write(k + n, v)
+    if same:                                                  # the proposed gain is in force already
+        go()
+        p.write("Act." + PINS[mine[0]], p.get(h + ("PKp" if block == 1 else "PPBand")))
+        go()
+    if do:
+        p.write(h + "Op" + do, True)
+    if typ:
+        p.write(h + FIELD[typ], 3.0 if typ == 4 else TYPED[typ])
+    held, hits = {q: p.get("Act." + PINS[q]) for q in mine}, p.get("Act.nHit")
+    if pin:
+        p.write("Act.nPin", pin)
+        p.write("Act.rVal", CLIENT[pin])
+        p.write("Act.nAt", at)
+    go()
+    p.write("Act.nAt", 0)
+    see, wrote = {q: p.get(f"Act.See[{q}]") for q in mine}, p.get(f"Act.Wr[{block}]")
+    if p.get("Act.nHit") - hits != bool(pin) or wrote != bool(do):
+        raise Fail(f"{do or 'no act'}, pin {pin}: the hook or the tuner did not write: this row judges nothing")
+    want = {q: p.get(f"Act.W[{q}]") for q in mine} if wrote else {**held, **({typ: TYPED[typ]} if typ else {})}
+    if wrote and not same and any(abs(want[q] - held[q]) <= 1e-3 * abs(held[q]) for q in mine):
+        raise Fail(f"{do}: nothing to see")
+    return see, want
+
+
+def test_9_W2(p):
+    def blk(q):
+        return 1 + (q > 3)
+    rows, five = [], range(1, 6)                              # letter, what, pins that must hold the client's number, the act
+    rows += [("A", f"{d}, client writes {PINS[q]} before the tuner does", (), dict(do=d, block=blk(q), at=2, pin=q)) for d in ("Apply", "Undo") for q in five]
+    rows += [("A", f"{PINS[q]} typed, client writes it before the tuner does", (), dict(do="", block=blk(q), typ=q, at=1, pin=q)) for q in five]
+    rows += [("B", f"Apply of the {PINS[q]} in force, client writes it", (), dict(do="Apply", block=blk(q), at=2, pin=q, same=True)) for q in (1, 4)]
+    rows += [("C", f"{d}, no client, {('LibTune', 'FB_TuneBand')[b - 1]}", (), dict(do=d, block=b)) for d in ("Apply", "Undo") for b in (1, 2)]
+    rows += [("C", f"{PINS[q]} typed, no client", (), dict(do="", block=blk(q), typ=q)) for q in five]
+    rows += [("D", f"Apply, client writes {PINS[q]} after the tuner", (q,), dict(do="Apply", block=blk(q), at=3, pin=q)) for q in five]
+    rows += [("E", f"{PINS[t]} typed, client writes {PINS[q]}", (q,), dict(do="", block=blk(q), typ=t, at=1, pin=q)) for t, q in ((1, 2), (2, 1), (4, 5), (5, 4))]
+    rows += [("F", f"no act, client writes {PINS[q]}", (q,), dict(do="", block=blk(q), at=2, pin=q)) for q in five]
+    checks = []
+    for g, name, client, how in rows:
+        see, want = act(p, **how)
+        want.update({q: CLIENT[q] for q in client})
+        ok = all(abs(see[q] - want[q]) <= 1e-5 * max(abs(want[q]), 1.0) for q in want)
+        checks.append({"check": f"{g}: {name}", "got": {PINS[q]: rnd(v) for q, v in see.items()}, "expected": {PINS[q]: rnd(v) for q, v in want.items()}, "ok": ok})
+    bad = [c["check"] for c in checks if not c["ok"]]
+    print("@W2 " + json.dumps({"test": "W2", "what": "a client's write placed inside of the call in which the operator applies, undoes or types: the operator's number stands in every pin that the act writes", "bench": BENCH, "pass": not bad, "checks": checks}))
+    if bad:
+        raise Fail(f"{len(bad)} of {len(rows)} rows wrong: " + "; ".join(bad))

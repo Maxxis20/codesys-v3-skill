@@ -1,7 +1,7 @@
-2026-12-31 17:06, DevLib, 2.1.0 (Examples), sources 7ab8e9d9b4, soft PLC Control Win V3 x64
+2027-01-01 04:20, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, sources 7ab8e9d9b4, soft PLC Control Win V3 x64
 ok    colour 10 590 12181F
 ok    click 1474 662
-ok    until G.Link[1].Cut=TRUE 3  after 0.1 s
+ok    until G.Link[1].Cut=TRUE 3  after 0.0 s
 ok    click 1474 662
 ok    until G.Link[1].Cut=FALSE 3  after 0.0 s
 ok    click 1264 627
@@ -36,7 +36,7 @@ ok    shot img/dark-setvalues.png
 ok    click 1543 77
 ok    wait 1
 ok    click 1470 198
-ok    until Kept.Hk[2].Mains=TRUE 3  after 0.0 s
+ok    until Kept.Hk[2].Mains=TRUE 3  after 0.1 s
 ok    click 1470 198
 ok    until Kept.Hk[2].Mains=FALSE 3  after 0.0 s
 ok    shot img/dark-model.png

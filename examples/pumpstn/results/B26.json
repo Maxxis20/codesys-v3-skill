@@ -1,6 +1,7 @@
 {
- "date": "2026-12-31 17:00",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 04:15",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "7ab8e9d9b4",
  "stimulus": "a client writes the flags of the steps of a cleaning before EVERY call, for 15 min: turning backwards, flushing, and flushing with a pump that runs dry",
  "checks": [
@@ -52,7 +53,7 @@
   {
    "check": "held in FlushIt: an hour later the well is under control",
    "ok": true,
-   "level": 1.088
+   "level": 1.084
   },
   {
    "check": "held in FlushIt, dry: the flags were written before each call of these 15 min",
@@ -82,7 +83,7 @@
   {
    "check": "held in FlushIt, dry: an hour later the well is under control",
    "ok": true,
-   "level": 0.717
+   "level": 0.705
   }
  ],
  "log": [
@@ -107,9 +108,9 @@
   "  1685.5 s  2.047 m  gone  high level",
   "  2402.5 s  0.597 m  stop Pump01",
   "  2630.0 s  1.204 m  start Pump01",
-  "  3593.0 s  0.599 m  stop Pump01",
-  "  3819.5 s  1.203 m  start Pump01",
-  "  4485.0 s  0.600 m  stop Pump01"
+  "  3592.5 s  0.599 m  stop Pump01",
+  "  3819.5 s  1.204 m  start Pump01",
+  "  4489.0 s  0.599 m  stop Pump01"
  ],
  "verdict": "pass"
 }

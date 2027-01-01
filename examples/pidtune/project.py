@@ -1,5 +1,6 @@
 # project.py - once after cds.sh new pidtune: the libraries and the cycle of the task (cds.sh job project.py)
 library('DevLib')
+library_info('DevLib')                                  # LibInfo.sDevLib in the PLC: which library is loaded
 library('SysTimeRtc')
 t = one('MainTask')
 t.interval, t.interval_unit = '100', 'ms'

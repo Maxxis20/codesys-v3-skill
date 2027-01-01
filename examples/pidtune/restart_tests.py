@@ -51,6 +51,7 @@ def test_before(p):
     time.sleep(1)
     d["C"] = {k: p.get(f"G.H[3].{k}") for k in ("Ku", "Tu", "PKp", "PTi", "sRes", "Fresh")}
     d["sApp"] = p.get("G.H[1].sApp")
+    d["cycle"] = p.get("G.nCycle")
     d["out0"], d["sp"] = p.get("G.Loop[2].Tune.Core.Settle.Out0"), p.get("G.Pid[2].OpSp")
     if p.get("G.H[2].nStep") != 3 or not d["C"]["Fresh"]:
         raise Fail("no running test, or no waiting result")
@@ -63,6 +64,8 @@ def test_after(p):
     def check(what, got, want):
         same = got == want or isinstance(want, list) and all(abs(a - b) < 1e-4 * max(1, abs(b)) for a, b in zip(got, want))
         c.append({"check": what, "expected": want, "got": got, "ok": bool(same)})
+    n = p.get("G.nCycle")
+    c.append({"check": "the controller was restarted: its cycle counter, which is not kept, began again", "expected": f"< {d['cycle']}", "got": n, "ok": n < d["cycle"]})
     time.sleep(1)
     check("written past the pop-up after an Apply: Kp, Ti of TIC A", pid(p, 1), [1.23, d["applied"][1]])
     check("the same: band, Ti of TC1", pid(p, 4), [51.0, 21.0])

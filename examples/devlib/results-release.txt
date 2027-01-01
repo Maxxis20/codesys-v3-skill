@@ -1,0 +1,118 @@
+In which good call does Bad of LibAnalog go after a fault, and does a wrong reading come through there. Soft PLC Control Win V3 x64, the same 48 rows on 2.2.0 and on 2.1.0.
+Each row is a block of its own whose first call is the start of the PLC. The reading is 50 %, the wrong one 80 %, LimHH 75 with DlyHHLL 0, StartT 0, TS given. "Wrong value" means Pv at 80 % with Bad FALSE. The bench is not in this repository.
+What 2.2.0 must do was written down before the first run of each version. 46 of the rows are older than the change; the two with calls of 0.3 s were added before 2.2.0 ran.
+On 2.1.0 30 of the 48 rows must fail and do. Its first run, of 46 rows, had three rows with HH on where none had been written down: the wrong value sets it before a second fault and it stands while Bad is TRUE. That was corrected afterwards, for 2.1.0 only.
+
+## 2.2.0
+
+2027-01-01 02:06, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, soft PLC Control Win V3 x64
+
+| case | calls: b out of range, g 50 %, w 80 %; capitals are counted | BadDly, s | calls every, s | FiltT, s | a client writes at the bar | Bad goes in good call | Pv in good call 1 to 4, % | wrong value with Bad FALSE in good call | HH in good call | 2.2.0 must do |
+|---|---|---|---|---|---|---|---|---|---|---|
+| restart into a fault | 10 b GGGGGG | 0 | 0.1 | 0 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b WGGGGG | 0 | 0.1 | 0 | - | 3 | 80.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GWGGGG | 0 | 0.1 | 0 | - | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GGWGGG | 0 | 0.1 | 0 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GGGWGG | 0 | 0.1 | 0 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GWGGGG | 0 | 0.1 | 2 | - | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GWGGGG | 0 | 1 | 0 | - | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GWGGGG | 0 | 1 | 2 | - | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GGGGGGGG | 0.5 | 0.1 | 0 | - | 6 | 50.0, 50.0, 50.0, 50.0 | none | none | 6, nothing wrong out |
+| restart into a fault | 10 b GGGGGWGG | 0.5 | 0.1 | 0 | - | 6 | 50.0, 50.0, 50.0, 50.0 | none | none | 6, nothing wrong out |
+| restart into a fault | 10 b GWGGGG | 0.5 | 1 | 0 | - | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GGWGGG | 0.5 | 1 | 0 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GGGGGG | 0.5 | 0.3 | 0 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GGWGGG | 0.5 | 0.3 | 0 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| fault in the run | 20 g  10 b WGGGGG | 0 | 0.1 | 0 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none | 1, nothing wrong out |
+| fault in the run | 20 g  10 b GWGGGG | 0 | 0.1 | 0 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none | 1, nothing wrong out |
+| fault in the run | 20 g  10 b WGGGGG | 0 | 1 | 0 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none | 1, nothing wrong out |
+| fault in the run | 20 g  10 b GGGGGWGG | 0.5 | 0.1 | 0 | - | 6 | 50.0, 50.0, 50.0, 50.0 | none | none | 6, nothing wrong out |
+| fault in the run | 20 g  10 b GWGGGG | 0.5 | 1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 2, nothing wrong out |
+| second fault | 10 b gw 10 b GGGGGG | 0 | 0.1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 2, nothing wrong out |
+| second fault | 10 b gw 10 b GGGGGG | 0 | 1 | 2 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 2, nothing wrong out |
+| second fault | 10 b w 10 b GGGGGG | 0 | 0.1 | 0 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| second fault | 10 b g 10 b GWGGGG | 0 | 0.1 | 0 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| second fault | 10 b gwg 10 b GGGGGG | 0 | 0.1 | 0 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none | 1, nothing wrong out |
+| second fault, two of three readings wrong: the limit | 10 b gwg 10 b WGGGGG | 0 | 0.1 | 0 | - | 1 | 80.0, 50.0, 50.0, 50.0 | [1] | [1] | 1, the limit: 80 % out in 1 |
+| one write of a client | 10 b |GWGGGG | 0 | 0.1 | 0 | xMid TRUE | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| one write of a client | 10 b |GWGGGG | 0 | 0.1 | 0 | xMid2 TRUE | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| one write of a client | 10 b |GWGGGG | 0 | 0.1 | 0 | nGood 3 | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| one write of a client | 10 b |GWGGGG | 0 | 0.1 | 0 | nGood2 3 | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| one write of a client | 10 b G|WGGGG | 0 | 0.1 | 0 | nGood 3 | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| one write of a client | 10 b G|WGGGG | 0 | 0.1 | 0 | xGoodOld TRUE (not there in this version: xGoodOld) | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| one write of a client | 10 b G|WGGGG | 0.5 | 1 | 0 | xGoodOld TRUE (not there in this version: xGoodOld) | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| one write of a client | 10 b |GWGGGG | 0.5 | 1 | 0 | xMid TRUE | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| two writes, the limit | 10 b |GWGGGG | 0 | 0.1 | 0 | xMid TRUE, xMid2 TRUE | 1 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 1, the limit: 80 % out in 2 |
+| two writes, the limit | 10 b |GWGGGG | 0 | 0.1 | 0 | nGood 3, nGood2 3 | 1 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 1, the limit: 80 % out in 2 |
+| cost | 10 b G|GGGGG | 0 | 0.1 | 0 | nGood 0 | 4 | 50.0, 50.0, 50.0, 50.0 | none | none | 4, nothing wrong out |
+| cost | 10 b G|GGGGG | 0 | 0.1 | 0 | nGood2 0 | 4 | 50.0, 50.0, 50.0, 50.0 | none | none | 4, nothing wrong out |
+| cost | 10 b |GGGGGG | 0 | 0.1 | 0 | nGood 0 | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| cost | 10 b |GGGGGG | 0 | 0.1 | 0 | nGood -32768 | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| cost | 20 g  10 b |GGGGGG | 0 | 0.1 | 0 | xMid FALSE | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 2, nothing wrong out |
+| cost | 20 g  10 b |WGGGGG | 0 | 0.1 | 0 | xMid2 FALSE | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 2, nothing wrong out |
+| cost | 20 g  10 b |GWGGGG | 0.5 | 1 | 0 | xMid FALSE | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 2, nothing wrong out |
+| cost | 20 g  10 b |WGGGGG | 0 | 0.1 | 0 | nGood 0 | 1 | 50.0, 50.0, 50.0, 50.0 | none | none | 1, nothing wrong out |
+| no start hangs | 10 b GbGbGbGbGG | 0 | 0.1 | 0 | - | 4 | 50.0, 50.0, 50.0, 50.0 | none | none | 4, nothing wrong out |
+| no start hangs | 10 b GGbGGbGGb | 0 | 0.1 | 0 | - | 4 | 50.0, 50.0, 50.0, 50.0 | none | none | 4, nothing wrong out |
+| no start hangs | 10 b GWbGGbGGb | 0 | 0.1 | 0 | - | 4 | 50.0, 80.0, 50.0, 50.0 | none | none | 4, nothing wrong out |
+| no start hangs | 10 b GGbGG | 0 | 1 | 0 | - | 4 | 50.0, 50.0, 50.0, 50.0 | none | none | 4, nothing wrong out |
+| no start hangs | 10 b GGGbGG | 0 | 0.1 | 0 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+
+   48 of 48 as expected of 2.2.0; 0 of 48 FAIL against what 2.2.0 must do
+
+## 2.1.0
+
+2027-01-01 02:03, DevLib, 2.1.0 (Examples), library sources 604b0be4d7e3233d, soft PLC Control Win V3 x64
+
+| case | calls: b out of range, g 50 %, w 80 %; capitals are counted | BadDly, s | calls every, s | FiltT, s | a client writes at the bar | Bad goes in good call | Pv in good call 1 to 4, % | wrong value with Bad FALSE in good call | HH in good call | 2.2.0 must do |
+|---|---|---|---|---|---|---|---|---|---|---|
+| restart into a fault | 10 b GGGGGG | 0 | 0.1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out FAILS |
+| restart into a fault | 10 b WGGGGG | 0 | 0.1 | 0 | - | 2 | 80.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out FAILS |
+| restart into a fault | 10 b GWGGGG | 0 | 0.1 | 0 | - | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 3, nothing wrong out FAILS |
+| restart into a fault | 10 b GGWGGG | 0 | 0.1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out FAILS |
+| restart into a fault | 10 b GGGWGG | 0 | 0.1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out FAILS |
+| restart into a fault | 10 b GWGGGG | 0 | 0.1 | 2 | - | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 3, nothing wrong out FAILS |
+| restart into a fault | 10 b GWGGGG | 0 | 1 | 0 | - | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 3, nothing wrong out FAILS |
+| restart into a fault | 10 b GWGGGG | 0 | 1 | 2 | - | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 3, nothing wrong out FAILS |
+| restart into a fault | 10 b GGGGGGGG | 0.5 | 0.1 | 0 | - | 6 | 50.0, 50.0, 50.0, 50.0 | none | none | 6, nothing wrong out |
+| restart into a fault | 10 b GGGGGWGG | 0.5 | 0.1 | 0 | - | 6 | 50.0, 50.0, 50.0, 50.0 | none | none | 6, nothing wrong out |
+| restart into a fault | 10 b GWGGGG | 0.5 | 1 | 0 | - | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GGWGGG | 0.5 | 1 | 0 | - | 3 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| restart into a fault | 10 b GGGGGG | 0.5 | 0.3 | 0 | - | 4 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out FAILS |
+| restart into a fault | 10 b GGWGGG | 0.5 | 0.3 | 0 | - | 4 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out FAILS |
+| fault in the run | 20 g  10 b WGGGGG | 0 | 0.1 | 0 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none | 1, nothing wrong out |
+| fault in the run | 20 g  10 b GWGGGG | 0 | 0.1 | 0 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none | 1, nothing wrong out |
+| fault in the run | 20 g  10 b WGGGGG | 0 | 1 | 0 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none | 1, nothing wrong out |
+| fault in the run | 20 g  10 b GGGGGWGG | 0.5 | 0.1 | 0 | - | 6 | 50.0, 50.0, 50.0, 50.0 | none | none | 6, nothing wrong out |
+| fault in the run | 20 g  10 b GWGGGG | 0.5 | 1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 2, nothing wrong out |
+| second fault | 10 b gw 10 b GGGGGG | 0 | 0.1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | [1] | 2, nothing wrong out FAILS |
+| second fault | 10 b gw 10 b GGGGGG | 0 | 1 | 2 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | [1] | 2, nothing wrong out FAILS |
+| second fault | 10 b w 10 b GGGGGG | 0 | 0.1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out FAILS |
+| second fault | 10 b g 10 b GWGGGG | 0 | 0.1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out FAILS |
+| second fault | 10 b gwg 10 b GGGGGG | 0 | 0.1 | 0 | - | 1 | 50.0, 50.0, 50.0, 50.0 | none | none | 1, nothing wrong out |
+| second fault, two of three readings wrong: the limit | 10 b gwg 10 b WGGGGG | 0 | 0.1 | 0 | - | 1 | 80.0, 50.0, 50.0, 50.0 | [1] | [1] | 1, the limit: 80 % out in 1 |
+| one write of a client | 10 b |GWGGGG | 0 | 0.1 | 0 | xMid TRUE | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 3, nothing wrong out FAILS |
+| one write of a client | 10 b |GWGGGG | 0 | 0.1 | 0 | xMid2 TRUE | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 3, nothing wrong out FAILS |
+| one write of a client | 10 b |GWGGGG | 0 | 0.1 | 0 | nGood 3 | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 3, nothing wrong out FAILS |
+| one write of a client | 10 b |GWGGGG | 0 | 0.1 | 0 | nGood2 3 (not there in this version: nGood2) | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 3, nothing wrong out FAILS |
+| one write of a client | 10 b G|WGGGG | 0 | 0.1 | 0 | nGood 3 | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 3, nothing wrong out FAILS |
+| one write of a client | 10 b G|WGGGG | 0 | 0.1 | 0 | xGoodOld TRUE | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 3, nothing wrong out FAILS |
+| one write of a client | 10 b G|WGGGG | 0.5 | 1 | 0 | xGoodOld TRUE | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 3, nothing wrong out FAILS |
+| one write of a client | 10 b |GWGGGG | 0.5 | 1 | 0 | xMid TRUE | 3 | 50.0, 80.0, 50.0, 50.0 | none | none | 3, nothing wrong out |
+| two writes, the limit | 10 b |GWGGGG | 0 | 0.1 | 0 | xMid TRUE, xMid2 TRUE | 1 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 1, the limit: 80 % out in 2 |
+| two writes, the limit | 10 b |GWGGGG | 0 | 0.1 | 0 | nGood 3, nGood2 3 (not there in this version: nGood2) | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2] | 1, the limit: 80 % out in 2 FAILS |
+| cost | 10 b G|GGGGG | 0 | 0.1 | 0 | nGood 0 | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 4, nothing wrong out FAILS |
+| cost | 10 b G|GGGGG | 0 | 0.1 | 0 | nGood2 0 (not there in this version: nGood2) | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 4, nothing wrong out FAILS |
+| cost | 10 b |GGGGGG | 0 | 0.1 | 0 | nGood 0 | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out FAILS |
+| cost | 10 b |GGGGGG | 0 | 0.1 | 0 | nGood -32768 | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out FAILS |
+| cost | 20 g  10 b |GGGGGG | 0 | 0.1 | 0 | xMid FALSE | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 2, nothing wrong out |
+| cost | 20 g  10 b |WGGGGG | 0 | 0.1 | 0 | xMid2 FALSE | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 2, nothing wrong out |
+| cost | 20 g  10 b |GWGGGG | 0.5 | 1 | 0 | xMid FALSE | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 2, nothing wrong out |
+| cost | 20 g  10 b |WGGGGG | 0 | 0.1 | 0 | nGood 0 | 1 | 50.0, 50.0, 50.0, 50.0 | none | none | 1, nothing wrong out |
+| no start hangs | 10 b GbGbGbGbGG | 0 | 0.1 | 0 | - | 4 | 50.0, 50.0, 50.0, 50.0 | none | none | 4, nothing wrong out |
+| no start hangs | 10 b GGbGGbGGb | 0 | 0.1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 4, nothing wrong out FAILS |
+| no start hangs | 10 b GWbGGbGGb | 0 | 0.1 | 0 | - | 2 | 50.0, 80.0, 50.0, 50.0 | [2] | [2, 3] | 4, nothing wrong out FAILS |
+| no start hangs | 10 b GGbGG | 0 | 1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 4, nothing wrong out FAILS |
+| no start hangs | 10 b GGGbGG | 0 | 0.1 | 0 | - | 2 | 50.0, 50.0, 50.0, 50.0 | none | none | 3, nothing wrong out FAILS |
+
+   48 of 48 as expected of 2.1.0; 30 of 48 FAIL against what 2.2.0 must do (30 expected to fail)

@@ -1,6 +1,7 @@
 {
- "date": "2026-12-31 17:53",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 03:37",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "a34baff7f7",
  "test": "C1",
  "what": "chart of a dose: the coarse feed cleared, then the tare set beside it; at rest the coarse feed set",

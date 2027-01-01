@@ -1,33 +1,62 @@
-2026-12-31 19:05 and 18:39, soft PLC Control Win V3 x64, DevLib 2.1.0 and 2.0.1: how many seconds a block with TS 0 counts, by the real clock: in the second call after a start, behind missing calls, and when a client writes the time of its last call (fbTs.tOld) ahead of the clock, once, just before a call.
+Soft PLC Control Win V3 x64, DevLib 2.2.0, 2.1.0 and 2.0.1, the time of each run stands above its rows: how many seconds a block with TS 0 counts, by the real clock: in the second call after a start, behind missing calls, and when a client writes the time of its last call (fbTs.tOld) ahead of the clock, once, just before a call.
 Each row has a LibMotor (Auto, no feedback, FbTime 1 s; the supervision begins in the call behind the start command, so its fault comes 1 s and one call after the command) and a LibPid (Auto, Kp 1, Ti 40, error 40 %: 1 % of output a second). The bench is not in this repository.
 The first run of the bench had 19 of 21 rows beside what was expected: the expectations had left out that one call, and the I part ended at Kp times the error with Ti 10. The seconds counted were as expected in all 21. No block was changed.
 
-## 2.1.0
+## 2.2.0
 
-2026-12-31 19:05, DevLib, 2.1.0 (Examples), soft PLC Control Win V3 x64
+2027-01-01 02:09, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, soft PLC Control Win V3 x64
 
 | case | calls every, s | TS pin | the start command in call | written ahead, ms | call looked at | s since the call before, by the clock | s that LibCycle counted | taken for a pause | step of the controller's output in it, % (1 % a second) | feedback fault after, s (FbTime 1 s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| start | 0.06 | not given | 1 | - | 2 | 0.060 | 0.060 | no | 0.00 | 1.080 |
-| start | 0.1 | not given | 1 | - | 2 | 0.100 | 0.100 | no | 0.00 | 1.100 |
-| start | 0.3 | not given | 1 | - | 2 | 0.300 | 0.300 | no | 0.00 | 1.500 |
-| start | 0.9 | not given | 1 | - | 2 | 0.900 | 0.900 | no | 0.00 | 2.700 |
-| start | 1.5 | not given | 1 | - | 2 | 1.500 | 1.000 | no | 0.00 | 3.000 |
-| start | 1.5 | not given | 1 | - | 3 | 1.500 | 1.500 | no | 0.00 | 3.000 |
-| calls missing | 0.1 | not given | 5 | - | 8 | 0.400 | 0.400 | yes | 0.40 | 1.100 |
-| calls missing | 0.1 | not given | 5 | - | 8 | 0.800 | 0.800 | yes | 0.80 | 1.100 |
-| calls missing | 0.1 | not given | 5 | - | 8 | 2.000 | 1.000 | yes | 1.00 | 2.200 |
-| calls missing | 0.1 | not given | 5 | - | 8 | 5.000 | 1.000 | yes | 1.00 | 5.200 |
-| calls missing | 0.1 | 0.1 | 5 | - | 8 | 0.400 | 0.100 | yes | 0.10 | 1.400 |
-| calls missing | 1.5 | not given | 5 | - | 5 | 6.000 | 1.500 | yes | 1.50 | 3.003 |
-| control, no write | 0.1 | not given | 5 | - | 7 | 0.100 | 0.100 | no | 0.10 | 1.100 |
+| start | 0.06 | not given | 1 | - | 2 | 0.060 | 0.060 | no | 0.00 | 1.081 |
+| start | 0.1 | not given | 1 | - | 2 | 0.100 | 0.100 | no | 0.00 | 1.101 |
+| start | 0.3 | not given | 1 | - | 2 | 0.300 | 0.300 | no | 0.00 | 1.501 |
+| start | 0.9 | not given | 1 | - | 2 | 0.900 | 0.900 | no | 0.00 | 2.701 |
+| start | 1.5 | not given | 1 | - | 2 | 1.501 | 1.000 | no | 0.00 | 3.001 |
+| start | 1.5 | not given | 1 | - | 3 | 1.500 | 1.500 | no | 0.00 | 3.001 |
+| calls missing | 0.1 | not given | 5 | - | 8 | 0.400 | 0.400 | yes | 0.40 | 1.101 |
+| calls missing | 0.1 | not given | 5 | - | 8 | 0.801 | 0.801 | yes | 0.80 | 1.101 |
+| calls missing | 0.1 | not given | 5 | - | 8 | 2.001 | 1.000 | yes | 1.00 | 2.201 |
+| calls missing | 0.1 | not given | 5 | - | 8 | 5.002 | 1.000 | yes | 1.00 | 5.202 |
+| calls missing | 0.1 | 0.1 | 5 | - | 8 | 0.400 | 0.100 | yes | 0.10 | 1.401 |
+| calls missing | 1.5 | not given | 5 | - | 5 | 6.002 | 1.501 | yes | 1.50 | 3.004 |
+| control, no write | 0.1 | not given | 5 | - | 7 | 0.100 | 0.100 | no | 0.10 | 1.101 |
 | tOld written ahead | 0.1 | not given | 5 | 1 | 7 | 0.100 | 1.000 | yes | 1.00 | 0.200 |
 | tOld written ahead | 0.1 | not given | 5 | 1000 | 7 | 0.100 | 1.000 | yes | 1.00 | 0.200 |
 | tOld written ahead | 0.1 | not given | 5 | 864000000 | 7 | 0.100 | 1.000 | yes | 1.00 | 0.200 |
 | tOld written ahead | 0.1 | not given | 5 | 1000 | 8 | 0.100 | 0.100 | no | 0.10 | 0.200 |
-| tOld written ahead | 0.1 | not given | 5 | 1000 | 6 | 0.100 | 1.000 | yes | 1.00 | 1.100 |
-| tOld written ahead | 0.1 | not given | 1 | 1000 | 2 | 0.100 | 1.000 | no | 0.00 | 1.100 |
-| tOld written ahead | 0.1 | 0.1 | 5 | 1000 | 7 | 0.100 | 0.100 | yes | 0.10 | 1.100 |
+| tOld written ahead | 0.1 | not given | 5 | 1000 | 6 | 0.100 | 1.000 | yes | 1.00 | 1.101 |
+| tOld written ahead | 0.1 | not given | 1 | 1000 | 2 | 0.100 | 1.000 | no | 0.00 | 1.101 |
+| tOld written ahead | 0.1 | 0.1 | 5 | 1000 | 7 | 0.100 | 0.100 | yes | 0.10 | 1.101 |
+| tOld written ahead | 1.5 | not given | 5 | 1000 | 7 | 1.502 | 1.500 | yes | 1.50 | 3.002 |
+| tOld written ahead, both copies of the step 49 days | 0.1 | not given | 5 | 1000 | 7 | 0.100 | 4294966.500 | no | 30.00 | 0.200 |
+
+## 2.1.0
+
+2027-01-01 01:54, DevLib, 2.1.0 (Examples), library sources 604b0be4d7e3233d, soft PLC Control Win V3 x64
+
+| case | calls every, s | TS pin | the start command in call | written ahead, ms | call looked at | s since the call before, by the clock | s that LibCycle counted | taken for a pause | step of the controller's output in it, % (1 % a second) | feedback fault after, s (FbTime 1 s) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| start | 0.06 | not given | 1 | - | 2 | 0.060 | 0.060 | no | 0.00 | 1.081 |
+| start | 0.1 | not given | 1 | - | 2 | 0.100 | 0.100 | no | 0.00 | 1.101 |
+| start | 0.3 | not given | 1 | - | 2 | 0.300 | 0.300 | no | 0.00 | 1.501 |
+| start | 0.9 | not given | 1 | - | 2 | 0.901 | 0.901 | no | 0.00 | 2.701 |
+| start | 1.5 | not given | 1 | - | 2 | 1.501 | 1.000 | no | 0.00 | 3.001 |
+| start | 1.5 | not given | 1 | - | 3 | 1.500 | 1.500 | no | 0.00 | 3.001 |
+| calls missing | 0.1 | not given | 5 | - | 8 | 0.401 | 0.401 | yes | 0.40 | 1.101 |
+| calls missing | 0.1 | not given | 5 | - | 8 | 0.801 | 0.801 | yes | 0.80 | 1.101 |
+| calls missing | 0.1 | not given | 5 | - | 8 | 2.001 | 1.000 | yes | 1.00 | 2.201 |
+| calls missing | 0.1 | not given | 5 | - | 8 | 5.002 | 1.000 | yes | 1.00 | 5.202 |
+| calls missing | 0.1 | 0.1 | 5 | - | 8 | 0.401 | 0.100 | yes | 0.10 | 1.401 |
+| calls missing | 1.5 | not given | 5 | - | 5 | 6.000 | 1.501 | yes | 1.50 | 3.000 |
+| control, no write | 0.1 | not given | 5 | - | 7 | 0.100 | 0.100 | no | 0.10 | 1.101 |
+| tOld written ahead | 0.1 | not given | 5 | 1 | 7 | 0.100 | 1.000 | yes | 1.00 | 0.200 |
+| tOld written ahead | 0.1 | not given | 5 | 1000 | 7 | 0.100 | 1.000 | yes | 1.00 | 0.200 |
+| tOld written ahead | 0.1 | not given | 5 | 864000000 | 7 | 0.100 | 1.000 | yes | 1.00 | 0.200 |
+| tOld written ahead | 0.1 | not given | 5 | 1000 | 8 | 0.100 | 0.100 | no | 0.10 | 0.200 |
+| tOld written ahead | 0.1 | not given | 5 | 1000 | 6 | 0.100 | 1.000 | yes | 1.00 | 1.101 |
+| tOld written ahead | 0.1 | not given | 1 | 1000 | 2 | 0.100 | 1.000 | no | 0.00 | 1.101 |
+| tOld written ahead | 0.1 | 0.1 | 5 | 1000 | 7 | 0.100 | 0.100 | yes | 0.10 | 1.101 |
 | tOld written ahead | 1.5 | not given | 5 | 1000 | 7 | 1.500 | 1.500 | yes | 1.50 | 3.000 |
 | tOld written ahead, both copies of the step 49 days | 0.1 | not given | 5 | 1000 | 7 | 0.100 | 4294966.500 | no | 30.00 | 0.200 |
 

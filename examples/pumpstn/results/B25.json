@@ -1,6 +1,7 @@
 {
- "date": "2026-12-31 17:00",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 04:15",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "7ab8e9d9b4",
  "stimulus": "a client writes 0 into the step timer of the cleaning again and again, while it turns backwards, and while it flushes",
  "checks": [
@@ -42,7 +43,7 @@
   {
    "check": "held in FlushIt: an hour later the well is under control",
    "ok": true,
-   "level": 1.021
+   "level": 1.02
   }
  ],
  "log": [

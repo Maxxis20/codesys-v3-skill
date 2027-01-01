@@ -1,6 +1,7 @@
 {
- "date": "2026-12-31 18:03",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 03:55",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "a34baff7f7",
  "test": "S2",
  "what": "TEMP: the sensor is wrong when a new set value comes, 800 kg from 75 to 35 degC at 0.5 K/min, beside a twin",

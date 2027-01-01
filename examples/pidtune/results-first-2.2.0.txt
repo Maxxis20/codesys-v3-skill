@@ -1,0 +1,93 @@
+DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004: loaded
+2027-01-01 02:56, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, sources c9a1941022, soft PLC Control Win V3 x64
+--- 1
+test_1_T1                                0.4 s  PASS
+test_1_T2                                0.4 s  PASS
+test_1_T3                                0.5 s  PASS
+test_1_T11                               0.4 s  PASS
+test_1_W1                                2.1 s  PASS
+test_1_Y7                                1.7 s  PASS
+test_1_Y5                                0.6 s  PASS
+test_1_D1                                3.0 s  PASS
+test_1_DN                                5.2 s  PASS
+9 of 9 passed
+--- 2
+test_2_T4                                1.1 s  PASS
+test_2_T5                                1.0 s  PASS
+test_2_X9                                1.1 s  PASS
+test_2_G1                                0.6 s  PASS
+test_2_G2                                0.4 s  PASS
+test_2_Y1                                2.5 s  PASS
+test_2_M2                               19.9 s  PASS
+test_2_D10                               3.5 s  PASS
+8 of 8 passed
+--- 3
+test_3_T6                                1.3 s  PASS
+test_3_T12a                              1.1 s  PASS
+test_3_T12b                              0.5 s  PASS
+test_3_G3                                0.8 s  PASS
+test_3_G4                                0.6 s  PASS
+test_3_G5                                1.5 s  PASS
+test_3_M1b                              25.0 s  PASS
+test_3_M10                               2.0 s  PASS
+test_3_M11                               1.1 s  PASS
+9 of 9 passed
+--- 4
+test_4_T7                                1.1 s  PASS
+test_4_T8                                0.6 s  PASS
+test_4_T9                                1.1 s  PASS
+test_4_T10                               0.5 s  PASS
+test_4_G6                                3.1 s  PASS
+test_4_G9                                0.4 s  PASS
+test_4_Y4                                0.8 s  PASS
+test_4_Y6                               24.4 s  PASS
+test_4_M2b                               2.1 s  PASS
+test_4_M4                                2.7 s  PASS
+test_4_M5                                7.6 s  PASS
+test_4_M8                               13.8 s  PASS
+test_4_M9                               11.7 s  PASS
+13 of 13 passed
+--- 5
+test_5_A4c                              13.0 s  PASS
+test_5_A4cb                              7.3 s  PASS
+test_5_X2                                0.6 s  PASS
+test_5_X3                                0.7 s  PASS
+test_5_X4                                2.1 s  PASS
+test_5_X6                                0.8 s  PASS
+test_5_M1                               15.3 s  PASS
+test_5_D6                                3.1 s  PASS
+8 of 8 passed
+--- 6
+test_6_G10                               1.4 s  PASS
+test_6_G11                               1.0 s  PASS
+test_6_G12                               7.6 s  PASS
+test_6_X7                                0.4 s  PASS
+test_6_X1                                1.6 s  PASS
+test_6_X5                                1.1 s  PASS
+test_6_X10                               0.4 s  PASS
+test_6_M3                                1.9 s  PASS
+test_6_M7                               12.8 s  PASS
+test_6_D4                                3.4 s  PASS
+test_6_M12                              40.2 s  FAIL  lost: {'OpMode': 1, 'Kp': 1}, expected {}
+10 of 11 passed
+--- 7
+test_7_Y2                                4.8 s  PASS
+test_7_Y3                               10.0 s  PASS
+test_7_T13a                              1.0 s  PASS
+test_7_T13                               4.5 s  PASS
+4 of 4 passed
+--- 8
+test_8_G7                                0.7 s  PASS
+test_8_G11b                              1.3 s  PASS
+test_8_A4cd                             21.1 s  PASS
+test_8_T14                               1.3 s  PASS
+test_8_X13                               3.8 s  PASS
+test_8_X14                               5.4 s  PASS
+test_8_X15                               6.5 s  PASS
+test_8_X16                              17.1 s  PASS
+test_8_M6                               13.4 s  PASS
+9 of 9 passed
+--- 9
+test_9_W2                               16.5 s  PASS
+1 of 1 passed
+71 tests passed, 0 failed before a lost connection, 9 lanes, exit code 1

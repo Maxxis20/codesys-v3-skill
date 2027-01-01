@@ -1,0 +1,538 @@
+{
+ "date": "2027-01-01 04:32",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
+ "sources": "c9a1941022",
+ "test": "W2",
+ "what": "a client's write placed inside of the call in which the operator applies, undoes or types: the operator's number stands in every pin that the act writes",
+ "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",
+ "pass": true,
+ "checks": [
+  {
+   "check": "A: Apply, client writes Pid.Kp before the tuner does",
+   "got": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "expected": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Apply, client writes Pid.Ti before the tuner does",
+   "got": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "expected": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Apply, client writes Pid.Td before the tuner does",
+   "got": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "expected": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Apply, client writes PBand before the tuner does",
+   "got": {
+    "PBand": 84.495,
+    "BTi": 16.5
+   },
+   "expected": {
+    "PBand": 84.495,
+    "BTi": 16.5
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Apply, client writes BTi before the tuner does",
+   "got": {
+    "PBand": 84.495,
+    "BTi": 16.5
+   },
+   "expected": {
+    "PBand": 84.495,
+    "BTi": 16.5
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Undo, client writes Pid.Kp before the tuner does",
+   "got": {
+    "Pid.Kp": 4.0,
+    "Pid.Ti": 250.0,
+    "Pid.Td": 3.0
+   },
+   "expected": {
+    "Pid.Kp": 4.0,
+    "Pid.Ti": 250.0,
+    "Pid.Td": 3.0
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Undo, client writes Pid.Ti before the tuner does",
+   "got": {
+    "Pid.Kp": 4.0,
+    "Pid.Ti": 250.0,
+    "Pid.Td": 3.0
+   },
+   "expected": {
+    "Pid.Kp": 4.0,
+    "Pid.Ti": 250.0,
+    "Pid.Td": 3.0
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Undo, client writes Pid.Td before the tuner does",
+   "got": {
+    "Pid.Kp": 4.0,
+    "Pid.Ti": 250.0,
+    "Pid.Td": 3.0
+   },
+   "expected": {
+    "Pid.Kp": 4.0,
+    "Pid.Ti": 250.0,
+    "Pid.Td": 3.0
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Undo, client writes PBand before the tuner does",
+   "got": {
+    "PBand": 25.0,
+    "BTi": 250.0
+   },
+   "expected": {
+    "PBand": 25.0,
+    "BTi": 250.0
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Undo, client writes BTi before the tuner does",
+   "got": {
+    "PBand": 25.0,
+    "BTi": 250.0
+   },
+   "expected": {
+    "PBand": 25.0,
+    "BTi": 250.0
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Pid.Kp typed, client writes it before the tuner does",
+   "got": {
+    "Pid.Kp": 3.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 1.0
+   },
+   "expected": {
+    "Pid.Kp": 3.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 1.0
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Pid.Ti typed, client writes it before the tuner does",
+   "got": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 200.0,
+    "Pid.Td": 1.0
+   },
+   "expected": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 200.0,
+    "Pid.Td": 1.0
+   },
+   "ok": true
+  },
+  {
+   "check": "A: Pid.Td typed, client writes it before the tuner does",
+   "got": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 2.0
+   },
+   "expected": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 2.0
+   },
+   "ok": true
+  },
+  {
+   "check": "A: PBand typed, client writes it before the tuner does",
+   "got": {
+    "PBand": 33.333,
+    "BTi": 100.0
+   },
+   "expected": {
+    "PBand": 33.333,
+    "BTi": 100.0
+   },
+   "ok": true
+  },
+  {
+   "check": "A: BTi typed, client writes it before the tuner does",
+   "got": {
+    "PBand": 40.0,
+    "BTi": 200.0
+   },
+   "expected": {
+    "PBand": 40.0,
+    "BTi": 200.0
+   },
+   "ok": true
+  },
+  {
+   "check": "B: Apply of the Pid.Kp in force, client writes it",
+   "got": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "expected": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "ok": true
+  },
+  {
+   "check": "B: Apply of the PBand in force, client writes it",
+   "got": {
+    "PBand": 84.495,
+    "BTi": 16.5
+   },
+   "expected": {
+    "PBand": 84.495,
+    "BTi": 16.5
+   },
+   "ok": true
+  },
+  {
+   "check": "C: Apply, no client, LibTune",
+   "got": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "expected": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "ok": true
+  },
+  {
+   "check": "C: Apply, no client, FB_TuneBand",
+   "got": {
+    "PBand": 84.495,
+    "BTi": 16.5
+   },
+   "expected": {
+    "PBand": 84.495,
+    "BTi": 16.5
+   },
+   "ok": true
+  },
+  {
+   "check": "C: Undo, no client, LibTune",
+   "got": {
+    "Pid.Kp": 4.0,
+    "Pid.Ti": 250.0,
+    "Pid.Td": 3.0
+   },
+   "expected": {
+    "Pid.Kp": 4.0,
+    "Pid.Ti": 250.0,
+    "Pid.Td": 3.0
+   },
+   "ok": true
+  },
+  {
+   "check": "C: Undo, no client, FB_TuneBand",
+   "got": {
+    "PBand": 25.0,
+    "BTi": 250.0
+   },
+   "expected": {
+    "PBand": 25.0,
+    "BTi": 250.0
+   },
+   "ok": true
+  },
+  {
+   "check": "C: Pid.Kp typed, no client",
+   "got": {
+    "Pid.Kp": 3.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 1.0
+   },
+   "expected": {
+    "Pid.Kp": 3.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 1.0
+   },
+   "ok": true
+  },
+  {
+   "check": "C: Pid.Ti typed, no client",
+   "got": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 200.0,
+    "Pid.Td": 1.0
+   },
+   "expected": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 200.0,
+    "Pid.Td": 1.0
+   },
+   "ok": true
+  },
+  {
+   "check": "C: Pid.Td typed, no client",
+   "got": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 2.0
+   },
+   "expected": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 2.0
+   },
+   "ok": true
+  },
+  {
+   "check": "C: PBand typed, no client",
+   "got": {
+    "PBand": 33.333,
+    "BTi": 100.0
+   },
+   "expected": {
+    "PBand": 33.333,
+    "BTi": 100.0
+   },
+   "ok": true
+  },
+  {
+   "check": "C: BTi typed, no client",
+   "got": {
+    "PBand": 40.0,
+    "BTi": 200.0
+   },
+   "expected": {
+    "PBand": 40.0,
+    "BTi": 200.0
+   },
+   "ok": true
+  },
+  {
+   "check": "D: Apply, client writes Pid.Kp after the tuner",
+   "got": {
+    "Pid.Kp": 7.0,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "expected": {
+    "Pid.Kp": 7.0,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 3.1429
+   },
+   "ok": true
+  },
+  {
+   "check": "D: Apply, client writes Pid.Ti after the tuner",
+   "got": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 700.0,
+    "Pid.Td": 3.1429
+   },
+   "expected": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 700.0,
+    "Pid.Td": 3.1429
+   },
+   "ok": true
+  },
+  {
+   "check": "D: Apply, client writes Pid.Td after the tuner",
+   "got": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 7.0
+   },
+   "expected": {
+    "Pid.Kp": 1.1955,
+    "Pid.Ti": 43.56,
+    "Pid.Td": 7.0
+   },
+   "ok": true
+  },
+  {
+   "check": "D: Apply, client writes PBand after the tuner",
+   "got": {
+    "PBand": 70.0,
+    "BTi": 16.5
+   },
+   "expected": {
+    "PBand": 70.0,
+    "BTi": 16.5
+   },
+   "ok": true
+  },
+  {
+   "check": "D: Apply, client writes BTi after the tuner",
+   "got": {
+    "PBand": 84.495,
+    "BTi": 700.0
+   },
+   "expected": {
+    "PBand": 84.495,
+    "BTi": 700.0
+   },
+   "ok": true
+  },
+  {
+   "check": "E: Pid.Kp typed, client writes Pid.Ti",
+   "got": {
+    "Pid.Kp": 3.0,
+    "Pid.Ti": 700.0,
+    "Pid.Td": 1.0
+   },
+   "expected": {
+    "Pid.Kp": 3.0,
+    "Pid.Ti": 700.0,
+    "Pid.Td": 1.0
+   },
+   "ok": true
+  },
+  {
+   "check": "E: Pid.Ti typed, client writes Pid.Kp",
+   "got": {
+    "Pid.Kp": 7.0,
+    "Pid.Ti": 200.0,
+    "Pid.Td": 1.0
+   },
+   "expected": {
+    "Pid.Kp": 7.0,
+    "Pid.Ti": 200.0,
+    "Pid.Td": 1.0
+   },
+   "ok": true
+  },
+  {
+   "check": "E: PBand typed, client writes BTi",
+   "got": {
+    "PBand": 33.333,
+    "BTi": 700.0
+   },
+   "expected": {
+    "PBand": 33.333,
+    "BTi": 700.0
+   },
+   "ok": true
+  },
+  {
+   "check": "E: BTi typed, client writes PBand",
+   "got": {
+    "PBand": 70.0,
+    "BTi": 200.0
+   },
+   "expected": {
+    "PBand": 70.0,
+    "BTi": 200.0
+   },
+   "ok": true
+  },
+  {
+   "check": "F: no act, client writes Pid.Kp",
+   "got": {
+    "Pid.Kp": 7.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 1.0
+   },
+   "expected": {
+    "Pid.Kp": 7.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 1.0
+   },
+   "ok": true
+  },
+  {
+   "check": "F: no act, client writes Pid.Ti",
+   "got": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 700.0,
+    "Pid.Td": 1.0
+   },
+   "expected": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 700.0,
+    "Pid.Td": 1.0
+   },
+   "ok": true
+  },
+  {
+   "check": "F: no act, client writes Pid.Td",
+   "got": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 7.0
+   },
+   "expected": {
+    "Pid.Kp": 2.0,
+    "Pid.Ti": 100.0,
+    "Pid.Td": 7.0
+   },
+   "ok": true
+  },
+  {
+   "check": "F: no act, client writes PBand",
+   "got": {
+    "PBand": 70.0,
+    "BTi": 100.0
+   },
+   "expected": {
+    "PBand": 70.0,
+    "BTi": 100.0
+   },
+   "ok": true
+  },
+  {
+   "check": "F: no act, client writes BTi",
+   "got": {
+    "PBand": 40.0,
+    "BTi": 700.0
+   },
+   "expected": {
+    "PBand": 40.0,
+    "BTi": 700.0
+   },
+   "ok": true
+  }
+ ]
+}

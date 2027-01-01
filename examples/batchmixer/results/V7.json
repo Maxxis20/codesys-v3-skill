@@ -1,6 +1,7 @@
 {
- "date": "2026-12-31 18:05",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 03:57",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "a34baff7f7",
  "test": "V7",
  "what": "the vessel fills: a message at 950 and at 1000 kg, once each; the alarm stays until it is acknowledged and the weight is below again",

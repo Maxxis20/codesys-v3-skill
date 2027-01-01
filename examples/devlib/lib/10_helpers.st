@@ -1,6 +1,6 @@
 // Seconds since the last call. OVR from 0.001 on: the caller says how many seconds passed (a test that runs faster than real time). A smaller one
-// is not taken: it would stop every supervision. 0 in the first call. Measured, it is the true time, also in a task slower than 1 s; a call that comes after more than three steps
-// counts 1 s, and in a slower task one step. The first step that is measured counts 1 s at most, nothing is known about it yet. LibSecs ends it at 30 s.
+// is not taken: it would stop every supervision. 0 in the first call. Measured, it is the true time, also in a task slower than 1 s; a call that comes after more than three and a half
+// steps counts 1 s at most, in a slower task one step at most, never more than the true time. The first step that is measured counts 1 s at most, nothing is known about it yet. LibSecs ends it at 30 s.
 FUNCTION_BLOCK INTERNAL LibCycle
 VAR_INPUT
     OVR : REAL;

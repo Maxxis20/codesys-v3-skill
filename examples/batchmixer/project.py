@@ -1,6 +1,7 @@
 # project.py - once after cds.sh new batchmixer: the libraries and the cycle of the task; one pass of the plant and the program is 0.1 s of
 # their time, the task calls as many passes as are due (cds.sh job project.py)
 library('DevLib')
+library_info('DevLib')                                  # LibInfo.sDevLib in the PLC: which library is loaded
 library('SysTimeRtc')
 library('SysFile')
 t = one('MainTask')

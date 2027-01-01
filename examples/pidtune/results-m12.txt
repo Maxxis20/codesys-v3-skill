@@ -1,0 +1,30 @@
+Does M12 still find a lost press after the test was changed? 2027-01-01, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, soft PLC Control Win V3 x64. Run on copies of this folder with another src/40_bind.st; that bench is not in this repository.
+Each round writes the mode button, Kp and Ti into the fields of the page and looks until each is in force in the controller, 3 s at most. Over 0.3 s: listed as late. Over 1.0 s, or not there after 3 s: LOST. These limits and what each run must give were written down before the first of them.
+
+## 04:24, binding with planted faults: must FAIL, and does
+
+Planted: of every 40 presses of the mode button no. 5 is cleared and not taken, no. 15 is taken after 0.6 s, no. 25 after 2 s; of every 40 typed Kp no. 35 is dropped. Ti has none.
+122 rounds, lost: OpMode 7 (4 dropped, 3 taken after 2 s), Kp 3, Ti none. All that the test listed:
+
+  round 5, OpMode, LOST: not in force after 3 s; longest wait for one answer 0.01 s
+  round 15, OpMode, late: in force after 0.69 s; longest wait for one answer 0.01 s
+  round 25, OpMode, LOST: in force after 2.09 s, over the limit of 1 s; longest wait for one answer 0.01 s
+  round 35, Kp, LOST: not in force after 3 s; longest wait for one answer 0.01 s
+  round 44, OpMode, LOST: not in force after 3 s; longest wait for one answer 0.01 s
+  round 54, OpMode, late: in force after 0.68 s; longest wait for one answer 0.01 s
+  round 64, OpMode, LOST: in force after 2.09 s, over the limit of 1 s; longest wait for one answer 0.01 s
+  round 76, Kp, LOST: not in force after 3 s; longest wait for one answer 0.02 s
+  round 83, OpMode, LOST: not in force after 3 s; longest wait for one answer 0.02 s
+  round 93, OpMode, late: in force after 0.69 s; longest wait for one answer 0.01 s
+  round 103, OpMode, LOST: in force after 2.09 s, over the limit of 1 s; longest wait for one answer 0.01 s
+  round 117, Kp, LOST: not in force after 3 s; longest wait for one answer 0.01 s
+  round 122, OpMode, LOST: not in force after 3 s; longest wait for one answer 0.01 s
+
+## 04:26, the binding from before the repair of Apply and Undo: must pass, and does
+
+401 rounds, none lost, none late. It loses a value only when a client writes the PIN inside that same call, and M12 writes the fields of the page: W2 is the test for it (results-w2-before.txt).
+
+## The binding of this folder, 2.2.0: none lost, none later than 0.3 s
+
+in the suite (results/M12.json, 04:32): 400 rounds
+alone, three times, 04:36 to 04:37: 400, 398, 401 rounds

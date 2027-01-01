@@ -1,0 +1,59 @@
+The run hours of LibMotor over a pause in the calls, and LibPid in a task that hangs again and again. By the real clock, TS not given unless said. All numbers were written down before the first run; the first runs of both versions had 14 of 14 rows as expected. The bench is not in this repository.
+
+## 2.2.0
+
+2027-01-01 02:10, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, soft PLC Control Win V3 x64
+
+LibMotor, running, feedback there: what the call behind a pause adds to the run hours. Clock: TIME() of the PLC
+
+| calls every, s | TS pin | s between the two calls, by the clock | s added to RunHrs | to RunHrsSvc | to the age of the last start (StartWin) | missing, s | ten calls later: by the clock, s | added to RunHrs, s |
+|---|---|---|---|---|---|---|---|---|
+| 0.1 | not given | 0.100 | 0.100 | 0.100 | 0.100 | -0.000 | 1.001 | 1.001 |
+| 0.1 | not given | 5.004 | 1.000 | 1.000 | 1.000 | 4.004 | 1.000 | 1.000 |
+| 0.1 | not given | 30.017 | 1.000 | 1.000 | 1.000 | 29.017 | 1.000 | 1.000 |
+| 2 | not given | 30.020 | 2.000 | 2.000 | 2.000 | 28.020 | 20.006 | 20.006 |
+| 0.1 | 0.1 | 5.004 | 0.100 | 0.100 | 0.100 | 4.904 | 1.000 | 1.000 |
+
+LibPid beside the plain law with the true time and right readings, each on a process of its own, both in the PLC. In brackets: expected before the run (expected-loops.txt), then the port again with the times between the calls that the PLC measured
+
+| process | Kp, Ti, Td | calls | two readings 30 % wrong from call | output off the plain law, most, % | process off the plain law, most, % | process off the set value, most, %: block | plain law |
+|---|---|---|---|---|---|---|---|
+| 60 s | 4, 120, 10 | every 4th after 1 s (0.1 to 1.005 s) | - | 6.68 (6.68, 6.68) | 0.23 (0.23, 0.23) | 3.15 (3.15, 3.15) | 3.21 (3.21, 3.21) |
+| 60 s | 4, 120, 30 | every 4th after 1 s (0.1 to 1.005 s) | - | 10.07 (10.07, 10.07) | 0.57 (0.57, 0.57) | 2.75 (2.75, 2.75) | 2.90 (2.90, 2.90) |
+| tank | 4, 120, 10 | every 4th after 1 s (0.1 to 1.005 s) | - | 6.74 (6.74, 6.74) | 0.26 (0.26, 0.26) | 3.70 (3.70, 3.70) | 3.77 (3.77, 3.77) |
+| tank | 4, 120, 30 | every 4th after 1 s (0.1 to 1.005 s) | - | 10.17 (10.17, 10.17) | 0.64 (0.64, 0.64) | 3.17 (3.17, 3.17) | 3.35 (3.35, 3.35) |
+| 60 s | 4, 120, 0 | every 4th after 1 s (0.1 to 1.005 s) | - | 0.00 (0.00, 0.00) | 0.00 (0.00, 0.00) | 3.43 (3.43, 3.43) | 3.43 (3.43, 3.43) |
+| 60 s | 4, 120, 30 | none late (0.1 to 0.102 s) | - | 0.00 (0.00, 0.00) | 0.00 (0.00, 0.00) | 2.53 (2.53, 2.53) | 2.53 (2.53, 2.53) |
+| tank | 4, 120, 10 | none late (0.1 to 0.102 s) | - | 0.00 (0.00, 0.00) | 0.00 (0.00, 0.00) | 3.64 (3.64, 3.64) | 3.64 (3.64, 3.64) |
+| lags 20 and 3 s | 2, 20, 6 | every 4th after 1 s (0.1 to 1.005 s) | 80, +30 | 68.18 (68.18, 68.18) | 16.89 (16.90, 16.89) | 20.81 (20.82, 20.81) | 4.80 (4.80, 4.80) |
+| lags 60 and 6 s | 4, 60, 10 | every 4th after 1 s (0.1 to 1.005 s) | 80, +30 | 67.41 (67.41, 67.41) | 12.62 (12.62, 12.62) | 15.65 (15.65, 15.65) | 3.05 (3.05, 3.05) |
+   14 of 14 as expected
+
+## 2.1.0
+
+2027-01-01 01:49, DevLib, 2.1.0 (Examples), library sources 604b0be4d7e3233d, soft PLC Control Win V3 x64
+
+LibMotor, running, feedback there: what the call behind a pause adds to the run hours. Clock: TIME() of the PLC
+
+| calls every, s | TS pin | s between the two calls, by the clock | s added to RunHrs | to RunHrsSvc | to the age of the last start (StartWin) | missing, s | ten calls later: by the clock, s | added to RunHrs, s |
+|---|---|---|---|---|---|---|---|---|
+| 0.1 | not given | 0.100 | 0.100 | 0.100 | 0.100 | -0.000 | 1.001 | 1.001 |
+| 0.1 | not given | 5.001 | 1.000 | 1.000 | 1.000 | 4.001 | 1.000 | 1.000 |
+| 0.1 | not given | 30.016 | 1.000 | 1.000 | 1.000 | 29.016 | 1.000 | 1.000 |
+| 2 | not given | 30.020 | 2.000 | 2.000 | 2.000 | 28.020 | 20.010 | 20.010 |
+| 0.1 | 0.1 | 5.001 | 0.100 | 0.100 | 0.100 | 4.901 | 1.000 | 1.000 |
+
+LibPid beside the plain law with the true time and right readings, each on a process of its own, both in the PLC. In brackets: expected before the run (expected-loops.txt), then the port again with the times between the calls that the PLC measured
+
+| process | Kp, Ti, Td | calls | two readings 30 % wrong from call | output off the plain law, most, % | process off the plain law, most, % | process off the set value, most, %: block | plain law |
+|---|---|---|---|---|---|---|---|
+| 60 s | 4, 120, 10 | every 4th after 1 s (0.1 to 1.006 s) | - | 6.68 (6.68, 6.68) | 0.23 (0.23, 0.23) | 3.15 (3.15, 3.15) | 3.21 (3.21, 3.21) |
+| 60 s | 4, 120, 30 | every 4th after 1 s (0.1 to 1.006 s) | - | 10.07 (10.07, 10.07) | 0.57 (0.57, 0.57) | 2.75 (2.75, 2.75) | 2.90 (2.90, 2.90) |
+| tank | 4, 120, 10 | every 4th after 1 s (0.1 to 1.006 s) | - | 6.74 (6.74, 6.74) | 0.26 (0.26, 0.26) | 3.70 (3.70, 3.70) | 3.77 (3.77, 3.77) |
+| tank | 4, 120, 30 | every 4th after 1 s (0.1 to 1.006 s) | - | 10.17 (10.17, 10.17) | 0.64 (0.64, 0.64) | 3.17 (3.17, 3.17) | 3.35 (3.35, 3.35) |
+| 60 s | 4, 120, 0 | every 4th after 1 s (0.1 to 1.006 s) | - | 0.00 (0.00, 0.00) | 0.00 (0.00, 0.00) | 3.43 (3.43, 3.43) | 3.43 (3.43, 3.43) |
+| 60 s | 4, 120, 30 | none late (0.1 to 0.102 s) | - | 0.00 (0.00, 0.00) | 0.00 (0.00, 0.00) | 2.53 (2.53, 2.53) | 2.53 (2.53, 2.53) |
+| tank | 4, 120, 10 | none late (0.1 to 0.102 s) | - | 0.00 (0.00, 0.00) | 0.00 (0.00, 0.00) | 3.64 (3.64, 3.64) | 3.64 (3.64, 3.64) |
+| lags 20 and 3 s | 2, 20, 6 | every 4th after 1 s (0.1 to 1.006 s) | 80, +30 | 68.19 (68.18, 68.19) | 16.89 (16.90, 16.89) | 20.81 (20.82, 20.81) | 4.80 (4.80, 4.80) |
+| lags 60 and 6 s | 4, 60, 10 | every 4th after 1 s (0.1 to 1.006 s) | 80, +30 | 67.41 (67.41, 67.41) | 12.62 (12.62, 12.62) | 15.65 (15.65, 15.65) | 3.05 (3.05, 3.05) |
+   14 of 14 as expected

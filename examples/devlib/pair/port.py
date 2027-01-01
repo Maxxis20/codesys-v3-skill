@@ -1,4 +1,4 @@
-"""port.py : an offline copy of the lines of LibCycle, of the value path of LibAnalog and of LibPid (P, I, D), for 1.0.13, 2.0.0 and 2.1.0, and the plain law of a PID with the true time.
+"""port.py : an offline copy of the lines of LibCycle, of the value path of LibAnalog and of LibPid (P, I, D), for 1.0.13, 2.0.0, 2.1.0 and 2.2.0, and the plain law of a PID with the true time.
 The form 2.0.0 stands for 2.0.1 too as long as nothing is written into the memory of the block and the measured value stays within 100 spans of PvLo: only there do those two differ.
 pair_tests.py plays its calls again in the PLC and compares each output; level.py makes the comparisons with it that need thousands of loops.
 Not in it: the rounding of REAL, cascade, Sim, the ramp of the set value, the votes over spoiled memory, alarms."""
@@ -6,7 +6,8 @@ import math
 
 NONE = 1e30
 OLD = "1.0.13"
-NEW = "2.1.0"
+NEW = "2.2.0"
+V21 = "2.1.0"    # only the release of Bad differs from 2.2.0, and only until three readings were good since the start: release.py
 V20 = "2.0.0"    # and 2.0.1: Bad goes one call later, a pause begins at more than three steps
 FORMS = (OLD, NEW)
 
@@ -37,7 +38,8 @@ class Cycle:
 
 class Analog:
     """x in EU, ok: the signal is in range; returns Pv"""
-    def __init__(self, filt, start_t, form, pin=None):
+    def __init__(self, filt, start_t, form, pin=None, bad_dly=0.5):
+        self.bad_dly, self.good = bad_dly, 0
         self.filt, self.start_t, self.c = filt if form == OLD else min(filt, 60.0), start_t, Cycle(form, pin)
         self.f = self.mean = 0.0
         self.f1 = self.f2 = self.r1 = self.r2 = NONE
@@ -51,8 +53,10 @@ class Analog:
         self.out = not ok
         self.t_bad = -1.0 if ok else 0.0 if self.t_bad < 0 else self.t_bad + cyc
         self.t_good = -1.0 if not ok else 0.0 if self.t_good < 0 else self.t_good + cyc
-        is_bad, is_good = self.t_bad >= 0.4995, self.t_good >= 0.4995       # BadDly 0.5 s
-        self.bad = (self.bad and not (is_good and (self.good_old or (self.c.form not in (OLD, V20) and self.had_mid)))) or is_bad or (self.out and not self.ran)     # from 2.1.0 on: in the call in which BadDly is over, once the middle of three has three values
+        is_bad, is_good = self.t_bad >= max(self.bad_dly - 0.0005, 0.0), self.t_good >= max(self.bad_dly - 0.0005, 0.0)
+        free = self.good_old if self.c.form in (OLD, V20) else self.had_mid or (self.good_old if self.c.form == V21 else self.good >= 2)      # from 2.1.0 on: in the call in which BadDly is over, once the middle of three has three values; 2.2.0: or two good readings came since the fault
+        self.bad = (self.bad and not (is_good and free)) or is_bad or (self.out and not self.ran)
+        self.good = 0 if self.out and self.bad else self.good + ok
         self.good_old, self.ran = is_good, True
         gap = self.c.gap and not self.gap_old
         self.gap_old = self.c.gap

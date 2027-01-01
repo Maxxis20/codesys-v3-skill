@@ -1,4 +1,4 @@
-"""pair_tests.py : 1.0.13 beside the library in use (2.1.0) in one task of the PLC (pair.sh runs it).
+"""pair_tests.py : 1.0.13 beside the library in use (2.2.0) in one task of the PLC (pair.sh runs it).
 test_rows: what else counts time (motor, valve, alarms, deviation, ramp, Sim, ParLim), in tasks of 0.1 to 45 s, with calls missing. Expected numbers written down before the first run, by reading.
 test_play: every call of the offline port (port.py) again in the PLC, output against output, for 1.0.13 (POld), the library in use (PNew) and the plain law (PPl). A loop runs in the port, the PLC gets its measured values and its steps.
 python3 pair_tests.py : how many rows, without a PLC"""

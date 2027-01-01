@@ -1,6 +1,7 @@
 {
- "date": "2026-12-31 17:02",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 04:17",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "7ab8e9d9b4",
  "stimulus": "Station 2 put to 2.20 m with its pumps off; then the link of Station 2 cut",
  "checks": [
@@ -12,7 +13,7 @@
   {
    "check": "starts at 1.80 m",
    "ok": true,
-   "level": 1.802
+   "level": 1.803
   },
   {
    "check": "one pump at its lowest speed",
@@ -23,7 +24,7 @@
   {
    "check": "past its own 2.10 m it pumps as always",
    "ok": true,
-   "level": 2.116,
+   "level": 2.117,
    "running": 3
   },
   {
@@ -45,14 +46,14 @@
   "      34 s  Station 2  2.200 m  alarm high level",
   "      39 s  Station 1  0.952 m  alarm hold",
   "     482 s  Station 3  1.201 m  start Pump03",
-  "     633 s  Station 3  0.595 m  stop Pump03",
-  "     676 s  Station 1  1.802 m  start Pump01",
-  "     731 s  Station 2  2.300 m  alarm high float",
-  "     923 s  Station 1  2.104 m  start Pump02",
-  "     923 s  Station 1  2.104 m  gone  hold",
+  "     634 s  Station 3  0.593 m  stop Pump03",
+  "     677 s  Station 1  1.803 m  start Pump01",
+  "     732 s  Station 2  2.300 m  alarm high float",
+  "     922 s  Station 1  2.104 m  start Pump02",
+  "     922 s  Station 1  2.104 m  gone  hold",
   "     930 s  Station 2  2.725 m  alarm overflow",
-  "     933 s  Station 1  2.116 m  start Pump03",
-  "     953 s  Station 1  2.117 m  alarm high level",
+  "     932 s  Station 1  2.117 m  start Pump03",
+  "     952 s  Station 1  2.117 m  alarm high level",
   "     978 s  Station 1  2.040 m  gone  high level",
   "    1220 s  Station 1  0.592 m  stop Pump01",
   "    1226 s  Station 1  0.564 m  stop Pump02",

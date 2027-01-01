@@ -68,6 +68,7 @@ END_FOR
 FOR i := 1 TO 2 DO
     Rigs.D[i](Tr1 := Rigs.TrD1[i], Tr2 := Rigs.TrD2[i]);
 END_FOR
+ActTest();
 G.msCycle := TIME_TO_DINT(TIME() - tNow);
 
 ACTION Pass:

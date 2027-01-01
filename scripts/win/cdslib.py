@@ -7,7 +7,7 @@ clr.AddReference('System.Security')
 from System import Guid
 from System.IO import File
 from System.Text import Encoding
-from System.Security.Cryptography import ProtectedData, DataProtectionScope
+from System.Security.Cryptography import ProtectedData, DataProtectionScope, SHA256
 WORK = os.environ['CDS_WORK']
 PROJECTS = os.path.join(WORK, 'projects')
 DEVICE = 'CODESYS Control Win V3 x64'
@@ -64,9 +64,49 @@ def library(name):
         print('library in use: ' + now)
         if now != a[-1].displayname:                        # a line of its own: scripts/stamp.py takes the one above
             print('NEWEST INSTALLED: ' + a[-1].displayname + ': this project keeps the older one, a new project takes the newest')
-        return
-    lm.add_placeholder(name, a[-1])
-    print('library in use: ' + a[-1].displayname)
+    else:
+        now = a[-1].displayname
+        lm.add_placeholder(name, a[-1])
+        print('library in use: ' + now)
+    if '(System)' not in now:
+        print('library sources: ' + library_sources(now))
+
+
+MADE = os.path.join(PROJECTS, 'libraries.json')          # sha256 of each library file that make_library() installed -> the checksum of the sources it was made from
+
+
+def library_sources(shown):
+    """The checksum of the sources of an installed library, as the project names it. The installed FILE is looked up, not its version: a library that was made again under the same version is another one."""
+    m = re.match(r'(.+), ([\d.]+) \((.*)\)$', shown)
+    for r in librarymanager.repositories if m else ():
+        d = os.path.join(str(r.root_folder), m.group(3), m.group(1), m.group(2))
+        for f in os.listdir(d) if os.path.isdir(d) else ():
+            if '.compiled-library' in f:
+                h = sha256(os.path.join(d, f))
+                return made().get(h) or 'not known, file ' + h[:16]
+    return 'not known, no file found'
+
+
+def sha256(path):
+    return ''.join('%02x' % b for b in SHA256.Create().ComputeHash(File.ReadAllBytes(path)))
+
+
+def made():
+    if not os.path.exists(MADE):
+        return {}
+    with io.open(MADE, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def library_info(name):
+    """A list LibInfo in the application, served by OPC UA: which library this program was built with. A test reads it from the PLC, so it sees what is LOADED."""
+    lm = app().get_library_manager()
+    r = [r for r in lm.references if str(r.name).lstrip('#').split(',')[0] == name]
+    if not r:
+        raise SystemExit('library_info: the project has no library ' + name)
+    now = str(getattr(r[0], 'effective_resolution', '') or r[0].name)
+    g = app().find('LibInfo', False)
+    text((g and g[0]) or app().create_gvl('LibInfo'), "{attribute 'qualified_only'}\n{attribute 'linkalways'}\n{attribute 'symbol' := 'read'}\nVAR_GLOBAL\n    s%s : STRING(120) := '%s, library sources %s';\nEND_VAR" % (name, re.sub(r'(\d+\.\d+\.\d+)\.0 ', r'\1 ', now), library_sources(now)))
 
 
 def new(name, device=DEVICE):
@@ -179,6 +219,12 @@ def make_library(folder, name, version, company='Examples', visu=None):
     r = [x for x in librarymanager.repositories]
     r = ([x for x in r if x.name == 'User'] or r)[0]
     librarymanager.install_library(c, r, True)
+    t = os.path.join(folder, 'sources.txt')              # the checksum of the sources, when the caller sends it
+    if os.path.exists(t):
+        with io.open(t, encoding='utf-8') as f:
+            n = dict(made(), **{sha256(c): f.read().strip()})
+        with io.open(MADE, 'w', encoding='utf-8') as f:
+            f.write(json.dumps(n, indent=1, sort_keys=True).decode('utf-8'))
     print('library %s %s installed: %s' % (name, version, [l.displayname for l in librarymanager.get_all_libraries(False) if l.displayname.startswith(name + ',')]))
 
 

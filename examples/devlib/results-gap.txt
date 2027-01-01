@@ -1,15 +1,15 @@
-2026-12-31 18:52, DevLib, 2.1.0 (Examples), soft PLC Control Win V3 x64: NaN into the inputs, wrong numbers and states into the outputs of B. Attempt 10 on this version; the nine before lost a connection (results-gap-lost.txt)
-   P: 6344 writes, the calls fill 11.4 of 10 ms; calls gone wrong: none; by pin {}
+2027-01-01 02:33, DevLib, 2.2.0 (Examples), library sources c921d1a26ccdc004, soft PLC Control Win V3 x64: NaN into the inputs, wrong numbers and states into the outputs of B. Attempt 1 on this version, no connection was lost.
+   P: 5304 writes, the calls fill 11.0 of 10 ms; calls gone wrong: none; by pin {}
    the output stood at 40, no error; now 40.0
-test_1_controller                       46.2 s  PASS
-   A: 6272 writes, the calls fill 10.4 of 10 ms; calls gone wrong: none; by pin {}
-test_2_measurement                      46.7 s  PASS
-   B: 8008 writes, the calls fill 10.9 of 10 ms; calls gone wrong: none; by pin {}
-test_3_high_high                        46.8 s  PASS
-   M: 7440 writes, the calls fill 9.9 of 10 ms; calls gone wrong: none; by pin {}
-test_4_motor                            46.7 s  PASS
-   V: 7688 writes, the calls fill 11.0 of 10 ms; calls gone wrong: none; by pin {}
-test_5_valve                            46.0 s  PASS
-   K, W: 1472 presses of a button, lost: 0 ; the calls fill 7.1 of 10 ms
-test_6_buttons                          48.4 s  PASS
+test_1_controller                       46.7 s  PASS
+   A: 5376 writes, the calls fill 11.7 of 10 ms; calls gone wrong: none; by pin {}
+test_2_measurement                      47.0 s  PASS
+   B: 6864 writes, the calls fill 10.5 of 10 ms; calls gone wrong: none; by pin {}
+test_3_high_high                        47.2 s  PASS
+   M: 6432 writes, the calls fill 11.3 of 10 ms; calls gone wrong: none; by pin {}
+test_4_motor                            46.9 s  PASS
+   V: 6152 writes, the calls fill 11.2 of 10 ms; calls gone wrong: none; by pin {}
+test_5_valve                            45.9 s  PASS
+   K, W: 3440 presses of a button, lost: 0 ; the calls fill 7.3 of 10 ms
+test_6_buttons                          46.7 s  PASS
 6 of 6 passed

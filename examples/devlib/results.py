@@ -11,10 +11,10 @@ import stamp  # noqa: E402
 
 here = Path(__file__).parent
 out = here / "results"
-build = {**stamp.of(here), "lib_sources_sha256": hashlib.sha256(b"".join(f.read_bytes() for f in sorted((here / "lib").glob("*.st")))).hexdigest()[:16]}
-made = re.search(r"'DevLib', '([\d.]+)'", (here / "faceplates.py").read_text()).group(1)
-if f" {made} " not in build["library"]:                             # else the checksum of lib/ would be that of another library
-    raise SystemExit(f"results.py: the project uses {build['library']}, lib/ is {made}: ./build.sh lib, new, load first")
+build = stamp.of(here)                                            # with the checksum of the sources that the library in use was made from
+now = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((here / "lib").glob("*.st")))).hexdigest()[:16]
+if now != build["lib_sources_sha256"]:
+    raise SystemExit(f"results.py: the project uses {build['library']} made from {build['lib_sources_sha256']}, lib/ is {now}: ./build.sh lib, new, load first")
 known = {}
 for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
     m = re.match(r"@(\w+) (\{.*)", line)

@@ -1,12 +1,19 @@
 {
- "date": "2026-12-31 18:10",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 04:02",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "a34baff7f7",
  "test": "P23",
  "what": "power loss while a STOP waits for a dosing valve that hangs open at a third, the scale is broken; both faults are still there afterwards",
  "pass": true,
  "plant_s": 134,
  "checks": [
+  {
+   "check": "the PLC was restarted: its cycle counter, which is not kept, began again",
+   "expected": "< 604",
+   "got": 300,
+   "ok": true
+  },
   {
    "check": "outputs after the restart",
    "expected": "[]",

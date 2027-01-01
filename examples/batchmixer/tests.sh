@@ -4,6 +4,7 @@
 # A lane that lost its connection runs again, up to four times; what it had shown before the loss is printed. Exit code 3: lost each time, not judged.
 cd "$(dirname "$0")"; h=$1; f=$2; shift 2; t=$(mktemp -d); trap 'rm -rf "${t:?}"' EXIT
 [ "$(cat src/* | shasum)" = "$(cat .loaded 2>/dev/null)" ] || { echo "the sources are not what was loaded last: ./build.sh load first" >&2; exit 2; }
+../../scripts/loaded.sh "$h" . || exit
 [ $# -gt 0 ] || set -- L1 L2 L3 L4
 lane() { n=_$1; case "$1" in L?) n=_$1_ ;; esac; uv run -q ../../scripts/opcua.py "$h" --bench test "$f" "$n" > "$t/$1" 2>&1; echo $? > "$t/$1.rc"; }
 for l in "$@"; do lane "$l" & sleep 0.5; done; wait

@@ -1,6 +1,7 @@
 {
- "date": "2026-12-31 18:22",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 03:13",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "a34baff7f7",
  "test": "R1",
  "what": "the scale fails while a dosing valve is open by hand, in a hold and in IDLE: the valve shuts",

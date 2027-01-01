@@ -1,7 +1,8 @@
 {
- "date": "2026-12-31 19:01",
- "library": "DevLib, 2.1.0 (Examples)",
- "sources": "5456e93e2d",
+ "date": "2027-01-01 04:32",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
+ "sources": "c9a1941022",
  "test": "T1",
  "what": "model A: relay test",
  "bench": "CODESYS 3.5.22.10, Control Win V3 x64, plant model, passes of 0.1 s",

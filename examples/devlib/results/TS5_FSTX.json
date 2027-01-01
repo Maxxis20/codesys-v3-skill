@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 16:42",
- "library": "DevLib, 2.1.0 (Examples)",
- "sources": "fdeb80a9ff",
- "lib_sources_sha256": "604b0be4d7e3233d",
+ "date": "2027-01-01 02:29",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
+ "sources": "9b44fcab76",
  "stimulus": "what StartT does not do: 5 s and NOT wired is worse than 0, and a reading wrong for longer than StartT comes through (shown); ONE write into each of its memories",
  "samples": [],
  "checks": [
@@ -339,7 +339,7 @@
    }
   },
   {
-   "check": "after a fault, TRUE into xGoodOld",
+   "check": "after a fault, 3 into nGood",
    "ok": true,
    "limit": {
     "beside the twin": 1.0

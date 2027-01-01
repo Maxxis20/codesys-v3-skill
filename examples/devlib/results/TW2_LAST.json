@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 16:42",
- "library": "DevLib, 2.1.0 (Examples)",
- "sources": "fdeb80a9ff",
- "lib_sources_sha256": "604b0be4d7e3233d",
+ "date": "2027-01-01 02:29",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
+ "sources": "9b44fcab76",
  "stimulus": "one possible number written into one copy of the last measured value, in steady Auto and while the plant moves, Td 10 and 30, calls of 0.1 and 1 s, heating and cooling, beside a twin without the write: not one bit of difference. Different numbers into two copies: at most the derivative of one call. The same number into two copies: not covered, what it costs",
  "samples": [],
  "checks": [

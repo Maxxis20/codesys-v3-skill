@@ -1,5 +1,5 @@
 Soft PLC Control Win V3 x64. Made from the records in results/ (each has the values, the date and the build).
-Build: DevLib, 2.1.0 (Examples), sources a34baff7f7
+Build: DevLib, 2.2.0 (Examples), sources a34baff7f7
 
 178 of 178
   A4c1 pass  8 checks  no number in what an operator can set at a dose
@@ -31,30 +31,30 @@ Build: DevLib, 2.1.0 (Examples), sources a34baff7f7
   N8   pass  2 checks  the level of the raw tank is bad and a valve really does not shut: the leak is booked from the weight
   N9   pass  14 checks  HOLD while the tolerance question waits, then RESTART: the question is dropped, the dose is weighed again and the question comes again; ACCEPT ends it. A phase alone, then in a batch
   N10  pass  45 checks  ACCEPT written in each pass around the one in which the weight is decided: accepted or refused, never both; after an ACCEPT that was taken nothing is dosed
-  P1   pass  7 checks  power loss in the coarse feed of a batch
-  P2   pass  7 checks  power loss in the soak of a batch
-  P3   pass  3 checks  power loss in the transfer of a batch
-  P4   pass  7 checks  power loss in the caustic step of a cleaning; the controller is off for 700 s; set values
-  P5   pass  6 checks  power loss in the coarse feed; while the power is off 20 kg are poured in
-  P6   pass  6 checks  power loss with the weight question open
-  P7   pass  6 checks  power loss while material is dosed by hand in a hold
-  P8   pass  6 checks  power loss 1 s after a HOLD, while the material still falls, after a part by hand; TEMP alone in its soak is judged in P2
-  P9   pass  4 checks  power loss 0.3 s after a STOP, while a dose by hand still runs
-  P10  pass  5 checks  power loss 0.3 s after the ABORT of a batch in the coarse feed
-  P11  pass  5 checks  power loss 0.3 s after a STOP with the weight question open, in a batch
-  P12  pass  4 checks  power loss while a STOP waits for a dosing valve that does not shut
-  P13  pass  6 checks  power loss in a dose of 100 kg: while it tares
-  P14  pass  6 checks  power loss in a dose of 100 kg: in the fine feed
-  P15  pass  6 checks  power loss in a dose of 100 kg: while it settles
-  P16  pass  6 checks  power loss in a dose of 100 kg: in the pass in which it judges the weight
-  P17  pass  6 checks  power loss in a dose of 100 kg: in a pulse
-  P18  pass  6 checks  power loss in a dose of 100 kg: while the operator is asked
-  P19  pass  6 checks  power loss in a dose of 100 kg: while it settles after a RESTART
-  P20  pass  6 checks  power loss in a dose of 100 kg: in the coarse feed
-  P21  pass  9 checks  power loss in the one pass in which a RESTART turns into RUNNING, after the question was answered with 'it is in the vessel'
-  P22  pass  9 checks  power loss in the one pass in which a RESTART turns into RUNNING, after the question was answered with 'the scale is wrong'
-  P23  pass  6 checks  power loss while a STOP waits for a dosing valve that hangs open at a third, the scale is broken; both faults are still there afterwards
-  P24  pass  4 checks  a batch is stopped with an open weight question, and the power goes in the one pass before the batch report has the entry
+  P1   pass  8 checks  power loss in the coarse feed of a batch
+  P2   pass  8 checks  power loss in the soak of a batch
+  P3   pass  4 checks  power loss in the transfer of a batch
+  P4   pass  8 checks  power loss in the caustic step of a cleaning; the clock of the rig is moved as if the controller had been off 700 s longer; set values
+  P5   pass  7 checks  power loss in the coarse feed; while the power is off 20 kg are poured in
+  P6   pass  7 checks  power loss with the weight question open
+  P7   pass  7 checks  power loss while material is dosed by hand in a hold
+  P8   pass  7 checks  power loss 1 s after a HOLD, while the material still falls, after a part by hand; TEMP alone in its soak is judged in P2
+  P9   pass  5 checks  power loss 0.3 s after a STOP, while a dose by hand still runs
+  P10  pass  6 checks  power loss 0.3 s after the ABORT of a batch in the coarse feed
+  P11  pass  6 checks  power loss 0.3 s after a STOP with the weight question open, in a batch
+  P12  pass  5 checks  power loss while a STOP waits for a dosing valve that does not shut
+  P13  pass  7 checks  power loss in a dose of 100 kg: while it tares
+  P14  pass  7 checks  power loss in a dose of 100 kg: in the fine feed
+  P15  pass  7 checks  power loss in a dose of 100 kg: while it settles
+  P16  pass  7 checks  power loss in a dose of 100 kg: in the pass in which it judges the weight
+  P17  pass  7 checks  power loss in a dose of 100 kg: in a pulse
+  P18  pass  7 checks  power loss in a dose of 100 kg: while the operator is asked
+  P19  pass  7 checks  power loss in a dose of 100 kg: while it settles after a RESTART
+  P20  pass  7 checks  power loss in a dose of 100 kg: in the coarse feed
+  P21  pass  10 checks  power loss in the one pass in which a RESTART turns into RUNNING, after the question was answered with 'it is in the vessel'
+  P22  pass  10 checks  power loss in the one pass in which a RESTART turns into RUNNING, after the question was answered with 'the scale is wrong'
+  P23  pass  7 checks  power loss while a STOP waits for a dosing valve that hangs open at a third, the scale is broken; both faults are still there afterwards
+  P24  pass  5 checks  a batch is stopped with an open weight question, and the power goes in the one pass before the batch report has the entry
   Q1   pass  6 checks  STOP 3 s after a blocked valve was opened by hand; STOP while a good dose by hand runs on top of 20 kg poured in
   Q2   pass  2 checks  minor ingredient: its line is blocked, by hand for 10 s, STOP: nothing is booked
   Q3   pass  19 checks  20 kg that nobody asked about, then STOP: while the operator decides, while the material falls, 2 s after they came

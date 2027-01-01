@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 16:42",
- "library": "DevLib, 2.1.0 (Examples)",
- "sources": "fdeb80a9ff",
- "lib_sources_sha256": "604b0be4d7e3233d",
+ "date": "2027-01-01 02:29",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
+ "sources": "9b44fcab76",
  "stimulus": "the controller beside the plain law of a PID, on the same loop in the PLC: Man 40 % to Auto with an error of +45 and -45 %, then one sample 60 % off, a set value that crosses the measurement for 10 s, or noise",
  "samples": [],
  "checks": [

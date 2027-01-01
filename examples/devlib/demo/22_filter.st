@@ -12,7 +12,7 @@ VAR_INPUT
     Size : REAL; // % of the transmitter's span
     Noise : REAL; // the same, up and down, in all three
     Filt : REAL := -1.0; // s; below 0: that of the example
-    Spoil : INT; // one write into a memory of the first LibAnalog just before the event: 1 rR1, 2 rR2 20 mA, 3 rRun 0, 4 rRun no number, 5 rRun2 0, 6 rSet 1.0E5, 7 nSet 1000, 8 xGoodOld TRUE, 9 no number into rSet and rSet2, 10 rRun -1.0E9, 11 no number into rSet2 alone, 12 into rSet alone
+    Spoil : INT; // one write into a memory of the first LibAnalog just before the event: 1 rR1, 2 rR2 20 mA, 3 rRun 0, 4 rRun no number, 5 rRun2 0, 6 rSet 1.0E5, 7 nSet 1000, 8 nGood 3, 9 no number into rSet and rSet2, 10 rRun -1.0E9, 11 no number into rSet2 alone, 12 into rSet alone
     Act : INT := 1; // event 4: BadAct of the controllers, 0 output held, 1 SafeOut 0
     Moved : REAL; // event 4: so much moves the level of plant 1 in the middle of the fault, %; 5 and 6: in the pause
     Ideal : BOOL; // the third loop is another one: no filter, no noise, never a wrong reading, the same Bad; what the best controller could do
@@ -85,7 +85,6 @@ VAR_TEMP
     pTime : POINTER TO TIME;
     pCyc : POINTER TO CycleImage;
     pInt : POINTER TO INT;
-    pFlag : POINTER TO BOOL;
     pBits : POINTER TO DWORD;
     xNoNum : BOOL;
     nMin : DINT; // calls in 60 s
@@ -209,8 +208,8 @@ FOR k := 1 TO 300 DO
             pLong := SEL(Spoil = 11, ADR(ALib.rSet), ADR(ALib.rSet2));
             pLong^ := LWORD#16#7FF8000000000000;
         ELSE
-            pFlag := ADR(ALib.xGoodOld);
-            pFlag^ := TRUE;
+            pInt := ADR(ALib.nGood);
+            pInt^ := 3;
         END_IF
     END_IF
     // NEW-1.0.13 end

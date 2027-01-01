@@ -13,11 +13,11 @@ here = Path(__file__).parent
 out = here / "results"
 if sys.argv[1] == "table":
     rec = {p.stem: json.loads(p.read_text()) for p in out.glob("*.json")}
-    builds = {(r.get("library"), r.get("sources")) for r in rec.values()}
+    builds = {(r.get("library"), r.get("lib_sources_sha256"), r.get("sources")) for r in rec.values()}
     if len(builds) != 1:
-        raise SystemExit("not all of one build: " + ", ".join(f"{k} {r.get('library')} {r.get('sources')}" for k, r in sorted(rec.items())))
-    (lib, src), days = builds.pop(), sorted({r["date"][:10] for r in rec.values()})
-    text = [f"{' to '.join(dict.fromkeys((days[0], days[-1])))}, one build, {lib}, sources {src}, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).",
+        raise SystemExit("not all of one build: " + ", ".join(f"{k} {r.get('library')} {r.get('lib_sources_sha256')} {r.get('sources')}" for k, r in sorted(rec.items())))
+    (lib, ls, src), days = builds.pop(), sorted({r["date"][:10] for r in rec.values()})
+    text = [f"{' to '.join(dict.fromkeys((days[0], days[-1])))}, one build, {lib}, library sources {ls}, sources {src}, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values).",
             "", f"{sum(r['pass'] for r in rec.values())} of {len(rec)} passed"]
     text += [f"  {k:5s} {'pass' if rec[k]['pass'] else 'FAIL'}  {len(rec[k]['checks']):2d} checks  {rec[k]['what']}" for k in sorted(rec, key=lambda k: (k[0], int((re.search(r"\d+", k) or ["99"])[0]), k))]
     (here / "results.txt").write_text("\n".join(text) + "\n")

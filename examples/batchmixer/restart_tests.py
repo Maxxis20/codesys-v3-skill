@@ -28,9 +28,10 @@ def pair(rnd, lane, name, text):
 
         def after(p):
             d = json.loads(f.read_text())
-            if p.get("G.nCycle") >= d["nCycle"]:
+            if (n := p.get("G.nCycle")) >= d["nCycle"]:
                 raise Fail("the PLC was not restarted in between")
             r = Rig(p, lane, name, text, cold=False)
+            r.check("the PLC was restarted: its cycle counter, which is not kept, began again", f"< {d['nCycle']}", n, n < d["nCycle"])
             if hasattr(c, "first"):                          # faults of the model that a restart forgets: back before its first pass
                 c.first(r)
             r.run(0.2)
@@ -115,7 +116,7 @@ class P3:
         r.check("COMPLETE, vessel empty", "5, < 5 kg", [b.ps(r), r.g("Pl.Mass")], b.ps(r) == COMPLETE and r.g("Pl.Mass") < 5)
 
 
-@pair("A", 4, "P4", "power loss in the caustic step of a cleaning; the controller is off for 700 s; set values")
+@pair("A", 4, "P4", "power loss in the caustic step of a cleaning; the clock of the rig is moved as if the controller had been off 700 s longer; set values")
 class P4:
     def before(r):
         r.w("U.Rcp.OpSize", 512.0); r.w("U.CleanHrs", 7.5); r.w("U.Proc.OpName", "Test"); r.w("U.Agi.Ph.P1", 44.0); r.w("U.Temp.Tic.Kp", 12.5); r.w("U.DoseA.InFl", 0.77)

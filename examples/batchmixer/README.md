@@ -4,7 +4,7 @@ A vessel of 1000 l on load cells, three materials by weight, agitator, jacket fo
 place. Phases and the batch share one state model in the spirit of ISA-88. Plant model, operator pages in a dark and a light style. The devices come from the library
 of [devlib](../devlib/README.md) (`LibMotor`, `LibValve`, `LibAnalog`, `LibPid`).
 
-**State (2026-12-31): works on a soft PLC, Control Win V3 x64, with DevLib 2.1.0.** From 1.0.13 to 2.1.0 nothing was changed in this example, and every test passed again; measured values differ within the scatter from run to run. `StartT` of `LibAnalog` stays 0 here and `Starting` is not wired: the filter begins as with DevLib 1.0.11, one call later; what that call costs in a few cases stands in a table in [devlib](../devlib/README.md). 178 tests pass and a whole batch run by mouse, all on one build. Four of them (A4d) had failed with DevLib 1.0.13 and were made narrower: two numbers that `LibAnalog` does not use here are exempt, see the table of the tests. The faults that the last readers had found are repaired, each with a test that
+**State (2027-01-01): works on a soft PLC, Control Win V3 x64, with DevLib 2.2.0.** From 1.0.13 to 2.2.0 nothing was changed in the program of this example, and every test passed again with 2.2.0; measured values differ within the scatter from run to run. `StartT` of `LibAnalog` stays 0 here and `Starting` is not wired: the filter begins as with DevLib 1.0.11, one call later; what that call costs in a few cases stands in a table in [devlib](../devlib/README.md). 178 tests pass and a whole batch run by mouse, all on one build. Four of them (A4d) had failed with DevLib 1.0.13 and were made narrower: two numbers that `LibAnalog` does not use here are exempt, see the table of the tests. The faults that the last readers had found are repaired, each with a test that
 failed on the blocks before (V1 to V9, `results-before-2.txt`; Y1, Y2, Y3 and Y5, `results-before-3.txt`; Y4 passed there too and shows what the blocks did already); what is left stands under "Known and open".
 
 **Bench only.** The interlocks here are program, not safety functions. The page "Model" writes faults into the plant model.
@@ -30,7 +30,7 @@ the other three are from the build before it. Taken again on this build, only th
 | `src/60_plant.st`, `src/80_rigs.st` | plant model; four more copies of unit and plant for the tests, each with its own clock |
 | `src/65_view.st`, `page.py` | texts, trend and report file; the pages |
 | `dose_tests.py`, `close_tests.py`, `phase_tests.py`, `batch_tests.py`, `memory_tests.py`, `chart_tests.py`, `late_tests.py`, `round4_tests.py`, `round5_tests.py` | run by `tests.sh`, four lanes at the same time |
-| `restart_tests.py`, `restart.sh` | restart of the soft PLC in the middle of twenty-four situations, one of them in each step of a dose |
+| `restart_tests.py`, `restart.sh` | restart of the soft PLC in the middle of twenty-four situations, one of them in each step of a dose; each row checks that the cycle counter of the PLC began again |
 | `once_tests.py` | one wrong reading, one write from outside, one press at the wrong moment |
 | `check.py` | three searches over all sources, see below; `build.sh` runs it before each build |
 | `ui.steps` | a whole batch by mouse, and the pictures |
@@ -132,7 +132,7 @@ Four copies of the unit with its plant run at the same time, as fast as the PLC 
 
 What stands behind "before" comes from runs of the same tests on the older blocks; of Z1 to Z12 and S13 that run is in `results-before.txt`, of V1 to V9 in `results-before-2.txt`, of Y1 to Y5 in `results-before-3.txt` (there the version of the library was rewritten by a script, from four parts to three, nothing else), of the others there is no record here.
 
-**Repeats.** A lane of `tests.sh` that loses its connection runs again, up to four times; what it had shown before is printed. A FAIL from before a loss is printed again at the end, is counted there and makes the exit code 1. In the run of these records one lane of the doses, L1, lost it five times (nothing had failed before) and gave no result; it ran again alone, on the same load, after the other tests, the restart and the pages, and its 12 records are from that run.
+**Repeats.** A lane of `tests.sh` that loses its connection runs again, up to four times; what it had shown before is printed. A FAIL from before a loss is printed again at the end, is counted there and makes the exit code 1. In the run of these records two lanes lost it: L2 once in the chart tests and L4 twice in the tests S1 to S15. Nothing had failed before; they ran again by themselves, and their records are from the repeats.
 
 | Tests | What | Result |
 |---|---|---|
@@ -149,7 +149,7 @@ What stands behind "before" comes from runs of the same tests on the older block
 | C1 to C5 | the flag of the active step cleared and a second one set, in each of the five charts, while it works and at rest | pass |
 | X17 | the temperature sensor shows the set value too early, at the end of the ramp, for one call and for 2, 5 and 10 s, beside a twin: before, the soak began 3 K too cold and the heating lost 28 % at once | pass |
 | X18 | running and speed feedback of the agitator missing for one call and for 0.5 s while heating, beside a twin: before, one call held the phase, the integral fell from 64 to 20 % and the vessel was up to 2.3 K colder; for 5 s the phase holds | pass |
-| P1 to P12 | the PLC stopped and started in the middle of a dose, a soak, a transfer, a cleaning, an open question, a dose by hand, a STOP, an ABORT | pass |
+| P1 to P12 | the PLC stopped and started in the middle of a dose, a soak, a transfer, a cleaning, an open question, a dose by hand, a STOP, an ABORT. Each record has the cycle counter of the PLC, which is not kept, before and after. P4, the cleaning: the controller was off for some seconds only, and the clock of the test rig was moved by 700 s, as if it had been off that much longer | pass |
 | S1 to S3 | the temperature sensor 3 and 10 K wrong, both ways, for one call, 2 s and 10 s, at the start of a ramp, at a new set value and at a RESTART, beside a twin: before, the ramp started where the wrong reading was | pass |
 | S4 to S7 | the local switch of the four motors, the simulation input of the temperature and of the cleaning's sensors written by a client; then every input that is no operator's, over 600 of them: before, the agitator turned on in the empty vessel after ABORT, and the vessel went past 97 degC | pass |
 | S8 | the scale 9 kg wrong for one reading in each part of the settling | pass |

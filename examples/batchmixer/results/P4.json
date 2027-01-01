@@ -1,12 +1,19 @@
 {
- "date": "2026-12-31 18:10",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 04:02",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "a34baff7f7",
  "test": "P4",
- "what": "power loss in the caustic step of a cleaning; the controller is off for 700 s; set values",
+ "what": "power loss in the caustic step of a cleaning; the clock of the rig is moved as if the controller had been off 700 s longer; set values",
  "pass": true,
  "plant_s": 2959,
  "checks": [
+  {
+   "check": "the PLC was restarted: its cycle counter, which is not kept, began again",
+   "expected": "< 157770",
+   "got": 330,
+   "ok": true
+  },
   {
    "check": "outputs after the restart",
    "expected": "[]",
@@ -46,8 +53,8 @@
    "check": "time without the controller counts for the cleaning and for the contact",
    "expected": "> 700 s",
    "got": [
-    -10000750.0,
-    750.2
+    -10000753.0,
+    753.2
    ],
    "ok": true
   },

@@ -1,0 +1,23 @@
+W2 on the binding from before the repair of Apply, Undo and typed values, put into copies made the same way as src/75_act.st. It must fail, and does: 17 of 40 rows wrong, 15 in A and 2 in B, as written down before the run.
+2027-01-01 01:59, DevLib, 2.1.0 (Examples), library sources 604b0be4d7e3233d, sources fe79e06247, soft PLC Control Win V3 x64
+tests.sh ended with exit code 1. The rows that failed, each with the client's number in the pin where the operator's must stand:
+
+  A: Apply, client writes Pid.Kp before the tuner does
+  A: Apply, client writes Pid.Ti before the tuner does
+  A: Apply, client writes Pid.Td before the tuner does
+  A: Apply, client writes PBand before the tuner does
+  A: Apply, client writes BTi before the tuner does
+  A: Undo, client writes Pid.Kp before the tuner does
+  A: Undo, client writes Pid.Ti before the tuner does
+  A: Undo, client writes Pid.Td before the tuner does
+  A: Undo, client writes PBand before the tuner does
+  A: Undo, client writes BTi before the tuner does
+  A: Pid.Kp typed, client writes it before the tuner does
+  A: Pid.Ti typed, client writes it before the tuner does
+  A: Pid.Td typed, client writes it before the tuner does
+  A: PBand typed, client writes it before the tuner does
+  A: BTi typed, client writes it before the tuner does
+  B: Apply of the Pid.Kp in force, client writes it
+  B: Apply of the PBand in force, client writes it
+
+The binding of this folder: 40 of 40 (results/W2.json).

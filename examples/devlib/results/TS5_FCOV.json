@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31 16:42",
- "library": "DevLib, 2.1.0 (Examples)",
- "sources": "fdeb80a9ff",
- "lib_sources_sha256": "604b0be4d7e3233d",
+ "date": "2027-01-01 02:29",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
+ "sources": "9b44fcab76",
  "stimulus": "what covers a reading 30 % wrong for 2 s after a fault in calls of 1 s, the price of 2.0.0: StartT 5 s with its wire up to 4 s; FiltT 2 and 5 s do not, nor does StartT when the reading is wrong for as long as it. Covered: the offline model plus 1; not covered: the number of the model, plus or minus 0.3. Written before the first run",
  "samples": [],
  "checks": [

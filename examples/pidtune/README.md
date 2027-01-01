@@ -4,11 +4,11 @@
 proposes: the controller keeps its tuning until somebody presses Apply, and Undo puts back the values from before the last Apply.
 
 One block, `FB_Tune`, measures a loop with a relay test (Åström and Hägglund) and works out `Kp`, `Ti` and `Td`. Five loops use it here: three plant models
-with `LibPid` of the library [devlib](../devlib/README.md) (version 2.1.0), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them. There is no `LibAnalog` in front of the controllers here, and `PvStart` of `LibPid` is not wired: after a bad PV the controller begins at once, on the first good value (up to 1.0.13 two calls later), so a wrong one there counts: numbers in [devlib](../devlib/README.md), "What is new in 2.0.0", point 1. With 2.0.1 the binding of the tuner was changed (`src/40_bind.st`): what a client writes past the pop-up is no longer lost, see "Limits". With 2.1.0 nothing was changed here, and every test passed again.
+with `LibPid` of the library [devlib](../devlib/README.md) (version 2.2.0), and the two loops of the district heating example [dh-ex2](../dh-ex2/). One pop-up serves all of them. There is no `LibAnalog` in front of the controllers here, and `PvStart` of `LibPid` is not wired: after a bad PV the controller begins at once, on the first good value (up to 1.0.13 two calls later), so a wrong one there counts: numbers in [devlib](../devlib/README.md), "What is new in 2.0.0", point 1. With 2.0.1 the binding of the tuner was changed (`src/40_bind.st`): what a client writes past the pop-up is no longer lost, see "Limits". With 2.1.0 and 2.2.0 nothing was changed in the program here; every test passed on 2.2.0, one of them, M12, only after the test itself was changed ("M12" below the table of the memory).
 [PROMPT.md](PROMPT.md) says the task in a user's words.
 
 
-**Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 72 of 72 tests, one of them (T12) a restart of the PLC
+**Proven** on the soft PLC Control Win V3 x64, 3.5.22.10, with plant models: 73 of 73 tests, one of them (T12) a restart of the PLC
 (`results.txt`, `results-restart.txt` and one record each in `results/`, with date, library version and a checksum of the sources), and the pages by mouse in both styles, two browsers at the same time (`results-page.txt`). No I/O, no real valve, no real plant.
 
 ![Result with the proposal](img/dark-result.png)
@@ -194,9 +194,11 @@ Measured values in `results/<test>.json`. T1 to T14 test the functions, G1 to G1
 | A4c, A4cb, A4cd | NaN, both infinities and 3E38 into every REAL parameter, at rest and in the relay; A4c also from the first call on | the last good value comes back, the test gives its result |
 | X1 to X14, Y1 to Y7 | own ones | in `results/` |
 | M1 to M12 | what a client can write into the memory, next section | in `results/` |
+| W2 | a client's write placed inside the call in which the operator applies, undoes or types, 40 rows, heating loop and band controller | the operator's number in every pin of the act; 17 rows fail on the binding before the repair |
 | W1 | `Kp` written straight into the controller, 2 to 4 and back, with an error of 5 %, heating and cooling: step of the output at most 0.5 % | 0.0 %; before the repair 10.0 and 9.9 % (`results-before.txt`) |
 
-**No test here guards the repair of Apply, Undo and typed values against a client's write in the same call** ("Limits"): `tests.sh` would pass without it, for M12 hits those few microseconds by chance only. What shows it is the author's bench, which puts a call into a copy of the source; its rows are in `results-act.txt`.
+**W2 guards the repair of Apply, Undo and typed values against a client's write in the same call** ("Limits"). `gen.py` writes `src/75_act.st`, copies of the two bindings in `40_bind.st` with a call put in at three places, and stops when a copy differs from the original in anything but the names and these calls. That call writes the pin in the middle of the tuner's own call: 40 rows, the operator's number must stand wherever the operator writes, the client's everywhere else.
+The same test on the binding from before the repair, in copies made the same way: 17 of the 40 rows fail, and so does `tests.sh` (run once, on DevLib 2.1.0, `results-w2-before.txt`). M12 hits those few microseconds by chance only.
 
 ## What a client can write into the memory
 
@@ -217,7 +219,10 @@ A client that can write the inner variables can write in the middle of a test. T
 | M9 | the flags of the chart's steps (`Seq.Swinging._x`), which OPC UA serves too: none, two, or another one active (14 cases) | the tuner remembers the active step of its last call: any other one, and the chart starts again, a running test ends with that reason and gives the output from before the test | failed: with the flag of the active step FALSE the chart stood still, no new test could start, and a running one never ended and kept the group lock |
 | M10 | "settled" or "has a result" in the second test of a loop, at another output | ends with that reason, the output stays: settling and relay forget the test before | failed: the relay went on around the output of the first test, or the result of the first test came back |
 | M11 | the Id of the loop changed in a test, then a step flag or "a test runs" | the lock is free | failed: the group lock stayed taken |
-| M12 | mode button and typed `Kp`, `Ti`, written while the block works all the time | each one counts | passed too, 401 rounds: a write has to fall into a few microseconds, so this test alone is no proof |
+| M12 | mode button and typed `Kp`, `Ti`, written while the block works all the time | each one counts within 1 s: 400 rounds in the suite and 400, 398 and 401 alone, none lost, none later than 0.3 s (`results-m12.txt`) | passed too, 401 rounds: a write has to fall into a few microseconds, so this test alone is no proof |
+
+**M12 failed in its first run on DevLib 2.2.0** (`results-first-2.2.0.txt`): one press of the mode button and one typed `Kp` of 394 rounds were counted as lost. The test looked for 0.3 s, called what was not there by then lost and went on, so an answer of the connection that came late could not be told from a lost press. Which of the two it was is not proven.
+The test was changed, the blocks were not: it now looks until the value is in force, 3 s at most, lists what takes longer than 0.3 s and counts as lost what takes longer than 1.0 s, limits that were set before the new runs. To see that it still finds a lost press, it ran on a binding with planted faults (the record is `results-m12.txt`, the binding is not in this repository): it found each of 7 presses dropped or held back for 2 s and each of 3 dropped `Kp`, and listed 3 presses held back for 0.6 s as late.
 
 What stays open:
 
@@ -244,7 +249,7 @@ A press of a button is cleared only when the block has seen it; a typed value or
 
 - **A client's direct write to a tuning value, past the pop-up: lost now and then up to the version with DevLib 2.0.0, repaired in the one with 2.0.1.** The tuner now writes only the value that the operator changes and leaves the others alone. It looks at the pin once more just before the controller is called. Measured on the soft PLC with a client on OPC UA, before and after:
 
-  | Written while the tuner works all the time | version with DevLib 2.0.0: lost | this version, with DevLib 2.1.0: lost |
+  | Written while the tuner works all the time | version with DevLib 2.0.0: lost | this binding, run with DevLib 2.1.0: lost |
   |---|---|---|
   | `Kp`, `Ti`, `Td` of `LibPid`, while another of the three is typed on the page in every pass | 23 of 1370, 32 of 1354, 35 of 1370 | 0 of 1509, 0 of 1464, 0 of 1509 |
   | `PBand` and `Ti` of the district heating loops, nothing typed | 155 of 1370, 175 of 1354 | 0 of 1509, 0 of 1464 |

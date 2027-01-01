@@ -1,6 +1,7 @@
 {
- "date": "2026-12-31 17:42",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 03:20",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "a34baff7f7",
  "test": "Q11",
  "what": "trip at 95 degC, power loss at 93: the cooling goes on, the trip can be cleared; TRANSFER whose way is lost while it pumps",

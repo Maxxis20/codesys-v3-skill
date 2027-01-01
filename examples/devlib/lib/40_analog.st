@@ -24,7 +24,7 @@ VAR_INPUT RETAIN
     Unit : STRING(8) := '%';
     BadLo : REAL := 3.6; // mA, NAMUR NE 43 failure band
     BadHi : REAL := 21.0;
-    BadDly : REAL := 0.5; // s, both ways; good again only without a break, and after a restart into a fault not before the third good call; with 0 in the second one there, on two values: one wrong reading comes through
+    BadDly : REAL := 0.5; // s, both ways; good again only without a break, and after a restart into a fault not before the third good call, with 0 too
     FiltT : REAL := 2.0; // s, first-order filter; 0 = off, 60 at most
     StartT : REAL := 0.0; // s after a start and after a fault in which the value is not trusted; 0 = off, 60 at most. Above 0 only with Starting wired to PvStart of the controller
     LimHH : REAL := 90.0;
@@ -67,8 +67,8 @@ VAR
     fbL : LibStand;
     fbLL : LibStand;
     xOor : BOOL;
-    xGoodOld : BOOL; // good for BadDly in the last call already
-    nGood : INT; // good signals since the last fault, up to 3
+    nGood : INT; // good signals since the last fault, up to 3, in two copies: the smaller one counts
+    nGood2 : INT;
     rF : LREAL; // filter
     rF1 : LREAL := 1.0E30; // its two values before, 1E30 = none. A value that is held is the middle one of the three: the last value before a sensor fails is often wild
     rF2 : LREAL := 1.0E30;
@@ -136,6 +136,7 @@ VAR_TEMP // copies for one call: every pin that is a number is read once, checke
     xGapNew : BOOL; // a pause just before this call
     xNew : BOOL; // the last call was in a fault
     xThree : BOOL; // three good signals are there
+    tGood : INT;
     xFirst : BOOL; // the first middle one is still to come
     xStart : BOOL; // StartT runs
     xEnd : BOOL; // and ends in this call
@@ -232,8 +233,11 @@ IF xNum THEN
 END_IF
 fbBad(X := xOor AND NOT tSim, Rst := tSim, DLY := tBadDly, TS := tCyc);
 fbGood(X := NOT xOor, DLY := tBadDly, TS := tCyc);
-tBad := NOT tSim AND ((tBad AND NOT (fbGood.Q AND (xGoodOld OR (xMid AND xMid2)))) OR fbBad.Q OR (xOor AND NOT xRan));
-xGoodOld := fbGood.Q;
+tGood := MIN(nGood, nGood2);
+tBad := NOT tSim AND ((tBad AND NOT (fbGood.Q AND (tGood >= 2 OR (xMid AND xMid2)))) OR fbBad.Q OR (xOor AND NOT xRan)); // it goes with the third good signal: this one and two since the fault, or the middle one of three was there before
+IF xOor AND tBad THEN
+    tGood := 0;
+END_IF
 xRan := TRUE;
 
 // memory that a client has spoiled: the filter starts again from the measurement, or from the value last shown
@@ -277,7 +281,7 @@ ELSIF LibNumL(ADR(tRun2)) THEN
     tRun := MAX(tRun, tRun2);
 END_IF
 IF NOT xOor THEN
-    nGood := SEL(xNew, LIMIT(0, nGood, 2) + 1, 1);
+    tGood := LIMIT(0, tGood, 2) + 1;
     IF tStartT <= 0.0 THEN
         tRun := 1.0E6;
     ELSIF xNew OR tRun < 0.0 THEN
@@ -287,6 +291,8 @@ IF NOT xOor THEN
         tRun := tRun + tCyc;
     END_IF
 END_IF
+nGood := tGood;
+nGood2 := tGood;
 xStart := tStartT > 0.0 AND tRun < 1.0E6;
 xEnd := xStart AND NOT xOor AND tRun >= tStartT - 0.0005;
 
@@ -388,7 +394,7 @@ Pv := tPv;
 
 // limits: set after the delay, clear past the hysteresis; then the delay is forgotten too
 tLook := tPv;
-IF xStart AND NOT tSim AND NOT xOor AND nGood >= 3 THEN
+IF xStart AND NOT tSim AND NOT xOor AND tGood >= 3 THEN
     tLook := tMid;
 END_IF
 IF NOT tBad THEN

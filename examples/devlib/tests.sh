@@ -4,6 +4,7 @@
 cd "$(dirname "$0")"; h=$1; shift; t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
 [ $# -gt 0 ] || set -- TM1 TM2 TM3 TV1 TA1 TP1 TS1 TS2 TS3 TS4 TS5 TS6 TS7 TW1 TW2 TP2 PLANT
 python3 ../../scripts/stamp.py . || exit 2
+../../scripts/loaded.sh "$h" . || exit
 lane() { uv run -q ../../scripts/opcua.py "$h" --bench test devlib_tests.py "test_$1_" > "$t/$1" 2>&1; echo $? > "$t/$1.rc"; }
 for l in "$@"; do lane "$l" & done; wait
 lost() { [ "$(cat "$t/$1.rc")" = 3 ] || grep -q 'No route to host' "$t/$1"; }

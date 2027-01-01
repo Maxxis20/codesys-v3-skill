@@ -47,7 +47,9 @@ First runs: at 16:04, on the binding before, A to D judged nothing, for the benc
   ok    F no act, client writes PBand: PBand 70, BTi 100
   ok    F no act, client writes BTi: PBand 40, BTi 700
 
-## Now: sources 5456e93e2d, this folder: 40 of 40 right
+## Now: sources 5456e93e2d, this folder as it was with DevLib 2.1.0: 40 of 40 right
+
+The folder has other sources today: src/75_act.st is new and src/60_main.st has one call more, both for the test W2. src/40_bind.st, the file that these rows are about, is the same to the last byte.
 
   ok    A Apply, client writes Pid.Kp: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 3.143
   ok    A Apply, client writes Pid.Ti: Pid.Kp 1.195, Pid.Ti 43.56, Pid.Td 3.143

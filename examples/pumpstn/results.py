@@ -13,12 +13,12 @@ here = Path(__file__).parent
 out = here / "results"
 if sys.argv[1] == "table":
     rec = {p.stem: json.loads(p.read_text()) for p in out.glob("*.json")}
-    builds = {(r.get("library"), r.get("sources")) for r in rec.values()}
+    builds = {(r.get("library"), r.get("lib_sources_sha256"), r.get("sources")) for r in rec.values()}
     if len(builds) != 1:
-        raise SystemExit("not all of one build: " + ", ".join(f"{k} {r.get('library')} {r.get('sources')}" for k, r in sorted(rec.items())))
-    (lib, src), days = builds.pop(), sorted({r["date"][:10] for r in rec.values()})
+        raise SystemExit("not all of one build: " + ", ".join(f"{k} {r.get('library')} {r.get('lib_sources_sha256')} {r.get('sources')}" for k, r in sorted(rec.items())))
+    (lib, ls, src), days = builds.pop(), sorted({r["date"][:10] for r in rec.values()})
     key = lambda k: ("PSFEXRKBN".index(k[0]), int(re.sub(r"\D", "", k)), k)
-    text = [f"{' to '.join(dict.fromkeys((days[0], days[-1])))}, one build, {lib}, sources {src}, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values and the events)."]
+    text = [f"{' to '.join(dict.fromkeys((days[0], days[-1])))}, one build, {lib}, library sources {ls}, sources {src}, soft PLC Control Win V3 x64. Made from the records in results/ (each has the values and the events)."]
     chain = {"N1", "N2", "N3", "F1", "K7b"}
     for head, names in (("One station (tests.sh)", set(rec) - chain - {"F15"}), ("The chain (chain.sh)", chain), ("Restart of the soft PLC during an overflow (restart.sh)", {"F15"})):
         good = sum(rec[k]["verdict"] == "pass" for k in names)

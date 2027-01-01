@@ -1,4 +1,4 @@
-"""level.py : 2.1.0 beside 2.0.0 and 1.0.13 by the distance of the level from its SET VALUE, in the offline port (port.py, checked call by call in the PLC by pair_tests.py). No PLC. About two minutes; its output is in results-level.txt
+"""level.py : 2.2.0 beside 2.0.0 and 1.0.13 by the distance of the level from its SET VALUE, in the offline port (port.py, checked call by call in the PLC by pair_tests.py). No PLC. About two minutes; its output is in results-level.txt
 A sensor fault of 30 or 60 s, then from the first good reading on for 2000 s: peak = largest distance, on either side; other side = largest distance on the side where the level did not stand when the fault ended; added up = distance x time."""
 import itertools
 import math
@@ -22,7 +22,7 @@ class Tank:
 
 
 def after_fault(form, plant, T, filt, out, fault, load, wrong, kp, ti, td):
-    """level and output from the first good reading on. form None: the plain law on the direct reading, with the Bad of 2.1.0. out: "held", or what SafeOut is. The load comes in the middle of the fault"""
+    """level and output from the first good reading on. form None: the plain law on the direct reading, with the Bad of 2.1.0 and 2.2.0. out: "held", or what SafeOut is. The load comes in the middle of the fault"""
     act, safe = (0, 0.0) if out == "held" else (1, float(out))
     sign, u0 = (1, 70.7107) if plant == "tank" else (-1, 50.0)
     k = dict(sign=sign, bad_act=act, kp=kp, ti=ti, safe=safe)
@@ -106,12 +106,12 @@ def main():
             table("TWO readings one after the other 30 % wrong, about the call in which Bad goes (from call 3, 4 or 5 on in calls of 0.1 s, else 0, 1 or 2) behind a fault of 60 s", X, old)
         for T in (0.1, 0.5, 1.0):
             D = [q[2][0] - q[1][0] for k, q in X if k["T"] == T]
-            print(f"\nPeak, calls of {T:g} s, 2.1.0 less 2.0.0: {min(D):+.2f} to {max(D):+.2f} %, mean {sum(D) / len(D):+.3f}, worse by more than 0.5 % in {sum(d > 0.5 for d in D)} and better in {sum(d < -0.5 for d in D)} of {len(D)}")
-    print("\n## Demo tank, Kp 2, Ti 120, calls of 1 s, fault of 60 s, StartT 0, the first TWO readings wrong: peak of the level, %\n\n| SafeOut | FiltT, s | readings | 1.0.13 | 2.0.0 | 2.1.0 |\n|---|---|---|---|---|---|")
+            print(f"\nPeak, calls of {T:g} s, 2.2.0 less 2.0.0: {min(D):+.2f} to {max(D):+.2f} %, mean {sum(D) / len(D):+.3f}, worse by more than 0.5 % in {sum(d > 0.5 for d in D)} and better in {sum(d < -0.5 for d in D)} of {len(D)}")
+    print("\n## Demo tank, Kp 2, Ti 120, calls of 1 s, fault of 60 s, StartT 0, the first TWO readings wrong: peak of the level, %\n\n| SafeOut | FiltT, s | readings | 1.0.13 | 2.0.0 | 2.2.0 |\n|---|---|---|---|---|---|")
     for out, filt, z in itertools.product(("held", 0), (0.0, 2.0, 5.0), (0.0, 30.0, -30.0)):
         q = [numbers(after_fault(form, "tank", 1.0, filt, out, 60, 0.0, {0: z, 1: z} if z else {}, 2.0, 120.0, 0.0)[0], 1.0)[0] for form in (OLD, V20, NEW)]
         print(f"| {out} | {filt:g} | {f'{z:+g} %' if z else 'right'} | " + " | ".join(f"{v:.1f}" for v in q) + " |")
-    print("\n## LibPid alone, one value 30 % wrong in the first call behind a fault of 30 s: peak of the level, %\n\n| Kp | Ti | Td | 1.0.13 | 2.1.0 | in the row |\n|---|---|---|---|---|---|")
+    print("\n## LibPid alone, one value 30 % wrong in the first call behind a fault of 30 s: peak of the level, %\n\n| Kp | Ti | Td | 1.0.13 | 2.2.0 | in the row |\n|---|---|---|---|---|---|")
     for kp, ti, td in (2.0, 60.0, 0.0), (2.0, 60.0, 10.0), (4.0, 120.0, 0.0), (4.0, 120.0, 10.0):
         X = [(max(abs(v - 50) for v in loops.begins(form, s, i, T, td, None, 0.0, 0.0, "mid", {0: z}, kp=kp, ti=ti)[0]), form, f"{s}, {'integrating' if i else 'self-regulating'}, {T:g} s")
              for form in (OLD, NEW) for s in ("fault held", "fault safe") for i in (False, True) for T in (0.1, 0.5, 1.0) for z in (30.0, -30.0)]

@@ -1,12 +1,19 @@
 {
- "date": "2026-12-31 18:10",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 04:02",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "a34baff7f7",
  "test": "P12",
  "what": "power loss while a STOP waits for a dosing valve that does not shut",
  "pass": true,
  "plant_s": 69,
  "checks": [
+  {
+   "check": "the PLC was restarted: its cycle counter, which is not kept, began again",
+   "expected": "< 688",
+   "got": 334,
+   "ok": true
+  },
   {
    "check": "outputs after the restart",
    "expected": "[]",

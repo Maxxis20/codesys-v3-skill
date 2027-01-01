@@ -1,6 +1,7 @@
 {
- "date": "2026-12-31 18:04",
- "library": "DevLib, 2.1.0 (Examples)",
+ "date": "2027-01-01 03:56",
+ "library": "DevLib, 2.2.0 (Examples)",
+ "lib_sources_sha256": "c921d1a26ccdc004",
  "sources": "a34baff7f7",
  "test": "Z6",
  "what": "60 kg are filled into the raw tank during a dose, in one go and slowly, and the weight is in doubt: the time of the valves counts, not the level",
