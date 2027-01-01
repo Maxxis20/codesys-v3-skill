@@ -1,7 +1,7 @@
 """price.py : what the start of LibPid behind a sensor fault costs and brings on 2.3.0, against 2.2.0, with the offline port (port.py). No PLC. Its output is results-price.txt, the record of the numbers at the top of the README and under "What is new in 2.3.0".
 LibAnalog (BadDly 0.5) and LibPid around a process that integrates (0.02 % a second for each %) or one of 60 s, level, set value and output 50 before the fault. No measured value during the fault, process and load go on. Counted for 300 s from the first good call on.
-Three laws: 2.2.0; 2.3.0; "integral only": the filter of 2.3.0 and a controller that goes on from the output that stands there as a plain PID does, which was not built.
-price.py [section ...] : all (about four minutes on eight cores), or only these (1 to 7)"""
+Three laws: 2.2.0; 2.3.0; "integral only": the filter of 2.3.0 and a controller that goes on from the output that stands there as a plain PID does, which was not built. In section 5 also "plain behind": a plain PID behind the same LibAnalog of 2.3.0, wrong readings and all.
+price.py [section ...] : all (many minutes with CPython, a few with PyPy, the same numbers), or only these (1 to 7)"""
 import hashlib
 import math
 import sys
@@ -13,11 +13,11 @@ from pathlib import Path
 from port import NEW, V22, Analog, Pid, Plain
 
 HERE = Path(__file__).resolve().parent
-LAW = {"2.2.0": (V22, 1, 5.0), "2.3.0": (NEW, 5, 5.0), "integral only": (NEW, 1, 5.0), "2.3.0 with 1 s at least": (NEW, 5, 1.0)}
+LAW = {"2.2.0": (V22, 1, 5.0), "2.3.0": (NEW, 5, 5.0), "integral only": (NEW, 1, 5.0), "2.3.0 with 1 s at least": (NEW, 5, 1.0), "plain behind": (NEW, 0, 5.0)}
 OUTS, SIGNS = (0.0, 30.0, 100.0), (15.0, -15.0)
 TUNE = ((2., 60.), (4., 120.), (4., 60.), (2., 120.), (1., 300.))
 RIGHT, ONE, TWO = [()], [(k, 1, z) for k in (0, 1, 2) for z in (30., -30.)], [(0, 2, 30.), (0, 2, -30.)]
-BASE = dict(T=0.1, filt=2.0, tank=True, out="held", load=15.0, stays=True, late=False, kp=2., ti=60., td=0., sp=0, fault=30, again=0, wrong=(), pause=0, heals=False)
+BASE = dict(T=0.1, filt=2.0, tank=True, out="held", load=15.0, stays=True, late=False, kp=2., ti=60., td=0., sp=0, fault=30, again=0, wrong=(), pause=0, heals=False, dly=0.5, start=0.0)
 
 
 def step(v, u, q, t, tank):
@@ -30,7 +30,8 @@ def run(a):
     form, n_law, least = LAW[law]
     T, tank = c["T"], c["tank"]
     k = dict(bad_act=int(c["out"] != "held"), kp=c["kp"], ti=c["ti"], safe=0.0 if c["out"] == "held" else c["out"])
-    A, C, R = Analog(c["filt"], 0.0, form), Pid(c["td"], form=form, law=n_law, least=least, **k), None
+    A, R = Analog(c["filt"], c["start"], form, bad_dly=c["dly"]), None
+    C = Pid(c["td"], form=form, law=n_law, least=least, **k) if n_law else Plain(c["td"], **k)
     ms, nf, y, yr, sp, u = round(T * 1000), round(c["fault"] / T), 50.0, 50.0, 50.0, 50.0
     C.out, peak, add, jump, peak_r, add_r, jump_r = 50.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
     at = -nf + round(10 / T) if c["pause"] else None         # with a pause: 10 s of fault, then no call for so long; the load comes with it
@@ -150,7 +151,7 @@ def s3(pool):
     print("\n## 3. Ti 5 to 60: why the missed part takes 5 s at least\n\nKp 1, 2 and 4, Td 0 and 10, held and SafeOut, load stays and gone, fault of 30 s, right readings; 768 loops for each line of the first table, 192 of the second.\n\n"
           "| FiltT, s | calls, s | at least, s | step more than 1 % larger than on 2.2.0, loops | most, %: loop | slower than 2.2.0, loops | most, % s: worst loop | added up, mean: 2.3.0 / 2.2.0 | peak further, most, % |\n|" + "---|" * 9)
     rest = []
-    for f, T in product((2., 0.), (.1, 1)):
+    for f, T in product((2., 0., 10.), (.1, 1)):
         c = short(T, (f,), (5., 10., 20., 60.))
         r = many(pool, c, ("2.2.0", "2.3.0", "2.3.0 with 1 s at least"))
         rest.append((f, T, c, r))
@@ -175,20 +176,73 @@ def s4(pool):
         print(f"| {T} | {ti:g} | {len(c)} | {max(x['2.3.0'][2] for x in r):.1f} / {max(x['2.2.0'][2] for x in r):.1f} | {sum(x > 1 for x in j)} | {j[k]:+.1f}: {name(c[k])} | {sum(slower(x['2.3.0'], x['2.2.0']) for x in r)} | {sum(x['2.3.0'][0] for x in r) / len(r):.0f} / {sum(x['2.2.0'][0] for x in r) / len(r):.0f} |", flush=True)
 
 
+def settles(c):
+    """does the loop come to rest by itself? No fault, no limits: a PID behind the middle one of three (one call late) and the filter, pushed by 0.01; swings on = the swing of 900 to 1200 s is more than half of that of 300 to 600 s"""
+    T, y, f, late, x, i, d, top = c["T"], 0.01, 0.0, 0.0, None, 0.0, 0.0, [0.0] * 4
+    for n in range(round(1200 / T)):
+        f = late if c["filt"] <= 0.001 else f + (late - f) * (1 - math.exp(-T / c["filt"]))
+        late, x = y, f if x is None else x
+        d = d + (-c["kp"] * c["td"] * (f - x) / T - d) * T / (c["td"] / 10 + T) if c["td"] else 0.0
+        x, i = f, i - c["kp"] * T / c["ti"] * f
+        u = i + d - c["kp"] * f
+        y = y + 0.02 * u * T if c["tank"] else u + (y - u) * math.exp(-T / 60)
+        k = int(n * T // 300)
+        top[k] = max(top[k], abs(y))
+        if abs(y) > 1e6:
+            return False
+    return top[3] <= 0.5 * top[1]
+
+
 def s5(pool):
-    print("\n## 5. Readings 30 % wrong right behind the fault\n\nKp 1, 2 and 4, Ti 5, 10, 20, 60, 120 and 300, held and SafeOut, load stays and gone, fault of 30 s. The plain PID gets right readings.\n\n" + HEAD.format("wrong; FiltT, s; calls, s; Td, s"))
-    two = []
-    for (what, w), f, T, td in product((("one, in good call 1, 2 or 3", ONE), ("the first two", TWO)), (0., 2.), (.1, 1), (0., 10.)):
-        c = short(T, (f,), (5., 10., 20., 60., 120., 300.), tds=(td,), wrong=w)
-        r = many(pool, c, ("2.2.0", "2.3.0"))
+    print("\n## 5. Readings 30 % wrong right behind the fault\n\nKp 1, 2 and 4, Ti 5, 10, 20, 60, 120 and 300, FiltT 0, 2 and 10, held and SafeOut, load stays and gone, fault of 30 s. The plain PID gets right readings.\n\n" + HEAD.format("wrong; FiltT, s; calls, s; Td, s"))
+    two, tis, laws, ten = [], (5., 10., 20., 60., 120., 300.), ("2.2.0", "2.3.0"), []
+    for (what, w), f, T, td in product((("one, in good call 1, 2 or 3", ONE), ("the first two", TWO)), (0., 2., 10.), (.1, 1), (0., 10.)):
+        c = short(T, (f,), tis, tds=(td,), wrong=w)
+        r = many(pool, c, laws)
         line(f"{what}; {f:g}; {T:g}; {td:g}", c, r)
+        if f == 10:
+            ten.append((what, T, c, r))
         if w is TWO and T == 1:
-            two.append((f, td, c, r, many(pool, [dict(x, wrong=()) for x in c], ("2.2.0", "2.3.0"))))
+            two.append((f, td, c, r, many(pool, [dict(x, wrong=()) for x in c], laws)))
     print("\nWhere the loss comes from: the loops of the lines with the first two wrong and calls of 1 s in which 2.3.0 is slower, beside the same loops with right readings.\n\n| FiltT, s; Td, s | 2.3.0 slower, loops | of these with SafeOut | of these 2.2.0 faster than itself with right readings | of these 2.3.0 slower than itself with right readings | worst loop, added up: 2.2.0 / 2.3.0 | the same with right readings |\n|" + "---|" * 7)
     for f, td, c, r, q in two:
         ix = [i for i, x in enumerate(r) if slower(x["2.3.0"], x["2.2.0"])]
         i = max(ix, key=lambda n: r[n]["2.3.0"][0] - r[n]["2.2.0"][0])
         print(f"| {f:g}; {td:g} | {len(ix)} of {len(c)} | {sum(c[n]['out'] != 'held' for n in ix)} | {sum(r[n]['2.2.0'][0] < q[n]['2.2.0'][0] for n in ix)} | {sum(slower(r[n]['2.3.0'], q[n]['2.3.0']) for n in ix)} | {name(c[i])}: {r[i]['2.2.0'][0]:.0f} / {r[i]['2.3.0'][0]:.0f} | {q[i]['2.2.0'][0]:.0f} / {q[i]['2.3.0'][0]:.0f} |")
+
+    cell = lambda x: f"{x[0]:.0f}; {x[1]:.1f}"
+    print("\nFiltT 10 by Ti, Td 0 and 10 together. \"Settles\": the loop comes to rest by itself, without any fault (a PID behind the middle one of three and the filter; a process that integrates needs about Ti > FiltT for that). Each pair: added up, % s; peak of the level, %.\n\n"
+          "| wrong; calls, s; Ti, s | settles | loops | slower than 2.2.0, loops | added up, mean: 2.3.0 / 2.2.0 | most, % s: worst loop: 2.3.0 against 2.2.0; plain PID behind the same LibAnalog | peak further than 2.2.0, loops by more than 1 % | most, %: worst loop: 2.3.0 against 2.2.0; plain PID behind the same LibAnalog |\n|" + "---|" * 8)
+    for what, T in product(("one, in good call 1, 2 or 3", "the first two"), (.1, 1)):
+        c, r = [x for w, t, a, _ in ten if (w, t) == (what, T) for x in a], [x for w, t, _, b in ten if (w, t) == (what, T) for x in b]
+        calm = {k: settles(dict(BASE, T=T, filt=10., tank=k[0], kp=k[1], ti=k[2], td=k[3])) for k in {(x["tank"], x["kp"], x["ti"], x["td"]) for x in c}}
+        for ti, ok in product(tis, (True, False)):
+            i = [n for n, x in enumerate(c) if x["ti"] == ti and calm[x["tank"], x["kp"], ti, x["td"]] == ok]
+            if not i:
+                continue
+            a, b = (max(i, key=lambda n: r[n]["2.3.0"][m] - r[n]["2.2.0"][m]) for m in (0, 1))
+            mean = lambda v: sum(r[n][v][0] for n in i) / len(i)
+            tell = lambda n, m: f"{r[n]['2.3.0'][m] - r[n]['2.2.0'][m]:+.{m}f}: {name(c[n])}: {cell(r[n]['2.3.0'])} against {cell(r[n]['2.2.0'])}; {cell(run(('plain behind', c[n])))}"
+            print(f"| {what}; {T:g}; {ti:g} | {'yes' if ok else 'NO'} | {len(i)} | {sum(slower(r[n]['2.3.0'], r[n]['2.2.0']) for n in i)} | {mean('2.3.0'):.0f} / {mean('2.2.0'):.0f} | {tell(a, 0)} | {sum(r[n]['2.3.0'][1] - r[n]['2.2.0'][1] > 1 for n in i)} | {tell(b, 1)} |", flush=True)
+
+    print("\nOne loop by Ti and FiltT: integrates, calls 1 s, SafeOut 30, load +15, Kp 2, Td 0, -30 in good call 1 and 2. Added up, % s; peak of the level, %.\n\n| FiltT, s | Ti, s | settles | 2.3.0 | 2.2.0 | plain PID behind the same LibAnalog | 2.3.0, right readings | 2.2.0, right readings |\n|" + "---|" * 8)
+    X = dict(BASE, T=1, out=30., kp=2., wrong=(0, 2, -30.))
+    for f, ti in product((0., 2., 10.), tis):
+        c = dict(X, filt=f, ti=ti)
+        print(f"| {f:g} | {ti:g} | {'yes' if settles(c) else 'NO'} | " + " | ".join(cell(run((v, x))) for v, x in (("2.3.0", c), ("2.2.0", c), ("plain behind", c), ("2.3.0", dict(c, wrong=())), ("2.2.0", dict(c, wrong=())))) + " |")
+
+    print("\nThe cover, the first two readings wrong in calls of 1 s (so wrong for 2 s), FiltT 0, 2 and 10, Td 0 and 10, 3456 loops for each line. \"Left\": against the same loop with right readings and the same times. \"Costs\": with right readings, against BadDly 0.5 and StartT 0.\n\n"
+          "| BadDly, s | StartT, s | the loop above, FiltT 10, Ti 10: wrong | right | slower than with right readings, loops | left, most, % s: loop | left, peak, most, % | slower than 2.2.0 with the same times, loops | most, % s: loop | peak further than 2.2.0, most, % | the times cost, most, % s: loop | cost, peak, most, % |\n|" + "---|" * 12)
+    c = short(1, (0., 2., 10.), tis, wrong=TWO)
+    plain = [dict(x, wrong=()) for x in c]
+    base = many(pool, plain, ("2.3.0",))
+    for dly, start in ((.5, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (.5, 3), (.5, 5), (.5, 10)):
+        t = dict(dly=dly, start=float(start))
+        r, q = many(pool, [dict(x, **t) for x in c], laws), many(pool, [dict(x, **t) for x in plain], ("2.3.0",))
+        most = lambda a, b, m: max(((x[m] - y[m], n) for n, (x, y) in enumerate(zip(a, b))))
+        new, old, right, was = [x["2.3.0"] for x in r], [x["2.2.0"] for x in r], [x["2.3.0"] for x in q], [x["2.3.0"] for x in base]
+        d = [most(a, b, 0) for a, b in ((new, right), (new, old), (right, was))]
+        print(f"| {dly:g} | {start} | {cell(run(('2.3.0', dict(X, filt=10., ti=10., **t))))} | {cell(run(('2.3.0', dict(X, filt=10., ti=10., wrong=(), **t))))} | {sum(map(slower, new, right))} | {d[0][0]:+.0f}: {name(c[d[0][1]])} | {most(new, right, 1)[0]:+.1f} | {sum(map(slower, new, old))} | {d[1][0]:+.0f}: {name(c[d[1][1]])} | {most(new, old, 1)[0]:+.1f} | {d[2][0]:+.0f}: {name(plain[d[2][1]])} | {most(right, was, 1)[0]:+.1f} |", flush=True)
 
 
 def s6(pool):
